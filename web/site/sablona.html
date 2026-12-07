@@ -973,7 +973,7 @@ function harmonogram(){
   const stavRadku=r=>r.typ==="investice"?(r.faze==="probiha"?"beh":r.faze==="dokonceno"?"hot":"plan"):r.typ==="zasobnik"?"plan":"beh";
   const STAVY=[["beh","Běžící"],["plan","Plánované"],["hot","Dokončené"]];
   const radek=r=>{const pod=r.typ==="investice"?(FAZE[r.faze]||[""])[0]:r.typ==="aktivita"?(OBLAST[r.oblast]||({uzemni_plan:"Územní plán"})[r.oblast]||""):"připravovaný projekt";
-    const nz=r.odkaz?`<a href="${r.odkaz}">${esc(rozepis(r.nazev))}</a>`:`<b>${esc(rozepis(r.nazev))}</b>`;
+    const nz=r.odkaz?`<a href="${esc(String(r.odkaz).replace(/^#/,"/"))}">${esc(rozepis(r.nazev))}</a>`:`<b>${esc(rozepis(r.nazev))}</b>`;
     return `<div class="gr" data-stav="${stavRadku(r)}"><div class="n">${nz}<small>${esc(pod)}${r.typ!=="zasobnik"&&r.faze_jistota==="nase_propojeni"&&r.typ==="investice"?" · fáze podle dokladů":""}${r.typ==="investice"?terminy(r):""}</small></div><div class="tr">${rysky}${r.useky.map(u=>usek(u,r)).join("")}${r.milniky.map(m=>mil(m,r)).join("")}</div></div>`;};
   const zacatek=r=>r.useky.reduce((m,u)=>u.od<m?u.od:m,"9999");
   const inv=H.filter(r=>r.typ==="investice");
@@ -1019,7 +1019,7 @@ const cis=n=>new Intl.NumberFormat("cs-CZ").format(n);
 // názvy kategorií usnesení odvozené od společných témat (#202)
 const USN_NAZEV={samosprava:"Úřad a samospráva – jednání a orgány",personalni:"Úřad a samospráva – personální věci",prispevkove_organizace:"Úřad a samospráva – městské organizace",majetek_najem:"Majetek města – nájmy a pronájmy",majetek_prevod:"Majetek města – prodej a nákup",rozpocet:"Rozpočet a dotace – rozpočet",dotace_dary:"Rozpočet a dotace – dotace a dary",investice:"Investice a zakázky – investice",verejne_zakazky:"Investice a zakázky – zakázky",lazne_spolecnosti:"Lázně a městské firmy",doprava:"Doprava a ulice",voda_odpady:"Voda, kanalizace a odpady",skolstvi:"Školy a školky",kultura:"Kultura a památky",ostatni:"Ostatní"};
 function sloupce(u,rada,f=cis){const max=Math.max(1,...rada.map(r=>r.hodnota));
-  return `<ul class="sl">${rada.map(r=>`<li><span>${r.odkaz?`<a href="${r.odkaz}">${esc(r.nazev)}</a>`:esc(r.nazev)}${r.pocet!=null?` <small class="pozn">(${r.pocet})</small>`:""}</span><span class="o" aria-hidden="true"><i style="width:${Math.max(1.5,100*r.hodnota/max).toFixed(1)}%"></i></span><span class="h">${f(r.hodnota)}</span></li>`).join("")}</ul>`;}
+  return `<ul class="sl">${rada.map(r=>`<li><span>${r.odkaz?`<a href="${esc(String(r.odkaz).replace(/^#/,"/"))}">${esc(r.nazev)}</a>`:esc(r.nazev)}${r.pocet!=null?` <small class="pozn">(${r.pocet})</small>`:""}</span><span class="o" aria-hidden="true"><i style="width:${Math.max(1.5,100*r.hodnota/max).toFixed(1)}%"></i></span><span class="h">${f(r.hodnota)}</span></li>`).join("")}</ul>`;}
 function zdrojUk(u){const o=u.obdobi||{};const obd=o.od&&o.do?` Období: ${dat(o.od)} – ${dat(o.do)}.`:"";
   return `<p class="pozn">${esc(u.definice)}${u.srovnatelnost?" "+esc(u.srovnatelnost):""}${obd} Zdroj: ${(u.zdroj||[]).map(z=>`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.nazev)}</a>`).join(", ")}.</p>`;}
 const UKV={

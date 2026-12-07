@@ -108,6 +108,7 @@ def test_ciste_adresy_a_spa_fallback(tmp_path, monkeypatch):
     # SPA fallback dělá Cloudflare Pages sám (bez 404.html); _redirects s „/* /index.html 200“ by přepsal
     # i statické soubory (/data, /feed.xml, /fonts…) – nález Codexu v #307
     assert not (tmp_path / "_redirects").exists() and not (tmp_path / "404.html").exists()
+    assert 'href="${r.odkaz}"' not in build.sestav()  # odkazy z dat (#akce) se převádějí na /akce
     assert 'href="#misto-' not in (build.KOREN / "web" / "site" / "mapa.js").read_text(encoding="utf-8")
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
     # router podle cesty, ne podle #; reakce na popstate (zpět/vpřed)
