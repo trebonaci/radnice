@@ -1047,12 +1047,12 @@ function usneseniSeznam(rr){const r=rr||usneseniFiltr();const jd=[...new Set(r.m
   if(!r.length)return hl+`<div class="sez prazdne"><p style="margin:0 0 10px">Žádné usnesení neodpovídá výběru.</p><button data-uzrusit>Zrušit filtry a hledání</button></div>`;
   return hl+jd.map(id=>{const us=r.filter(u=>u.jednani_id===id);const a=us[0];const z=a.organ==="zastupitelstvo";
     return `<section class="jd"><h2>${z?"Zastupitelstvo":"Rada"} ${dat(a.datum)}<small>${a.jednani_cislo?`${a.jednani_cislo}. jednání · `:""}${pl(us.length,"usnesení","usnesení","usnesení")}${a.zapis?` · <a href="${esc(a.zapis)}" target="_blank" rel="noopener">zápis (PDF)</a>`:""}</small></h2>
-    <ul class="us">${us.map(u=>`<li id="${u.id}" class="box"><span class="tm">${[...new Set(u.okruhy.map(o=>OKN[o]?.nazev).filter(Boolean))].map(esc).join(" · ")}</span><b>${esc(u.tema||u.cislo)}${u.vysledek==="neprijato"?'<span class="np">nepřijato</span>':""}</b>${u.shrnuti?`<p>${esc(u.shrnuti)}</p>`:""}
+    <ul class="us">${us.map(u=>`<li id="${u.id}" class="box">${rr?"":`<span class="tm">${[...new Set(u.okruhy.map(o=>OKN[o]?.nazev).filter(Boolean))].map(esc).join(" · ")}</span>`}<b>${esc(u.tema||u.cislo)}${u.vysledek==="neprijato"?'<span class="np">nepřijato</span>':""}</b>${u.shrnuti?`<p>${esc(u.shrnuti)}</p>`:""}
      <small>${u.url?`<a href="${esc(u.url)}" target="_blank" rel="noopener">Usnesení ${esc(u.cislo)}${u.strana?`, str. ${u.strana} zápisu`:""} ↗</a>`:esc(u.cislo)}${u.shrnuti_ai||u.tema_ai?' <span class="ai-znacka" title="Název a shrnutí píše AI; závazné je znění v zápisu, citaci ověřuje kód">AI</span>':""}</small></li>`).join("")}</ul></section>`;}).join("");}
 // jeden způsob, jak psát počet usnesení, na všech stránkách (#202)
 function pocetUsneseni(){const n=US.filter(u=>u.vysledek==="neprijato").length;return `${pl(US.length,"usnesení","usnesení","usnesení")}${n?` (${US.length-n} přijatých, ${n} nepřijaté)`:""}`;}
 function usneseniBlok(o){const r=US.filter(u=>usnVOkruhu(u,o.id));
-  const nahled=`<ol>${r.filter(u=>!PROCEDURALNI.test(u.tema||"")).slice(0,2).map(u=>radekOkruhu({druh:"rozhodnuti",datum:u.datum,nazev:u.tema||u.cislo,pod:u.organ==="zastupitelstvo"?"zastupitelstvo":"rada",href:"#"+u.id})).join("")}</ol>`;
+  const nahled=`<ol>${r.filter(u=>!PROCEDURALNI.test(u.tema||"")).slice(0,2).map(u=>radekOkruhu({druh:"",datum:u.datum,kdo:u.organ==="zastupitelstvo"?"zastupitelstvo":"rada",nazev:u.tema||u.cislo,href:"#"+u.id})).join("")}</ol>`;
   return blokStranky(o,r.length,nahled,usneseniSeznam(r));}
 const usneseniObsah=()=>FU.hledat||FU.kat?usneseniSeznam():`<div class="okruhy">${vybraneOkruhy().map(usneseniBlok).join("")}</div>`;
 function kpiUsneseni(){
@@ -1268,7 +1268,7 @@ function okruhChips(str){const a=(id,n)=>{const on=FO.okruh===id;return `<a href
 // blok okruhu na stránce: 2 položky náhledu a „Zobrazit další“; s vybraným okruhem rovnou celý obsah
 // krátký řádek v náhledu okruhu (Usnesení, Místa a služby): druh, datum, název a jeden údaj
 const DRUH={stavba:"stavba",rozhodnuti:"rozhodnutí",zmena:"změna"};
-function radekOkruhu(x){return `<li><a href="${esc(x.href)}"><small><span class="dr ${x.druh}">${DRUH[x.druh]||""}</span> · ${dat(x.datum)}</small><b>${esc(x.nazev)}</b>${x.pod?`<small>${esc(x.pod)}</small>`:""}</a></li>`;}
+function radekOkruhu(x){return `<li><a href="${esc(x.href)}"><small>${x.druh?`<span class="dr ${x.druh}">${DRUH[x.druh]||""}</span> · `:""}${dat(x.datum)}${x.kdo?` · ${esc(x.kdo)}`:""}</small><b>${esc(x.nazev)}</b>${x.pod?`<small>${esc(x.pod)}</small>`:""}</a></li>`;}
 // procedurální usnesení se v náhledu okruhu nepřipomínají; stejný výběr jako pipeline/zpravy.py:PROCEDURALNI
 const PROCEDURALNI=/program\w* jednání|ověřovatel|zapisovatel|návrhov\w* komis|volba \w*\s*komis|volba členů \w*\s*komis/i;
 function hlavaOkruhu(o,pocet,odkaz){
