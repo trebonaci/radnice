@@ -466,7 +466,7 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     for k in vystup["projekty"]:
         for c in k["casti"]:
             for dd in c["dodatky"]:
-                km = modul_komentare.pro_dodatek(dd.get("zdroj_id"), komentare, raw_t)
+                km = modul_komentare.pro_dodatek(dd.get("zdroj_id"), komentare, raw_t, osoby)
                 if km:
                     dd["komentar"] = km
     # doložené ukončení plnění stavební smlouvy z E-ZAK (#207): archiv dokončených projektů po letech
@@ -486,7 +486,7 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     for z in vystup["zpravy"]:
         if z["druh"] == "dodatek" and z["id"].startswith("zprava-rs-"):
             zid = z["id"].removeprefix("zprava-")
-            km = modul_komentare.pro_dodatek(zid, komentare, raw_t)
+            km = modul_komentare.pro_dodatek(zid, komentare, raw_t, osoby)
             if not km and zid in duvod_id:      # bez AI komentáře aspoň druh změny přečtený kódem (#274)
                 d = duvod_id[zid]
                 km = {"text": d["text"][:1].upper() + d["text"][1:] + ".", "citace": d["citace"], "url": d["url"],

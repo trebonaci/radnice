@@ -85,3 +85,18 @@ def test_uryvky_dodatku_bez_osobnich_udaju():
     strany = ["Smluvní strany se dohodly na změně předmětu díla. Zastoupený jednatelem, bytem Husova 1."]
     u = prilohy_smluv.uryvky(strany, prilohy_smluv.RE_KLIC_DODATKU)
     assert u and "Husova" not in u[0]["text"] and "dohodly" in u[0]["text"]
+
+
+def test_jmeno_fyzicke_osoby_bez_titulu_se_neulozi(tmp_path):
+    koren = _koren(tmp_path, _raw("Tímto dodatkem se mění nájemné pro Jana Nováka od 1. 1. 2027."))
+    b = _brana({"komentar": "Mění nájemné pro Jana Nováka.", "citace": "se mění nájemné pro Jana Nováka"})
+    nove, chyby = k.dopln(koren, b)
+    assert nove == 0 and "jméno" in chyby[0]
+
+
+def test_desetinna_carka_se_nezamieni():
+    ur = [{"strana": 1, "url": "u", "text": "Tímto dodatkem se cena díla zvyšuje o 1,5 %."}]
+    _, chyby = k.zkontroluj("Cena díla se zvyšuje o 15 %.", "cena díla zvyšuje o 1,5 %", ur, {"zastupitele": [], "urednici": []})
+    assert any("čísla mimo zdroj" in c for c in chyby)
+    _, chyby = k.zkontroluj("Cena díla se zvyšuje o 1,5 %.", "cena díla zvyšuje o 1,5 %", ur, {"zastupitele": [], "urednici": []})
+    assert not chyby

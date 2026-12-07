@@ -31,7 +31,7 @@ MAX_ZNAKU = 160
 MAX_ZA_BEH = 40
 SCHEMA = {"type": "object", "required": ["komentar", "citace"],
           "properties": {"komentar": {"type": "string"}, "citace": {"type": "string"}}}
-RE_CISLO = re.compile(r"\d+(?:[ ,.]\d+)*")
+RE_CISLO = re.compile(r"\d+(?:[ \u00a0]\d{3})*(?:,\d+)?")      # 1 500 000 · 1,5 (desetinná čárka se zachová)
 RE_ZAKAZANE = re.compile(r"[\w.+-]+@[\w-]+\.\w+|\bI[ČC]O?\b|\bDI[ČC]\b|\+?\d{3}\s?\d{3}\s?\d{3}\b|bytem|nar\.", re.I)
 
 PROMPT = """Jsi redaktor občanského přehledu dění na radnici v Třeboni. Níže jsou úryvky z textu dodatku ke smlouvě
@@ -56,7 +56,15 @@ def _mezery(s: str) -> str:
 
 
 def _cisla(s: str) -> set[str]:
-    return {re.sub(r"[ ,.]", "", c) for c in RE_CISLO.findall(s)}
+    return {re.sub(r"[ \u00a0]", "", c) for c in RE_CISLO.findall(s)}
+
+
+def osobni_udaje(text: str, osoby: dict | None, koren: Path = KOREN) -> bool:
+    """Jméno fyzické osoby (i bez titulu) nebo jméno s titulem mimo zastupitele → komentář se nepoužije."""
+    from pipeline.jmena import zakryj_jmena
+    from pipeline.sestav import najdi_osobni_udaje, nacti_osoby
+    osoby = osoby or nacti_osoby(koren)
+    return zakryj_jmena(text, osoby, koren) != text or bool(najdi_osobni_udaje(text, osoby))
 
 
 def uryvky_zaznamu(zaznam: dict) -> list[dict]:
@@ -72,7 +80,7 @@ def otisk(zaznam: dict) -> str:
     return hashlib.sha256("|".join(s.get("sha256", "") for s in zaznam.get("soubory") or []).encode()).hexdigest()[:16]
 
 
-def zkontroluj(komentar: str, citace: str, uryvky: list[dict]) -> tuple[str | None, list[str]]:
+def zkontroluj(komentar: str, citace: str, uryvky: list[dict], osoby: dict | None = None) -> tuple[str | None, list[str]]:
     """Vrátí (url strany s citací, chyby). Prázdné chyby = komentář lze uložit."""
     chyby = []
     komentar, citace = _mezery(komentar), _mezery(citace)
@@ -80,6 +88,8 @@ def zkontroluj(komentar: str, citace: str, uryvky: list[dict]) -> tuple[str | No
         chyby.append(f"komentář prázdný nebo delší než {MAX_ZNAKU} znaků")
     if RE_ZAKAZANE.search(komentar) or RE_ZAKAZANE.search(citace):
         chyby.append("osobní nebo identifikační údaj")
+    elif osobni_udaje(komentar + " \n " + citace, osoby):
+        chyby.append("jméno fyzické osoby")
     url = next((u["url"] for u in uryvky if overit_citace(citace, u["text"])), None)
     if not url:
         chyby.append("citace není doslova v úryvcích")
@@ -113,6 +123,8 @@ def dopln(koren: Path = KOREN, brana: Brana | None = None, max_za_beh: int = MAX
     cesta = koren / "anotace" / "dodatky.yaml"
     ulozene = nacti(cesta)
     brana = brana or Brana()
+    from pipeline.sestav import nacti_osoby
+    osoby = nacti_osoby(koren if (koren / "config" / "osoby.yaml").exists() else KOREN)
     nove, chyby = 0, []
     for zid in sorted(raw, key=lambda z: datumy.get(z, ""), reverse=True):      # nejnovější dodatky první
         zaznam = raw[zid]
@@ -132,7 +144,7 @@ def dopln(koren: Path = KOREN, brana: Brana | None = None, max_za_beh: int = MAX
             continue
         if v is None:                       # žádný poskytovatel AI → krok se přeskočí
             break
-        url, ch = zkontroluj(v.data["komentar"], v.data["citace"], ur)
+        url, ch = zkontroluj(v.data["komentar"], v.data["citace"], ur, osoby)
         if ch:
             chyby.append(f"{zid}: {'; '.join(ch)}")
             continue
@@ -145,16 +157,15 @@ def dopln(koren: Path = KOREN, brana: Brana | None = None, max_za_beh: int = MAX
     return nove, chyby
 
 
-def pro_dodatek(zid: str, komentare: dict, raw: dict, anon_retezce: list[str] | None = None) -> dict | None:
-    """Komentář pro výstup, jen když citace stále sedí na uložené úryvky a neobsahuje anonymizovaný řetězec."""
+def pro_dodatek(zid: str, komentare: dict, raw: dict, osoby: dict | None = None) -> dict | None:
+    """Komentář pro výstup, jen když citace stále sedí na uložené úryvky a neobsahuje jméno fyzické osoby."""
     k = komentare.get(zid)
     zaznam = raw.get(zid)
     if not k or not zaznam:
         return None
     if not any(overit_citace(k["citace"], u["text"]) for u in uryvky_zaznamu(zaznam)):
         return None
-    norm = lambda s: _mezery(s).lower()
-    if any(r and norm(r) in norm(k["komentar"] + " " + k["citace"]) for r in anon_retezce or []):
+    if RE_ZAKAZANE.search(k["komentar"] + " " + k["citace"]) or osobni_udaje(k["komentar"] + " \n " + k["citace"], osoby):
         return None
     return {"text": k["komentar"], "citace": k["citace"], "url": k["url"], "komentar_ai": True,
             "jistota": "dolozeno"}
