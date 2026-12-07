@@ -1,7 +1,7 @@
 name: Běh
 
 # Pravidelný běh `python -m pipeline.beh`: stáhne nové zápisy města, zkontroluje je a výsledek
-# nabídne jako PR (nikdy přímý zápis do main). Chyba = červený běh + issue „Běh selhal“.
+# nabídne jako PR (nikdy přímý zápis do main); starší otevřený PR z běhu nahradí. Chyba = červený běh + issue „Běh selhal“.
 # Vyžaduje v Settings → Actions → General: „Allow GitHub Actions to create and approve pull requests“.
 
 on:
@@ -100,10 +100,12 @@ jobs:
         id: pr
         if: steps.zmena.outputs.zmena == 'ano'
         run: |
-          if [ -n "$(gh pr list --state open --search 'head:claude/beh-' --json number --jq '.[].number')" ]; then
-            echo "Starší PR z běhu ještě čeká na sloučení; nový se nezakládá."
-            exit 0
-          fi
+          # Starší PR z běhu se nahradí (7. 12. 2026): nový běh vychází z aktuálního main a obsahuje i jeho data.
+          # Dřív nový PR nevznikl, dokud starý čekal – a PR #267 s konfliktem tak 12 dní blokoval všechny běhy.
+          for n in $(gh pr list --state open --search 'head:claude/beh-' --json number --jq '.[].number'); do
+            gh pr close "$n" --delete-branch --comment "Nahrazeno novějším během ($ODKAZ_BEHU) – ten vychází z aktuálního main a obsahuje i data z tohoto PR." \
+              || echo "::warning::Starší PR #$n z běhu se nepodařilo zavřít"
+          done
           vetev="claude/beh-$(date -u +%F)"
           git ls-remote --exit-code --heads origin "$vetev" >/dev/null 2>&1 && vetev="$vetev-$GITHUB_RUN_NUMBER"
           git config user.name "github-actions[bot]"
