@@ -52,6 +52,13 @@ jobs:
         run: |
           python -m pipeline.zdroje.prilohy_smluv || echo "::warning::Přílohy smluv – některé PDF se nepodařilo stáhnout (viz log)"
 
+      - name: Komentáře k dodatkům (AI s ověřenou citací, nejvýš 40 za běh; chyba nezastaví běh)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1 || echo "::warning::Claude CLI se nepodařilo nainstalovat"
+          python -m pipeline.komentare_dodatku || echo "::warning::Komentáře k dodatkům – krok selhal (viz log)"
+
       - name: Rozpočet a přehled rozpočtových opatření (PDF; chyba nezastaví běh)
         run: |
           python -m pipeline.zdroje.rozpocet_mesta || echo "::warning::Rozpočet – některé dokumenty se nepodařilo stáhnout (viz log)"
@@ -83,7 +90,7 @@ jobs:
         id: zmena
         if: steps.beh.outputs.kod == '0'
         run: |
-          if [ -n "$(git status --porcelain -- raw/texty raw/ezak raw/smlouvy raw/rozpocet raw/sprm raw/ruian data/jednani.json data/usneseni.json data/hlasovani.json data/zakazky.json data/smlouvy.json data/rozpoctova_opatreni.json data/rozpocet.json data/rozpocet_zmeny.json data/projekty.json data/investice.json data/dotace.json data/mapa.json)" ]; then
+          if [ -n "$(git status --porcelain -- raw/texty raw/ezak raw/smlouvy anotace/dodatky.yaml raw/rozpocet raw/sprm raw/ruian data/jednani.json data/usneseni.json data/hlasovani.json data/zakazky.json data/smlouvy.json data/rozpoctova_opatreni.json data/rozpocet.json data/rozpocet_zmeny.json data/projekty.json data/investice.json data/dotace.json data/mapa.json)" ]; then
             echo "zmena=ano" >> "$GITHUB_OUTPUT"
           else
             echo "zmena=ne" >> "$GITHUB_OUTPUT"
@@ -121,7 +128,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$vetev"
-          git add raw data
+          git add raw data anotace
           git commit -q -m "Běh pipeline $(date -u +%F): nové zápisy / verze / zakázky / smlouvy"
           git push -u origin "$vetev"
           python -m pipeline.oznameni shrnuti > /tmp/telo.md

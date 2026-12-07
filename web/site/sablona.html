@@ -432,6 +432,7 @@ __GISCSS__
 .pill.usneseni{background:rgba(59,130,246,.12);color:#1d4ed8}.pill.usneseni::before{background:var(--category-rozhodnuti);opacity:1}
 .pill.vyberove_rizeni{background:rgba(0,99,152,.12);color:#006398}.pill.vyberove_rizeni::before{background:var(--tertiary);opacity:1}
 .pill.smlouva,.pill.dodatek{background:rgba(245,158,11,.12);color:#b45309}.pill.smlouva::before,.pill.dodatek::before{background:var(--category-stavba);opacity:1}
+.zpr p.kom{font-weight:600;color:var(--ink,#1a1a1a)}
 .pill.dodatek{box-shadow:inset 0 0 0 1px rgba(245,158,11,.55)}
 .pill.rozpoctove_opatreni{background:rgba(71,85,105,.12);color:#334155}.pill.rozpoctove_opatreni::before{background:#64748b;opacity:1}
 /* .kpi-dny: pruh okruhů je v tmavém heru (styl výše) */
@@ -667,7 +668,7 @@ function radkyCasti(c){
   for(const d of c.dodatky){
     const v=d.jen_termin?"jen termín":d.s_dph!=null?plus(d.s_dph):d.bez_dph!=null?plus(d.bez_dph)+" bez DPH":"cena neuvedena";
     const cel=d.castka_je_celkova?`<small>v registru uvedena nová celková cena ${d.celkova_s_dph!=null?kcp(d.celkova_s_dph):kcp(d.celkova_bez_dph)+" bez DPH"}</small>`:"";
-    const duv=d.duvod?`<small class="duvod" title="${esc(d.duvod.citace||"")}">důvod: ${esc(d.duvod.text)}${d.duvod.usneseni_cislo?` · ${esc(d.duvod.usneseni_cislo)}`:""}${d.duvod.zdroj==="dodatek"?' <a href="'+esc(d.duvod.url)+'" target="_blank" rel="noopener">doklad</a>':""}</small>`:"";
+    const duv=d.komentar?`<small class="duvod kom" title="${esc(d.komentar.citace)}">${esc(d.komentar.text)} <a href="${esc(d.komentar.url)}" target="_blank" rel="noopener">doklad</a> <span class="ai-znacka" title="Komentář píše AI z textu dodatku; doslovnou citaci ověřuje kód, závazné je znění dodatku">AI</span></small>`:d.duvod?`<small class="duvod" title="${esc(d.duvod.citace||"")}">důvod: ${esc(d.duvod.text)}${d.duvod.usneseni_cislo?` · ${esc(d.duvod.usneseni_cislo)}`:""}${d.duvod.zdroj==="dodatek"?' <a href="'+esc(d.duvod.url)+'" target="_blank" rel="noopener">doklad</a>':""}</small>`:"";
     r+=`<tr class="dd"><td></td><td><a href="${d.url}" target="_blank" rel="noopener">dodatek č. ${d.cislo}</a> · ${dat(d.datum)}${cel}${duv}</td><td class="c">${v}</td></tr>`;
   }
   if(c.chybi_dodatky.length) r+=`<tr class="dd"><td></td><td>dodatek č. ${c.chybi_dodatky.join(", ")} zatím v datech není</td><td></td></tr>`;
@@ -1321,7 +1322,7 @@ function zprava(z){
   const pillky=zprDruhy(z).map(d=>`<span class="pill ${d}">${DRUH_NAZEV[d]}</span>`).join(" ");
   const od=z.plati_od?` · platí od ${dat(z.plati_od)}`:"";
   return `<li><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
-   <b class="t">${esc(z.titulek)}</b><p>${esc(z.shrnuti)}</p>${zprCastky(z)}${zprZdroje(z)}${z.shrnuti_ai?`<span class="ai-znacka" title="Větu píše AI; závazné je znění ve zdroji, citaci ověřuje kód">AI</span>`:""}</li>`;}
+   <b class="t">${esc(z.titulek)}</b>${z.komentar?`<p class="kom" title="${esc(z.komentar.citace)}">${esc(z.komentar.text)} ${z.komentar.komentar_ai?'<span class="ai-znacka" title="Komentář píše AI z textu dodatku; doslovnou citaci ověřuje kód, závazné je znění dodatku">AI</span>':""}</p>`:""}<p>${esc(z.shrnuti)}</p>${zprCastky(z)}${zprZdroje(z)}${z.shrnuti_ai?`<span class="ai-znacka" title="Větu píše AI; závazné je znění ve zdroji, citaci ověřuje kód">AI</span>`:""}</li>`;}
 // zprávy k jedné akci ve stejný den jsou pod jejím názvem (jedna položka bloku)
 function zprJednotky(v){const out=[];const sk=new Map();
   for(const z of v){if(z.skupina){let g=sk.get(z.skupina.id);if(!g){g={skupina:z.skupina,zpravy:[]};sk.set(z.skupina.id,g);out.push(g);}g.zpravy.push(z);}else out.push({zpravy:[z]});}
