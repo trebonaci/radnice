@@ -11,6 +11,11 @@ Výstup `raw/smlouvy/terminy.json`: {zdroj_id: {url, stazeno, soubory: [{url, sh
 Smlouva se stahuje jednou (je v souboru → přeskočí se). Nejvýš `MAX_SMLUV` za běh. Naskenované PDF bez textové
 vrstvy mají `stran > 0` a žádné úryvky. Datum z úryvku čte až `pipeline/terminy.py` (testovaný kód).
 
+Dodatky (7. 12. 2026, komentář ke každému dodatku): u dodatků z přehledu „Co se děje“ (`data/zpravy.json`) a z karet
+investic se navíc ukládají `uryvky_dodatku` – úryvky kolem slov o předmětu změny („tímto dodatkem se mění…“,
+„vícepráce“, „změnový list“). Z nich píše krátký komentář `pipeline/komentare_dodatku.py`. Dodatky mají vlastní
+strop `MAX_DODATKU` za běh; záznam stažený dřív bez `uryvky_dodatku` se u dodatku stáhne znovu.
+
 Spouští se z `python -m pipeline.zdroje.registr_smluv` (stejný zdroj, krok v `beh.yml` už existuje).
 Z prostředí Clauda registr nejde – stahuje běh v Actions.
 """
@@ -30,6 +35,7 @@ from pipeline.zdroje.zapisy_mesta import ChybaZdroje, extrahuj_pdftotext, ziskej
 KOREN = Path(__file__).resolve().parents[2]
 ZAKLAD = "https://smlouvy.gov.cz/smlouva/"
 MAX_SMLUV = 25
+MAX_DODATKU = 40
 MAX_PRILOH = 4
 RE_PRILOHA = re.compile(r'href="([^"]*/smlouva/soubor/\d+/[^"]+)"', re.I)
 RE_KLIC = re.compile(r"term[ií]n\w*\s+(dokon[čc]en|p[řr]ed[aá]n|pln[ěe]n|proveden)|dokon[čc]it\s+(d[ií]lo|stavbu)|datum\s+dokon[čc]en|dokon[čc]en[ií]\s+(d[ií]la|stavby)|"
@@ -37,6 +43,11 @@ RE_KLIC = re.compile(r"term[ií]n\w*\s+(dokon[čc]en|p[řr]ed[aá]n|pln[ěe]n|pr
 OKOLI = 600
 # verze 2: delší úryvek (dodatky: „ruší se věta … a nahrazuje se zněním …“); záznamy starší verze se stáhnou znovu
 VERZE_URYVKU = 2
+# předmět změny v dodatku: kde dodatek říká, co mění a proč
+RE_KLIC_DODATKU = re.compile(
+    r"p[řr]edm[ěe]t\w*\s+(?:tohoto\s+)?dodatk|t[ií]mto\s+dodatk|dodatk\w*\s+(?:se\s+)?(?:m[ěe]n[ií]|upravuj|dopl[ňn]uj|ru[šs][ií])|"
+    r"smluvn[ií]\s+strany\s+se\s+(?:dohodly|dohodnou)|zm[ěe]nov\w*\s+list|v[ií]cepr[aá]c|m[ée]n[ěe]pr[aá]c|z\s+d[ůu]vodu", re.I)
+MAX_URYVKU_DODATKU = 4
 RE_OSOBNI = re.compile(
     r"kontakt\w*|zastoup\w+|jedn[aá]\w*\s+jm[ée]nem|jm[ée]nem|bytem|bydli\w+|trval\w+\s+pobyt\w*|"
     r"s[ií]dlo\w*|adres\w+|e-?mail\w*|\btel(?:efon\w*)?\b\.?|\bmobil\w*|podpis\w*|za\s+(?:objednatele|zhotovitele|prod[aá]vaj[ií]c[ií]ho)|"
@@ -57,6 +68,27 @@ def smlouvy_ke_stazeni(projekty: list[dict]) -> list[tuple[str, str]]:
                 zid, url = d.get("zdroj_id"), d.get("url")
                 if zid and zid.startswith("rs-") and url:
                     vysledek[zid] = url
+    return list(vysledek.items())
+
+
+RE_DODATEK = re.compile(r"dodat\w*", re.I)
+
+
+def dodatky_ke_stazeni(projekty: list[dict], zpravy: list[dict]) -> list[tuple[str, str]]:
+    """[(zdroj_id, url záznamu)] dodatků z přehledu „Co se děje“ (nejnovější první) a z karet investic."""
+    vysledek = {}
+    for z in sorted(zpravy, key=lambda z: z.get("datum") or "", reverse=True):
+        if z.get("druh") != "dodatek" or not str(z.get("id", "")).startswith("zprava-rs-"):
+            continue
+        url = next((x["url"] for x in z.get("zdroje") or [] if "smlouvy.gov.cz/smlouva/" in (x.get("url") or "")), None)
+        if url:
+            vysledek[z["id"].removeprefix("zprava-")] = url
+    for k in projekty:
+        for c in k.get("casti", []):
+            for d in c.get("dodatky") or []:
+                zid, url = d.get("zdroj_id"), d.get("url")
+                if zid and zid.startswith("rs-") and url:
+                    vysledek.setdefault(zid, url)
     return list(vysledek.items())
 
 
@@ -84,7 +116,7 @@ def _bez_osobnich(t: str, m: re.Match) -> tuple[int, int]:
     return od, max(do, m.end())
 
 
-def uryvky(strany: list[str]) -> list[dict]:
+def uryvky(strany: list[str], klic: re.Pattern = RE_KLIC) -> list[dict]:
     """Úryvky textu kolem zmínek o termínu (mezery sjednocené, ±OKOLI znaků, překryvy sloučené).
 
     Okolí s osobními údaji se do úryvku nedostane (AGENTS.md: jména fyzických osob se neukládají)."""
@@ -92,7 +124,7 @@ def uryvky(strany: list[str]) -> list[dict]:
     for i, s in enumerate(strany, 1):
         t = " ".join(s.split())
         useky = []
-        for m in RE_KLIC.finditer(t):
+        for m in klic.finditer(t):
             od, do = _bez_osobnich(t, m)
             if useky and od <= useky[-1][1]:
                 useky[-1][1] = max(useky[-1][1], do)
@@ -103,16 +135,30 @@ def uryvky(strany: list[str]) -> list[dict]:
 
 
 def stahni(koren: Path = KOREN, ziskej=ziskej_url, extrahuj=extrahuj_pdftotext, dnes: date | None = None,
-           max_smluv: int = MAX_SMLUV) -> tuple[int, list[str]]:
+           max_smluv: int = MAX_SMLUV, max_dodatku: int = MAX_DODATKU) -> tuple[int, list[str]]:
     projekty_cesta = koren / "data" / "projekty.json"
     if not projekty_cesta.exists():
         return 0, []
     projekty = json.loads(projekty_cesta.read_text(encoding="utf-8"))
+    zpravy_cesta = koren / "data" / "zpravy.json"
+    zpravy = json.loads(zpravy_cesta.read_text(encoding="utf-8")) if zpravy_cesta.exists() else []
     cil = koren / "raw" / "smlouvy" / "terminy.json"
     ulozeno = json.loads(cil.read_text(encoding="utf-8")) if cil.exists() else {}
-    chyby, nove = [], 0
-    for zid, url in smlouvy_ke_stazeni(projekty):
-        if (zid in ulozeno and ulozeno[zid].get("verze", 1) >= VERZE_URYVKU) or nove >= max_smluv:
+    dodatky = dict(dodatky_ke_stazeni(projekty, zpravy))
+    chyby, nove, nove_dod = [], 0, 0
+    fronta = list(dict(smlouvy_ke_stazeni(projekty)).items()) + [x for x in dodatky.items()]
+    videno = set()
+    for zid, url in fronta:
+        if zid in videno:
+            continue
+        videno.add(zid)
+        je_dod = zid in dodatky
+        z = ulozeno.get(zid)
+        aktualni = z is not None and z.get("verze", 1) >= VERZE_URYVKU and (not je_dod or "uryvky_dodatku" in z)
+        if aktualni:
+            continue
+        stavba = z is None or z.get("verze", 1) < VERZE_URYVKU
+        if (stavba and zid not in dodatky and nove >= max_smluv) or (je_dod and nove_dod >= max_dodatku):
             continue
         try:
             stranka = ziskej(url).decode("utf-8", "replace")
@@ -123,17 +169,25 @@ def stahni(koren: Path = KOREN, ziskej=ziskej_url, extrahuj=extrahuj_pdftotext, 
                     continue
                 obsah = ziskej(u)
                 strany = extrahuj(obsah)
-                soubory.append({"url": u, "sha256": hashlib.sha256(obsah).hexdigest(), "stran": len(strany),
-                                "uryvky": uryvky(strany)})
+                soubor = {"url": u, "sha256": hashlib.sha256(obsah).hexdigest(), "stran": len(strany),
+                          "uryvky": uryvky(strany)}
+                if je_dod:
+                    soubor["uryvky_dodatku"] = uryvky(strany, RE_KLIC_DODATKU)[:MAX_URYVKU_DODATKU]
+                soubory.append(soubor)
         except ChybaZdroje as e:
             chyby.append(f"{zid}: {e}")
             continue
-        ulozeno[zid] = {"url": url, "stazeno": (dnes or date.today()).isoformat(), "verze": VERZE_URYVKU, "soubory": soubory}
-        nove += 1
-    if nove:
+        zaznam = {"url": url, "stazeno": (dnes or date.today()).isoformat(), "verze": VERZE_URYVKU, "soubory": soubory}
+        if je_dod:
+            zaznam["uryvky_dodatku"] = True        # značka: úryvky předmětu dodatku jsou stažené
+            nove_dod += 1
+        else:
+            nove += 1
+        ulozeno[zid] = zaznam
+    if nove or nove_dod:
         cil.parent.mkdir(parents=True, exist_ok=True)
         cil.write_text(json.dumps(dict(sorted(ulozeno.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return nove, chyby
+    return nove + nove_dod, chyby
 
 
 def main() -> int:
