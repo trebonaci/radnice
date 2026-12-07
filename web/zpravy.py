@@ -15,7 +15,7 @@ from datetime import date, timedelta
 DNI_KPI = 30
 RE_DODAVATEL = re.compile(r"dodavatelem\s+(.+?)\.?\s*$")
 POLE_WEB = ("id", "druh", "datum", "okruh", "titulek", "shrnuti", "castka", "castky", "projekt_id", "zdroje",
-            "jistota", "shrnuti_ai", "plati_od", "stitek", "skupina", "druhy")
+            "jistota", "shrnuti_ai", "komentar", "plati_od", "stitek", "skupina", "druhy")
 
 
 def dodavatel(zprava: dict) -> str | None:

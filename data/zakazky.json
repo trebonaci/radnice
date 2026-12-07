@@ -1,5 +1,33 @@
 [
   {
+    "id": "ezak-VZ-969",
+    "subjekt_ico": "25179896",
+    "nazev": "Pronájem velkokapacitních multifunkčních tiskových zařízení",
+    "druh": "dodavky",
+    "rezim": "Veřejné zakázky malého rozsahu",
+    "predmet": "Předmětem výběrového řízení je pronájem velkokapacitních multifunkčních tiskáren včetně servisního zajištění a dodávek spotřebních materiálů.",
+    "cpv": "30232100",
+    "stav": "zahájen",
+    "datum_zahajeni": "2026-12-04",
+    "casti": [
+      {
+        "id": "969",
+        "nazev": "Pronájem velkokapacitních multifunkčních tiskových zařízení",
+        "stav": "zahájen",
+        "druh_rizeni": "otevřená výzva",
+        "datum_uverejneni": "2026-12-04",
+        "lhuta_nabidek": "2026-12-18",
+        "datum_uzavreni_smlouvy": null,
+        "datum_zruseni": null,
+        "pocet_nabidek": 0,
+        "vitezove": [],
+        "registr_smluv": []
+      }
+    ],
+    "url": "https://zakazky.mesto-trebon.cz/contract_display_969.html",
+    "zdroj": "25179896/2026-2.xml"
+  },
+  {
     "id": "ezak-VZ-968",
     "subjekt_ico": "25179896",
     "nazev": "Dodávka matrací - opakované řízení",
@@ -35,18 +63,18 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem výběrového řízení je pořízení nepersonifikovaných dárkových předplacených karet pro zaměstnance SLT s vloženou částkou 2.000,- Kč umožňujících postupné čerpání vložené částky..",
     "cpv": "30162000",
-    "stav": "zahájen",
+    "stav": "zrušen",
     "datum_zahajeni": "2026-11-09",
     "casti": [
       {
         "id": "967",
         "nazev": "Nákupní poukázky pro zaměstnance SLT",
-        "stav": "zahájen",
+        "stav": "zrušen",
         "druh_rizeni": "otevřená výzva",
         "datum_uverejneni": "2026-11-09",
         "lhuta_nabidek": "2026-11-24",
         "datum_uzavreni_smlouvy": null,
-        "datum_zruseni": null,
+        "datum_zruseni": "2026-11-25",
         "pocet_nabidek": 0,
         "vitezove": [],
         "registr_smluv": []
@@ -185,20 +213,52 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem této zakázky je kompletní výroba a dodávka nábytku, jeho doprava na místo plnění, odborné zaměření a montáž, uvedení do provozu a předání zadavateli. Součástí předmětu plnění jsou rovněž všechny interiérové, elektroinstalační, audiovizuální a ostatní související prvky výslovně uvedené ve Výkresové dokumentaci a Výkazu výměr.",
     "cpv": "39100000",
-    "stav": "zahájen",
+    "stav": "dokončen",
     "datum_zahajeni": "2026-10-07",
     "casti": [
       {
         "id": "963",
         "nazev": "Dodávka a montáž nábytku – postele, stoly, kanceláře (mobiliář – budova G-LDA)",
-        "stav": "zahájen",
+        "stav": "dokončen",
         "druh_rizeni": "otevřená výzva",
         "datum_uverejneni": "2026-10-07",
         "lhuta_nabidek": "2026-10-22",
-        "datum_uzavreni_smlouvy": null,
+        "datum_uzavreni_smlouvy": "2026-12-01",
         "datum_zruseni": null,
-        "pocet_nabidek": 0,
-        "vitezove": [],
+        "pocet_nabidek": 6,
+        "vitezove": [
+          {
+            "nazev": "KANONA a.s.",
+            "ico": "04163664",
+            "fyzicka_osoba": false,
+            "jmeno_podnikatele": null,
+            "smlouva_uzavrena": true,
+            "castky": [
+              {
+                "hodnota": 2177092.5,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_s_DPH>2177092.50</smluvni_cena_s_DPH>",
+                "poznamka": "25179896/2026-2.xml; zakázka VZ-963, část 963, dodavatel č. 1"
+              },
+              {
+                "hodnota": 1799250.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_bez_DPH>1799250.00</smluvni_cena_bez_DPH>",
+                "poznamka": "25179896/2026-2.xml; zakázka VZ-963, část 963, dodavatel č. 1"
+              }
+            ]
+          }
+        ],
         "registr_smluv": []
       }
     ],
@@ -213,20 +273,52 @@
     "rezim": "Nadlimitní",
     "predmet": "Předmětem této veřejné zakázky je kompletní výroba a dodávka nábytku předsíní, jeho doprava na místo plnění, odborné zaměření a montáž, uvedení do provozu a předání zadavateli.",
     "cpv": "39100000",
-    "stav": "zahájen",
+    "stav": "dokončen",
     "datum_zahajeni": "2026-09-14",
     "casti": [
       {
         "id": "962",
         "nazev": "Dodávka a montáž nábytku předsíní (mobiliář – budova G-LDA)",
-        "stav": "zahájen",
+        "stav": "dokončen",
         "druh_rizeni": "otevřené řízení",
         "datum_uverejneni": "2026-09-14",
         "lhuta_nabidek": "2026-10-13",
-        "datum_uzavreni_smlouvy": null,
+        "datum_uzavreni_smlouvy": "2026-11-25",
         "datum_zruseni": null,
-        "pocet_nabidek": 0,
-        "vitezove": [],
+        "pocet_nabidek": 5,
+        "vitezove": [
+          {
+            "nazev": "SANTAL spol. s r. o.",
+            "ico": "42408121",
+            "fyzicka_osoba": false,
+            "jmeno_podnikatele": null,
+            "smlouva_uzavrena": true,
+            "castky": [
+              {
+                "hodnota": 1196570.21,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_s_DPH>1196570.21</smluvni_cena_s_DPH>",
+                "poznamka": "25179896/2026-2.xml; zakázka VZ-962, část 962, dodavatel č. 1"
+              },
+              {
+                "hodnota": 988901.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_bez_DPH>988901.00</smluvni_cena_bez_DPH>",
+                "poznamka": "25179896/2026-2.xml; zakázka VZ-962, část 962, dodavatel č. 1"
+              }
+            ]
+          }
+        ],
         "registr_smluv": []
       }
     ],
@@ -423,20 +515,52 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem veřejné zakázky je výstavba veřejného osvětlení ve 4 lokalitách místní části Branná, celkem 5 osvětlovacích bodů. \r\nDodavatel si zajistí dopravně inženýrské opatření včetně vydání potřebných povolení pro omezení provozu na komunikacích při provádění stavby.",
     "cpv": "45316100",
-    "stav": "zahájen",
+    "stav": "dokončen",
     "datum_zahajeni": "2026-08-18",
     "casti": [
       {
         "id": "957",
         "nazev": "Rozšíření veřejného osvětlení v Branné",
-        "stav": "zahájen",
+        "stav": "dokončen",
         "druh_rizeni": "otevřená výzva",
         "datum_uverejneni": "2026-08-18",
         "lhuta_nabidek": "2026-09-15",
-        "datum_uzavreni_smlouvy": null,
+        "datum_uzavreni_smlouvy": "2026-10-06",
         "datum_zruseni": null,
-        "pocet_nabidek": 0,
-        "vitezove": [],
+        "pocet_nabidek": 4,
+        "vitezove": [
+          {
+            "nazev": "L.M.electric s.r.o.",
+            "ico": "05533821",
+            "fyzicka_osoba": false,
+            "jmeno_podnikatele": null,
+            "smlouva_uzavrena": true,
+            "castky": [
+              {
+                "hodnota": 660214.48,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_s_DPH>660214.48</smluvni_cena_s_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-957, část 957, dodavatel č. 1"
+              },
+              {
+                "hodnota": 545631.8,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_bez_DPH>545631.80</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-957, část 957, dodavatel č. 1"
+              }
+            ]
+          }
+        ],
         "registr_smluv": []
       }
     ],
@@ -989,13 +1113,13 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem zakázky jsou stavební práce na opravě vodovodu - výměna vodovodu ve stávající trase. Délka cca 340 m.",
     "cpv": "45232150",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2026-06-01",
     "casti": [
       {
         "id": "945",
         "nazev": "Oprava vodovodu v úseku Sádecká ulice - autokemp Třeboňský ráj",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "uzavřená výzva",
         "datum_uverejneni": "2026-06-01",
         "lhuta_nabidek": "2026-05-18",
@@ -1030,6 +1154,28 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>1651842.95</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-945, část 945, dodavatel č. 1"
+              },
+              {
+                "hodnota": 2103563.41,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>2103563.41</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-945, část 945, dodavatel č. 1"
+              },
+              {
+                "hodnota": 1738482.16,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>1738482.16</cena_za_rok_bez_dph>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-945, část 945, dodavatel č. 1"
               }
             ]
@@ -1471,13 +1617,13 @@
     "rezim": "Podlimitní",
     "predmet": "Předmětem plnění veřejné zakázky jsou stavební úpravy místní komunikace, zpevněných ploch chodníků, parkovacích stání a sjezdů, vodovodu, jednotné kanalizace a veřejného osvětlení a novostavbě dešťové kanalizace. Jedná se o úsek Souběžné ulice od křižovatky s ulicí Ořechová po konec ulice Souběžné před bytovým domem čp. 800 v délce 120 m. Součástí stavby je také výměna nebo výstavba nových přípojek vodohospodářských sítí.\n\nZadavatel upozorňuje, že vymezení Projektové dokumentace ve smyslu zadávací dokumentace je širší nežli zadavatelem vymezený předmět plnění této veřejné zakázky. Tato veřejná zakázka se týká pouze ul. Souběžná, která je v Projektové dokumentaci vyznačena jako tzv. 1. etapa; Výkaz výměr svým rozsahem odpovídá tomuto vymezení.",
     "cpv": "45233000",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2026-04-07",
     "casti": [
       {
         "id": "935",
         "nazev": "Stavební úpravy MK v ul. Souběžná v Třeboni",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "zjednodušené podlimitní řízení",
         "datum_uverejneni": "2026-04-07",
         "lhuta_nabidek": "2026-04-27",
@@ -1512,6 +1658,28 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>9137627.16</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-935, část 935, dodavatel č. 1"
+              },
+              {
+                "hodnota": 11411083.48,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>11411083.48</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-935, část 935, dodavatel č. 1"
+              },
+              {
+                "hodnota": 9430647.51,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>9430647.51</cena_za_rok_bez_dph>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-935, část 935, dodavatel č. 1"
               }
             ]
@@ -2411,13 +2579,13 @@
     "rezim": "Podlimitní",
     "predmet": "Předmětem plnění veřejné zakázky jsou stavební úpravy místní komunikace, sjezdů, vodovodu, jednotné kanalizace a veřejného osvětlení a novostavba dešťové kanalizace. Jedná se o úsek Budějovické ulice od křižovatky s ulicí Třebízského k domu čp. 647 v délce 108 m. Součástí stavby je také výměna nebo výstavba nových přípojek vodohospodářských sítí.\n\nStavba bude užívána jako místní komunikace, dále pro odvádění a likvidaci splaškových vod z nemovitostí, dešťových vod ze zpevněných ploch, pro zásobování nemovitostí pitnou vodou a pro veřejné osvětlení.\n\nV koordinaci bude probíhat stavba jiného investora, společnosti EG.D, a. s., výměna plynovodu vč. přípojek. Zhotovitel musí tuto stavbu umožnit.",
     "cpv": "45233000",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2026-02-09",
     "casti": [
       {
         "id": "914",
         "nazev": "Stavební úpravy MK v ul. Budějovické v Třeboni",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "zjednodušené podlimitní řízení",
         "datum_uverejneni": "2026-02-09",
         "lhuta_nabidek": "2026-03-03",
@@ -2452,6 +2620,28 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>11977777.00</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-914, část 914, dodavatel č. 1"
+              },
+              {
+                "hodnota": 14727408.59,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>14727408.59</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-914, část 914, dodavatel č. 1"
+              },
+              {
+                "hodnota": 12171412.07,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>12171412.07</cena_za_rok_bez_dph>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-914, část 914, dodavatel č. 1"
               }
             ]
@@ -2701,13 +2891,13 @@
     "rezim": "Podlimitní",
     "predmet": "Jedná se o dvoupodlažní novostavbu. V každém podlaží bude jedna tělocvična. Šatny pro nové tělocvičny jsou navrženy v suterénu stávající sportovní haly. Založení je navrženo na plošných základových konstrukcích. Přistavovaná část novostavby je pojata žb skeletem v kombinaci se zděným systémem z keramických tvárnic. Stropy budou z žb prefa předpjatých panelů. Fasáda bude řešena certifikovaným systémem horizontálních šikmých lamel předsazené větrané fasády. Střešní krytina bude ze svařované folie. Na střeše bude umístěna FVE.",
     "cpv": "45212220",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2025-11-14",
     "casti": [
       {
         "id": "901",
         "nazev": "Přístavba dvou tělocvičen sportovní haly Třeboň",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "otevřené řízení",
         "datum_uverejneni": "2025-11-14",
         "lhuta_nabidek": "2025-12-22",
@@ -2742,6 +2932,28 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>54625965.36</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-901, část 901, dodavatel č. 1"
+              },
+              {
+                "hodnota": 66097418.09,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>66097418.09</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-901, část 901, dodavatel č. 1"
+              },
+              {
+                "hodnota": 54625965.35,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>54625965.35</cena_za_rok_bez_dph>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-901, část 901, dodavatel č. 1"
               },
               {
@@ -3531,13 +3743,13 @@
     "rezim": "Podlimitní",
     "predmet": "Předmětem veřejné zakázky je přístavba a nástavba objektu ubytování u sportovní haly. Je pojata stěnovým systémem z tradičních materiálů keramického zdiva. Založení je navrženo na plošných základech, stropní konstrukce jsou navrženy jako keramické trámečkové v rámci použitého systému stavby. Střechy ploché, jednoplášťové s krytinou z PE folie. Fasády budou řešeny z kovových lamel jako typová konstrukce předsazených větraných systémů. Na střeše objektu bude umístěna fotovoltaická elektrárna.",
     "cpv": "45212413",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2025-09-04",
     "casti": [
       {
         "id": "883",
         "nazev": "Sportovní hala Třeboň - nástavba a přístavba ubytování",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "otevřené řízení",
         "datum_uverejneni": "2025-09-04",
         "lhuta_nabidek": "2025-10-15",
@@ -3597,6 +3809,28 @@
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-883, část 883, dodavatel č. 1"
               },
               {
+                "hodnota": 62173221.67,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>62173221.67</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-883, část 883, dodavatel č. 1"
+              },
+              {
+                "hodnota": 51382827.84,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>51382827.84</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-883, část 883, dodavatel č. 1"
+              },
+              {
                 "hodnota": 55271469.0,
                 "mena": "CZK",
                 "jednotka": "Kč",
@@ -3642,13 +3876,13 @@
     "rezim": "Podlimitní",
     "predmet": "Předmětem veřejné zakázky jsou stavební úpravy stávající místní komunikace ulice Sídliště v úseku od areálu fy REPROGEN po silnici III/15512 ve městě Třeboň a stavební úpravy stávající místní komunikace ulice Sídliště v úseku od křižovatky před areálem fy REPROGEN po rodinný dům č.p. 1158 ve městě Třeboň. Jedná se o provedení stavebních úprav stávajících místních komunikací a nového vodovodu, splaškové a dešťové kanalizace, veřejného osvětlení a nového chodníku. Součástí stavby je i výměna nebo výstavba nových přípojek vodohospodářských sítí.",
     "cpv": "45233000",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2025-09-04",
     "casti": [
       {
         "id": "882",
         "nazev": "Stavební úpravy části MK ul. Sídliště v Třeboni - v úseku od silnice III/15512 po čp. 1158",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "zjednodušené podlimitní řízení",
         "datum_uverejneni": "2025-09-04",
         "lhuta_nabidek": "2025-09-29",
@@ -3705,6 +3939,28 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-882, část 882, dodavatel č. 1"
+              },
+              {
+                "hodnota": 28907183.55,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>28907183.55</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-882, část 882, dodavatel č. 1"
+              },
+              {
+                "hodnota": 23890234.33,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>23890234.33</cena_za_rok_bez_dph>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-882, část 882, dodavatel č. 1"
               },
               {
