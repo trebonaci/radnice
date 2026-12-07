@@ -38,11 +38,11 @@ def test_co_se_deje_ma_sest_okruhu_a_sest_polozek_menu():
     okruhy = re.search(r"const OK=(\[.*?\]);\n", html)
     assert okruhy and okruhy.group(1).count('"popis"') == 6
     menu = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', html).group(1)
-    assert re.findall(r'href="([^"]*)"', menu) == ["#", "#investice", "#projekty", "#usneseni", "#mista", "#mapa"]
+    assert re.findall(r'href="([^"]*)"', menu) == ["/", "/investice", "/projekty", "/usneseni", "/mista", "/mapa"]
     assert re.findall(r">([^<]+)</a>", menu) == ["Co se děje", "Investice a opravy", "Projekty", "Usnesení", "Místa a služby", "Mapa"]
     # Rozpočet, V číslech, Připravované a Dokončené zůstávají v patičce
     pata = re.search(r"<footer.*?</footer>", html, re.S).group(0)
-    for h in ("#pripravovane", "#dokoncene", "#rozpocet", "#cisla"):
+    for h in ("/pripravovane", "/dokoncene", "/rozpocet", "/cisla"):
         assert f'href="{h}"' in pata
     assert "Tailwind" not in html and "fonts.googleapis" not in html and "cdn." not in html
 
@@ -90,7 +90,7 @@ def test_pisma_jsou_ve_webu_a_se_kopiruji(tmp_path, monkeypatch):
     for f in ("inter-latin.woff2", "inter-latin-ext.woff2", "OFL-Inter.txt"):
         assert (tmp_path / "fonts" / f).stat().st_size > 1000
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "url(fonts/inter-latin.woff2)" in html
+    assert "url(/fonts/inter-latin.woff2)" in html  # absolutní cesta kvůli čistým adresám (#283)
 
 
 def test_datova_json_a_cors_pro_modul_radnice(tmp_path, monkeypatch):
@@ -107,6 +107,49 @@ def test_datova_json_a_cors_pro_modul_radnice(tmp_path, monkeypatch):
         json.loads(cesta.read_text(encoding="utf-8"))  # platné JSON
     hlavicky = (tmp_path / "_headers").read_text(encoding="utf-8")
     assert "/data/*" in hlavicky and "Access-Control-Allow-Origin: *" in hlavicky
+
+
+def test_ciste_adresy_a_spa_fallback(tmp_path, monkeypatch):
+    """Čisté adresy bez # (#283): router čte cestu (pathname), odkazy uvnitř jsou /cesta,
+    #kotva zůstává vnitřní odkaz; SPA fallback zajišťuje Cloudflare Pages (bez _redirects)."""
+    import sys
+    monkeypatch.setattr(sys, "argv", ["build", "--vystup", str(tmp_path)])
+    build.main()
+    # SPA fallback dělá Cloudflare Pages sám (bez 404.html); _redirects s „/* /index.html 200“ by přepsal
+    # i statické soubory (/data, /feed.xml, /fonts…) – nález Codexu v #307
+    assert not (tmp_path / "_redirects").exists() and not (tmp_path / "404.html").exists()
+    assert 'href="${r.odkaz}"' not in build.sestav()  # odkazy z dat (#akce) se převádějí na /akce
+    assert 'href="#misto-' not in (build.KOREN / "web" / "site" / "mapa.js").read_text(encoding="utf-8")
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    # router podle cesty, ne podle #; reakce na popstate (zpět/vpřed)
+    assert "function cesta()" in html and "location.pathname" in html
+    assert 'addEventListener("popstate"' in html
+    # navigační odkazy jsou /cesta
+    assert 'href="/investice"' in html and 'href="/usneseni"' in html and 'href="/mapa"' in html
+    # žádné routovací #odkazy nezůstaly (povolené jsou jen vnitřní kotvy)
+    import re
+    hashe = set(re.findall(r'href="#([a-z-]+)"', html))
+    assert hashe <= {"paticka", "k-ceny", "projekty-seznam"}, hashe
+    # aktiva absolutně, aby fungovala i na hluboké cestě (/investice/skoly)
+    assert 'src="/obr/' in html and 'href="/feed.xml"' in html
+    # pořád bez CDN
+    assert "cdn." not in html and "fonts.googleapis" not in html and "Tailwind" not in html
+
+
+def test_feed_je_soucasti_buildu(tmp_path, monkeypatch):
+    """Odběr novinek bez serveru (#283): build vystaví feed.xml a stránka na něj odkazuje
+    v hlavičce (autodiscovery) i v patičce."""
+    import sys
+    from xml.dom.minidom import parse
+    monkeypatch.setattr(sys, "argv", ["build", "--vystup", str(tmp_path)])
+    build.main()
+    feed_cesta = tmp_path / "feed.xml"
+    assert feed_cesta.exists()
+    d = parse(str(feed_cesta))  # well-formed XML
+    assert d.documentElement.tagName == "feed"
+    html = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert 'type="application/atom+xml"' in html  # autodiscovery v <head>
+    assert 'href="/feed.xml"' in html  # odkaz v patičce
 
 
 def test_usneseni_pro_web_nese_okruhy():
@@ -295,7 +338,32 @@ def test_stranka_dodavatele():
     assert "function DODget(" in html and "cena_po_dodatcich_s_dph" in html
     assert "Dodavatel města" in html
     # proklik z karty i z detailu jde přes dodOdkaz; anonymní FO se nelinkuje
-    assert "const dodOdkaz=" in html and "#dodavatel/" in html
+    assert "const dodOdkaz=" in html and "/dodavatel/" in html
     assert 'jm==="fyzická osoba"' in html
     # pořád bez CDN
     assert "cdn." not in html and "fonts.googleapis" not in html and "Tailwind" not in html
+
+
+def test_dodavatel_soucet_cen(tmp_path):
+    """Součet zakázek dodavatele (#283, B4; nález Codexu v #307): cena po dodatcích, jinak původní s DPH;
+    části bez ceny se nesčítají; fyzická osoba se nevypisuje; stejný dodavatel napříč akcemi se sloučí."""
+    import json, re, shutil, subprocess
+    import pytest
+    if not shutil.which("node"):
+        pytest.skip("node není k dispozici")
+    html = build.sestav()
+    kod = "".join(re.search(p, html, re.S).group(0) for p in (
+        r"const dodSlug=.*?;\n", r"let _DOD=null;\nfunction DODget\(\).*?return _DOD;\}"))
+    P = [{"id": "a", "nazev": "A", "okruh": "x", "casti": [
+            {"dodavatel": "Stavby s.r.o.", "role": "stavba", "cena_po_dodatcich_s_dph": 1500, "puvodni": {"s_dph": 1000}},
+            {"dodavatel": "Projekt a.s.", "role": "projekt", "cena_po_dodatcich_s_dph": None, "puvodni": {"s_dph": 200}},
+            {"dodavatel": "fyzická osoba", "role": "bozp", "puvodni": {"s_dph": 50}}]},
+         {"id": "b", "nazev": "B", "okruh": "x", "casti": [
+            {"dodavatel": "Stavby s.r.o.", "role": "stavba", "puvodni": {"s_dph": 700}},
+            {"dodavatel": "Stavby s.r.o.", "role": "stavba", "puvodni": None}]}]
+    js = (f"const P={json.dumps(P, ensure_ascii=False)};const kdo=d=>d;" + kod +
+          ";const d=DODget();console.log(JSON.stringify(Object.values(d).map(x=>[x.slug,x.total,x.polozky.length])));")
+    f = tmp_path / "t.js"
+    f.write_text(js, encoding="utf-8")
+    out = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
+    assert sorted(out) == [["projekt-a-s", 200, 1], ["stavby-s-r-o", 2200, 3]]

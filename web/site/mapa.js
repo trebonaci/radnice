@@ -13,7 +13,7 @@ let leafletAssets;
 function loadLeaflet() {
   if (leafletAssets) return leafletAssets;
   // Leaflet 1.9.4 přibalený k webu (web/site/leaflet, licence BSD-2) – bez načítání z cizího CDN
-  const base = "leaflet/leaflet.";
+  const base = "/leaflet/leaflet.";
   const css = document.createElement("link");
   css.rel = "stylesheet";
   css.href = base + "css";
@@ -114,12 +114,12 @@ function gisCard(entry) {
     return '<h2>' + esc(p.nazev) + '</h2><p class="pozn">' + esc(OKN[entry.okruh].nazev) + '</p>' +
       '<ul class="zm">' + entry.changes.map(change => zmRadek(change,false)).join("") + '</ul>' +
       '<p class="pozn">' + (geometry ? 'Značka ukazuje adresu místa nebo sídlo služby.' : 'Změna je dostupná v seznamu bez značky na mapě.') + '</p>' +
-      (place ? '<a class="gis-detail" href="#misto-' + esc(place.id) + '">Místo a související akce →</a>' : '');
+      (place ? '<a class="gis-detail" href="/misto-' + esc(place.id) + '">Místo a související akce →</a>' : '');
   }
   let amount, priceLabel, href;
   if (type === "investice") {
     [priceLabel,amount] = hlavni(p);
-    href = "#" + p.id;
+    href = "/" + p.id;
   } else {
     const preparation = p.cena_pripravy?.smlouvy;
     if (preparation) {
@@ -129,7 +129,7 @@ function gisCard(entry) {
       ].filter(Boolean).join(" + ");
     }
     priceLabel = "smlouvy na přípravu";
-    href = "#priprava-" + p.id;
+    href = "/priprava-" + p.id;
   }
   const sources = [...new Set(places.map(place => place.zdroj).filter(Boolean))].join(" · ");
   return '<h2>' + esc(rozepis(p.nazev)) + '</h2><p class="pozn">' +
