@@ -123,3 +123,13 @@ def test_desetinna_carka_se_nezamieni():
     assert any("čísla mimo zdroj" in c for c in chyby)
     _, chyby = k.zkontroluj("Cena díla se zvyšuje o 1,5 %.", "cena díla zvyšuje o 1,5 %", ur, {"zastupitele": [], "urednici": []})
     assert not chyby
+
+
+def test_cislo_z_nazvu_smlouvy_je_dolozene():
+    ur = [{"strana": 1, "url": "u", "text": "Tímto dodatkem se prodlužuje doba plnění o 14 kalendářních dnů."}]
+    o = {"zastupitele": [], "urednici": []}
+    _, ch = k.zkontroluj("Pátý dodatek (č. 5) prodlužuje dobu plnění o 14 dnů.", "prodlužuje doba plnění o 14 kalendářních dnů", ur, o)
+    assert any("čísla mimo zdroj" in c for c in ch)
+    _, ch = k.zkontroluj("Pátý dodatek (č. 5) prodlužuje dobu plnění o 14 dnů.", "prodlužuje doba plnění o 14 kalendářních dnů", ur, o,
+                         "Sportovní hala - dodatek č. 5")
+    assert not ch
