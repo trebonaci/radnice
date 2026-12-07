@@ -27,7 +27,8 @@ import yaml
 from pipeline.ai import AIChyba, Brana, StropVyčerpán, overit_citace
 
 KOREN = Path(__file__).resolve().parents[1]
-MAX_ZNAKU = 160
+MAX_ZNAKU = 180     # tvrdá hranice; AI míří na CIL_ZNAKU (7. 12.: při 160 neprošla třetina dodatků)
+CIL_ZNAKU = 120
 VERZE = 2           # 7. 12. 2026: bez částek (web ukazuje ceny s DPH zvlášť), bez komentářů o úryvcích
 RE_META = re.compile(r"úryv|neuvád|neříkaj|nelze zjistit|není (?:zřejm|uveden)|z textu", re.I)
 RE_CASTKA = re.compile(r"\d[\d .,]*\s*(?:Kč|korun|tis\.|mil\.)|\bDPH\b", re.I)
@@ -38,7 +39,7 @@ RE_CISLO = re.compile(r"\d+(?:[ \u00a0]\d{3})*(?:,\d+)?")      # 1 500 000 · 1,
 RE_ZAKAZANE = re.compile(r"[\w.+-]+@[\w-]+\.\w+|\bI[ČC]O?\b|\bDI[ČC]\b|\+?\d{3}\s?\d{3}\s?\d{3}\b|bytem|nar\.", re.I)
 
 PROMPT = """Jsi redaktor občanského přehledu dění na radnici v Třeboni. Níže jsou úryvky z textu dodatku ke smlouvě
-(registr smluv). Napiš JEDNU krátkou větu (nejvýš {max} znaků) pro běžného čtenáře: čeho se dodatek týká – co se
+(registr smluv). Napiš JEDNU krátkou větu (kolem {cil} znaků, nikdy přes {max}) pro běžného čtenáře: čeho se dodatek týká – co se
 mění (rozsah prací, vícepráce/méněpráce, termín, jiné podmínky) a pokud to text uvádí, proč.
 Pravidla:
 - NEUVÁDĚJ žádné částky ani DPH – cenu ukazujeme zvlášť. Termíny a počty dní uvést smíš, jen doslova ze zdroje.
@@ -85,7 +86,8 @@ def otisk(zaznam: dict) -> str:
     return hashlib.sha256("|".join(s.get("sha256", "") for s in zaznam.get("soubory") or []).encode()).hexdigest()[:16]
 
 
-def zkontroluj(komentar: str, citace: str, uryvky: list[dict], osoby: dict | None = None) -> tuple[str | None, list[str]]:
+def zkontroluj(komentar: str, citace: str, uryvky: list[dict], osoby: dict | None = None,
+               predmet: str = "") -> tuple[str | None, list[str]]:
     """Vrátí (url strany s citací, chyby). Prázdné chyby = komentář lze uložit."""
     chyby = []
     komentar, citace = _mezery(komentar), _mezery(citace)
@@ -102,7 +104,7 @@ def zkontroluj(komentar: str, citace: str, uryvky: list[dict], osoby: dict | Non
     url = next((u["url"] for u in uryvky if overit_citace(citace, u["text"])), None)
     if not url:
         chyby.append("citace není doslova v úryvcích")
-    vse = " ".join(u["text"] for u in uryvky)
+    vse = " ".join(u["text"] for u in uryvky) + " " + predmet      # číslo dodatku z názvu smlouvy je doložené
     navic = _cisla(komentar) - _cisla(vse)
     if navic:
         chyby.append(f"čísla mimo zdroj: {', '.join(sorted(navic))}")
@@ -143,7 +145,7 @@ def dopln(koren: Path = KOREN, brana: Brana | None = None, max_za_beh: int = MAX
             continue
         if nove >= max_za_beh:
             break
-        prompt = PROMPT.format(max=MAX_ZNAKU, predmet=predmety.get(zid, "neuveden"),
+        prompt = PROMPT.format(max=MAX_ZNAKU, cil=CIL_ZNAKU, predmet=predmety.get(zid, "neuveden"),
                                uryvky="\n\n".join(f"[strana {u['strana']}] {u['text']}" for u in ur))
         try:
             v = brana.zeptej_se("anotace", prompt, SCHEMA)
@@ -159,7 +161,7 @@ def dopln(koren: Path = KOREN, brana: Brana | None = None, max_za_beh: int = MAX
                             "datum": (dnes or date.today()).isoformat()}
             nove += 1
             continue
-        url, ch = zkontroluj(v.data["komentar"], v.data["citace"], ur, osoby)
+        url, ch = zkontroluj(v.data["komentar"], v.data["citace"], ur, osoby, predmety.get(zid, ""))
         if ch:
             chyby.append(f"{zid}: {'; '.join(ch)}")
             continue
