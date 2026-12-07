@@ -10024,31 +10024,35 @@
     "cislo": "RM 16/2026-2",
     "jednani_id": "rm-2026-11-18",
     "bod": 8,
-    "vysledek_hlasovani": null,
-    "vysledek_zapis": null,
+    "vysledek_hlasovani": "castecne",
+    "vysledek_zapis": "výroky hlasovány zvlášť",
     "ukony": [
       {
         "cast": "I",
         "ukon": "bere_na_vedomi",
-        "sloveso": "bere na vědomí"
+        "sloveso": "bere na vědomí",
+        "vysledek": "prijato"
       },
       {
         "cast": "II",
         "ukon": "schvaluje",
-        "sloveso": "schvaluje"
+        "sloveso": "schvaluje",
+        "vysledek": "prijato"
       },
       {
         "cast": "III",
         "ukon": "schvaluje",
-        "sloveso": "schvaluje"
+        "sloveso": "schvaluje",
+        "vysledek": "neprijato"
       },
       {
         "cast": "IV",
         "ukon": "uklada",
-        "sloveso": "ukládá"
+        "sloveso": "ukládá",
+        "vysledek": "prijato"
       }
     ],
-    "text": "I. bere na vědomí\nvýpověď nájemce – fyzické osoby podnikající ze smlouvy o nájmu prostoru\nsloužícího podnikání (část chodby o výměře podlahové plochy 0,66 x 0,545 m) v objektu č. p. 46/II, Palackého\nnám., Třeboň (smlouva ze dne 01.03.2018).\nVÝROK SCHVÁLEN\nII. schvaluje\nukončení smlouvy o nájmu prostoru sloužícího podnikání (část chodby o výměře podlahové plochy 0,66 x\n0,545 m) v objektu č. p. 46/II, Palackého nám., Třeboň (smlouva ze dne 01.03.2018) uzavřené mezi nájemcem – fyzickou osobou podnikající a městem Třeboň dohodou smluvních\nstran k 31.12.2026.\nVÝROK SCHVÁLEN\nIII. schvaluje\nzveřejnění záměru pronájmu nebytových prostor v budově čp. 46/II, Palackého nám., Třeboň, která je součástí\npozemku p. č. KN 862/1 k. ú. Třeboň: část chodby o výměře podlahové plochy 0,66 m x 0,545 m, a to na dobu\nneurčitou s tříměsíční výpovědní lhůtou za účelem umístění nápojového automatu. Nájemné bude stanoveno\nve výši 125,00 Kč/měsíc + DPH. Náklady na služby související s užíváním nebytových prostor budou\nstanoveny ve výši paušálu 75,00 Kč/měsíc + DPH.\nVÝROK NESCHVÁLEN\nIV. ukládá\nodboru finančnímu a majetkovému ve spolupráci s právníkem města vyhotovit dohodu o ukončení smlouvy a\npředložit ji starostovi k podpisu + zveřejnit záměr pronájmu.\nVÝROK SCHVÁLEN",
+    "text": "I. bere na vědomí\nvýpověď nájemce – fyzické osoby podnikající ze smlouvy o nájmu prostoru\nsloužícího podnikání (část chodby o výměře podlahové plochy 0,66 x 0,545 m) v objektu č. p. 46/II, Palackého\nnám., Třeboň (smlouva ze dne 01.03.2018).\nII. schvaluje\nukončení smlouvy o nájmu prostoru sloužícího podnikání (část chodby o výměře podlahové plochy 0,66 x\n0,545 m) v objektu č. p. 46/II, Palackého nám., Třeboň (smlouva ze dne 01.03.2018) uzavřené mezi nájemcem – fyzickou osobou podnikající a městem Třeboň dohodou smluvních\nstran k 31.12.2026.\nIII. schvaluje\nzveřejnění záměru pronájmu nebytových prostor v budově čp. 46/II, Palackého nám., Třeboň, která je součástí\npozemku p. č. KN 862/1 k. ú. Třeboň: část chodby o výměře podlahové plochy 0,66 m x 0,545 m, a to na dobu\nneurčitou s tříměsíční výpovědní lhůtou za účelem umístění nápojového automatu. Nájemné bude stanoveno\nve výši 125,00 Kč/měsíc + DPH. Náklady na služby související s užíváním nebytových prostor budou\nstanoveny ve výši paušálu 75,00 Kč/měsíc + DPH.\nIV. ukládá\nodboru finančnímu a majetkovému ve spolupráci s právníkem města vyhotovit dohodu o ukončení smlouvy a\npředložit ji starostovi k podpisu + zveřejnit záměr pronájmu.",
     "text_anonymizovan": true,
     "tema": "Ukončení nájmu části chodby v č. p. 46/II a záměr nového pronájmu pro automat",
     "tema_ai": true,
@@ -10083,7 +10087,7 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "neprijato",
+      "stav": "konecne",
       "rada_usneseni_id": null,
       "zm_usneseni_id": null,
       "jistota": null
@@ -11352,31 +11356,35 @@
     "cislo": "RM 30/2026-2",
     "jednani_id": "rm-2026-11-18",
     "bod": 22,
-    "vysledek_hlasovani": null,
-    "vysledek_zapis": null,
+    "vysledek_hlasovani": "castecne",
+    "vysledek_zapis": "výroky hlasovány zvlášť",
     "ukony": [
       {
         "cast": "I",
         "ukon": "schvaluje",
-        "sloveso": "schvaluje"
+        "sloveso": "schvaluje",
+        "vysledek": "neprijato"
       },
       {
         "cast": "II",
         "ukon": "schvaluje",
-        "sloveso": "schvaluje"
+        "sloveso": "schvaluje",
+        "vysledek": "prijato"
       },
       {
         "cast": "III",
         "ukon": "schvaluje",
-        "sloveso": "schvaluje"
+        "sloveso": "schvaluje",
+        "vysledek": "prijato"
       },
       {
         "cast": "IV",
         "ukon": "uklada",
-        "sloveso": "ukládá"
+        "sloveso": "ukládá",
+        "vysledek": "prijato"
       }
     ],
-    "text": "I. schvaluje\nžádost jednatele obchodní společnosti o zřízení nového tržního místa dle důvodové zprávy.\nVÝROK NESCHVÁLEN\nII. schvaluje\nžádost fyzické osoby podnikající o zařazení restaurační předzahrádky\ndo tržního řádu dle důvodové zprávy.\nVÝROK SCHVÁLEN\nIII. schvaluje\nnařízení města Třeboně, kterým se mění a doplňuje nařízení města Třeboně č. 1/2022, kterým se vydává Tržní\nřád.\nVÝROK SCHVÁLEN\nIV. ukládá\nodboru obecnímu živnostenskému úřadu zveřejnit nařízení města Třeboně, kterým se mění a doplňuje Tržní\nřád, v informačním systému Sbírky právních předpisů územních samosprávných celků a některých správních\núřadů.\nVÝROK SCHVÁLEN",
+    "text": "I. schvaluje\nžádost jednatele obchodní společnosti o zřízení nového tržního místa dle důvodové zprávy.\nII. schvaluje\nžádost fyzické osoby podnikající o zařazení restaurační předzahrádky\ndo tržního řádu dle důvodové zprávy.\nIII. schvaluje\nnařízení města Třeboně, kterým se mění a doplňuje nařízení města Třeboně č. 1/2022, kterým se vydává Tržní\nřád.\nIV. ukládá\nodboru obecnímu živnostenskému úřadu zveřejnit nařízení města Třeboně, kterým se mění a doplňuje Tržní\nřád, v informačním systému Sbírky právních předpisů územních samosprávných celků a některých správních\núřadů.",
     "text_anonymizovan": true,
     "tema": "Tržní řád – nové tržní místo a restaurační předzahrádka",
     "tema_ai": true,
@@ -11403,7 +11411,7 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "neprijato",
+      "stav": "konecne",
       "rada_usneseni_id": null,
       "zm_usneseni_id": null,
       "jistota": null

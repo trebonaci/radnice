@@ -28,6 +28,8 @@ VYSLEDKY = {
     "USNESENÍ NEPŘIJATO": "neprijato",
     "NÁVRH NESCHVÁLEN – USNESENÍ NEPŘIJATO": "neprijato",
 }
+# Výsledek hlasování o jednotlivém výroku (části) usnesení, když se o výrocích hlasuje zvlášť (RM 30/2026-2).
+VYROKY = {"VÝROK SCHVÁLEN": "prijato", "VÝROK NESCHVÁLEN": "neprijato"}
 # Věcný úkon v části usnesení (I. bere na vědomí, II. ukládá …). Delší výrazy dřív.
 UKONY = [
     ("bere na vědomí", "bere_na_vedomi"),
@@ -157,6 +159,11 @@ def _zpracuj_bod(jednani_id: str, bod: dict, out: dict) -> None:
         nonlocal usn
         if usn:
             usn["text"] = "\n".join(usn.pop("_radky"))
+            vyroky = [u["vysledek"] for u in usn["ukony"] if u.get("vysledek")]
+            if usn["vysledek_hlasovani"] is None and vyroky:
+                # hlasovalo se o výrocích zvlášť: přijato / nepřijato jen když všechny výroky dopadly stejně
+                usn["vysledek_hlasovani"] = (vyroky[0] if len(set(vyroky)) == 1 else "castecne")
+                usn["vysledek_zapis"] = "výroky hlasovány zvlášť"
             out["usneseni"].append(usn)
             usn = None
 
@@ -221,6 +228,12 @@ def _zpracuj_bod(jednani_id: str, bod: dict, out: dict) -> None:
                 zaznam.update({"usneseni_id": None, "typ": "postup", "predmet": predmet})
             out["hlasovani"].append(zaznam)
             ceka_hlasy = False
+        elif t in VYROKY and usn is not None:
+            uk = next((u for u in reversed(usn["ukony"]) if u["cast"] == cast), None)
+            if uk is not None:
+                uk["vysledek"] = VYROKY[t]
+            if r.strana not in usn["strany"]:
+                usn["strany"].append(r.strana)
         elif t in VYSLEDKY:
             if usn is not None:
                 usn["vysledek_hlasovani"] = VYSLEDKY[t]
