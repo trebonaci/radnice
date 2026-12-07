@@ -35,6 +35,10 @@ RE_CASTKA = re.compile(r"\d[\d .,]*\s*(?:Kč|korun|tis\.|mil\.)|\bDPH\b", re.I)
 MAX_ZA_BEH = 40
 SCHEMA = {"type": "object", "required": ["komentar", "citace"],
           "properties": {"komentar": {"type": "string"}, "citace": {"type": "string"}}}
+# číslovky slovem: AI nesmí počítat (např. „pět změnových listů“, ve zdroji šest – review #324)
+RE_CISLOVKA = re.compile(r"\b(?:dva|dvě|dvou|dvěma|tři|tří|třem|třemi|čtyři|čtyř|čtyřem|čtyřmi|pět|pěti|šest|šesti|"
+                         r"sedm|sedmi|osm|osmi|devět|devíti|deset|deseti|\w{2,6}náct|\w{2,6}nácti|dvacet|dvaceti|"
+                         r"třicet|třiceti)\b", re.I)
 RE_CISLO = re.compile(r"\d+(?:[ \u00a0]\d{3})*(?:,\d+)?")      # 1 500 000 · 1,5 (desetinná čárka se zachová)
 RE_ZAKAZANE = re.compile(r"[\w.+-]+@[\w-]+\.\w+|\bI[ČC]O?\b|\bDI[ČC]\b|\+?\d{3}\s?\d{3}\s?\d{3}\b|bytem|nar\.", re.I)
 
@@ -43,6 +47,7 @@ PROMPT = """Jsi redaktor občanského přehledu dění na radnici v Třeboni. N�
 mění (rozsah prací, vícepráce/méněpráce, termín, jiné podmínky) a pokud to text uvádí, proč.
 Pravidla:
 - NEUVÁDĚJ žádné částky ani DPH – cenu ukazujeme zvlášť. Termíny a počty dní uvést smíš, jen doslova ze zdroje.
+- Nic nepočítej: nepiš počty položek ani změnových listů („tři změnové listy“), jen to, co je ve zdroji doslova.
 - Piš jen to, co je v úryvcích. Nic nedomýšlej. Bez úředních obratů a zkratek (ne „ZL“, „SOD“).
 - Neuváděj jména osob, adresy ani IČO.
 - Pokud z úryvků není poznat, co dodatek mění, vrať prázdný komentář "" (nepiš nic o úryvcích ani o nás).
@@ -105,6 +110,9 @@ def zkontroluj(komentar: str, citace: str, uryvky: list[dict], osoby: dict | Non
     if not url:
         chyby.append("citace není doslova v úryvcích")
     vse = " ".join(u["text"] for u in uryvky) + " " + predmet      # číslo dodatku z názvu smlouvy je doložené
+    slova = {w.lower() for w in RE_CISLOVKA.findall(komentar)} - {w.lower() for w in RE_CISLOVKA.findall(vse)}
+    if slova:
+        chyby.append(f"číslovky mimo zdroj: {', '.join(sorted(slova))}")
     navic = _cisla(komentar) - _cisla(vse)
     if navic:
         chyby.append(f"čísla mimo zdroj: {', '.join(sorted(navic))}")
@@ -140,8 +148,10 @@ def dopln(koren: Path = KOREN, brana: Brana | None = None, max_za_beh: int = MAX
     for zid in sorted(raw, key=lambda z: datumy.get(z, ""), reverse=True):      # nejnovější dodatky první
         zaznam = raw[zid]
         ur = uryvky_zaznamu(zaznam)
-        if not ur or (zid in ulozene and ulozene[zid].get("otisk") == otisk(zaznam)
-                      and ulozene[zid].get("verze") == VERZE):
+        ul = ulozene.get(zid)
+        if not ur or (ul and ul.get("otisk") == otisk(zaznam) and ul.get("verze") == VERZE
+                      and (not ul.get("komentar") or not zkontroluj(ul["komentar"], ul["citace"], ur, osoby,
+                                                                     predmety.get(zid, ""))[1])):
             continue
         if nove >= max_za_beh:
             break
@@ -182,6 +192,10 @@ def pro_dodatek(zid: str, komentare: dict, raw: dict, osoby: dict | None = None)
         return None
     if RE_META.search(k["komentar"]) or RE_CASTKA.search(k["komentar"]):
         return None
+    ur = uryvky_zaznamu(zaznam)
+    vse = " ".join(u["text"] for u in ur)
+    if {w.lower() for w in RE_CISLOVKA.findall(k["komentar"])} - {w.lower() for w in RE_CISLOVKA.findall(vse)}:
+        return None                     # číslovka, která ve zdroji není (AI počítala) – nezobrazit, příští běh přepíše
     if not any(overit_citace(k["citace"], u["text"]) for u in uryvky_zaznamu(zaznam)):
         return None
     if RE_ZAKAZANE.search(k["komentar"] + " " + k["citace"]) or osobni_udaje(k["komentar"] + " \n " + k["citace"], osoby):
