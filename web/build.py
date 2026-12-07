@@ -163,9 +163,10 @@ def main() -> None:
         + "\n/data/*\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n",
         encoding="utf-8")
     # Čisté adresy (#283): jednostránková aplikace s reálnými cestami (/investice, /akce…).
-    # Cloudflare Pages servíruje nejdřív skutečné soubory (/data, /feed.xml, /fonts, /obr,
-    # /leaflet), a každou ostatní cestu obslouží index.html (stav 200), odkud ji přečte router.
-    (cil / "_redirects").write_text("/*  /index.html  200\n", encoding="utf-8")
+    # Bez _redirects a bez 404.html: Cloudflare Pages pak skutečné soubory (/data, /feed.xml, /fonts,
+    # /obr, /leaflet) servíruje normálně a pro ostatní cesty vrátí index.html (výchozí chování pro SPA).
+    # Pravidlo „/* /index.html 200“ v _redirects by přepsalo i statické soubory (nález Codexu v #307).
+    (cil / "_redirects").unlink(missing_ok=True)
     print(cil / "index.html")
 
 

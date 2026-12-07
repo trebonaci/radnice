@@ -1447,8 +1447,8 @@ function casovaOsa(el){
 }
 // Čisté adresy (#283): routuje se podle cesty (pathname), ne podle #fragmentu. Odkazy uvnitř
 // webu jsou /cesta a klik se zachytí do pushState (bez načtení celé stránky); #kotva zůstává
-// vnitřní odkaz na místo ve stránce. Na Cloudflare servíruje libovolnou /cestu index.html
-// (web/_redirects), skutečné soubory (/data, /feed.xml, /fonts, /obr, /leaflet) mají přednost.
+// vnitřní odkaz na místo ve stránce. Cloudflare Pages bez 404.html servíruje pro neznámou /cestu
+// index.html (výchozí SPA chování); skutečné soubory (/data, /feed.xml, /fonts, /obr, /leaflet) normálně.
 document.addEventListener("click",e=>{
   const a=e.target.closest('a[href^="/"]');if(!a)return;
   if(a.target==="_blank"||a.hasAttribute("download")||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;

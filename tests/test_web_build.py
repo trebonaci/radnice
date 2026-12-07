@@ -101,13 +101,14 @@ def test_datova_json_a_cors_pro_modul_radnice(tmp_path, monkeypatch):
 
 def test_ciste_adresy_a_spa_fallback(tmp_path, monkeypatch):
     """Čisté adresy bez # (#283): router čte cestu (pathname), odkazy uvnitř jsou /cesta,
-    #kotva zůstává vnitřní odkaz, a build vystaví _redirects pro SPA fallback na Cloudflare."""
+    #kotva zůstává vnitřní odkaz; SPA fallback zajišťuje Cloudflare Pages (bez _redirects)."""
     import sys
     monkeypatch.setattr(sys, "argv", ["build", "--vystup", str(tmp_path)])
     build.main()
-    # SPA fallback: každá neznámá cesta → index.html (skutečné soubory mají přednost)
-    red = (tmp_path / "_redirects").read_text(encoding="utf-8")
-    assert "/index.html" in red and "200" in red
+    # SPA fallback dělá Cloudflare Pages sám (bez 404.html); _redirects s „/* /index.html 200“ by přepsal
+    # i statické soubory (/data, /feed.xml, /fonts…) – nález Codexu v #307
+    assert not (tmp_path / "_redirects").exists() and not (tmp_path / "404.html").exists()
+    assert 'href="#misto-' not in (build.KOREN / "web" / "site" / "mapa.js").read_text(encoding="utf-8")
     html = (tmp_path / "index.html").read_text(encoding="utf-8")
     # router podle cesty, ne podle #; reakce na popstate (zpět/vpřed)
     assert "function cesta()" in html and "location.pathname" in html
@@ -330,3 +331,28 @@ def test_stranka_dodavatele():
     assert 'jm==="fyzická osoba"' in html
     # pořád bez CDN
     assert "cdn." not in html and "fonts.googleapis" not in html and "Tailwind" not in html
+
+
+def test_dodavatel_soucet_cen(tmp_path):
+    """Součet zakázek dodavatele (#283, B4; nález Codexu v #307): cena po dodatcích, jinak původní s DPH;
+    části bez ceny se nesčítají; fyzická osoba se nevypisuje; stejný dodavatel napříč akcemi se sloučí."""
+    import json, re, shutil, subprocess
+    import pytest
+    if not shutil.which("node"):
+        pytest.skip("node není k dispozici")
+    html = build.sestav()
+    kod = "".join(re.search(p, html, re.S).group(0) for p in (
+        r"const dodSlug=.*?;\n", r"let _DOD=null;\nfunction DODget\(\).*?return _DOD;\}"))
+    P = [{"id": "a", "nazev": "A", "okruh": "x", "casti": [
+            {"dodavatel": "Stavby s.r.o.", "role": "stavba", "cena_po_dodatcich_s_dph": 1500, "puvodni": {"s_dph": 1000}},
+            {"dodavatel": "Projekt a.s.", "role": "projekt", "cena_po_dodatcich_s_dph": None, "puvodni": {"s_dph": 200}},
+            {"dodavatel": "fyzická osoba", "role": "bozp", "puvodni": {"s_dph": 50}}]},
+         {"id": "b", "nazev": "B", "okruh": "x", "casti": [
+            {"dodavatel": "Stavby s.r.o.", "role": "stavba", "puvodni": {"s_dph": 700}},
+            {"dodavatel": "Stavby s.r.o.", "role": "stavba", "puvodni": None}]}]
+    js = (f"const P={json.dumps(P, ensure_ascii=False)};const kdo=d=>d;" + kod +
+          ";const d=DODget();console.log(JSON.stringify(Object.values(d).map(x=>[x.slug,x.total,x.polozky.length])));")
+    f = tmp_path / "t.js"
+    f.write_text(js, encoding="utf-8")
+    out = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
+    assert sorted(out) == [["projekt-a-s", 200, 1], ["stavby-s-r-o", 2200, 3]]

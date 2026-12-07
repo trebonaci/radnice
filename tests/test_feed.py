@@ -60,3 +60,11 @@ def test_prazdny_vstup_nespadne():
     d = parseString(out)
     assert d.getElementsByTagNameNS(NS, "entry") == []
     assert d.getElementsByTagNameNS(NS, "updated")[0].firstChild.nodeValue == "2026-11-21T12:00:00Z"
+
+
+def test_ai_shrnuti_je_v_feedu_oznacene():
+    """Nález Codexu v #307: shrnutí od AI nese ve feedu stejné upozornění jako na webu."""
+    vstup = {"zpravy": [dict(VSTUP["zpravy"][1], shrnuti_ai=True)]}
+    d = parseString(feed.atom(vstup, OKRUHY, "2026-11-21"))
+    s = d.getElementsByTagNameNS(NS, "summary")[0].firstChild.nodeValue
+    assert "připravila AI" in s
