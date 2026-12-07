@@ -33,7 +33,7 @@ def _koren(tmp_path, raw):
 
 def test_platny_komentar_se_ulozi_s_citaci_a_puvodem(tmp_path):
     koren = _koren(tmp_path, _raw())
-    b = _brana({"komentar": "Posouvá termín dokončení na 30. 6. 2027 kvůli počasí, cena se nemění.",
+    b = _brana({"komentar": "Posouvá termín dokončení na 30. 6. 2027 kvůli počasí.",
                 "citace": "Nový termín dokončení je 30. 6. 2027."})
     nove, chyby = k.dopln(koren, b)
     assert nove == 1 and not chyby
@@ -66,7 +66,7 @@ def test_bez_poskytovatele_se_krok_preskoci(tmp_path):
 
 
 def test_pro_dodatek_jen_kdyz_citace_sedi():
-    kom = {"rs-1": {"komentar": "Posouvá termín.", "citace": "Nový termín dokončení je 30. 6. 2027.", "url": "u"}}
+    kom = {"rs-1": {"komentar": "Posouvá termín.", "citace": "Nový termín dokončení je 30. 6. 2027.", "url": "u", "verze": k.VERZE}}
     assert k.pro_dodatek("rs-1", kom, _raw())["text"] == "Posouvá termín."
     assert k.pro_dodatek("rs-1", kom, _raw("Jiný text dodatku o ceně.")) is None
 
@@ -92,6 +92,29 @@ def test_jmeno_fyzicke_osoby_bez_titulu_se_neulozi(tmp_path):
     b = _brana({"komentar": "Mění nájemné pro Jana Nováka.", "citace": "se mění nájemné pro Jana Nováka"})
     nove, chyby = k.dopln(koren, b)
     assert nove == 0 and "jméno" in chyby[0]
+
+
+def test_castka_a_komentar_o_uryvcich_se_neulozi():
+    """7. 12. 2026: komentář bez částek (web ukazuje ceny s DPH zvlášť) a bez řečí o úryvcích."""
+    ur = [{"strana": 1, "url": "u", "text": URYVEK + " Cena se zvyšuje o 812.585,43 Kč bez DPH."}]
+    o = {"zastupitele": [], "urednici": []}
+    _, ch = k.zkontroluj("Zvyšuje cenu o 812.585,43 Kč bez DPH.", "Cena se zvyšuje o 812.585,43 Kč bez DPH.", ur, o)
+    assert any("částku" in c for c in ch)
+    _, ch = k.zkontroluj("Úryvky neuvádějí, co se mění.", "Tímto dodatkem se mění termín", ur, o)
+    assert any("úryvcích" in c for c in ch)
+
+
+def test_prazdny_komentar_se_neptá_znovu_a_nezobrazi(tmp_path):
+    koren = _koren(tmp_path, _raw())
+    b = _brana({"komentar": "", "citace": ""})
+    assert k.dopln(koren, b) == (1, [])
+    assert k.dopln(koren, b) == (0, [])
+    assert k.pro_dodatek("rs-1", k.nacti(koren / "anotace" / "dodatky.yaml"), _raw()) is None
+
+
+def test_stara_verze_se_nezobrazi_a_prepise(tmp_path):
+    kom = {"rs-1": {"komentar": "Posouvá termín.", "citace": "Nový termín dokončení je 30. 6. 2027.", "url": "u", "verze": 1}}
+    assert k.pro_dodatek("rs-1", kom, _raw()) is None
 
 
 def test_desetinna_carka_se_nezamieni():
