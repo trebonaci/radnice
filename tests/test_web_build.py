@@ -368,9 +368,14 @@ def test_harmonogram_filtr_stavu_a_oddeleni_v_kategoriich():
     html = build.sestav()
     # stavový filtr a jeho logika
     assert "function harmFiltr" in html
-    assert "class=\"harm-tabs\"" in html
-    for s in ("Běžící", "Plánované", "Dokončené"):
-        assert f">{s} " in html  # tlačítko s počtem
+    # přestavba 7. 12. 2026: dlaždice se součty jsou zároveň filtrem stavu (žádná druhá řada tlačítek)
+    assert 'class="pj-kpi"' in html and "class=\"harm-tabs\"" not in html
+    for s, n in (("beh", "Staví se"), ("plan", "Připravuje se"), ("hot", "Hotovo")):
+        assert f'dl("{s}","{n}"' in html
+    # osa: výchozí okno od loňska, celé období na přepnutí; skluz jen z termínu ve smlouvě
+    assert 'const OD=HARM_CELE?"2023-01-01":(rok-1)+"-01-01"' in html and "function harmRozsah()" in html
+    assert 'td?.druh==="datum"' in html and "po termínu ${pl(dni" in html
+    assert "%  hotovo" not in html and "postup prací" not in html.split("function harmonogram(){")[1].split("function cisla")[0]
     # stav řádku a oddělené podskupiny v kategorii
     assert "const stavRadku=" in html and 'data-stav="${stavRadku(r)}"' in html
     assert 'class="sub" data-stav=' in html and 'class="sub-h"' in html
