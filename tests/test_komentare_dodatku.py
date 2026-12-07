@@ -133,3 +133,13 @@ def test_cislo_z_nazvu_smlouvy_je_dolozene():
     _, ch = k.zkontroluj("Pátý dodatek (č. 5) prodlužuje dobu plnění o 14 dnů.", "prodlužuje doba plnění o 14 kalendářních dnů", ur, o,
                          "Sportovní hala - dodatek č. 5")
     assert not ch
+
+
+def test_cislovka_slovem_mimo_zdroj():
+    """Review #324: „pět změnových listů“, ve zdroji jsou vyjmenované listy 10, 11, 12, 13, 14 a 16."""
+    ur = [{"strana": 1, "url": "u", "text": "Dodatek č. 3 (ZL č. 10-14 a 16) – podlahy, elektro, klimatizace."}]
+    o = {"zastupitele": [], "urednici": []}
+    _, ch = k.zkontroluj("Dodatek přidává práce z pěti změnových listů (podlahy, elektro).", "podlahy, elektro, klimatizace", ur, o)
+    assert any("číslovky" in c for c in ch)
+    _, ch = k.zkontroluj("Dodatek přidává práce ze změnových listů (podlahy, elektro).", "podlahy, elektro, klimatizace", ur, o)
+    assert not ch
