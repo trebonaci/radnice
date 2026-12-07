@@ -6,11 +6,15 @@
                označí štítkem `claude-spusten`, takže neúspěšné zkusí znovu příští běh;
 - `selhani`  : při zastaveném běhu založí, nebo když už otevřené je, doplní komentářem jedno issue
                „Běh selhal“ se štítkem `potrebuje-cloveka` (výtah z `data/beh.json`);
+- `zdroje`   : z výpisu `Název=ok|chyba` (každý krok zdroje v `beh.yml` ho zapíše) založí pro nedostupný
+               zdroj právě jedno issue „Zdroj nedostupný: …“ (`potrebuje-cloveka`, dedup klíčem v těle)
+               a po obnově ho sám zavře; aby výpadek zdroje nezapadl jen jako warning v logu Actions;
 - `shrnuti`  : vytiskne markdown se shrnutím běhu (do popisu PR).
 
 Text z webu (názvy dokumentů, chybové hlášky) se do issue vkládá jen jako data v bloku kódu,
 nikdy ne jako pokyn.
-Použití: python -m pipeline.oznameni zapisy [větev-s-texty] | selhani [odkaz-na-běh] | shrnuti
+Použití: python -m pipeline.oznameni zapisy [větev-s-texty] | selhani [odkaz-na-běh]
+         | zdroje <soubor-se-stavem> [odkaz-na-běh] | shrnuti
 """
 from __future__ import annotations
 
@@ -28,6 +32,7 @@ STITEK_NOVY = "agent:claude"
 STITEK_CLOVEK = "potrebuje-cloveka"
 STITEK_SPUSTENO = "claude-spusten"
 NADPIS_SELHANI = "Běh selhal"
+PREDPONA_ZDROJ = "Zdroj nedostupný: "
 MAX_CHYB = 20
 MAX_DELKA = 300
 
@@ -172,6 +177,66 @@ def oznam_selhani(odkaz_na_beh: str, koren: Path = KOREN, spust: Callable[[list[
     return "issue"
 
 
+def klic_zdroje(nazev: str) -> str:
+    """Stabilní klíč zdroje pro dedup v těle issue (bez mezer a diakritických zvláštností)."""
+    slug = re.sub(r"[^\w]+", "-", nazev.strip().lower()).strip("-")
+    return f"zdroj-nedostupny:{slug}"
+
+
+def nacti_stav_zdroju(cesta: Path) -> dict[str, str]:
+    """Řádky `Název=ok|chyba` z běhu (každý krok zdroje je zapíše). Poslední hodnota pro zdroj vítězí."""
+    stav: dict[str, str] = {}
+    if cesta.exists():
+        for radek in cesta.read_text(encoding="utf-8").splitlines():
+            nazev, oddelovac, hodnota = radek.partition("=")
+            nazev, hodnota = nazev.strip(), hodnota.strip()
+            if oddelovac and nazev and hodnota in ("ok", "chyba"):
+                stav[nazev] = hodnota
+    return stav
+
+
+def telo_zdroje(nazev: str, odkaz_na_beh: str) -> str:
+    return (
+        f"<!-- radnice-klic: {klic_zdroje(nazev)} -->\n"
+        f"Zdroj `{nazev}` se v posledním běhu nepodařilo stáhnout ({odkaz_na_beh or 'odkaz neuveden'}).\n\n"
+        f"Data z tohoto zdroje zůstala z minulého úspěšného běhu; ostatní zdroje proběhly a běh pokračoval. "
+        f"Tohle issue upozorňuje, aby výpadek nezapadl jako „tichý den“.\n\n"
+        f"**Úkol:** ověřit dostupnost zdroje (web / endpoint) a log běhu. "
+        f"Jde-li o výpadek na straně zdroje, počkat na obnovu – až zdroj opět projde, běh toto issue sám zavře. "
+        f"Jde-li o chybu ve stahování (`pipeline/zdroje/`), přeštítkovat na `{STITEK_NOVY}` a opravit."
+    )
+
+
+def oznam_zdroje(stav: dict[str, str], odkaz_na_beh: str = "",
+                 spust: Callable[[list[str]], str] = gh) -> dict[str, str]:
+    """Nedostupný zdroj → právě jedno otevřené issue (dedup klíčem v těle); po obnově se zavře.
+
+    Málo hlučné: dokud je issue otevřené a zdroj stále padá, nic se nekomentuje. Nové issue vznikne
+    až u nového výpadku (zavřené issue blokádu netvoří – hledáme jen `--state open`).
+    Vrací {nazev: 'issue'|'zavreno'} pro zdroje, u kterých se něco stalo.
+    """
+    otevrena = json.loads(spust(["issue", "list", "--state", "open", "--label", STITEK_CLOVEK,
+                                 "--limit", "200", "--json", "number,title,body"]) or "[]")
+    podle_klice: dict[str, dict] = {}
+    for i in otevrena:
+        m = re.search(r"radnice-klic: (zdroj-nedostupny:\S+)", i.get("body") or "")
+        if m:
+            podle_klice[m.group(1)] = i
+    vysledek: dict[str, str] = {}
+    for nazev, hodnota in sorted(stav.items()):
+        issue = podle_klice.get(klic_zdroje(nazev))
+        if hodnota == "chyba" and not issue:
+            spust(["issue", "create", "--title", PREDPONA_ZDROJ + nazev, "--label", STITEK_CLOVEK,
+                   "--body", telo_zdroje(nazev, odkaz_na_beh)])
+            vysledek[nazev] = "issue"
+        elif hodnota == "ok" and issue:
+            spust(["issue", "comment", str(issue["number"]),
+                   "--body", f"Zdroj `{nazev}` je opět dostupný, zavírám. ({odkaz_na_beh or 'běh'})"])
+            spust(["issue", "close", str(issue["number"])])
+            vysledek[nazev] = "zavreno"
+    return vysledek
+
+
 def shrnuti(koren: Path = KOREN) -> str:
     b = _json(koren / "data" / "beh.json", {})
     p = b.get("pocty") or {}
@@ -205,6 +270,11 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if chyby else 0
     if prikaz == "selhani":
         print("Běh selhal →", oznam_selhani(args[1] if len(args) > 1 else "odkaz neuveden"))
+        return 0
+    if prikaz == "zdroje":
+        stav = nacti_stav_zdroju(Path(args[1])) if len(args) > 1 and args[1] else {}
+        for nazev, akce in oznam_zdroje(stav, args[2] if len(args) > 2 else "").items():
+            print(f"zdroj {nazev}: {akce}")
         return 0
     if prikaz == "shrnuti":
         print(shrnuti())

@@ -43,6 +43,9 @@ class FakeGh:
         if args[:2] == ["issue", "comment"]:
             self.komentare.append((args[2], args[args.index("--body") + 1]))
             return ""
+        if args[:2] == ["issue", "close"]:
+            next(i for i in self.issues if i["number"] == int(args[2]))["labels"] = []  # zavřené = bez štítků
+            return ""
         raise AssertionError(args)
 
 
@@ -145,3 +148,52 @@ def test_bez_noveho_zapisu_se_claude_nespousti(koren):
     f = FakeGh()
     assert _beh_oznameni(koren, f) == ([], [])
     assert not [a for a in f.volani if a[:2] == ["workflow", "run"]]
+
+
+# --- health zdrojů: nedostupný zdroj → issue, po obnově se zavře (málo hlučné) -------------------
+
+def test_nedostupny_zdroj_zalozi_prave_jedno_issue_a_dalsi_beh_uz_ne():
+    f = FakeGh()
+    assert oznameni.oznam_zdroje({"E-ZAK": "chyba"}, "odkaz", spust=f) == {"E-ZAK": "issue"}
+    vytvorene = [a for a in f.volani if a[:2] == ["issue", "create"]]
+    assert len(vytvorene) == 1
+    assert vytvorene[0][vytvorene[0].index("--title") + 1] == "Zdroj nedostupný: E-ZAK"
+    # další běh, zdroj stále padá → žádné nové issue, žádný komentář (nespamuje)
+    assert oznameni.oznam_zdroje({"E-ZAK": "chyba"}, "odkaz", spust=f) == {}
+    assert len([a for a in f.volani if a[:2] == ["issue", "create"]]) == 1
+    assert not [a for a in f.volani if a[:2] == ["issue", "comment"]]
+
+
+def test_obnoveny_zdroj_zavre_sve_issue():
+    f = FakeGh()
+    oznameni.oznam_zdroje({"Registr smluv": "chyba"}, "o", spust=f)
+    assert oznameni.oznam_zdroje({"Registr smluv": "ok"}, "o", spust=f) == {"Registr smluv": "zavreno"}
+    assert [a for a in f.volani if a[:2] == ["issue", "close"]]
+    # po zavření už další ok nic nedělá
+    assert oznameni.oznam_zdroje({"Registr smluv": "ok"}, "o", spust=f) == {}
+
+
+def test_novy_vypadek_po_zavreni_zalozi_nove_issue():
+    f = FakeGh()
+    oznameni.oznam_zdroje({"SPRM": "chyba"}, "o", spust=f)   # 1. výpadek → issue
+    oznameni.oznam_zdroje({"SPRM": "ok"}, "o", spust=f)      # obnova → zavře
+    assert oznameni.oznam_zdroje({"SPRM": "chyba"}, "o", spust=f) == {"SPRM": "issue"}  # nový výpadek → nové issue
+    assert len([a for a in f.volani if a[:2] == ["issue", "create"]]) == 2
+
+
+def test_zdroj_ok_bez_issue_nic_nedela():
+    f = FakeGh()
+    assert oznameni.oznam_zdroje({"E-ZAK": "ok", "RÚIAN": "ok"}, "o", spust=f) == {}
+    assert [a[:2] for a in f.volani] == [["issue", "list"]]   # jen dotaz, žádná akce
+
+
+def test_nacti_stav_zdroju_posledni_vyhrava_a_ignoruje_smeti(tmp_path):
+    p = tmp_path / "stav.txt"
+    p.write_text("E-ZAK=chyba\nRegistr smluv=ok\nE-ZAK=ok\nšpatný řádek\nRÚIAN=neznámé\n", encoding="utf-8")
+    assert oznameni.nacti_stav_zdroju(p) == {"E-ZAK": "ok", "Registr smluv": "ok"}
+
+
+def test_klic_zdroje_bez_mezer_a_stabilni():
+    assert oznameni.klic_zdroje("Registr smluv") == "zdroj-nedostupny:registr-smluv"
+    assert oznameni.klic_zdroje("E-ZAK") == "zdroj-nedostupny:e-zak"
+    assert " " not in oznameni.klic_zdroje("Přílohy smluv na stavbu")

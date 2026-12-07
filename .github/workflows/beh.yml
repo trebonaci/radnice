@@ -26,6 +26,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       ODKAZ_BEHU: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      ZDROJE_STAV: ${{ runner.temp }}/zdroje_stav.txt    # Název=ok|chyba za každý zdroj; čte `oznameni zdroje`
     steps:
       - uses: actions/checkout@v5
 
@@ -42,15 +43,15 @@ jobs:
 
       - name: Zakázky z E-ZAK (chyba nezastaví běh, zůstanou poslední správná data)
         run: |
-          python -m pipeline.zdroje.ezak || echo "::warning::E-ZAK – některé exporty se nepodařilo stáhnout (viz log)"
+          if python -m pipeline.zdroje.ezak; then echo "E-ZAK=ok" >> "$ZDROJE_STAV"; else echo "E-ZAK=chyba" >> "$ZDROJE_STAV"; echo "::warning::E-ZAK – některé exporty se nepodařilo stáhnout (viz log)"; fi
 
       - name: Registr smluv (měsíční dumpy, nejvýš 5 za běh; chyba nezastaví běh)
         run: |
-          python -m pipeline.zdroje.registr_smluv || echo "::warning::Registr smluv – některé dumpy se nepodařilo zpracovat (viz log)"
+          if python -m pipeline.zdroje.registr_smluv; then echo "Registr smluv=ok" >> "$ZDROJE_STAV"; else echo "Registr smluv=chyba" >> "$ZDROJE_STAV"; echo "::warning::Registr smluv – některé dumpy se nepodařilo zpracovat (viz log)"; fi
 
       - name: Přílohy smluv na stavbu (PDF pro termíny dokončení, nejvýš 25 za běh; chyba nezastaví běh)
         run: |
-          python -m pipeline.zdroje.prilohy_smluv || echo "::warning::Přílohy smluv – některé PDF se nepodařilo stáhnout (viz log)"
+          if python -m pipeline.zdroje.prilohy_smluv; then echo "Přílohy smluv=ok" >> "$ZDROJE_STAV"; else echo "Přílohy smluv=chyba" >> "$ZDROJE_STAV"; echo "::warning::Přílohy smluv – některé PDF se nepodařilo stáhnout (viz log)"; fi
 
       - name: Komentáře k dodatkům (AI s ověřenou citací, nejvýš 40 za běh; chyba nezastaví běh)
         env:
@@ -61,15 +62,19 @@ jobs:
 
       - name: Rozpočet a přehled rozpočtových opatření (PDF; chyba nezastaví běh)
         run: |
-          python -m pipeline.zdroje.rozpocet_mesta || echo "::warning::Rozpočet – některé dokumenty se nepodařilo stáhnout (viz log)"
+          if python -m pipeline.zdroje.rozpocet_mesta; then echo "Rozpočet=ok" >> "$ZDROJE_STAV"; else echo "Rozpočet=chyba" >> "$ZDROJE_STAV"; echo "::warning::Rozpočet – některé dokumenty se nepodařilo stáhnout (viz log)"; fi
 
       - name: Aktivity Strategického plánu z trebonaci.cz (chyba nezastaví běh)
         run: |
-          python -m pipeline.zdroje.sprm || echo "::warning::SPRM – evidenci se nepodařilo stáhnout (viz log)"
+          if python -m pipeline.zdroje.sprm; then echo "SPRM=ok" >> "$ZDROJE_STAV"; else echo "SPRM=chyba" >> "$ZDROJE_STAV"; echo "::warning::SPRM – evidenci se nepodařilo stáhnout (viz log)"; fi
 
       - name: Ulice a budovy Třeboně z RÚIAN pro mapu (měsíčně; chyba nezastaví běh)
         run: |
-          python -m pipeline.zdroje.ruian || echo "::warning::RÚIAN – data pro mapu se nepodařilo stáhnout (viz log)"
+          if python -m pipeline.zdroje.ruian; then echo "RÚIAN=ok" >> "$ZDROJE_STAV"; else echo "RÚIAN=chyba" >> "$ZDROJE_STAV"; echo "::warning::RÚIAN – data pro mapu se nepodařilo stáhnout (viz log)"; fi
+
+      - name: Nedostupné zdroje → issue (dedup v těle, samo se zavře po obnově)
+        if: always()
+        run: python -m pipeline.oznameni zdroje "$ZDROJE_STAV" "$ODKAZ_BEHU" || true
 
       - name: Běh pipeline
         id: beh
