@@ -57,7 +57,7 @@ def koren(tmp_path):
 def pridej_novy_zapis(koren):
     m = json.loads((koren / "raw/manifest.json").read_text(encoding="utf-8"))
     novy = json.loads(json.dumps(m[0]))
-    novy.update(dokument_id="zapis-rm-2026-11-18", jednani_id="rm-2026-11-18")
+    novy.update(dokument_id="zapis-rm-2026-12-02", jednani_id="rm-2026-12-02")
     (koren / "raw/manifest.json").write_text(json.dumps(m + [novy], ensure_ascii=False), encoding="utf-8")
 
 
@@ -75,8 +75,8 @@ def test_novy_zapis_bez_anotace_vytvori_prave_jedno_issue_i_pri_opakovani(koren)
         oznameni.zaloz_issue_zapisu(oznameni.zapisy_bez_anotace(koren), f, vetev="claude/beh-2026-11-19")
     assert len(f.issues) == 1
     i = f.issues[0]
-    assert i["labels"] == ["agent:claude"] and i["title"] == "Nový zápis: RM 18. 11. 2026"
-    assert "anotace/rm-2026-11-18.yaml" in i["body"] and "novy-zapis:rm-2026-11-18" in i["body"]
+    assert i["labels"] == ["agent:claude"] and i["title"] == "Nový zápis: RM 2. 12. 2026"
+    assert "anotace/rm-2026-12-02.yaml" in i["body"] and "novy-zapis:rm-2026-12-02" in i["body"]
     assert "claude/beh-2026-11-19" in i["body"]
 
 
@@ -105,7 +105,7 @@ def test_shrnuti_obsahuje_pocty_a_zapisy_bez_anotace(koren):
         {"stav": "ok", "konec": "2026-11-19", "pocty": {"jednani": 2, "usneseni": 20, "hlasovani": 26},
          "nove_dokumenty": 1, "nove_verze": 0}), encoding="utf-8")
     t = oznameni.shrnuti(koren)
-    assert "nové dokumenty 1" in t and "usnesení 20" in t and "rm-2026-11-18" in t
+    assert "nové dokumenty 1" in t and "usnesení 20" in t and "rm-2026-12-02" in t
 
 
 def _beh_oznameni(koren, f):
