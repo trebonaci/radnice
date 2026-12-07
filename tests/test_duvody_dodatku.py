@@ -37,3 +37,13 @@ def test_sestav_vraci_citaci_ze_zdroje():
     assert v["zdroj_id"] == "rs-1" and v["druh"] == "vícepráce" and v["duvod_ai"] is False
     assert v["citace"] in raw["rs-1"]["soubory"][0]["uryvky"][0]["text"]
     assert v["url"].endswith("#page=2")
+
+
+def test_priorita_pres_vsechny_uryvky():
+    """Nález Codexu (P2) v #275: termín na str. 1, vícepráce na str. 2 → hlavní důvod jsou vícepráce."""
+    from pipeline.duvody_dodatku import sestav
+    raw = {"rs-1": {"soubory": [{"url": "u", "uryvky": [
+        {"strana": 1, "text": "Dodatkem č. 2 dochází ke změně termínu dokončení díla na 30. 6. 2026."},
+        {"strana": 2, "text": "Dodatek č. 2: V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla."}]}]}}
+    v, _ = sestav(raw)
+    assert v[0]["druh"] == "vícepráce" and "změna termínu dokončení" in v[0]["dalsi"] and v[0]["strana"] == 2

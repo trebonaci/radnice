@@ -690,8 +690,9 @@ let _DOD=null;
 function DODget(){if(_DOD)return _DOD;_DOD={};
   for(const p of P)for(const c of p.casti){const d=c.dodavatel;if(!d)continue;const jm=kdo(d);if(!jm||jm==="fyzická osoba")continue;
     const slug=dodSlug(jm),cena=c.cena_po_dodatcich_s_dph??c.puvodni?.s_dph??null;
-    (_DOD[slug]??={slug,jmeno:jm,polozky:[],total:0}).polozky.push({pid:p.id,nazev:p.nazev,okruh:p.okruh,role:c.role,cena});
-    if(cena)_DOD[slug].total+=cena;}
+    const neu=c.cena_po_dodatcich_s_dph!=null&&(c.neuplne_cena_po_dodatcich_s_dph||[]).length>0;
+    (_DOD[slug]??={slug,jmeno:jm,polozky:[],total:0,neu:false}).polozky.push({pid:p.id,nazev:p.nazev,okruh:p.okruh,role:c.role,cena,neu});
+    if(cena)_DOD[slug].total+=cena;if(neu)_DOD[slug].neu=true;}
   return _DOD;}
 const dodOdkaz=jm=>!jm||jm==="fyzická osoba"?esc(jm||""):(DODget()[dodSlug(jm)]?`<a href="/dodavatel/${dodSlug(jm)}">${esc(jm)}</a>`:esc(jm));
 // skloňování počtů: pl(1,"smlouva","smlouvy","smluv")
@@ -810,15 +811,18 @@ function radek(e,p){
 // pruh fází akce (návrh 23. 11. 2026): každý krok je doložený dokladem, nic se neodhaduje
 function pruhFazi(p){
   const ud=p.udalosti||[];
-  const projekt=ud.filter(e=>e.role==="projekt").sort((a,b)=>(a.datum||"").localeCompare(b.datum||""))[0];
+  // projekt: první smlouva na projekt, jinak první nezrušený doklad k projektu (zrušená soutěž na PD se nepočítá, #258)
+  const podle=a=>a.sort((x,y)=>(x.datum||"").localeCompare(y.datum||""))[0];
+  const projekt=podle(ud.filter(e=>e.role==="projekt"&&e.typ==="smlouva"&&e.datum))||podle(ud.filter(e=>e.role==="projekt"&&!e.zruseno&&e.datum));
   // „Výběrové řízení“ = soutěž na dodavatele stavby (role==="stavba"), ne soutěž na projekt/PD – ta patří ke kroku „Projekt“.
   // Dřív se bral první soutěžní doklad bez ohledu na roli, takže u akcí s výběrkem na PD se u „Výběrového řízení“ ukazovalo datum výběrka na projekt místo na dodavatele stavby.
   const soutez=ud.filter(e=>e.typ==="soutez"&&e.role==="stavba"&&!e.zruseno).sort((a,b)=>(a.datum||"").localeCompare(b.datum||""))[0];
-  const sod=ud.filter(e=>e.typ==="smlouva"&&/smlouva o dílo|stavb/i.test(e.kratce||"")).map(e=>e.datum).sort()[0]||soutez?.datum;
+  const sod=ud.filter(e=>e.typ==="smlouva"&&e.role==="stavba"&&e.datum).map(e=>e.datum).sort()[0]
+    ||ud.filter(e=>e.typ==="smlouva"&&/smlouva o dílo|stavb/i.test(e.kratce||"")).map(e=>e.datum).sort()[0]||soutez?.datum;
   const hotovo=p.dokonceni?.datum||p.ukonceni_plneni?.datum;
-  const posl=posledni(p);
   const kroky=[["Projekt",projekt?.datum,!!projekt],["Výběrové řízení",soutez?.datum,!!soutez],["Smlouva o dílo",sod,!!sod],
-    ["Staví se",p.faze==="probiha"?posl:(hotovo?sod:null),p.faze==="probiha"||p.faze==="dokonceno"],["Hotovo",hotovo,p.faze==="dokonceno"]];
+    // „Staví se“ = datum stavební smlouvy, ne poslední doklad jakéhokoli druhu (#258)
+    ["Staví se",p.faze==="probiha"||hotovo?sod:null,p.faze==="probiha"||p.faze==="dokonceno"],["Hotovo",hotovo,p.faze==="dokonceno"]];
   const ted=p.faze==="dokonceno"?4:p.faze==="probiha"?3:kroky.findIndex(k=>!k[2]);
   return `<ol class="faze-pruh" aria-label="Fáze akce">`+kroky.map(([n,d,ok],i)=>
     `<li class="${ok&&i<ted?"hot":i===ted?"ted":""}"><b>${n}</b><span>${d?dat(String(d)):(ok?"datum nemáme":"zatím ne")}</span></li>`).join("")+`</ol>`;}
@@ -1259,7 +1263,7 @@ function kartaAkce(p,velka,vBloku){const [co,kolik]=hlavni(p);const t=terminAk(p
    <dl class="ak-d"><div><dt>${esc(co)}</dt><dd class="cn">${kolik||"–"}</dd></div>${t?`<div><dt>${t.k}</dt><dd${t.po?' class="po"':""}>${esc(t.h||t.pozn)}${t.h&&t.pozn?`<small class="po">${esc(t.pozn)}</small>`:""}</dd></div>`:""}
    <div class="sir"><dt>Dodavatel stavby</dt><dd>${dodAk(p)}</dd></div></dl>
    ${z?`<p class="zm"><b>Nejnovější změna:</b> ${esc(z.text)}${z.url?` <a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.odkaz)}</a>`:""}</p>`:""}
-   <p class="od"><a href="/${p.id}">Karta akce</a>${sm?`<a href="${esc(sm)}" target="_blank" rel="noopener">Smlouva v registru smluv</a>`:""}${za?`<a href="${esc(za)}" target="_blank" rel="noopener">Zakázka v E-ZAK</a>`:""}${posledni(p)?`<span class="od-datum" title="Datum nejnovějšího dokladu k akci">Naposledy ${dat(posledni(p))}</span>`:""}</p></article>`;}
+   <p class="od"><a href="/${p.id}">Karta akce</a>${sm&&sm!==za?`<a href="${esc(sm)}" target="_blank" rel="noopener">${/smlouvy\.gov\.cz/.test(sm)?"Smlouva v registru smluv":"Cena podle E-ZAK"}</a>`:""}${za?`<a href="${esc(za)}" target="_blank" rel="noopener">Zakázka v E-ZAK</a>`:""}${posledni(p)?`<span class="od-datum" title="Datum nejnovějšího dokladu k akci">Naposledy ${dat(posledni(p))}</span>`:""}</p></article>`;}
 function stavbyOkruhu(o){
   const akt=P.filter(p=>p.okruh===o.id&&p.faze!=="dokonceno").sort((a,b)=>posledni(b).localeCompare(posledni(a)));
   const prip=zPol().filter(x=>x.okruh===o.id).sort((a,b)=>(STUPEN[b.pripravenost.stupen]-STUPEN[a.pripravenost.stupen])||a.nazev.localeCompare(b.nazev,"cs"));
@@ -1300,21 +1304,22 @@ function poTerminu(){
 // Vícepráce/méněpráce se počítají, jak je uvádí registr smluv (opisujeme, nepočítáme z PDF).
 function dodatkyRadky(projekty){
   return projekty.map(p=>{
-    let puv=0,po=0,nd=0,term=false,ma=false;
+    let puv=0,po=0,nd=0,term=false,ma=false,neu=false;
     for(const c of p.casti){
       const pv=c.puvodni?.s_dph,pd=c.cena_po_dodatcich_s_dph;
-      if(pv!=null&&pd!=null&&c.dodatky.length){puv+=pv;po+=pd;ma=true;}
+      if(pv!=null&&pd!=null&&c.dodatky.length){puv+=pv;po+=pd;ma=true;if((c.neuplne_cena_po_dodatcich_s_dph||[]).length)neu=true;}
       nd+=c.dodatky.length;
-      if(c.dodatky.some(d=>d.jen_termin))term=true;
+      // posun termínu i u dodatku, který zároveň mění cenu (doložený důvod, nález Codexu v #302)
+      if(c.dodatky.some(d=>d.jen_termin||/termínu/.test(d.duvod?.text||"")))term=true;
     }
-    return {p,navy:ma?po-puv:0,pct:ma&&puv?Math.round(100*(po-puv)/puv):0,nd,term};
+    return {p,navy:ma?po-puv:0,pct:ma&&puv?Math.round(100*(po-puv)/puv):0,nd,term,neu};
   }).filter(r=>r.nd&&(r.navy>0||r.term)).sort((a,b)=>b.navy-a.navy);
 }
 function dodatkyZmeny(){
   const rows=dodatkyRadky(P);
   if(!rows.length)return "";
   const N=6;
-  const radek=r=>`<li class="o-${esc(r.p.okruh)}"><a href="/${r.p.id}"><span class="dz-n">${esc(rozepis(r.p.nazev))}</span><span class="dz-m">${r.navy>0?`<b>+${kc(r.navy)} s DPH</b>${r.pct?`<span>+${r.pct} %</span>`:""}`:""}${r.term?`<span class="dz-t">posun termínu</span>`:""}<span>${pl(r.nd,"dodatek","dodatky","dodatků")}</span></span></a></li>`;
+  const radek=r=>`<li class="o-${esc(r.p.okruh)}"><a href="/${r.p.id}"><span class="dz-n">${esc(rozepis(r.p.nazev))}</span><span class="dz-m">${r.navy>0?`<b${r.neu?' title="U některého dodatku chybí cena – jde o součet známých částek"':""}>${r.neu?"nejméně ":""}+${kc(r.navy)} s DPH</b>${r.pct?`<span>${r.neu?"≥ ":""}+${r.pct} %</span>`:""}`:""}${r.term?`<span class="dz-t">posun termínu</span>`:""}<span>${pl(r.nd,"dodatek","dodatky","dodatků")}</span></span></a></li>`;
   return `<section class="dodatky-zm"><h2>${svg("penize")} Dodatky, co zdražují nebo mění termín <span class="dz-pocet">${rows.length}</span></h2>
    <p class="dz-pod">Akce, u nichž dodatky zvýšily cenu nebo posunuly termín oproti původní smlouvě – a o kolik (částky jsou s DPH). Vícepráce i méněpráce se počítají, jak je uvádí registr smluv.</p>
    <ul class="dz-list">${rows.slice(0,N).map(radek).join("")}</ul>${rows.length>N?`<details class="vic dz-vic"><summary>▸ Další akce (${rows.length-N})</summary><ul class="dz-list">${rows.slice(N).map(radek).join("")}</ul></details>`:""}</section>`;
@@ -1327,9 +1332,9 @@ function strankaDodavatele(slug){
   const pol=d.polozky.slice().sort((a,b)=>(b.cena||0)-(a.cena||0));
   return `<div class="zpet"><a href="/investice">← Investice a opravy</a></div>
    <span class="eyebrow">Dodavatel města</span><h1 class="st" tabindex="-1">${esc(d.jmeno)}</h1>
-   <div class="cisla"><div class="cislo"><span>Zakázky u města a jeho firem (s DPH)</span><b>${kc(d.total)}</b><small>${pl(d.polozky.length,"část akce","části akcí","částí akcí")} v ${pl(akci,"investiční akci","investičních akcích","investičních akcích")}</small></div></div>
-   <p class="pozn" style="max-width:72ch">Součet smluvních cen (s DPH), kde je tato firma u investiční akce města dodavatelem (projekt, stavba, dozor…). Opsáno z registru smluv a E-ZAK, počítá kód. Malé zakázky mimo evidované akce tu zatím nejsou.</p>
-   <ul class="dod-list">${pol.map(x=>`<li class="o-${esc(x.okruh)}"><a href="/${x.pid}"><span class="dl-n">${esc(rozepis(x.nazev))}</span><span class="dl-m">${DOD_ROLE[x.role]||esc(x.role||"")}${x.cena?` · <b>${kc(x.cena)}</b>`:""}</span></a></li>`).join("")}</ul>`;
+   <div class="cisla"><div class="cislo"><span>Zakázky u města a jeho firem (s DPH)</span><b>${d.neu?"nejméně ":""}${kc(d.total)}</b><small>${pl(d.polozky.length,"část akce","části akcí","částí akcí")} v ${pl(akci,"investiční akci","investičních akcích","investičních akcích")}</small></div></div>
+   <p class="pozn" style="max-width:72ch">Součet smluvních cen (s DPH), kde je tato firma u investiční akce města dodavatelem (projekt, stavba, dozor…). Opsáno z registru smluv a E-ZAK, počítá kód. Malé zakázky mimo evidované akce tu zatím nejsou.${d.neu?" „Nejméně“ = u některého dodatku chybí cena, jde o součet známých částek.":""}</p>
+   <ul class="dod-list">${pol.map(x=>`<li class="o-${esc(x.okruh)}"><a href="/${x.pid}"><span class="dl-n">${esc(rozepis(x.nazev))}</span><span class="dl-m">${DOD_ROLE[x.role]||esc(x.role||"")}${x.cena?` · <b>${x.neu?"nejméně ":""}${kc(x.cena)}</b>`:""}</span></a></li>`).join("")}</ul>`;
 }
 function prehled(){
   return `<span class="eyebrow">Investiční akce a stavební údržba města</span><h1 class="st" tabindex="-1">Investice a opravy</h1><p class="pozn" style="max-width:64ch;margin-top:0">Co se v Třeboni staví, opravuje a chystá. Údaje jsou z veřejných dokumentů města, u každé akce je odkaz na zdroj.</p>
@@ -1338,8 +1343,7 @@ function prehled(){
   ${dodatkyZmeny()}
   <div class="hledani"><label class="sr" for="q">Hledat ulici, místo, projekt nebo firmu</label><input id="q" type="search" autocomplete="off" placeholder="Hledat ulici, místo, projekt nebo firmu" value="${esc(F.hledat)}"></div>
   ${okruhChips("investice")}
-  ${koreny(F.hledat).length?"":zvyraznena()}
-  <div id="vysledky">${stavbyBloky()}</div>
+  <div id="vysledky">${koreny(F.hledat).length?"":zvyraznena()}${stavbyBloky()}</div>
   <aside class="ak-box"><h2>Jak evidujeme investice</h2><p>Každá akce je karta složená z veřejných dokumentů: rozpočtu města, registru smluv, výběrových řízení v E-ZAK a usnesení rady a zastupitelstva. Fázi akce a propojení dokladů určuje náš kód, proto je u některých údajů poznámka „podle dokladů“; nejde o stanovisko města.</p>
   <p class="od"><a href="/projekty">Projekty →</a><a href="/mapa">Investice na mapě →</a><a href="/usneseni">Usnesení →</a></p></aside>`;
 }
@@ -1440,7 +1444,7 @@ function zprava(z){
   const pillky=zprDruhy(z).map(d=>`<span class="pill ${d}">${DRUH_NAZEV[d]}</span>`).join(" ");
   const od=z.plati_od?` · platí od ${dat(z.plati_od)}`:"";
   return `<li><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
-   <b class="t">${esc(z.titulek)}</b>${z.komentar?`<p class="kom" title="${esc(z.komentar.citace)}">${esc(z.komentar.text)} ${z.komentar.komentar_ai?'<span class="ai-znacka" title="Komentář píše AI z textu dodatku; doslovnou citaci ověřuje kód, závazné je znění dodatku">AI</span>':""}</p>`:""}<p>${esc(z.shrnuti)}</p>${zprCastky(z)}${zprZdroje(z)}${z.shrnuti_ai?`<span class="ai-znacka" title="Větu píše AI; závazné je znění ve zdroji, citaci ověřuje kód">AI</span>`:""}</li>`;}
+   <b class="t">${esc(z.titulek)}</b>${z.komentar?`<p class="kom" title="${esc(z.komentar.citace)}">${esc(z.komentar.text)} ${z.komentar.komentar_ai?'<span class="ai-znacka" title="Komentář píše AI z textu dodatku; doslovnou citaci ověřuje kód, závazné je znění dodatku">AI</span>':""}</p>`:""}<p>${esc(z.shrnuti)}${z.jmeno_podnikatele?` <span class="pozn">Dodavatel: ${esc(z.jmeno_podnikatele)}.</span>`:""}</p>${zprCastky(z)}${zprZdroje(z)}${z.shrnuti_ai?`<span class="ai-znacka" title="Větu píše AI; závazné je znění ve zdroji, citaci ověřuje kód">AI</span>`:""}</li>`;}
 // zprávy k jedné akci ve stejný den jsou pod jejím názvem (jedna položka bloku)
 function zprJednotky(v){const out=[];const sk=new Map();
   for(const z of v){if(z.skupina){let g=sk.get(z.skupina.id);if(!g){g={skupina:z.skupina,zpravy:[]};sk.set(z.skupina.id,g);out.push(g);}g.zpravy.push(z);}else out.push({zpravy:[z]});}
@@ -1552,7 +1556,7 @@ function renderObsah(){
   if(h!=="investice"){const s0=document.body.dataset.str;if(h)history.replaceState(null,"","/");if(str!=="deje")FO.okruh="";document.body.dataset.str="domu";document.title=TITUL;menu("");el.onclick=null;el.innerHTML=coSeDeje();coSeDejeOvl(el);posun2(s0,"domu");return;}
   const sI=document.body.dataset.str;document.body.dataset.str="investice";document.title="Investice a opravy – "+TITUL;menu("investice");
   el.innerHTML=prehled();window.scrollTo(0,sI==="investice"?yPosun:sI==="detail"?scrollPrehled:0);
-  const q=el.querySelector("#q");q.oninput=()=>{F.hledat=q.value;el.querySelector("#vysledky").innerHTML=stavbyBloky();};
+  const q=el.querySelector("#q");q.oninput=()=>{F.hledat=q.value;el.querySelector("#vysledky").innerHTML=(koreny(F.hledat).length?"":zvyraznena())+stavbyBloky();};   // zvýrazněná karta se řídí dotazem (#255)
   el.onclick=e=>{if(e.target.closest("[data-zrusit]")){F.hledat="";scrollPrehled=0;render();el.querySelector("#q").focus();}};
 }
 // časová osa: klepnutí/Enter na úsek ukáže popis a odkaz pod řádkem (dotyk i klávesnice, #196)

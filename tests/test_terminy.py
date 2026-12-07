@@ -165,3 +165,10 @@ def test_preskoceny_stary_termin_nespolkne_novy():
     t = terminy.z_uryvku("bod „dokončení díla“, smlouvy o dílo se tímto ruší a nahrazuje se následujícím zněním: "
                          "- dokončení díla: do 30.05.2025 – zemní elektrické rozvaděče")
     assert t["datum"] == "2025-05-30"
+
+
+def test_podpisove_datum_bez_dvojtecky_neni_termin():
+    """Nález Codexu (P2) v #288: změnový list rs-39303451 str. 7 – „Datum 20.08.2026“ je podpis, ne termín."""
+    from pipeline.terminy import z_uryvku
+    t = "termín dokončení díla: NE Přílohy: 1x položkový rozpočet ZL 11 Datum 20.08.2026"
+    assert (z_uryvku(t) or {}).get("datum") != "2026-08-20"

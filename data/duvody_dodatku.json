@@ -15,12 +15,14 @@
   },
   {
     "zdroj_id": "rs-32937788",
-    "text": "změna termínu dokončení",
-    "druh": "změna termínu dokončení",
-    "dalsi": [],
-    "citace": "1, dochází ke změně termínu dokončení díla z důvodu navýšení rozsahu stavebních prací, které jsou řešeny tímto Dodatk",
-    "strana": 1,
-    "url": "https://smlouvy.gov.cz/smlouva/soubor/40120232/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20technologick%C3%A1%20%C5%A1achta.pdf#page=1",
+    "text": "vícepráce (a změna termínu dokončení)",
+    "druh": "vícepráce",
+    "dalsi": [
+      "změna termínu dokončení"
+    ],
+    "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla",
+    "strana": 2,
+    "url": "https://smlouvy.gov.cz/smlouva/soubor/40120232/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20technologick%C3%A1%20%C5%A1achta.pdf#page=2",
     "jistota": "dolozeno",
     "duvod_ai": false
   },
@@ -45,7 +47,7 @@
     "dalsi": [
       "změna ceny díla"
     ],
-    "citace": "ající ve změně ceny díla, na základě provedení požadovaných víceprací nutných k dokončení díla podle Změnového listu č",
+    "citace": "ve změně ceny díla, na základě provedení požadovaných víceprací nutných k dokončení díla podle Změnového listu č",
     "strana": 1,
     "url": "https://smlouvy.gov.cz/smlouva/soubor/40303548/dod%201%20s%20pril%20RS.pdf#page=1",
     "jistota": "dolozeno",
@@ -97,6 +99,17 @@
     "duvod_ai": false
   },
   {
+    "zdroj_id": "rs-37435037",
+    "text": "změna termínu dokončení",
+    "druh": "změna termínu dokončení",
+    "dalsi": [],
+    "citace": "upravovaných prací, se smluvní strany dohodly na prodloužení doby plnění",
+    "strana": 2,
+    "url": "https://smlouvy.gov.cz/smlouva/soubor/45277901/Dodatek%20%C4%8D.%201%20podepsan%C3%BD_anonym.pdf#page=2",
+    "jistota": "dolozeno",
+    "duvod_ai": false
+  },
+  {
     "zdroj_id": "rs-37848145",
     "text": "vícepráce (a méněpráce, změna ceny díla)",
     "druh": "vícepráce",
@@ -104,7 +117,7 @@
       "méněpráce",
       "změna ceny díla"
     ],
-    "citace": "vající ve změně ceny díla, na základě provedení méněprací a víceprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
+    "citace": "ve změně ceny díla, na základě provedení méněprací a víceprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
     "strana": 1,
     "url": "https://smlouvy.gov.cz/smlouva/soubor/45746453/VO%20Taboritska%20dod%201%20s%20pril%20RS.pdf#page=1",
     "jistota": "dolozeno",
@@ -118,9 +131,20 @@
       "méněpráce",
       "změna ceny díla"
     ],
-    "citace": "vající ve změně ceny díla, na základě provedení víceprací a méněprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
+    "citace": "ve změně ceny díla, na základě provedení víceprací a méněprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
     "strana": 1,
     "url": "https://smlouvy.gov.cz/smlouva/soubor/45928693/Dod%201%20s%20prilohami%20RS.pdf#page=1",
+    "jistota": "dolozeno",
+    "duvod_ai": false
+  },
+  {
+    "zdroj_id": "rs-38120049",
+    "text": "změna termínu dokončení",
+    "druh": "změna termínu dokončení",
+    "dalsi": [],
+    "citace": "upravovaných prací, se smluvní strany dohodly na prodloužení doby plnění",
+    "strana": 2,
+    "url": "https://smlouvy.gov.cz/smlouva/soubor/46056313/Podepsan%C3%BD%20Dodatek%20%C4%8D.%202_anonym.pdf#page=2",
     "jistota": "dolozeno",
     "duvod_ai": false
   },
@@ -186,10 +210,11 @@
   },
   {
     "zdroj_id": "rs-39711481",
-    "text": "vícepráce (a změna ceny díla)",
+    "text": "vícepráce (a změna ceny díla, změna termínu dokončení)",
     "druh": "vícepráce",
     "dalsi": [
-      "změna ceny díla"
+      "změna ceny díla",
+      "změna termínu dokončení"
     ],
     "citace": "Důvodem jsou zejména nepředpokládané vícepráce, které nebylo možné před zahájením stavebních prací předvídat",
     "strana": 2,

@@ -15,7 +15,7 @@ from datetime import date, timedelta
 DNI_KPI = 30
 RE_DODAVATEL = re.compile(r"dodavatelem\s+(.+?)\.?\s*$")
 POLE_WEB = ("id", "druh", "datum", "okruh", "titulek", "shrnuti", "castka", "castky", "projekt_id", "zdroje",
-            "jistota", "shrnuti_ai", "komentar", "plati_od", "stitek", "skupina", "druhy")
+            "jistota", "shrnuti_ai", "komentar", "jmeno_podnikatele", "plati_od", "stitek", "skupina", "druhy")
 
 
 def dodavatel(zprava: dict) -> str | None:
@@ -66,7 +66,8 @@ def slouc_vyber_a_smlouvu(zpravy: list[dict]) -> list[dict]:
                 castka, castky = _castky_sloucene(z, s)
                 slite = {**z, "druhy": ["vyberove_rizeni", "smlouva"], "castka": castka, "castky": castky,
                          "zdroje": z["zdroje"] + [x for x in s["zdroje"] if x not in z["zdroje"]],
-                         "jistota": "naše propojení" if "naše propojení" in (z["jistota"], s["jistota"]) else z["jistota"]}
+                         # spojení výběru a smlouvy je naše propojení (datum, dodavatel, částka), i když oba doklady jsou doložené (#257)
+                         "jistota": "naše propojení"}
                 if castky is None:
                     slite.pop("castky", None)
                 if s.get("skupina") and not z.get("skupina"):

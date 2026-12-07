@@ -67,7 +67,7 @@ function gisKpi(projects) {
   const karta = (l, v, s) => '<div class="kpi"><span>' + l + '</span><b>' + v + '</b><small>' + s + '</small></div>';
   return '<div class="kpis ak-kpi">' +
     karta("Celkem v mapě", projects.filter(p => p.geometry).length,
-          "z " + projects.length + " sledovaných akcí a míst") +
+          "z " + projects.length + " " + (projects.length === 1 ? "vybrané akce nebo místa" : "vybraných akcí a míst")) +
     karta("Staví se", n("probiha"), "stavba podle dokladů probíhá") +
     karta("V přípravě", n("priprava"), "projektuje se nebo běží výběrové řízení") +
     karta("Dokončeno", n("hotovo"), "stavba podle dokladů skončila") + '</div>';
@@ -75,7 +75,7 @@ function gisKpi(projects) {
 function gisHtml(projects) {
   return '<section><span class="eyebrow">Prostorová data města</span><h1 class="st" tabindex="-1">Mapa staveb, oprav a služeb</h1>' +
     '<p class="gis-intro">Najděte stavby, opravy a změny v místních službách podle ulice nebo okruhu.</p>' +
-    gisKpi(projects) +
+    '<div data-gis-kpi>' + gisKpi(projects) + '</div>' +
     '<div class="gis-controls">' +
     '<label>Hledat<input data-gis-query type="search" placeholder="Ulice, místo nebo název akce" value="' + esc(gisFilters.q) + '"></label>' +
     '<label>Co zobrazit<select data-gis-state><option value="">Vše</option><option value="stavby"' + (gisFilters.state==="stavby"?' selected':'') + '>Všechny stavby a opravy</option>' +
@@ -306,6 +306,9 @@ function openGis(el) {
       (!FO.okruh || p.okruh === FO.okruh) && words.every(word => p.text.includes(word)));
     const mapped = filtered.filter(p => p.geometry);
     const missing = filtered.filter(p => !p.geometry);
+    // dlaždice počítají stejný výběr jako mapa a seznam (okruh, hledání, stav – nález Codexu v #258)
+    const kpi = el.querySelector("[data-gis-kpi]");
+    if (kpi) kpi.innerHTML = gisKpi(filtered);
     summary.textContent = filtered.length ?
       pl(filtered.length,"výsledek","výsledky","výsledků") + " · v mapě " + mapped.length + " · bez polohy " + missing.length :
       "Výběru neodpovídá žádný záznam.";
