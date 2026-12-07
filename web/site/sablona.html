@@ -584,6 +584,64 @@ __GISCSS__
 .kv2-leg b{color:var(--ink);font-weight:600}
 .kv2-leg .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 @media(max-width:600px){.kv2-ilu,.kv2-foto{height:74px}}
+/* Projekty – přestavba 7. 12. 2026 (výraznější časová osa) */
+.pj{--pj-pri:#cde9f7;--pj-pri-b:#7cc0e3;--pj-sou:#f2a93b;--pj-sta:var(--primary);--pj-hot:#3f8f3a;--pj-dlo:#7c5cc4;--pj-red:#d63b2f}
+.pj-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 14px}
+.pj-kpi button{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 16px;cursor:pointer;font:inherit;color:var(--ink);display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;box-shadow:var(--shadow-card);transition:border-color .15s,box-shadow .15s,transform .15s}
+.pj-kpi button:hover{transform:translateY(-1px)}
+.pj-kpi button .sd{grid-row:1}.pj-kpi button span{font:600 13px var(--font);color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.pj-kpi button b{grid-column:1/-1;font:800 30px/1.1 var(--font-h,var(--font));margin-top:4px}
+.pj-kpi button small{grid-column:1/-1;color:var(--mute);font-size:12.5px}
+.pj-kpi button.on{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy)}
+.pj .sd{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pj .sd.beh{background:var(--pj-sta)}.pj .sd.plan{background:var(--pj-sou)}.pj .sd.hot{background:var(--pj-hot)}.pj .sd.dlouho{background:var(--pj-dlo)}
+.pj-ovl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+.pj-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute)}
+.pj-leg span{display:inline-flex;align-items:center;gap:6px}
+.pj-leg i{display:inline-block;width:22px;height:10px;border-radius:3px;position:static}
+.pj-leg i.lg-plan{border:2px dashed var(--pj-sta);height:6px;background:transparent}
+.pj-leg i.lg-skluz{background:repeating-linear-gradient(135deg,var(--pj-red) 0 4px,#f6b8b2 4px 7px)}
+.pj-leg i.lg-m{width:9px;height:9px;background:var(--navy);transform:rotate(45deg);border-radius:1px}
+.pj-roz{font:600 13px var(--font);background:var(--soft);border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 14px;cursor:pointer;color:var(--ink)}
+.pj-hh{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-size:16px}
+.pj-hh .tec{width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.pj-hh span{color:var(--mute);font-size:14px}
+.pj .gan{border-top:4px solid var(--ok);padding:10px 20px 8px}
+.pj .gr{grid-template-columns:minmax(0,300px) minmax(0,1fr);padding:9px 6px;gap:16px}
+.pj .gr .n a,.pj .gr .n>b{font-size:15px;font-weight:700}
+.pj-m{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font-size:12.5px!important}
+.pj-st{font-weight:700;border-radius:6px;padding:1px 7px;font-size:12px}
+.pj-st.beh{background:#e0f0f5;color:var(--pj-sta)}.pj-st.plan{background:#fdf0dc;color:#9a5b00}.pj-st.hot{background:#e6f2e3;color:#2e6b2a}.pj-st.dlouho{background:#efeafa;color:#5b3fa8}
+.pj-pt{font-weight:700;color:#fff;background:var(--pj-red);border-radius:6px;padding:1px 7px;font-size:12px}
+.pj-td{color:var(--ink)}.pj-c{color:var(--ink);font-weight:700}.pj-d{color:var(--mute)}
+.pj .tr{height:34px}
+.pj .tr .rk{background:#d5dbe3}.pj .tr .rq{position:absolute;top:6px;bottom:6px;width:1px;background:var(--line);opacity:.6}
+.pj .tr .dn{top:-10px;bottom:-10px;width:2px;background:var(--navy);z-index:3;opacity:.85}
+.pj .tr button.u{top:7px;height:20px;border-radius:6px;box-shadow:none;border:0;overflow:hidden;padding:0 6px;text-align:left;cursor:pointer;display:flex;align-items:center;line-height:1}
+.pj .tr button.u span{font:700 11px/1 var(--font);color:#fff;white-space:nowrap;pointer-events:none}
+.pj .u.priprava{background:var(--pj-pri);box-shadow:inset 0 0 0 1px var(--pj-pri-b)!important}.pj .tr button.u.priprava span{color:#235e7d}
+.pj .u.soutez{background:var(--pj-sou)}.pj .tr button.u.soutez span{color:#4a2c00}
+.pj .u.stavba{background:var(--pj-sta)}.pj .u.stavba.hotovo{background:var(--pj-hot)}.pj .u.prubeh{background:var(--pj-dlo)}
+.pj .u.otevreno{-webkit-mask:none;mask:none;border-top-right-radius:0;border-bottom-right-radius:0;background-image:linear-gradient(90deg,transparent calc(100% - 22px),rgba(255,255,255,.35))}
+.pj .u.priprava.otevreno{background-image:none}
+.pj .u.drive{border-top-left-radius:0;border-bottom-left-radius:0;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.25),#000 18px);mask:linear-gradient(90deg,rgba(0,0,0,.25),#000 18px)}
+.pj .u+.u{margin-left:0}
+.pj .tr button.u:hover,.pj .tr button.u.vyb{outline:2px solid var(--navy);outline-offset:1px;filter:none}
+.pj .tr i.plan{position:absolute;top:7px;height:20px;border:2px dashed var(--pj-sta);border-left:0;border-radius:0 6px 6px 0;background:rgba(0,102,132,.06)}
+.pj .tr i.skluz{position:absolute;top:7px;height:20px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(135deg,var(--pj-red) 0 5px,#f3a59d 5px 9px);border-radius:0 6px 6px 0;z-index:1}
+.pj .tr button.pk{position:absolute;top:3px;width:4px;height:28px;margin-left:-2px;transform:none;background:var(--navy);border:0;border-radius:2px;padding:0;cursor:pointer;z-index:2}
+.pj .tr button.pk.pro{background:var(--pj-red)}
+.pj .tr button.m{top:1px;z-index:2}
+.pj .osa{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;padding:8px 6px 6px;top:47px}
+.pj .osa .osa-l{font-size:12px;color:var(--mute);align-self:end}
+.pj .osa .tr{height:22px}.pj .osa .tr span.ro{position:absolute;font:700 12.5px var(--font);color:var(--ink);transform:translateX(5px);bottom:2px}
+.pj .osa .tr span.dnes{position:absolute;bottom:0;transform:translateX(-50%);background:var(--navy);color:#fff;font:700 11px/1 var(--font);padding:4px 7px;border-radius:999px;z-index:3}
+.pj .sub-h,.pj .sub summary{display:flex;align-items:center;gap:8px;font:700 12.5px var(--font);text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:12px 6px 4px}
+.pj .sub+.sub{border-top:1px solid var(--line);margin-top:4px}
+.pj details.dal>summary{font:600 13.5px var(--font);color:var(--blue-dark,var(--navy));text-transform:none;letter-spacing:0;padding:8px 6px;cursor:pointer}
+@media(max-width:640px){.pj .gan{padding:8px 12px}.pj .gr,.pj .osa{grid-template-columns:1fr;gap:6px}.pj .osa .osa-l{display:none}
+ .pj-kpi{grid-template-columns:1fr 1fr;gap:8px}.pj-kpi button{padding:10px 12px}.pj-kpi button b{font-size:24px}.pj-kpi button small{display:none}
+ .pj .tr{height:30px}.pj .tr button.u{top:6px;height:18px}.pj .tr i.plan,.pj .tr i.skluz{top:6px;height:18px}}
 </style></head><body>
 <header class="lista"><div class="hl"><a class="zn" href="https://trebonaci.cz" aria-label="Třeboňáci – hlavní web"><img src="/obr/logo-trebonaci.jpg" alt=""></a><div class="zn-col"><a class="zn-name" href="https://trebonaci.cz"><b>Třeboňáci</b> <span>· Otevřená radnice</span></a><a class="podpora" href="https://www.starostove.cz" target="_blank" rel="noopener">s podporou Starostů</a></div><span class="bd">__STITEK__</span></div></header>
 <nav id="menu" aria-label="Sekce"><a href="/">Co se děje</a><a href="/investice">Investice a opravy</a><a href="/projekty">Projekty</a><a href="/usneseni">Usnesení</a><a href="/mista">Místa a služby</a><a href="/mapa">Mapa</a></nav>
@@ -961,79 +1019,90 @@ function zasobnik(){
 const DNES=new Date().toISOString().slice(0,10);
 const FAZE_G={priprava:"Příprava",soutez:"Výběr dodavatele",stavba:"Stavba",prubeh:"Probíhá"};
 // filtr harmonogramu podle stavu (vše/běžící/plánované/dokončené): skryje nehodící se podskupiny i prázdné kategorie
-function harmFiltr(b,s){const w=document.querySelector(".harm");if(!w)return;w.dataset.f=s;
-  document.querySelectorAll(".harm-tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  w.querySelectorAll(".harm-skup").forEach(g=>{let vis=0;
-    g.querySelectorAll(".sub").forEach(sub=>{const show=s==="vse"||sub.dataset.stav===s;sub.style.display=show?"":"none";
-      if(show){vis+=sub.querySelectorAll(".gr").length;if(s==="hot"){const d=sub.querySelector("details");if(d)d.open=true;}}});
-    g.style.display=vis?"":"none";});}
 const GI=[];
+// Projekty (#194, přestavba 7. 12. 2026): časová osa podle dokladů – výraznější pruhy podle fáze,
+// u řádku jen stav, cena, dodavatel a termín; dlaždice nahoře jsou zároveň filtrem stavu.
+let HARM_CELE=false;
+function harmRozsah(){HARM_CELE=!HARM_CELE;render();}
+function harmFiltr(b,s){const w=document.querySelector(".harm");if(!w)return;
+  const nove=(w.dataset.f===s&&s!=="vse")?"vse":s;w.dataset.f=nove;
+  document.querySelectorAll(".pj-kpi button").forEach(x=>x.classList.toggle("on",x.dataset.s===nove));
+  w.querySelectorAll(".harm-skup").forEach(g=>{const n=nove==="vse"?g.querySelectorAll(".gr").length:g.querySelectorAll(`.gr[data-stav="${nove}"]`).length;g.hidden=!n;});
+  w.querySelectorAll(".sub").forEach(s=>{s.hidden=nove!=="vse"&&s.dataset.stav!==nove;if(nove==="hot"){const d=s.querySelector("details");if(d)d.open=true;}});}
 function harmonogram(){
   GI.length=0;
   if(!HARM.length)return "<p>Harmonogram zatím nemá data.</p>";
   const chips=okruhChips("projekty");
   const H=HARM.filter(r=>!FO.okruh||r.okruh===FO.okruh);
-  const OD="2023-01-01";
-  const plany=HARM.flatMap(r=>r.useky.map(u=>u.planovany_konec?.datum).filter(Boolean));
-  const kon=new Date([DNES,...plany].sort().at(-1));kon.setMonth(kon.getMonth()+3);const DO=kon.toISOString().slice(0,10);
+  const PID=Object.fromEntries(P.map(p=>[p.id,p]));
+  const rok=+DNES.slice(0,4);
+  const OD=HARM_CELE?"2023-01-01":(rok-1)+"-01-01";
+  const plany=H.flatMap(r=>r.useky.map(u=>u.otevreno?u.planovany_konec?.datum:null).filter(Boolean));
+  const kon=new Date([DNES,...plany].sort().at(-1));kon.setMonth(kon.getMonth()+4);
+  const DO=kon.toISOString().slice(0,7)+"-01";
   const t=d=>new Date(d).getTime();const T0=t(OD),T1=t(DO);
   const x=d=>Math.max(0,Math.min(100,100*(t(d)-T0)/(T1-T0)));
-  const roky=[];for(let r=2023;r<=+DO.slice(0,4);r++)roky.push(r);
-  const rysky=roky.map(r=>`<i class="rk" style="left:${x(r+"-01-01").toFixed(2)}%"></i>`).join("")+`<i class="dn" style="left:${x(DNES).toFixed(2)}%" title="dnes"></i>`;
-  const osa=`<div class="osa"><span></span><div class="tr">${roky.map(r=>`<span style="left:${x(r+"-01-01").toFixed(2)}%">${r}</span>`).join("")}<span style="left:${x(DNES).toFixed(2)}%;color:var(--green-dark);font-weight:700;transform:translateX(-50%) translateY(-1px)">dnes</span></div></div>`;
-  const usek=(u,r)=>{const od=u.od<OD?OD:u.od, doo=u.do||DNES;const l=x(od), w=Math.max(.6,x(doo)-l);
-    const popis=`${r.nazev} – ${FAZE_G[u.faze]}: ${dat(u.od)} – ${u.otevreno?"dosud":dat(u.do)}${u.konec_jistota==="posledni_doklad"?" (konec = poslední doklad ke stavbě)":u.konec_jistota==="ukonceni_plneni"?" (konec = ukončení plnění smlouvy podle E-ZAK)":""}${u.zacatek_pred_daty?" (začalo dřív, než sahají naše data)":""}`;
+  const roky=[];for(let r=+OD.slice(0,4);r<=+DO.slice(0,4);r++)roky.push(r);
+  const kvart=roky.flatMap(r=>["04","07","10"].map(m=>`${r}-${m}-01`)).filter(d=>d>OD&&d<DO);
+  const xd=x(DNES).toFixed(2);
+  const rysky=roky.filter(r=>r+"-01-01">=OD).map(r=>`<i class="rk" style="left:${x(r+"-01-01").toFixed(2)}%"></i>`).join("")
+    +kvart.map(d=>`<i class="rq" style="left:${x(d).toFixed(2)}%"></i>`).join("")+`<i class="dn" style="left:${xd}%"></i>`;
+  const osa=`<div class="osa"><span class="osa-l">${HARM_CELE?"od 2023":"od "+(rok-1)}</span><div class="tr">${roky.filter(r=>r+"-01-01">=OD&&r+"-01-01"<DO&&Math.abs(x(r+"-01-01")-x(DNES))>7).map(r=>`<span class="ro" style="left:${x(r+"-01-01").toFixed(2)}%">${r}</span>`).join("")}<span class="dnes" style="left:${xd}%">dnes</span></div></div>`;
+  const stavRadku=r=>r.typ==="investice"?(r.faze==="probiha"?"beh":r.faze==="dokonceno"?"hot":"plan"):r.typ==="zasobnik"?"plan":r.typ==="aktivita"?(r.faze==="dokonceno"?"hot":"dlouho"):"plan";
+  const usek=(u,r)=>{const od=u.od<OD?OD:u.od, doo=u.do||DNES;if(doo<OD)return "";const l=x(od), w=Math.max(.8,x(doo)-l);
+    const popis=`${r.nazev} – ${FAZE_G[u.faze]}: ${dat(u.od)} – ${u.otevreno?"dosud":dat(u.do)}${u.konec_jistota==="posledni_doklad"?" (konec = poslední doklad ke stavbě)":u.konec_jistota==="ukonceni_plneni"?" (konec = ukončení plnění smlouvy podle E-ZAK)":""}${u.zacatek_pred_daty||u.od<OD?" (začalo dřív, než ukazuje osa)":""}`;
     const pk=u.planovany_konec;
     const plan=u.faze==="stavba"&&u.otevreno?(pk?.datum?` Dokončení podle smlouvy${pk.podle&&pk.podle!=="smlouva"?" ("+pk.podle+")":""}: ${dat(pk.datum)}.`:pk?` Termín podle smlouvy: ${pk.citace}.`:" Termín dokončení podle smlouvy zatím nemáme."):"";
-    const fazeIndex=GI.length;
-    GI.push({t:popis+"."+plan,url:u.url,odkaz:"Otevřít doklad k začátku fáze"});
-    const pl_=pk?.datum&&u.otevreno?(GI.push({t:`${r.nazev} – dokončení podle smlouvy${pk.podle&&pk.podle!=="smlouva"?" ("+pk.podle+")":""}: ${dat(pk.datum)}. Citace: „${pk.citace}“`,url:pk.url,odkaz:"Otevřít stranu smlouvy"}),
-      (pk.datum>DNES?`<i class="plan" style="left:${x(DNES).toFixed(2)}%;width:${Math.max(0,x(pk.datum)-x(DNES)).toFixed(2)}%"></i>`:"")+`<button type="button" class="pk${pk.datum<DNES?" pro":""}" style="left:${x(pk.datum).toFixed(2)}%" data-gi="${GI.length-1}" title="dokončení podle smlouvy ${dat(pk.datum)}" aria-label="${esc(r.nazev)}: dokončení podle smlouvy ${dat(pk.datum)}"></button>`):"";
-    return pl_+`<button type="button" class="u ${u.faze}${u.otevreno?" otevreno":""}${u.od<OD||u.zacatek_pred_daty?" drive":""}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" data-gi="${fazeIndex}" title="${esc(popis)}" aria-label="${esc(popis)}"></button>`;};
-  const mil=(m,r)=>m.datum&&m.datum>=OD&&(m.typ==="dodatek"||m.typ==="usneseni"&&r.typ==="aktivita")?(GI.push({t:dat(m.datum)+" · "+(m.cislo?m.cislo+": ":"")+(m.text||m.typ),url:m.url,odkaz:"Otevřít dokument"}),`<button type="button" class="m" style="left:${x(m.datum).toFixed(2)}%" data-gi="${GI.length-1}" title="${esc(dat(m.datum)+" · "+(m.cislo?m.cislo+": ":"")+(m.text||m.typ))}" aria-label="${esc(dat(m.datum)+" · "+(m.text||m.typ))}"></button>`):"";
-  const terminy=r=>{const st=r.useky.find(u=>u.faze==="stavba");if(!st)return "";const pk=st.planovany_konec;
-    return ` · stavba od ${dat(st.od)}${st.otevreno?(pk?.datum?`, dokončení podle smlouvy <b>${dat(pk.datum)}</b>`:", termín dokončení zatím nemáme"):`, poslední doklad ${dat(st.do)}`}`;};
-  // stav akce pro filtr: běžící / plánované / dokončené (zásobník = plánované, dlouhodobý projekt běží)
-  const stavRadku=r=>r.typ==="investice"?(r.faze==="probiha"?"beh":r.faze==="dokonceno"?"hot":"plan"):r.typ==="zasobnik"?"plan":"beh";
-  const STAVY=[["beh","Běžící"],["plan","Plánované"],["hot","Dokončené"]];
-  const radek=r=>{const pod=r.typ==="investice"?(FAZE[r.faze]||[""])[0]:r.typ==="aktivita"?(OBLAST[r.oblast]||({uzemni_plan:"Územní plán"})[r.oblast]||""):"připravovaný projekt";
-    const nz=r.odkaz?`<a href="${esc(String(r.odkaz).replace(/^#/,"/"))}">${esc(rozepis(r.nazev))}</a>`:`<b>${esc(rozepis(r.nazev))}</b>`;
-    return `<div class="gr" data-stav="${stavRadku(r)}"><div class="n">${nz}<small>${esc(pod)}${r.typ!=="zasobnik"&&r.faze_jistota==="nase_propojeni"&&r.typ==="investice"?" · fáze podle dokladů":""}${r.typ==="investice"?terminy(r):""}</small></div><div class="tr">${rysky}${r.useky.map(u=>usek(u,r)).join("")}${r.milniky.map(m=>mil(m,r)).join("")}</div></div>`;};
+    const gi=GI.length;GI.push({t:popis+"."+plan,url:u.url,odkaz:"Otevřít doklad k začátku fáze"});
+    const hotovo=u.faze==="stavba"&&!u.otevreno&&r.faze==="dokonceno";
+    const stitek=w>9?`<span>${u.faze==="stavba"?(hotovo?"hotovo":"stavba"):u.faze==="soutez"?"výběr":u.faze==="priprava"?"příprava":"průběh"}</span>`:"";
+    let navic="";
+    if(pk?.datum&&u.otevreno){GI.push({t:`${r.nazev} – dokončení podle smlouvy${pk.podle&&pk.podle!=="smlouva"?" ("+pk.podle+")":""}: ${dat(pk.datum)}. Citace: „${pk.citace}“`,url:pk.url,odkaz:"Otevřít stranu smlouvy"});const gk=GI.length-1;
+      navic=pk.datum>DNES
+        ?`<i class="plan" style="left:${xd}%;width:${Math.max(0,x(pk.datum)-x(DNES)).toFixed(2)}%"></i><button type="button" class="pk" style="left:${x(pk.datum).toFixed(2)}%" data-gi="${gk}" aria-label="${esc(r.nazev)}: dokončení podle smlouvy ${dat(pk.datum)}"></button>`
+        :`<i class="skluz" style="left:${x(pk.datum).toFixed(2)}%;width:${Math.max(.8,x(DNES)-x(pk.datum)).toFixed(2)}%"></i><button type="button" class="pk pro" style="left:${x(pk.datum).toFixed(2)}%" data-gi="${gk}" aria-label="${esc(r.nazev)}: dokončení podle smlouvy ${dat(pk.datum)} – po termínu"></button>`;}
+    return `<button type="button" class="u ${u.faze}${hotovo?" hotovo":""}${u.otevreno?" otevreno":""}${u.od<OD||u.zacatek_pred_daty?" drive":""}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" data-gi="${gi}" aria-label="${esc(popis)}">${stitek}</button>`+navic;};
+  const mil=(m,r)=>m.datum&&m.datum>=OD&&(m.typ==="dodatek"||m.typ==="usneseni"&&r.typ==="aktivita")?(GI.push({t:dat(m.datum)+" · "+(m.cislo?m.cislo+": ":"")+(m.text||m.typ),url:m.url,odkaz:"Otevřít dokument"}),`<button type="button" class="m" style="left:${x(m.datum).toFixed(2)}%" data-gi="${GI.length-1}" aria-label="${esc(dat(m.datum)+" · "+(m.text||m.typ))}"></button>`):"";
+  const STAV={beh:["Staví se","beh"],plan:["Připravuje se","plan"],hot:["Hotovo","hot"],dlouho:["Dlouhodobý","dlouho"]};
+  const meta=r=>{const s=stavRadku(r);const p=PID[r.id];const kusy=[];
+    let st=r.typ==="zasobnik"?"V zásobníku":r.typ==="investice"&&r.faze==="soutezi_se"?"Výběr dodavatele":STAV[s][0];
+    kusy.push(`<span class="pj-st ${s}">${st}</span>`);
+    const td=p?.termin_dokonceni;
+    if(r.faze==="probiha"&&td?.druh==="datum"&&td.datum){
+      if(td.datum<DNES){const dni=Math.round((new Date(DNES)-new Date(td.datum))/864e5);kusy.push(`<span class="pj-pt">po termínu ${pl(dni,"den","dny","dní")}</span>`);}
+      else kusy.push(`<span class="pj-td">hotovo do ${dat(td.datum)}</span>`);}
+    const cena=p?.souhrn?.celkova_cena_s_dph?.castka;
+    if(cena)kusy.push(`<b class="pj-c" title="součet smluv s DPH">${kc(cena)}</b>`);
+    const dn=d=>d&&(d.jmeno_podnikatele||(/fyzick/i.test(d.nazev||"")?"":d.nazev));
+    const dod=dn(p?.casti?.find(c=>c.role==="stavba"&&dn(c.dodavatel))?.dodavatel);
+    if(dod)kusy.push(`<span class="pj-d">${esc(dod)}</span>`);
+    return `<small class="pj-m">${kusy.join("")}</small>`;};
+  const radek=r=>{const nz=r.odkaz?`<a href="${esc(String(r.odkaz).replace(/^#/,"/"))}">${esc(rozepis(r.nazev))}</a>`:`<b>${esc(rozepis(r.nazev))}</b>`;
+    return `<div class="gr" data-stav="${stavRadku(r)}"><div class="n">${nz}${meta(r)}</div><div class="tr">${rysky}${r.useky.map(u=>usek(u,r)).join("")}${r.milniky.map(m=>mil(m,r)).join("")}</div></div>`;};
   const zacatek=r=>r.useky.reduce((m,u)=>u.od<m?u.od:m,"9999");
-  const inv=H.filter(r=>r.typ==="investice");
-  // skupiny = okruhy; uvnitř oddělené stavy (běžící / plánované / dokončené) – návrh 25. 11. 2026
-  const poradi=r=>r.typ==="investice"?({probiha:0,soutezi_se:0,pripravuje_se:1}[r.faze]??2):r.typ==="aktivita"?3:4;
-  const serad=rr=>rr.slice().sort((x,y)=>poradi(x)-poradi(y)||zacatek(x).localeCompare(zacatek(y)));
+  const konec=r=>r.useky.reduce((m,u)=>(u.do||DNES)>m?(u.do||DNES):m,"");
+  const serad=(rr,s)=>rr.slice().sort((a,b)=>s==="hot"?konec(b).localeCompare(konec(a)):s==="plan"?(a.typ==="investice"?0:1)-(b.typ==="investice"?0:1)||zacatek(b).localeCompare(zacatek(a)):zacatek(a).localeCompare(zacatek(b)));
+  const SEKCE=[["beh","Staví se"],["dlouho","Dlouhodobé projekty"],["plan","Připravuje se"],["hot","Hotovo"]];
   const skup=vybraneOkruhy().map(o=>[o,H.filter(x=>x.okruh===o.id)]).filter(([,rr])=>rr.length);
-  const pocetStav={beh:0,plan:0,hot:0};H.forEach(r=>pocetStav[stavRadku(r)]++);
-  const stavTab=`<div class="harm-tabs" role="tablist" aria-label="Filtr podle stavu">
-   <button class="on" type="button" onclick="harmFiltr(this,'vse')">Vše <b>${H.length}</b></button>
-   <button type="button" onclick="harmFiltr(this,'beh')"><i class="sd beh"></i>Běžící <b>${pocetStav.beh}</b></button>
-   <button type="button" onclick="harmFiltr(this,'plan')"><i class="sd plan"></i>Plánované <b>${pocetStav.plan}</b></button>
-   <button type="button" onclick="harmFiltr(this,'hot')"><i class="sd hot"></i>Dokončené <b>${pocetStav.hot}</b></button></div>`;
+  const pocet={beh:0,plan:0,hot:0,dlouho:0};H.forEach(r=>pocet[stavRadku(r)]++);
+  const MAXP=4;
   const skupHtml=skup.map(([o,rr])=>{
-    const subs=STAVY.map(([s,label])=>{const rows=serad(rr.filter(r=>stavRadku(r)===s));if(!rows.length)return "";
-      const inner=rows.map(radek).join("");
-      return s==="hot"
-        ?`<div class="sub" data-stav="hot"><details><summary><i class="sd hot"></i>Dokončené <span class="pc">${rows.length}</span></summary>${inner}</details></div>`
-        :`<div class="sub" data-stav="${s}"><div class="sub-h"><i class="sd ${s}"></i>${label} <span class="pc">${rows.length}</span></div>${inner}</div>`;}).join("");
-    return `<div class="harm-skup o-${o.id}"><div class="hh o-${o.id}"><i class="tec" aria-hidden="true"></i>${esc(o.nazev)} · ${rr.length}</div><div class="gan o-${o.id}">${osa}${subs}</div></div>`;}).join("");
+    const subs=SEKCE.map(([s,label])=>{const rows=serad(rr.filter(r=>stavRadku(r)===s),s);if(!rows.length)return "";
+      const hl=`<i class="sd ${s}"></i>${label} <span class="pc">${rows.length}</span>`;
+      if(s==="hot")return `<div class="sub" data-stav="hot"><details><summary>${hl}</summary>${rows.map(radek).join("")}</details></div>`;
+      const vid=s==="plan"?rows.slice(0,MAXP):rows, dal=s==="plan"?rows.slice(MAXP):[];
+      return `<div class="sub" data-stav="${s}"><div class="sub-h">${hl}</div>${vid.map(radek).join("")}${dal.length?`<details class="dal"><summary>další připravované (${dal.length})</summary>${dal.map(radek).join("")}</details>`:""}</div>`;}).join("");
+    return `<div class="harm-skup o-${o.id}"><div class="pj-hh"><i class="tec" aria-hidden="true"></i><b>${esc(o.nazev)}</b><span>${pl(rr.length,"projekt","projekty","projektů")}</span></div><div class="gan">${osa}${subs}</div></div>`;}).join("");
   const tab=H.map(r=>`<tr><td>${esc(r.nazev)}</td><td>${r.useky.map(u=>`${FAZE_G[u.faze]} ${dat(u.od)} – ${u.otevreno?"dosud":dat(u.do)}`).join("<br>")}</td></tr>`).join("");
-  const nI=H.filter(r=>r.typ==="investice").length,nZ=H.filter(r=>r.typ==="zasobnik").length,nA=H.filter(r=>r.typ==="aktivita").length;
-  const beh=inv.filter(r=>r.faze==="probiha").length,pri=inv.filter(r=>r.faze==="soutezi_se"||r.faze==="pripravuje_se").length;
-  const kpi=`<div class="kpis ak-kpi">
-   <div class="kpi"><span>Staví se</span><b>${cis(beh)}</b><small>podle dokladů probíhá stavba</small></div>
-   <div class="kpi"><span>V přípravě a projektování</span><b>${cis(pri+nZ)}</b><small>${cis(pri)} před stavbou, ${cis(nZ)} v zásobníku projektů</small></div>
-   <div class="kpi"><span>Dlouhodobé projekty</span><b>${cis(nA)}</b><small>územní plán a podobné</small></div>
-   <div class="kpi"><span>Dokončeno</span><b>${cis(inv.filter(r=>r.faze==="dokonceno").length)}</b><small>stavba podle dokladů skončila</small></div></div>`;
-  return `<section><span class="eyebrow">Fáze podle smluv a úředních dokumentů</span><h1 class="st" tabindex="-1">Projekty</h1>
-  <p style="max-width:64ch">Kdy se co připravovalo, soutěžilo a stavělo – podle data dokumentů, ne podle plánů města. Klepnutím na úsek nebo kosočtverec se ukáže doklad.</p>
-  ${kpi}
-  <p class="pozn" style="font-size:15px">${pl(nI,"investice","investice","investic")} · ${pl(nZ,"připravovaný projekt","připravované projekty","připravovaných projektů")} · ${pl(nA,"dlouhodobý projekt","dlouhodobé projekty","dlouhodobých projektů")} · <a href="#projekty-seznam" data-seznam>jako seznam</a></p>
-  ${chips}${H.length?stavTab:`<p class="pozn">V tomto okruhu zatím nic.</p>`}
-  <div class="leg"><span><i style="background:var(--g-priprava);border:1px solid var(--g-soutez)"></i>příprava (studie, projekt)</span><span><i style="background:var(--g-soutez)"></i>výběr dodavatele</span><span><i style="background:var(--g-stavba)"></i>stavba</span><span><i style="background:var(--g-prubeh)"></i>dlouhodobý projekt</span><span><span class="md"></span>dodatek / usnesení</span><span><i style="background:linear-gradient(90deg,var(--g-stavba),rgba(0,102,132,.3))"></i>stále běží</span><span><span class="md" style="background:#fff;border:2px solid var(--navy)"></span>dokončení podle smlouvy</span></div>
-  <div class="harm" data-f="vse">${skupHtml}</div>
-  <p class="pozn" style="margin-top:10px">Dlouhodobé projekty (územní plán a podobně) mají milníky z usnesení rady a zastupitelstva, naše data sahají od září 2026. Projektování začíná první smlouvou nebo zakázkou na studii či projekt. Konec stavby = ukončení plnění stavební smlouvy podle E-ZAK, kde ho máme, jinak poslední doklad ke stavbě.</p>
+  const dl=(s,n,pod)=>`<button type="button" data-s="${s}" onclick="harmFiltr(this,'${s}')"><i class="sd ${s}"></i><span>${n}</span><b>${cis(pocet[s])}</b><small>${pod}</small></button>`;
+  const kpi=`<div class="pj-kpi" role="group" aria-label="Filtr podle stavu">${dl("beh","Staví se","podle dokladů běží stavba")}${dl("plan","Připravuje se","projekt, výběr dodavatele, zásobník")}${pocet.dlouho?dl("dlouho","Dlouhodobé","územní plán a podobné"):""}${dl("hot","Hotovo","stavba podle dokladů skončila")}</div>`;
+  const leg=`<div class="pj-leg"><span><i class="u priprava"></i>příprava</span><span><i class="u soutez"></i>výběr dodavatele</span><span><i class="u stavba"></i>stavba</span><span><i class="u stavba hotovo"></i>hotovo</span><span><i class="lg-plan"></i>do termínu ze smlouvy</span><span><i class="lg-skluz"></i>po termínu</span><span><i class="lg-m"></i>dodatek</span></div>`;
+  return `<section class="pj"><span class="eyebrow">Fáze podle smluv a úředních dokumentů</span><h1 class="st" tabindex="-1">Projekty</h1>
+  <p style="max-width:64ch">Kdy se co připravovalo, soutěžilo a stavělo – podle data dokumentů, ne podle plánů města. Klepnutím na pruh se ukáže doklad.</p>
+  ${kpi}${chips}
+  <div class="pj-ovl">${leg}<button type="button" class="pj-roz" onclick="harmRozsah()">${HARM_CELE?"Jen poslední roky":"Celé období od 2023"}</button></div>
+  ${H.length?`<div class="harm" data-f="vse">${skupHtml}</div>`:`<p class="pozn">V tomto okruhu zatím nic.</p>`}
+  <p class="pozn" style="margin-top:10px">Příprava začíná první smlouvou nebo zakázkou na studii či projekt. Konec stavby = ukončení plnění smlouvy podle E-ZAK, kde ho máme, jinak poslední doklad ke stavbě. Termín dokončení a skluz počítáme z termínu ve smlouvě nebo posledním dodatku. Cena = součet známých smluv k akci s DPH. Dlouhodobé projekty mají milníky z usnesení, naše data sahají od září 2026. <a href="#projekty-seznam" data-seznam>Projekty jako seznam</a></p>
   <details class="pozn" id="projekty-seznam"><summary>Projekty jako seznam</summary><table class="t"><tr><td class="r">Projekt</td><td>Úseky podle dokumentů</td></tr>${tab}</table></details>
   </section>`;
 }
