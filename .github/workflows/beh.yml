@@ -1,7 +1,7 @@
 name: Běh
 
 # Pravidelný běh `python -m pipeline.beh`: stáhne nové zápisy města, zkontroluje je a výsledek
-# nabídne jako PR (nikdy přímý zápis do main). Chyba = červený běh + issue „Běh selhal“.
+# nabídne jako PR (nikdy přímý zápis do main); starší otevřený PR z běhu nahradí. Chyba = červený běh + issue „Běh selhal“.
 # Vyžaduje v Settings → Actions → General: „Allow GitHub Actions to create and approve pull requests“.
 
 on:
@@ -100,10 +100,22 @@ jobs:
         id: pr
         if: steps.zmena.outputs.zmena == 'ano'
         run: |
-          if [ -n "$(gh pr list --state open --search 'head:claude/beh-' --json number --jq '.[].number')" ]; then
-            echo "Starší PR z běhu ještě čeká na sloučení; nový se nezakládá."
-            exit 0
-          fi
+          # Starší PR z běhu se nahradí (7. 12. 2026): nový běh vychází z aktuálního main a obsahuje i jeho data.
+          # Dřív nový PR nevznikl, dokud starý čekal – a PR #267 s konfliktem tak 12 dní blokoval všechny běhy.
+          # Větev starého PR se nemaže (data i odkazy v issue „Nový zápis“ zůstanou dostupné). Pokud starý PR
+          # čekal na člověka z jiného důvodu než vypršení Codex review (nález P0/P1, ruční zastavení), nový PR
+          # štítek potrebuje-cloveka převezme, aby se nesloučil automaticky.
+          prevzit=""
+          # jen PR založené během (větev claude/beh-RRRR-MM-DD…, autor github-actions[bot]) – ne ruční větve agentů
+          for n in $(gh pr list --state open --author app/github-actions --json number,headRefName \
+                     --jq '.[] | select(.headRefName | test("^claude/beh-[0-9]{4}-[0-9]{2}-[0-9]{2}")) | .number'); do
+            if gh pr view "$n" --json labels --jq '.labels[].name' | grep -qx potrebuje-cloveka \
+               && ! gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" --paginate --jq '.[].body' | grep -q 'codex-review-timeout'; then
+              prevzit="$prevzit #$n"
+            fi
+            gh pr close "$n" --comment "Nahrazeno novějším během ($ODKAZ_BEHU) – ten vychází z aktuálního main. Větev zůstává." \
+              || echo "::warning::Starší PR #$n z běhu se nepodařilo zavřít"
+          done
           vetev="claude/beh-$(date -u +%F)"
           git ls-remote --exit-code --heads origin "$vetev" >/dev/null 2>&1 && vetev="$vetev-$GITHUB_RUN_NUMBER"
           git config user.name "github-actions[bot]"
@@ -116,6 +128,10 @@ jobs:
           printf '\n\nBěh: %s\n' "$ODKAZ_BEHU" >> /tmp/telo.md
           url=$(gh pr create --base main --head "$vetev" --title "Běh pipeline $(date -u +%F)" --body-file /tmp/telo.md)
           gh pr edit "$url" --add-label ke-kontrole
+          if [ -n "$prevzit" ]; then
+            gh pr edit "$url" --add-label potrebuje-cloveka
+            gh pr comment "$url" --body "Nahrazuje PR$prevzit, který čekal na rozhodnutí člověka – štítek potrebuje-cloveka převzat, PR se automaticky nesloučí."
+          fi
           gh workflow run ci.yml --ref "$vetev"      # CI na PR z GITHUB_TOKEN sama nenaběhne
           echo "vetev=$vetev" >> "$GITHUB_OUTPUT"
 
