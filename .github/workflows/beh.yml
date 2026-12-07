@@ -106,7 +106,9 @@ jobs:
           # čekal na člověka z jiného důvodu než vypršení Codex review (nález P0/P1, ruční zastavení), nový PR
           # štítek potrebuje-cloveka převezme, aby se nesloučil automaticky.
           prevzit=""
-          for n in $(gh pr list --state open --search 'head:claude/beh-' --json number --jq '.[].number'); do
+          # jen PR založené během (větev claude/beh-RRRR-MM-DD…, autor github-actions[bot]) – ne ruční větve agentů
+          for n in $(gh pr list --state open --author app/github-actions --json number,headRefName \
+                     --jq '.[] | select(.headRefName | test("^claude/beh-[0-9]{4}-[0-9]{2}-[0-9]{2}")) | .number'); do
             if gh pr view "$n" --json labels --jq '.labels[].name' | grep -qx potrebuje-cloveka \
                && ! gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" --paginate --jq '.[].body' | grep -q 'codex-review-timeout'; then
               prevzit="$prevzit #$n"
