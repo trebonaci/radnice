@@ -197,3 +197,14 @@ def test_klic_zdroje_bez_mezer_a_stabilni():
     assert oznameni.klic_zdroje("Registr smluv") == "zdroj-nedostupny:registr-smluv"
     assert oznameni.klic_zdroje("E-ZAK") == "zdroj-nedostupny:e-zak"
     assert " " not in oznameni.klic_zdroje("Přílohy smluv na stavbu")
+
+
+def test_dedup_a_zavreni_incidentu_nezavisi_na_stitku():
+    # maintainer může incident přeštítkovat (potrebuje-cloveka → agent:claude, viz telo_zdroje);
+    # dedup i auto-zavření musí dál fungovat podle klíče v těle, ne podle štítku (#326/#328).
+    f = FakeGh()
+    oznameni.oznam_zdroje({"E-ZAK": "chyba"}, "o", spust=f)
+    f.issues[0]["labels"] = ["agent:claude"]                       # přeštítkováno
+    assert oznameni.oznam_zdroje({"E-ZAK": "chyba"}, "o", spust=f) == {}          # žádná duplicita
+    assert len([a for a in f.volani if a[:2] == ["issue", "create"]]) == 1
+    assert oznameni.oznam_zdroje({"E-ZAK": "ok"}, "o", spust=f) == {"E-ZAK": "zavreno"}  # i tak se zavře

@@ -215,7 +215,9 @@ def oznam_zdroje(stav: dict[str, str], odkaz_na_beh: str = "",
     až u nového výpadku (zavřené issue blokádu netvoří – hledáme jen `--state open`).
     Vrací {nazev: 'issue'|'zavreno'} pro zdroje, u kterých se něco stalo.
     """
-    otevrena = json.loads(spust(["issue", "list", "--state", "open", "--label", STITEK_CLOVEK,
+    # dedup podle klíče v těle, NEZÁVISLE na štítku: maintainer může incident přeštítkovat
+    # z potrebuje-cloveka na agent:claude (viz telo_zdroje) a dedup i auto-zavření musí dál fungovat.
+    otevrena = json.loads(spust(["issue", "list", "--state", "open",
                                  "--limit", "200", "--json", "number,title,body"]) or "[]")
     podle_klice: dict[str, dict] = {}
     for i in otevrena:
