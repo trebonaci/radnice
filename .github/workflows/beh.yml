@@ -102,8 +102,16 @@ jobs:
         run: |
           # Starší PR z běhu se nahradí (7. 12. 2026): nový běh vychází z aktuálního main a obsahuje i jeho data.
           # Dřív nový PR nevznikl, dokud starý čekal – a PR #267 s konfliktem tak 12 dní blokoval všechny běhy.
+          # Větev starého PR se nemaže (data i odkazy v issue „Nový zápis“ zůstanou dostupné). Pokud starý PR
+          # čekal na člověka z jiného důvodu než vypršení Codex review (nález P0/P1, ruční zastavení), nový PR
+          # štítek potrebuje-cloveka převezme, aby se nesloučil automaticky.
+          prevzit=""
           for n in $(gh pr list --state open --search 'head:claude/beh-' --json number --jq '.[].number'); do
-            gh pr close "$n" --delete-branch --comment "Nahrazeno novějším během ($ODKAZ_BEHU) – ten vychází z aktuálního main a obsahuje i data z tohoto PR." \
+            if gh pr view "$n" --json labels --jq '.labels[].name' | grep -qx potrebuje-cloveka \
+               && ! gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" --paginate --jq '.[].body' | grep -q 'codex-review-timeout'; then
+              prevzit="$prevzit #$n"
+            fi
+            gh pr close "$n" --comment "Nahrazeno novějším během ($ODKAZ_BEHU) – ten vychází z aktuálního main. Větev zůstává." \
               || echo "::warning::Starší PR #$n z běhu se nepodařilo zavřít"
           done
           vetev="claude/beh-$(date -u +%F)"
@@ -118,6 +126,10 @@ jobs:
           printf '\n\nBěh: %s\n' "$ODKAZ_BEHU" >> /tmp/telo.md
           url=$(gh pr create --base main --head "$vetev" --title "Běh pipeline $(date -u +%F)" --body-file /tmp/telo.md)
           gh pr edit "$url" --add-label ke-kontrole
+          if [ -n "$prevzit" ]; then
+            gh pr edit "$url" --add-label potrebuje-cloveka
+            gh pr comment "$url" --body "Nahrazuje PR$prevzit, který čekal na rozhodnutí člověka – štítek potrebuje-cloveka převzat, PR se automaticky nesloučí."
+          fi
           gh workflow run ci.yml --ref "$vetev"      # CI na PR z GITHUB_TOKEN sama nenaběhne
           echo "vetev=$vetev" >> "$GITHUB_OUTPUT"
 
