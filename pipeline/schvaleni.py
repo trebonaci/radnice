@@ -44,7 +44,7 @@ def oznac(usneseni: list[dict], datum_jednani: dict[str, str]) -> None:
     zm = [u for u in usneseni if u["id"].startswith("zm-")]
     slova = {u["id"]: _slova(u["text"]) for u in usneseni}
     for u in usneseni:
-        u["schvaleni"] = {"stav": "konecne" if u["vysledek_hlasovani"] == "prijato" else "neprijato",
+        u["schvaleni"] = {"stav": "konecne" if u["vysledek_hlasovani"] in ("prijato", "castecne") else "neprijato",
                           "rada_usneseni_id": None, "zm_usneseni_id": None, "jistota": None}
     for r in usneseni:
         if not r["id"].startswith("rm-") or r["vysledek_hlasovani"] != "prijato" or not RE_DOPORUCUJE.search(r["text"]):

@@ -67,6 +67,16 @@ def test_neprijate_usneseni_rm_111():
     assert not any("476/2026-111" in w for w in r["upozorneni"])
 
 
+def test_vyroky_hlasovane_zvlast_rm_2_2026():
+    """RM 30/2026-2: o výrocích se hlasovalo zvlášť („VÝROK SCHVÁLEN / NESCHVÁLEN“); neprošel jen výrok I
+    → usnesení je přijato zčásti, ne nepřijato (nález Codexu v #314)."""
+    r = rozloz("rm-2026-11-18", TEXTY / "rm-2026-11-18" / "v1")
+    u = next(x for x in r["usneseni"] if x["cislo"] == "RM 30/2026-2")
+    assert u["vysledek_hlasovani"] == "castecne"
+    assert [(k["cast"], k.get("vysledek")) for k in u["ukony"]] == [
+        ("I", "neprijato"), ("II", "prijato"), ("III", "prijato"), ("IV", "prijato")]
+
+
 def test_sestaveni_bez_chyb():
     assert sestav.main() == 0
     usneseni = json.loads((KOREN / "data" / "usneseni.json").read_text(encoding="utf-8"))

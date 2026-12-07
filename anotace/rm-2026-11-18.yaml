@@ -1,0 +1,549 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# 2. jednání RM volebního období 2026–2030, zdroj: issue #308.
+jednani:
+  organ: rada
+  druh: radne
+  cislo: 2
+  datum: "2026-11-18"
+  obdobi: "2026-2030"
+  pritomno: 7
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 7 členů rady města."
+  dokument_id: zapis-rm-2026-11-18
+
+usneseni:
+  rm-2026-j2-u10:
+    tema: Program jednání a zveřejňování zápisů
+    kategorie: [samosprava]
+    shrnuti: Rada schválila program svého 2. jednání a zveřejňování zápisů.
+    citace: "program 2. jednání rady města a schválení zveřejnění zápisů."
+
+  rm-2026-j2-u11:
+    tema: Prodej části pozemku ve Staré Hlíně
+    kategorie: [majetek_prevod]
+    shrnuti: Rada doporučila zastupitelstvu schválit prodej části pozemku p. č. 25/4 o výměře 72 m2 ve Staré Hlíně za 500 Kč/m2.
+    citace: "část pozemku p. č. 25/4 o výměře 72 m2 v k. ú. Stará Hlína"
+    castky:
+      - hodnota: 500.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 500,00 Kč/m2"
+    parcely:
+      - ku: Stará Hlína
+        cislo: "25/4"
+        cast: true
+        citace: "část pozemku p. č. 25/4 o výměře 72 m2 v k. ú. Stará Hlína"
+    poznamka: Kupující je fyzická osoba, v zápisu ji město anonymizovalo. Cena za m2 je cena z návrhu kupní smlouvy.
+
+  rm-2026-j2-u12:
+    tema: Prodej pozemků ve Staré Hlíně
+    kategorie: [majetek_prevod]
+    shrnuti: Rada doporučila zastupitelstvu schválit prodej části pozemku p. č. 484 (34 m2) a pozemků p. č. 1118 (53 m2) a p. č. 508 (76 m2) ve Staré Hlíně za 500 Kč/m2, u pozemku p. č. 508 za 800 Kč/m2.
+    citace: "část pozemku p. č. 484 o"
+    castky:
+      - hodnota: 800.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "pozemek p. č. 508 o výměře 76 m2 v k. ú. Stará Hlína za cenu 800,00"
+    parcely:
+      - ku: Stará Hlína
+        cislo: "484"
+        cast: true
+        citace: "část pozemku p. č. 484 o"
+      - ku: Stará Hlína
+        cislo: "1118"
+        citace: "pozemek p. č. 1118 o výměře 53 m2"
+      - ku: Stará Hlína
+        cislo: "508"
+        citace: "pozemek p. č. 508 o výměře 76 m2"
+    poznamka: Kupující je fyzická osoba, v zápisu ji město anonymizovalo.
+
+  rm-2026-j2-u13:
+    tema: Prodej částí pozemků v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Rada doporučila zastupitelstvu schválit prodej částí pozemků p. č. 484/1 (13 m2) a p. č. 484/3 (3 m2) v k. ú. Třeboň za 3 000 Kč/m2; zastupitelstvo to má projednat 14. 12. 2026.
+    citace: "za cenu 3.000,00 Kč/m2"
+    castky:
+      - hodnota: 3000.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 3.000,00 Kč/m2"
+    parcely:
+      - ku: Třeboň
+        cislo: "484/1"
+        cast: true
+        citace: "části pozemku p. č. 484/1"
+      - ku: Třeboň
+        cislo: "484/3"
+        cast: true
+        citace: "části pozemku p. č. 484/3"
+    poznamka: Kupující je fyzická osoba, v zápisu ji město anonymizovalo.
+
+  rm-2026-j2-u14:
+    tema: Souhlas s přesahem lodžií domu čp. 798 v ulici Souběžná
+    kategorie: [majetek_najem]
+    shrnuti: Rada souhlasila s přesahem rozšířených lodžií domu čp. 798 v ulici Souběžná nad městský pozemek p. č. 1685/1.
+    citace: "s přesahem rozšířeních lodžií domu čp. 798, ul. Souběžná, Třeboň nad pozemek p. č. 1685/1 k. ú. Třeboň"
+    parcely:
+      - ku: Třeboň
+        cislo: "1685/1"
+        citace: "nad pozemek p. č. 1685/1 k. ú. Třeboň"
+
+  rm-2026-j2-u15:
+    tema: Souhlas s přesahem zateplení domu čp. 1035 v ulici Daskabát
+    kategorie: [majetek_najem]
+    shrnuti: Rada souhlasila s přesahem zateplení obvodových stěn domu čp. 1035 v ulici Daskabát nad městské pozemky.
+    citace: "s přesahem zateplení obvodových stěn u domu čp. 1035, ul. Daskabát, Třeboň nad pozemky"
+    parcely:
+      - ku: Třeboň
+        cislo: "1544/15"
+        citace: "p. č. 1544/15"
+      - ku: Třeboň
+        cislo: "1544/21"
+        citace: "p. č. 1544/21"
+      - ku: Třeboň
+        cislo: "1534/23"
+        citace: "p. č. 1534/23"
+      - ku: Třeboň
+        cislo: "1534/25"
+        citace: "p. č. 1534/25"
+
+  rm-2026-j2-u16:
+    tema: Ukončení nájmu části chodby v č. p. 46/II a záměr nového pronájmu pro automat
+    kategorie: [majetek_najem]
+    shrnuti: Rada vzala na vědomí výpověď nájmu části chodby v č. p. 46/II na Palackého náměstí a schválila ukončení smlouvy dohodou k 31. 12. 2026. Zveřejnění záměru pronájmu stejného prostoru pro nápojový automat neschválila (0 hlasů pro, 7 proti).
+    citace: "ukončení smlouvy o nájmu prostoru sloužícího podnikání"
+    castky:
+      - hodnota: 125.00
+        jednotka: Kč/měsíc
+        druh: najemne_sazba
+        s_dph: false
+        citace: "Nájemné bude stanoveno ve výši 125,00 Kč/měsíc + DPH."
+    anonymizace:
+      - retezec: "výpověď Františka Greinera, IČO: 47245557 (Písecká 4, České Budějovice)"
+        nahrada: "výpověď nájemce – fyzické osoby podnikající"
+      - retezec: "mezi\nFrantiškem Greinerem, IČO: 47245557 (Písecká 4, České Budějovice)"
+        nahrada: "mezi nájemcem – fyzickou osobou podnikající"
+    poznamka: Nájemce je fyzická osoba podnikající; jméno, IČO a adresu nezveřejňujeme. Usnesení má čtyři výroky s vlastním hlasováním; záměr pronájmu (výrok III) nebyl schválen.
+
+  rm-2026-j2-u17:
+    tema: Prodloužení výpůjčky bývalé kotelny v Táboritské ulici
+    kategorie: [majetek_najem, lazne_spolecnosti]
+    shrnuti: Rada schválila dodatek č. 5 ke smlouvě o výpůjčce bývalé kotelny v Táboritské ulici pro Slatinné lázně Třeboň; výpůjčka se prodlužuje do 31. 12. 2027.
+    citace: "prodloužení doby výpůjčky do 31.12.2027"
+    parcely:
+      - ku: Třeboň
+        cislo: "1694/4"
+        citace: "p. č. KN 1694/4 v k. ú. Třeboň"
+
+  rm-2026-j2-u18:
+    tema: Ukončení nájmu míst pro směrové tabule
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila ukončení nájemní smlouvy na 4 místa pro směrové tabule se společností SCANTRAVEL & HOTELPETR dohodou ke dni 31. 12. 2026.
+    citace: "Nájemní vztah bude ukončen dohodou ke dni 31.12.2026."
+
+  rm-2026-j2-u19:
+    pro_obcany:
+      kdo: "Galerie buddhistického umění"
+      text: "V Galerii buddhistického umění ve vodárenské věži a v parku Zahrada soucitu budou do konce roku 2028 vystaveny předměty zapůjčené Národním muzeem."
+      oblast: kultura
+      citace: "vystavení sbírkových předmětů v Galerii buddhistického umění"
+    tema: Výpůjčka sbírkových předmětů z Národního muzea pro Galerii buddhistického umění
+    kategorie: [majetek_najem, kultura]
+    shrnuti: Rada schválila smlouvu o výpůjčce sbírkových předmětů (141 ks) od Národního muzea do Galerie buddhistického umění a parku Zahrada soucitu do 31. 12. 2028.
+    citace: "Výpůjčka se sjednává na dobu určitou do 31.12.2028"
+    castky:
+      - hodnota: 7122200.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "celková hodnota vypůjčených předmětů činí částku 7 122 200,00"
+        poznamka: Hodnota vypůjčených předmětů, ne cena ani náklad města.
+
+  rm-2026-j2-u20:
+    pro_obcany:
+      kdo: "Kaple sv. Jana Nepomuckého"
+      text: "Na Štědrý den 24. 12. 2026 od 10 do 12 hodin bude kaple sv. Jana Nepomuckého Na Kopečku stanovištěm, kde skauti předávají Betlémské světlo."
+      oblast: komunity_spolky
+      plati_od: "2026-12-24"
+      citace: "na den 24.12.2026 od 10.00 hodin do 12.00 hodin"
+    tema: Kaple sv. Jana Nepomuckého pro skauty na Štědrý den
+    kategorie: [majetek_najem, kultura]
+    shrnuti: Rada schválila výpůjčku kaple sv. Jana Nepomuckého spolku Junák – český skaut na 24. 12. 2026 od 10 do 12 hodin pro roznášení Betlémského světla.
+    citace: "za účelem tradičního vánočního roznášení tzv. Betlémského světla"
+    parcely:
+      - ku: Třeboň
+        cislo: "419"
+        citace: "budovy na p. č. KN 419 v k. ú. Třeboň"
+
+  rm-2026-j2-u21:
+    tema: Záměr dodatku k pachtovní smlouvě – rybník Činátl
+    kategorie: [majetek_najem, investice]
+    shrnuti: Rada schválila zveřejnění záměru dodatku č. 2 k pachtovní smlouvě, který nahrazuje termín opravy (odbahnění a oprava hráze) rybníka Činátl do 05.05.2026 termínem nejdéle do 31.12.2029.
+    citace: "termínem nejdéle do 31.12.2029"
+    parcely:
+      - ku: Břilice
+        cislo: "4298"
+        citace: "p. č. 4298"
+    poznamka: Jde o záměr, ne o uzavření dodatku.
+
+  rm-2026-j2-u22:
+    tema: Záměr prodloužení nájmu Muzea čokolády a marcipánu
+    kategorie: [majetek_najem, kultura]
+    shrnuti: Rada schválila zveřejnění záměru dodatku č. 5 k nájemní smlouvě s Muzeem čokolády a marcipánu o.p.s., který prodlouží nájem prostor v č. p. 103/I na Masarykově náměstí o dalších 10 let.
+    citace: "prodloužení doby nájmu nebytových prostor v budově č. p. 103/I, Masarykovo nám., Třeboň o dalších 10 let"
+    poznamka: Jde o záměr, ne o uzavření dodatku.
+
+  rm-2026-j2-u23:
+    pro_obcany:
+      kdo: "Dům přírody Třeboňska"
+      text: "Muzejní expozice Dům přírody Třeboňska ve Státním zámku Třeboň má od roku 2027 do konce roku 2028 zajištěné prostory a bude v ní 17 rybářských předmětů zapůjčených zdarma."
+      oblast: kultura
+      plati_od: "2027-01-01"
+      citace: "Smlouva se uzavírá na dobu určitou, tj. od 01.01.2027 do 31.12.2028."
+    tema: Nájem prostor ve Státním zámku pro Dům přírody Třeboňska
+    kategorie: [majetek_najem, kultura]
+    shrnuti: Rada schválila nájem prostor v zámku od Národního památkového ústavu na muzejní expozici od 1. 1. 2027 do 31. 12. 2028 za roční nájemné 180 926 Kč a bezplatnou výpůjčku 17 rybářských předmětů.
+    citace: "Roční nájemné činí 180 926,00 Kč"
+    castky:
+      - hodnota: 180926.00
+        jednotka: Kč/rok
+        druh: najemne_sazba
+        s_dph: null
+        citace: "Roční nájemné činí 180 926,00 Kč"
+      - hodnota: 11200.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "17 ks rybářských předmětů do expozice „Dům přírody Třeboňska“ v celkové hodnotě 11.200,00 Kč"
+        poznamka: Hodnota vypůjčených předmětů, ne cena ani náklad města.
+    parcely:
+      - ku: Třeboň
+        cislo: "2/1"
+        citace: "č. parcelní 2/1 v k. ú. Třeboň"
+
+  rm-2026-j2-u24:
+    tema: Nájem městského bytu na Masarykově náměstí po obálkové soutěži
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila nájemní smlouvu na byt 3+1 v čp. 86/I na Masarykově náměstí na dvanáct měsíců s možností prodloužení za nabídnutých 191,17 Kč/m2 a měsíc.
+    citace: "nájemné podlahové plochy bytu se stanovuje v souladu s nabídnutou cenou v částce 191,17 Kč/m2 a měsíc"
+    castky:
+      - hodnota: 191.17
+        jednotka: Kč/m2/měsíc
+        druh: najemne_sazba
+        s_dph: null
+        citace: "191,17 Kč/m2 a měsíc"
+    anonymizace:
+      - retezec: "s panem\nXXXXXXXXXXXXXXX XXXXXXXXXXXXXXX XXXXXXXXXXXXXXX."
+        nahrada: "s vybraným nájemcem."
+    poznamka: Nadpis bodu uvádí byt č. 8, usnesení byt č. 7 v téže budově; opisujeme usnesení. Nájemce je fyzická osoba, město ji v zápisu anonymizovalo.
+
+  rm-2026-j2-u25:
+    tema: Dotace v oblasti kultury a cestovního ruchu 2026
+    kategorie: [dotace_dary, kultura]
+    shrnuti: Rada schválila dotace čtyřem žadatelům v oblasti kultury a cestovního ruchu na jednorázové akce a uzavření veřejnoprávních smluv o jejich poskytnutí.
+    citace: "poskytnutí dotací žadatelům v oblasti kultury a cestovního ruchu takto:"
+    poznamka: Výše dotací jednotlivým žadatelům jsou v tabulce v textu usnesení; v anotaci je nerozepisujeme a nesčítáme (čte je pipeline/dotace.py).
+
+  rm-2026-j2-u26:
+    tema: Dodatek č. 2 ke smlouvě o dílo – Souběžná
+    kategorie: [investice, verejne_zakazky]
+    shrnuti: Rada schválila dodatek č. 2 ke smlouvě o dílo na stavební úpravy místní komunikace v ulici Souběžná; cena díla se zvyšuje o 111 637,65 Kč bez DPH a celková cena se mění na 9 430 647,51 Kč bez DPH.
+    citace: "cena díla zvyšuje o 111.637,65 Kč bez DPH (135.081,56 Kč vč. DPH), celková cena díla se mění na částku 9.430.647,51 Kč bez DPH (11.411.083,49 Kč vč. DPH)"
+    castky:
+      - hodnota: 111637.65
+        jednotka: Kč
+        druh: dodatek
+        s_dph: false
+        citace: "cena díla zvyšuje o 111.637,65 Kč bez DPH"
+      - hodnota: 135081.56
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "(135.081,56 Kč vč. DPH)"
+      - hodnota: 9430647.51
+        jednotka: Kč
+        druh: smluvni
+        s_dph: false
+        citace: "celková cena díla se mění na částku 9.430.647,51 Kč bez DPH"
+      - hodnota: 11411083.49
+        jednotka: Kč
+        druh: smluvni
+        s_dph: true
+        citace: "(11.411.083,49 Kč vč. DPH)"
+
+  rm-2026-j2-u27:
+    tema: Dodatek č. 1 ke smlouvě o překládce sítě v ulici Sídliště
+    kategorie: [investice, verejne_zakazky]
+    shrnuti: Rada schválila dodatek č. 1 ke smlouvě s CETIN o překládce sítě elektronických komunikací v ulici Sídliště; předmětem je změna ceny díla.
+    citace: "jehož předmětem je změna ceny díla"
+    poznamka: Usnesení výši nové ceny neuvádí.
+
+  rm-2026-j2-u28:
+    tema: Souhlas s vyhrazeným parkovacím stáním
+    kategorie: [doprava]
+    shrnuti: Rada souhlasila se žádostí o vyhrazené parkovací stání na místní komunikaci pro osobu těžce zdravotně postiženou.
+    citace: "vydání souhlasu k žádosti o zvláštní užívání místní komunikace pro vyhrazené parkovací stání"
+    anonymizace:
+      - retezec: "podané panem\nXXXXXXXXXXXXXXX XXXXXXXXXXXXXXX."
+        nahrada: "podané fyzickou osobou."
+    poznamka: Žadatel je fyzická osoba, město ji v zápisu anonymizovalo.
+
+  rm-2026-j2-u29:
+    pro_obcany:
+      kdo: "Technické služby Třeboň"
+      text: "Technické služby budou od 1. 12. 2026 do 30. 11. 2027 dál zajišťovat pro město veřejné osvětlení, provoz WC, svoz odpadu, hřbitov, čištění ulic, zeleň i dětská hřiště."
+      oblast: voda_odpady
+      plati_od: "2026-12-01"
+      citace: "na období od 01.12.2026 do 30.11.2027"
+    tema: Dodatky ke smlouvám s Technickými službami Třeboň na období 12/2026 až 11/2027
+    kategorie: [lazne_spolecnosti, voda_odpady, investice]
+    shrnuti: Rada schválila osm dodatků ke smlouvám s Technickými službami Třeboň na období od 1. 12. 2026 do 30. 11. 2027 a vzala na vědomí ceník použití mechanizace a služeb pro rok 2027.
+    citace: "Dodatek č. 28 ke Smlouvě o svozu pevného domovního odpadu ve výši 23.500.000,00 Kč včetně DPH"
+    castky:
+      - hodnota: 2400000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 25 ke Smlouvě o dodávce veřejného osvětlení ve výši 2.400.000,00 Kč včetně DPH"
+      - hodnota: 1597000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 26 ke Smlouvě o provozu WC ve výši 1.597.000,00 Kč včetně DPH"
+      - hodnota: 23500000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 28 ke Smlouvě o svozu pevného domovního odpadu ve výši 23.500.000,00 Kč včetně DPH"
+      - hodnota: 711000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 29 ke Smlouvě o správě a provozu hřbitova ve výši 711.000,00 Kč včetně DPH"
+      - hodnota: 9400000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 30 ke Smlouvě o čištění města a údržbě komunikací ve výši 9.400.000,00 Kč včetně DPH"
+      - hodnota: 10500000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 33 ke Smlouvě o údržbě veřejné zeleně ve výši 10.500.000,00 Kč včetně DPH"
+      - hodnota: 3200000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 30 ke Smlouvě o údržbě dětských hřišť a laviček ve výši 3.200.000,00 Kč včetně DPH"
+      - hodnota: 103295.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "Dodatek č. 13 ke Smlouvě o správě bezdrátového místního informačního systému ve výši 103.295,00 Kč"
+    poznamka: Částky jednotlivých dodatků jsou roční ceny plnění podle usnesení; nesčítáme je.
+
+  rm-2026-j2-u30:
+    tema: Tržní řád – nové tržní místo a restaurační předzahrádka
+    kategorie: [doprava, ostatni]
+    shrnuti: Rada neschválila žádost o zřízení nového tržního místa (0 hlasů pro, 7 proti), schválila zařazení restaurační předzahrádky do tržního řádu a schválila nařízení, kterým se mění a doplňuje Tržní řád.
+    citace: "nařízení města Třeboně, kterým se mění a doplňuje nařízení města Třeboně č. 1/2022, kterým se vydává Tržní řád"
+    anonymizace:
+      - retezec: "žádost pana Gafura Çalişe, jednatele obchodní společnosti Zelin Food s.r.o., se sídlem Donatellova 2003/6,\nPraha 10 - Strašnice, IČO: 22127666"
+        nahrada: "žádost jednatele obchodní společnosti"
+      - retezec: "žádost paní Markéty Ranglové, sídlo: Holičky 56, Třeboň, IČO: 30193435"
+        nahrada: "žádost fyzické osoby podnikající"
+    poznamka: Žadatelé jsou nevolené osoby (jednatel společnosti, fyzická osoba podnikající), jména, IČO a adresy nezveřejňujeme. Usnesení má čtyři výroky s vlastním hlasováním; výrok I (nové tržní místo) nebyl schválen.
+
+  rm-2026-j2-u31:
+    tema: Povodňová komise města
+    kategorie: [samosprava, bezpecnost]
+    shrnuti: Rada schválila členy povodňové komise podle předloženého návrhu a uložila odboru životního prostředí informovat nového i odvolaného místopředsedu a členy komise.
+    citace: "členy povodňové komise obce dle předloženého návrhu"
+    poznamka: Složení komise je jen v nezveřejněném návrhu, v usnesení není.
+
+  rm-2026-j2-u32:
+    tema: Smlouva o reklamě se společností ČEZ – vánoční strom
+    kategorie: [kultura, dotace_dary]
+    shrnuti: Rada schválila smlouvu o reklamě a propagaci se společností ČEZ v rámci akce Rozsvěcení vánočního stromu v Třeboni.
+    citace: "Smlouvy o reklamě a propagaci v rámci akce \"Rozsvěcení vánočního stromu v Třeboni\""
+
+  rm-2026-j2-u33:
+    tema: Zápis z jednání Kulturní komise
+    kategorie: [samosprava, kultura]
+    shrnuti: Rada vzala na vědomí zápis z 2. jednání Kulturní komise ze dne 30. 10. 2026.
+    citace: "zápis z 2. jednání Kulturní komise ze dne 30.10.2026."
+
+  rm-2026-j2-u34:
+    tema: Plán veřejnosprávních kontrol příspěvkových organizací na rok 2027
+    kategorie: [prispevkove_organizace]
+    shrnuti: Rada schválila plán veřejnosprávních kontrol příspěvkových organizací zřízených městem na rok 2027.
+    citace: "Plán veřejnosprávních kontrol příspěvkových organizací zřízených městem Třeboň na rok 2027."
+
+  rm-2026-j2-u35:
+    tema: Závěsný odznak a oddávání členy zastupitelstva
+    kategorie: [samosprava]
+    shrnuti: Rada určila, kdo smí při obřadech užívat závěsný odznak, a doporučila zastupitelstvu pověřit členy zastupitelstva přijímáním prohlášení snoubenců; zastupitelstvo to má projednat 14. 12. 2026.
+    citace: "k úřednímu výkonu přijetí prohlášení snoubenců, že spolu vstupují do manželství"
+
+  rm-2026-j2-u36:
+    tema: Redakce Třeboňského světa
+    kategorie: [samosprava, personalni]
+    shrnuti: Rada odvolala dosavadní redakci periodika Třeboňský svět a jmenovala novou.
+    citace: "redakci Třeboňského světa – periodického tisku územního samosprávného celku města Třeboně ve složení"
+    anonymizace:
+      - "Ing. Petra Mejdrechová"
+      - "prof. RNDr. Jiří Masojídek,\nDSc."
+      - "Marie Novotná"
+      - "Mgr. Petra Pfeiferová"
+      - "Mgr. Hana Burešová"
+      - "Vlasta Petrová"
+      - "MgA. Lucie Kukačková"
+    poznamka: Jména členů redakce (nevolené osoby) neuvádíme; ve složení jsou i zastupitelka a tajemnice.
+
+  rm-2026-j2-u37:
+    tema: Dohoda o plné moci pro vedoucího odboru rozvoje a investic
+    kategorie: [samosprava, personalni]
+    shrnuti: Rada schválila dohodu o plné moci, kterou vedoucí odboru rozvoje a investic zastupuje město ve správním řízení a uzavírá veřejnoprávní smlouvy podle stavebního zákona.
+    citace: "zastupoval a jeho jménem jednal v souladu s"
+    anonymizace:
+      - retezec: "panem Ing. Pavlem Hajnou, vedoucím\nodboru rozvoje a investic"
+        nahrada: "vedoucím odboru rozvoje a investic"
+
+  rm-2026-j2-u38:
+    tema: Zástupce města ve spolku Turistická oblast Třeboňsko
+    kategorie: [samosprava]
+    shrnuti: Rada doporučila zastupitelstvu odvolat dosavadního zástupce města ve spolku Turistická oblast Třeboňsko, delegovat místostarostu Petra Koubu a navrhnout ho na předsedu spolku; zastupitelstvo to má projednat 14. 12. 2026.
+    citace: "delegování místostarosty Třeboně Mgr. Petra Kouby jako zástupce města Třeboně ve spolku"
+
+  rm-2026-j2-u39:
+    tema: Zástupce města ve Svazku obcí regionu Třeboňsko
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadního zástupce města ve Svazku obcí regionu Třeboňsko a jmenovala místostarostu Ondřeje Zbudila.
+    citace: "zástupcem města Třeboně ve Svazku obcí regionu Třeboňsko, se sídlem"
+    anonymizace:
+      - retezec: "datum narození XXXXXXXXXXXXXXX, trvalé bydliště XXXXXXXXXXXXXXX,"
+        nahrada: ""
+
+  rm-2026-j2-u40:
+    tema: Zástupce města v Nadaci Jihočeské cyklostezky
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadního zástupce města v Nadaci Jihočeské cyklostezky a jmenovala místostarostu Ondřeje Zbudila členem její správní rady.
+    citace: "jako zástupce za město Třeboň do sdružení Nadace Jihočeské cyklostezky a člena Správní rady Nadace Jihočeské cyklostezky"
+    anonymizace:
+      - "Ing. Pavla Zajíčka, vedoucího odboru dopravy MěÚ Třeboň"
+
+  rm-2026-j2-u41:
+    tema: Zástupce města ve sdružení Jihočeská Silva Nortica
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadního zástupce města ve sdružení Jihočeská Silva Nortica a delegovala místostarostu Petra Koubu.
+    citace: "jako zástupce za město Třeboň ve sdružení Jihočeská Silva Nortica"
+
+  rm-2026-j2-u42:
+    tema: Zástupce města ve Sdružení lázeňských míst ČR
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadního zástupce města ve Sdružení lázeňských míst ČR a delegovala starostu Aleše Koláře.
+    citace: "jako zástupce za město Třeboň ve Sdružení lázeňských míst ČR"
+
+  rm-2026-j2-u43:
+    tema: Zástupce města ve Sdružení historických sídel Čech, Moravy a Slezska
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadního zástupce města ve Sdružení historických sídel Čech, Moravy a Slezska a delegovala místostarostu Ondřeje Zbudila.
+    citace: "jako zástupce za město Třeboň ve Sdružení historických sídel Čech, Moravy a Slezska"
+
+  rm-2026-j2-u44:
+    tema: Zástupce města v Dobrovolném svazku obcí České inspirace
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadního zástupce města v Dobrovolném svazku obcí České inspirace a delegovala starostu Aleše Koláře.
+    citace: "jako zástupce za město Třeboň v Dobrovolném svazku obcí České inspirace"
+
+  rm-2026-j2-u45:
+    tema: Zástupce města ve Svazu měst a obcí Jihočeského kraje
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadního zástupce města ve Svazu měst a obcí Jihočeského kraje a delegovala místostarostu Petra Koubu.
+    citace: "jako zástupce za město Třeboň ve Svazu měst a obcí Jihočeského kraje"
+
+  rm-2026-j2-u46:
+    tema: Odpovědný politik Zdravého města Třeboň
+    kategorie: [samosprava]
+    shrnuti: Rada odvolala dosavadní zástupkyni z pozice odpovědného politika Zdravého města Třeboň pro místní Agendu 21 a doporučila zastupitelstvu ustanovit na tuto pozici místostarostu Petra Koubu; zastupitelstvo to má projednat 14. 12. 2026.
+    citace: "odpovědným politikem Zdravého města Třeboň pro místní Agendu 21"
+
+  rm-2026-j2-u47:
+    tema: Změna jednatele Technických služeb Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada odvolala dosavadního jednatele společnosti Technické služby Třeboň a jmenovala místostarostu Ondřeje Zbudila, s účinností od 19. 11. 2026.
+    citace: "jednatelem obchodní společnosti Technické služby Třeboň, s.r.o. s účinností od 19.11.2026"
+    anonymizace:
+      - retezec: "jednateli obchodní společnosti Technické služby Třeboň, s.r.o., panu Petru Tětkovi,"
+        nahrada: "jednateli obchodní společnosti Technické služby Třeboň, s.r.o.,"
+
+  rm-2026-j2-u48:
+    tema: Změna jednatele Autokempu Třeboňský ráj
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada odvolala dosavadní jednatelku společnosti Autokemp Třeboňský ráj a jmenovala místostarostu Petra Koubu, s účinností od 19. 11. 2026.
+    citace: "jednatelem obchodní společnosti Autokemp Třeboňský ráj, s.r.o., s účinností od 19.11.2026"
+
+  rm-2026-j2-u49:
+    tema: Změna jednatele Třeboňských lesů a rybníků
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada odvolala dosavadního jednatele společnosti Třeboňské lesy a rybníky a jmenovala místostarostu Petra Koubu, s účinností od 19. 11. 2026.
+    citace: "jednatelem obchodní společnosti Třeboňské lesy a rybníky, s.r.o., s účinností od 19.11.2026"
+    anonymizace:
+      - "Mgr. Petra Wernera"
+      - retezec: "panu Danu Dvořákovi,"
+        nahrada: ""
+
+  rm-2026-j2-u50:
+    tema: Změna jednatele Městské vodohospodářské
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada odvolala dosavadního jednatele společnosti Městská vodohospodářská a jmenovala nového, s účinností od 19. 11. 2026.
+    citace: "jednatele obchodní společnosti Městská Vodohospodářská, s.r.o."
+    anonymizace:
+      - "Ing. Milana Hláska"
+      - "pana Pavla Jandu"
+      - "panu Ing. Miroslavu Kajanovi"
+
+  rm-2026-j2-u51:
+    tema: Změna jednatele Slatinných lázní Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada odvolala dosavadního jednatele společnosti Slatinné lázně Třeboň a jmenovala starostu Aleše Koláře, s účinností od 19. 11. 2026.
+    citace: "jednatelem obchodní společnosti Slatinné lázně Třeboň, s.r.o., s účinností od 19.11.2026"
+    anonymizace:
+      - retezec: "panu prof. JUDr. Vilému Kahounovi, Ph.D.,"
+        nahrada: ""
+
+  rm-2026-j2-u52:
+    tema: Dodatek č. 2 ke smlouvě o dílo – budova G Lázní Třeboň
+    kategorie: [lazne_spolecnosti, investice, verejne_zakazky]
+    shrnuti: Rada jako valná hromada schválila dodatek č. 2 smlouvy o dílo na stavební úpravy budovy G – LDA s nástavbou; smluvní cena se zvyšuje o 1 497 489,17 Kč bez DPH na 96 778 824,50 Kč bez DPH a nová lhůta realizace je do 29. 1. 2027.
+    citace: "Po započtení změn dle Změnových listů č. 23 až č. 45 se smluvní cena zvyšuje o 1.497.489,17 Kč bez DPH na výslednou smluvní cenu 96.778.824,50 Kč bez DPH."
+    castky:
+      - hodnota: 1497489.17
+        jednotka: Kč
+        druh: dodatek
+        s_dph: false
+        citace: "se smluvní cena zvyšuje o 1.497.489,17 Kč bez DPH"
+      - hodnota: 96778824.50
+        jednotka: Kč
+        druh: smluvni
+        s_dph: false
+        citace: "na výslednou smluvní cenu 96.778.824,50 Kč bez DPH"
+    poznamka: Usnesení uvádí i dřívější stav (celková hodnota plnění 93.956.986,00 Kč bez DPH, po změnách 1–22 a dodatku č. 1 cena 95.281.335,33 Kč bez DPH); opisujeme jen poslední změnu.
+
+  rm-2026-j2-u53:
+    pro_obcany:
+      kdo: "Zimní údržba komunikací"
+      text: "Zimní údržba místních komunikací v Třeboni včetně místních částí se bude řídit operačním plánem na období od 1. 12. 2026 do 31. 3. 2027."
+      oblast: doprava
+      plati_od: "2026-12-01"
+      citace: "Operační plán zimní údržby místních komunikací města Třeboně včetně místních částí pro období od 01.12.2026 do 31.03.2027"
+    tema: Operační plán zimní údržby komunikací na zimu 2026/2027
+    kategorie: [doprava, lazne_spolecnosti]
+    shrnuti: Rada jako valná hromada Technických služeb Třeboň schválila operační plán zimní údržby místních komunikací včetně místních částí na období od 1. 12. 2026 do 31. 3. 2027.
+    citace: "Operační plán zimní údržby místních komunikací města Třeboně včetně místních částí pro období od 01.12.2026 do 31.03.2027"

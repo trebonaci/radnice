@@ -138,18 +138,18 @@ def test_nesplatny_dokument_se_nestahuje(koren):
 
 def test_novy_dokument_dostane_prvni_verzi_pred_sestavenim_a_prvni_beh_neoznamuje(koren):
     web = Web()
-    novy = "https://www.mesto-trebon.cz/uploads/news/id99999/Z-2-26-11-18.pdf"
+    novy = "https://www.mesto-trebon.cz/uploads/news/id99999/Z-2-26-12-02.pdf"
     web.stranky[URL_RM] = web.stranky[URL_RM].replace(
-        b"</ul>", '<li><a href="/uploads/news/id99999/Z-2-26-11-18.pdf">Zápis z 2. jednání Rady města Třeboně ze dne 18.11.2026</a></li></ul>'.encode())
+        b"</ul>", '<li><a href="/uploads/news/id99999/Z-2-26-12-02.pdf">Zápis z 2. jednání Rady města Třeboně ze dne 02.12.2026</a></li></ul>'.encode())
     web.pdf[novy] = b"%PDF-1.7 novy"
     web.texty[b"%PDF-1.7 novy"] = ["Zápis\n" + "Nějaký text zápisu. " * 20]
     assert spust(koren, web) == 0
-    z = {x["dokument_id"]: x for x in json.loads(cti(koren, "raw/manifest.json"))}["zapis-rm-2026-11-18"]
-    assert z["verze"][0]["cislo"] == 1 and z["verze"][0]["texty"] == "raw/texty/rm-2026-11-18/v1"
-    assert (koren / "raw/texty/rm-2026-11-18/v1/strana-1.txt").exists()
+    z = {x["dokument_id"]: x for x in json.loads(cti(koren, "raw/manifest.json"))}["zapis-rm-2026-12-02"]
+    assert z["verze"][0]["cislo"] == 1 and z["verze"][0]["texty"] == "raw/texty/rm-2026-12-02/v1"
+    assert (koren / "raw/texty/rm-2026-12-02/v1/strana-1.txt").exists()
     assert verze.zkontroluj(json.loads(cti(koren, "raw/manifest.json"))) == []
     udalosti = json.loads(cti(koren, "data/udalosti.json"))
-    assert [(u["klic"], u["nove"]) for u in udalosti] == [("novy_dokument:zapis-rm-2026-11-18", False)]
+    assert [(u["klic"], u["nove"]) for u in udalosti] == [("novy_dokument:zapis-rm-2026-12-02", False)]
     # opakovaný běh: žádné duplicity
     assert spust(koren, web, dnes=date(2026, 11, 20)) == 0
     assert len(json.loads(cti(koren, "data/udalosti.json"))) == 1
