@@ -24,8 +24,8 @@
         "texty": "raw/texty/rm-2026-11-04"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
   },
   {
     "dokument_id": "zapis-zm-2026-11-02",
@@ -52,8 +52,8 @@
         "texty": "raw/texty/zm-2026-11-02"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
   },
   {
     "dokument_id": "zapis-rm-2026-10-30",
@@ -79,8 +79,8 @@
         "texty": "raw/texty/rm-2026-10-30/v1"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
   },
   {
     "dokument_id": "zapis-rm-2026-10-21",
@@ -106,8 +106,8 @@
         "texty": "raw/texty/rm-2026-10-21/v1"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
   },
   {
     "dokument_id": "zapis-rm-2026-10-07",
@@ -133,8 +133,8 @@
         "texty": "raw/texty/rm-2026-10-07/v1"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
   },
   {
     "dokument_id": "zapis-rm-2026-09-23",
@@ -160,8 +160,8 @@
         "texty": "raw/texty/rm-2026-09-23/v1"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
   },
   {
     "dokument_id": "zapis-rm-2026-09-09",
@@ -187,8 +187,8 @@
         "texty": "raw/texty/rm-2026-09-09/v1"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
   },
   {
     "dokument_id": "zapis-zm-2026-09-21",
@@ -214,7 +214,196 @@
         "texty": "raw/texty/zm-2026-09-21/v1"
       }
     ],
-    "posledni_kontrola": "2026-11-23",
-    "dalsi_kontrola": "2026-11-24"
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-14"
+  },
+  {
+    "dokument_id": "zapis-rm-2026-11-18",
+    "typ": "zapis_rada",
+    "jednani_id": "rm-2026-11-18",
+    "nazev": "Z-2-26-11-18-A.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/rada-mesta/zapisy-z-jednani-rady-mesta/volebni-obdobi-2026---2030.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-07",
+    "sha256": "e636afc8f32be81b264cdb869217e272d7156b2c38559e6f892945451c0fce33",
+    "bytes": 437467,
+    "pocet_stran": 17,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-07",
+        "sha256": "e636afc8f32be81b264cdb869217e272d7156b2c38559e6f892945451c0fce33",
+        "bytes": 437467,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/rm-2026-11-18/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-08"
+  },
+  {
+    "dokument_id": "zapis-zm-2026-06-01",
+    "typ": "zapis_zm",
+    "jednani_id": "zm-2026-06-01",
+    "nazev": "Z-29-26-06-01.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id14734/Z-29-26-06-01.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/zastupitelstvo-mesta/zapisy-zastupitelstva-mesta/volebni-obdobi-2022---2026.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-07",
+    "sha256": "692647fb4867a37192b807c92fb95e5021ccca5df7107a017b6703f68e928f4c",
+    "bytes": 186538,
+    "pocet_stran": 3,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-07",
+        "sha256": "692647fb4867a37192b807c92fb95e5021ccca5df7107a017b6703f68e928f4c",
+        "bytes": 186538,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/zm-2026-06-01/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-08"
+  },
+  {
+    "dokument_id": "zapis-zm-2026-04-20",
+    "typ": "zapis_zm",
+    "jednani_id": "zm-2026-04-20",
+    "nazev": "Z-28-26-04-20-A.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id14610/Z-28-26-04-20-A.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/zastupitelstvo-mesta/zapisy-zastupitelstva-mesta/volebni-obdobi-2022---2026.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-07",
+    "sha256": "54d002de3833f1ade940f80b75c34afe0d82613b9990dbded34a67370a79cced",
+    "bytes": 302337,
+    "pocet_stran": 10,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-07",
+        "sha256": "54d002de3833f1ade940f80b75c34afe0d82613b9990dbded34a67370a79cced",
+        "bytes": 302337,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/zm-2026-04-20/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-08"
+  },
+  {
+    "dokument_id": "zapis-zm-2026-03-09",
+    "typ": "zapis_zm",
+    "jednani_id": "zm-2026-03-09",
+    "nazev": "Z-27-26-03-09-A.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id14498/Z-27-26-03-09-A.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/zastupitelstvo-mesta/zapisy-zastupitelstva-mesta/volebni-obdobi-2022---2026.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-07",
+    "sha256": "c028c83312ad2b61c3dd074964be8f301a27bde513819588910ab1b805b184f0",
+    "bytes": 396095,
+    "pocet_stran": 8,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-07",
+        "sha256": "c028c83312ad2b61c3dd074964be8f301a27bde513819588910ab1b805b184f0",
+        "bytes": 396095,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/zm-2026-03-09/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-08"
+  },
+  {
+    "dokument_id": "zapis-rm-2022-10-18",
+    "typ": "zapis_rada",
+    "jednani_id": "rm-2022-10-18",
+    "nazev": "Z-112-22-10-18.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id11686/Z-112-22-10-18.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/rada-mesta/zapisy-z-jednani-rady-mesta/volebni-obdobi-2018---2022-2.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-07",
+    "sha256": "7d451bdb67f8d35ab93cee794f33aaf3bf746af14e5913ba89b76857b5d41bda",
+    "bytes": 661481,
+    "pocet_stran": 16,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-07",
+        "sha256": "7d451bdb67f8d35ab93cee794f33aaf3bf746af14e5913ba89b76857b5d41bda",
+        "bytes": 661481,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/rm-2022-10-18/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-08"
+  },
+  {
+    "dokument_id": "zapis-rm-2022-10-04",
+    "typ": "zapis_rada",
+    "jednani_id": "rm-2022-10-04",
+    "nazev": "Z-111-22-10-04.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/rada-mesta/zapisy-z-jednani-rady-mesta/volebni-obdobi-2018---2022-2.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-07",
+    "sha256": "c61098e719c7211d1a027b81ec2071edf1acc592eca18853b51bd204920fbb55",
+    "bytes": 621530,
+    "pocet_stran": 12,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-07",
+        "sha256": "c61098e719c7211d1a027b81ec2071edf1acc592eca18853b51bd204920fbb55",
+        "bytes": 621530,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/rm-2022-10-04/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-08"
+  },
+  {
+    "dokument_id": "zapis-rm-2022-09-20",
+    "typ": "zapis_rada",
+    "jednani_id": "rm-2022-09-20",
+    "nazev": "Z-109-22-09-20.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id11647/Z-109-22-09-20.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/rada-mesta/zapisy-z-jednani-rady-mesta/volebni-obdobi-2018---2022-2.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-07",
+    "sha256": "1abd9f57bc075ee13c1dae92e3c7e63496028c9fa87fa3fef3fe0b8d022b42d2",
+    "bytes": 641191,
+    "pocet_stran": 12,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-07",
+        "sha256": "1abd9f57bc075ee13c1dae92e3c7e63496028c9fa87fa3fef3fe0b8d022b42d2",
+        "bytes": 641191,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/rm-2022-09-20/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-07",
+    "dalsi_kontrola": "2026-12-08"
   }
 ]
