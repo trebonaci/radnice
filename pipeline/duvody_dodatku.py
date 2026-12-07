@@ -23,7 +23,7 @@ DRUHY = [
 ]
 RE_DRUHY = [(n, re.compile(p, re.I)) for n, p in DRUHY]
 # úryvek patří dodatku (ne obecnému textu původní smlouvy)
-RE_DODATEK = re.compile(r"dodatk\w*|zm[ěe]nov[ýé]\w*\s+list", re.I)
+RE_DODATEK = re.compile(r"dodat(?:ek|k)\w*|zm[ěe]nov[ýé]\w*\s+list", re.I)   # i „Dodatek“ v 1. pádě
 RE_OSOBNI = re.compile(
     r"bytem|bydli\w+|trval\w+\s+pobyt|s[ií]dlo\w*|adres\w+|e-?mail|\btel\b|mobil|podpis\w*|"
     r"I[ČC]O?\b|DI[ČC]\b|[\w.+-]+@[\w-]+\.\w+|\+?\d{3}\s?\d{3}\s?\d{3}\b|nar\.|datum\s+narozen", re.I)
@@ -33,7 +33,14 @@ OKOLI = 90   # citace = okolí klíčového slova, oříznuté na hranici věty
 def _citace(text: str, m: re.Match) -> str | None:
     """Doslovný výňatek kolem shody, oříznutý na nejbližší hranici věty/čísla článku. Bez osobních údajů."""
     zac = text.rfind(". ", max(0, m.start() - OKOLI), m.start())
-    zac = zac + 2 if zac != -1 else max(0, m.start() - OKOLI)
+    if zac != -1:
+        zac += 2
+    else:
+        zac = max(0, m.start() - OKOLI)
+        # nezačínat uprostřed slova (ani na začátku úryvku, který je sám výřezem textu)
+        if (zac > 0 and not text[zac - 1].isspace()) or (zac == 0 and text[:1].islower()):
+            mezera = text.find(" ", zac, m.start())
+            zac = mezera + 1 if mezera != -1 else zac
     kon = re.search(r"[.;]\s|\s+v\s+[čc]l\.|$", text[m.end():m.end() + OKOLI])
     cit = text[zac:m.end() + (kon.start() if kon else OKOLI)].strip(" ,–-\n")
     cit = re.sub(r"\s+", " ", cit)
@@ -56,8 +63,11 @@ def z_uryvku(text: str) -> dict | None:
 def sestav(raw: dict) -> tuple[list[dict], list[str]]:
     """`raw/smlouvy/terminy.json` → seznam důvodů dodatků s doslovnou citací (jen kde se druh změny najde)."""
     vysledek, chyby = [], []
+    poradi = {n: i for i, (n, _) in enumerate(RE_DRUHY)}
     for zid, zaznam in sorted(raw.items()):
-        nalez = None
+        # projdou se všechny úryvky a vybere se nejvýš prioritní druh (vícepráce před změnou termínu, #275);
+        # ostatní nalezené druhy ze všech úryvků jdou do „dalsi“
+        nalezy = []
         for soubor in zaznam.get("soubory", []):
             for u in soubor.get("uryvky", []):
                 d = z_uryvku(u["text"])
@@ -65,10 +75,11 @@ def sestav(raw: dict) -> tuple[list[dict], list[str]]:
                     if d["citace"] not in re.sub(r"\s+", " ", u["text"]):
                         chyby.append(f"{zid}: citace důvodu není v úryvku")
                         continue
-                    nalez = d | {"strana": u["strana"], "url": f"{soubor['url']}#page={u['strana']}"}
-                    break
-            if nalez:
-                break
+                    nalezy.append(d | {"strana": u["strana"], "url": f"{soubor['url']}#page={u['strana']}"})
+        nalez = min(nalezy, key=lambda d: poradi[d["druh"]]) if nalezy else None
+        if nalez:
+            vse = [n for n, _ in RE_DRUHY if any(n == d["druh"] or n in d["dalsi"] for d in nalezy)]
+            nalez["dalsi"] = [n for n in vse if n != nalez["druh"]]
         if nalez:
             text = nalez["druh"] + (f" (a {', '.join(nalez['dalsi'])})" if nalez["dalsi"] else "")
             vysledek.append({"zdroj_id": zid, "text": text, "druh": nalez["druh"], "dalsi": nalez["dalsi"],

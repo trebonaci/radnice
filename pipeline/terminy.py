@@ -42,7 +42,7 @@ def _datum(d: str, m: str, r: str) -> str | None:
 RE_STARY = re.compile(r"dosavadn|ru[šs][ií]\s+(?:se\s+)?v[ěe]t|p[ůu]vodn|byl[ao]?\s+(?:dle|podle)|se\s+ru[šs][ií]", re.I)
 # tabulka změnového listu: „Dopad na termín dokončení stavby: NE Objednatel: Datum: 4.6.2026“ – to „Datum“
 # je datum podpisu dodatku, ne termín dokončení; shoda končící podpisovým datem neplatí (#288)
-RE_PODPIS = re.compile(r"Datum:\s*" + DATUM_NC + r"\s*$", re.I)
+RE_PODPIS = re.compile(r"Datum:?\s*" + DATUM_NC + r"\s*$", re.I)   # i bez dvojtečky (#288, rs-39303451)
 
 
 def _stary(text: str, m: re.Match) -> bool:

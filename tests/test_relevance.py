@@ -38,3 +38,10 @@ def test_neinvesticni_se_nebere():
 def test_vraci_duvod_skupiny():
     je, duvod = investicni("Dodatek č. 1 ke smlouvě o dílo")
     assert je and duvod == "smlouva o dílo"
+
+
+def test_prevod_pozemku_je_relevantni():
+    """Nález Codexu (P2) v #279: „Smlouva o bezúplatném převodu pozemku“ (RM 474/2026-110, ZM 83/2026-31)."""
+    from pipeline.relevance import investicni
+    ano, skup = investicni("schvaluje uzavření Smlouvy o bezúplatném převodu pozemku parc. č. 123 v k. ú. Třeboň")
+    assert ano and skup == "majetek"

@@ -451,3 +451,23 @@ def test_vnitrni_odkazy_bez_hash():
     import re
     html = build.sestav()
     assert not re.search(r'href="#\$\{(?:r\.)?p\.id\}"', html)
+
+
+def test_dodatky_neuplna_cena_a_termin_s_cenou(tmp_path):
+    """Nálezy Codexu (P2) v #302: dodatek bez ceny → „nejméně“; termín i u dodatku, který mění cenu."""
+    import json, re, shutil, subprocess
+    import pytest
+    if not shutil.which("node"):
+        pytest.skip("node není k dispozici")
+    m = re.search(r"function dodatkyRadky\(projekty\).*?\n\}\n", build.sestav(), re.S)
+    projekty = [
+        {"id": "a", "casti": [{"puvodni": {"s_dph": 1000}, "cena_po_dodatcich_s_dph": 1200,
+                               "neuplne_cena_po_dodatcich_s_dph": ["dodatek č. 1 bez ceny"], "dodatky": [{}, {}]}]},
+        {"id": "b", "casti": [{"puvodni": {"s_dph": 1000}, "cena_po_dodatcich_s_dph": 1100,
+                               "dodatky": [{"duvod": {"text": "vícepráce (a změna termínu dokončení)"}}]}]},
+    ]
+    js = m.group(0) + "console.log(JSON.stringify(dodatkyRadky(" + json.dumps(projekty) + ").map(r=>[r.p.id,r.neu,r.term])));"
+    f = tmp_path / "t.js"
+    f.write_text(js, encoding="utf-8")
+    out = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
+    assert out == [["a", True, False], ["b", False, True]]

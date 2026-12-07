@@ -29,7 +29,7 @@ SKUPINY = [
                r"|in[žz]en[ýy]rsk\w*\s+s[ií]t\w*|ve[řr]ejn\w*\s+osv[ěe]tlen\w*|kanalizac\w*|vodovod\w*"
                r"|chodn[ií]k\w*|\bmost\w*|oprav\w*\s+(?:komunikac|vozovk|chodn[ií]k|m[ůu]stk|mostu|povrch|ploch)"),
     ("rozpočet investic", r"(?=.*rozpo[čc]tov\w*\s+opat[řr]en)(?=.*(?:kapit[aá]lov\w*|investi[čc]n\w*|\bORG\b|investi[čc]n\w*\s+akc\w*))"),
-    ("majetek", r"(?:koup[ěe]|n[aá]byt[ií]|prodej\w*|sm[ěe]n\w*|pron[aá]jem\w*|v[ýy]p[ůu]j[čc]k\w*)[^.]{0,40}"
+    ("majetek", r"(?:koup[ěe]|n[aá]byt[ií]|prodej\w*|sm[ěe]n\w*|pron[aá]jem\w*|v[ýy]p[ůu]j[čc]k\w*|p[řr]evod\w*)[^.]{0,40}"
                 r"(?:pozemk\w*|nemovit\w*|parcel\w*|objekt\w*|budov\w*)|v[ěe]cn\w*\s+b[řr]emen\w*"),
     ("dotace na investici", r"dotac\w*[^.]{0,60}(?:investi[čc]n\w*|na\s+stavb\w*|na\s+akc\w*|na\s+rekonstrukc\w*|kapit[aá]lov\w*)"),
 ]
