@@ -1,7 +1,7 @@
 name: Běh
 
 # Pravidelný běh `python -m pipeline.beh`: stáhne nové zápisy města, zkontroluje je a výsledek
-# nabídne jako PR (nikdy přímý zápis do main). Chyba = červený běh + issue „Běh selhal“.
+# nabídne jako PR (nikdy přímý zápis do main); starší otevřený PR z běhu nahradí. Chyba = červený běh + issue „Běh selhal“.
 # Vyžaduje v Settings → Actions → General: „Allow GitHub Actions to create and approve pull requests“.
 
 on:
@@ -52,6 +52,13 @@ jobs:
         run: |
           python -m pipeline.zdroje.prilohy_smluv || echo "::warning::Přílohy smluv – některé PDF se nepodařilo stáhnout (viz log)"
 
+      - name: Komentáře k dodatkům (AI s ověřenou citací, nejvýš 40 za běh; chyba nezastaví běh)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1 || echo "::warning::Claude CLI se nepodařilo nainstalovat"
+          python -m pipeline.komentare_dodatku || echo "::warning::Komentáře k dodatkům – krok selhal (viz log)"
+
       - name: Rozpočet a přehled rozpočtových opatření (PDF; chyba nezastaví běh)
         run: |
           python -m pipeline.zdroje.rozpocet_mesta || echo "::warning::Rozpočet – některé dokumenty se nepodařilo stáhnout (viz log)"
@@ -83,7 +90,7 @@ jobs:
         id: zmena
         if: steps.beh.outputs.kod == '0'
         run: |
-          if [ -n "$(git status --porcelain -- raw/texty raw/ezak raw/smlouvy raw/rozpocet raw/sprm raw/ruian data/jednani.json data/usneseni.json data/hlasovani.json data/zakazky.json data/smlouvy.json data/rozpoctova_opatreni.json data/rozpocet.json data/rozpocet_zmeny.json data/projekty.json data/investice.json data/dotace.json data/mapa.json)" ]; then
+          if [ -n "$(git status --porcelain -- raw/texty raw/ezak raw/smlouvy anotace/dodatky.yaml raw/rozpocet raw/sprm raw/ruian data/jednani.json data/usneseni.json data/hlasovani.json data/zakazky.json data/smlouvy.json data/rozpoctova_opatreni.json data/rozpocet.json data/rozpocet_zmeny.json data/projekty.json data/investice.json data/dotace.json data/mapa.json)" ]; then
             echo "zmena=ano" >> "$GITHUB_OUTPUT"
           else
             echo "zmena=ne" >> "$GITHUB_OUTPUT"
@@ -100,22 +107,38 @@ jobs:
         id: pr
         if: steps.zmena.outputs.zmena == 'ano'
         run: |
-          if [ -n "$(gh pr list --state open --search 'head:claude/beh-' --json number --jq '.[].number')" ]; then
-            echo "Starší PR z běhu ještě čeká na sloučení; nový se nezakládá."
-            exit 0
-          fi
+          # Starší PR z běhu se nahradí (7. 12. 2026): nový běh vychází z aktuálního main a obsahuje i jeho data.
+          # Dřív nový PR nevznikl, dokud starý čekal – a PR #267 s konfliktem tak 12 dní blokoval všechny běhy.
+          # Větev starého PR se nemaže (data i odkazy v issue „Nový zápis“ zůstanou dostupné). Pokud starý PR
+          # čekal na člověka z jiného důvodu než vypršení Codex review (nález P0/P1, ruční zastavení), nový PR
+          # štítek potrebuje-cloveka převezme, aby se nesloučil automaticky.
+          prevzit=""
+          # jen PR založené během (větev claude/beh-RRRR-MM-DD…, autor github-actions[bot]) – ne ruční větve agentů
+          for n in $(gh pr list --state open --author app/github-actions --json number,headRefName \
+                     --jq '.[] | select(.headRefName | test("^claude/beh-[0-9]{4}-[0-9]{2}-[0-9]{2}")) | .number'); do
+            if gh pr view "$n" --json labels --jq '.labels[].name' | grep -qx potrebuje-cloveka \
+               && ! gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" --paginate --jq '.[].body' | grep -q 'codex-review-timeout'; then
+              prevzit="$prevzit #$n"
+            fi
+            gh pr close "$n" --comment "Nahrazeno novějším během ($ODKAZ_BEHU) – ten vychází z aktuálního main. Větev zůstává." \
+              || echo "::warning::Starší PR #$n z běhu se nepodařilo zavřít"
+          done
           vetev="claude/beh-$(date -u +%F)"
           git ls-remote --exit-code --heads origin "$vetev" >/dev/null 2>&1 && vetev="$vetev-$GITHUB_RUN_NUMBER"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$vetev"
-          git add raw data
+          git add raw data anotace
           git commit -q -m "Běh pipeline $(date -u +%F): nové zápisy / verze / zakázky / smlouvy"
           git push -u origin "$vetev"
           python -m pipeline.oznameni shrnuti > /tmp/telo.md
           printf '\n\nBěh: %s\n' "$ODKAZ_BEHU" >> /tmp/telo.md
           url=$(gh pr create --base main --head "$vetev" --title "Běh pipeline $(date -u +%F)" --body-file /tmp/telo.md)
           gh pr edit "$url" --add-label ke-kontrole
+          if [ -n "$prevzit" ]; then
+            gh pr edit "$url" --add-label potrebuje-cloveka
+            gh pr comment "$url" --body "Nahrazuje PR$prevzit, který čekal na rozhodnutí člověka – štítek potrebuje-cloveka převzat, PR se automaticky nesloučí."
+          fi
           gh workflow run ci.yml --ref "$vetev"      # CI na PR z GITHUB_TOKEN sama nenaběhne
           echo "vetev=$vetev" >> "$GITHUB_OUTPUT"
 

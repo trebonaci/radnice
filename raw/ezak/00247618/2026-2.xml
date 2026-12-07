@@ -274,7 +274,7 @@ Stavba obsahuje:&#13;
        <datum_konce_lhuty>2025-09-29T10:00:00+02:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>ukončeno plnění</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>zjednodušené podlimitní řízení</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -450,6 +450,11 @@ Stavba obsahuje:&#13;
          <cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>
          <cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>
         </plneni>
+        <plneni>
+         <rok_smlouvy>2026</rok_smlouvy>
+         <cena_za_rok_bez_dph>23890234.33</cena_za_rok_bez_dph>
+         <cena_za_rok_s_dph>28907183.55</cena_za_rok_s_dph>
+        </plneni>
        </plneni_dodavateli>
       </vybrany_dodavatel>
      </vybrani_dodavatele>
@@ -491,7 +496,7 @@ Stavba obsahuje:&#13;
        <datum_konce_lhuty>2025-10-15T13:00:00+02:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>ukončeno plnění</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>otevřené řízení</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -648,6 +653,11 @@ Stavba obsahuje:&#13;
          <cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>
          <cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>
         </plneni>
+        <plneni>
+         <rok_smlouvy>2026</rok_smlouvy>
+         <cena_za_rok_bez_dph>51382827.84</cena_za_rok_bez_dph>
+         <cena_za_rok_s_dph>62173221.67</cena_za_rok_s_dph>
+        </plneni>
        </plneni_dodavateli>
       </vybrany_dodavatel>
      </vybrani_dodavatele>
@@ -689,7 +699,7 @@ Stavba obsahuje:&#13;
        <datum_konce_lhuty>2025-12-22T09:00:00+01:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>ukončeno plnění</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>otevřené řízení</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -872,6 +882,13 @@ Stavba obsahuje:&#13;
        <smluvni_cena_s_DPH>66097418.09</smluvni_cena_s_DPH>
        <smluvni_cena_bez_DPH>54625965.36</smluvni_cena_bez_DPH>
        <role_dodavatele>dodavatel bez společné účasti</role_dodavatele>
+       <plneni_dodavateli>
+        <plneni>
+         <rok_smlouvy>2026</rok_smlouvy>
+         <cena_za_rok_bez_dph>54625965.35</cena_za_rok_bez_dph>
+         <cena_za_rok_s_dph>66097418.09</cena_za_rok_s_dph>
+        </plneni>
+       </plneni_dodavateli>
       </vybrany_dodavatel>
      </vybrani_dodavatele>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
@@ -918,7 +935,7 @@ V koordinaci bude probíhat stavba jiného investora, společnosti EG.D, a. s., 
        <datum_konce_lhuty>2026-03-03T10:00:00+01:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>ukončeno plnění</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>zjednodušené podlimitní řízení</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -1064,6 +1081,13 @@ V koordinaci bude probíhat stavba jiného investora, společnosti EG.D, a. s., 
        <smluvni_cena_s_DPH>14493110.17</smluvni_cena_s_DPH>
        <smluvni_cena_bez_DPH>11977777.00</smluvni_cena_bez_DPH>
        <role_dodavatele>dodavatel bez společné účasti</role_dodavatele>
+       <plneni_dodavateli>
+        <plneni>
+         <rok_smlouvy>2026</rok_smlouvy>
+         <cena_za_rok_bez_dph>12171412.07</cena_za_rok_bez_dph>
+         <cena_za_rok_s_dph>14727408.59</cena_za_rok_s_dph>
+        </plneni>
+       </plneni_dodavateli>
       </vybrany_dodavatel>
      </vybrani_dodavatele>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
@@ -1252,7 +1276,7 @@ Zadavatel upozorňuje, že vymezení Projektové dokumentace ve smyslu zadávac�
        <datum_konce_lhuty>2026-04-27T10:00:00+02:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>ukončeno plnění</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>zjednodušené podlimitní řízení</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -1298,6 +1322,18 @@ Zadavatel upozorňuje, že vymezení Projektové dokumentace ve smyslu zadávac�
        <typ_dokumentu>jiný dokument</typ_dokumentu>
        <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
        <cas_vlozeni_na_profil>2026-10-15T10:34:12+02:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8797.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-11-27T13:45:19+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8798.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-11-27T13:45:52+01:00</cas_vlozeni_na_profil>
       </dokument>
       <dokument>
        <url>https://zakazky.mesto-trebon.cz/document_download_8221.html</url>
@@ -1428,6 +1464,13 @@ Zadavatel upozorňuje, že vymezení Projektové dokumentace ve smyslu zadávac�
        <smluvni_cena_s_DPH>11056528.86</smluvni_cena_s_DPH>
        <smluvni_cena_bez_DPH>9137627.16</smluvni_cena_bez_DPH>
        <role_dodavatele>dodavatel bez společné účasti</role_dodavatele>
+       <plneni_dodavateli>
+        <plneni>
+         <rok_smlouvy>2026</rok_smlouvy>
+         <cena_za_rok_bez_dph>9430647.51</cena_za_rok_bez_dph>
+         <cena_za_rok_s_dph>11411083.48</cena_za_rok_s_dph>
+        </plneni>
+       </plneni_dodavateli>
       </vybrany_dodavatel>
      </vybrani_dodavatele>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
@@ -1884,7 +1927,7 @@ Zadavatel upozorňuje, že vymezení Projektové dokumentace ve smyslu zadávac�
        <datum_konce_lhuty>2026-05-18T12:00:00+02:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>ukončeno plnění</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>uzavřená výzva</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -1958,6 +2001,13 @@ Zadavatel upozorňuje, že vymezení Projektové dokumentace ve smyslu zadávac�
        <smluvni_cena_s_DPH>1998729.97</smluvni_cena_s_DPH>
        <smluvni_cena_bez_DPH>1651842.95</smluvni_cena_bez_DPH>
        <role_dodavatele>dodavatel bez společné účasti</role_dodavatele>
+       <plneni_dodavateli>
+        <plneni>
+         <rok_smlouvy>2026</rok_smlouvy>
+         <cena_za_rok_bez_dph>1738482.16</cena_za_rok_bez_dph>
+         <cena_za_rok_s_dph>2103563.41</cena_za_rok_s_dph>
+        </plneni>
+       </plneni_dodavateli>
       </vybrany_dodavatel>
      </vybrani_dodavatele>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
@@ -2361,7 +2411,7 @@ Dodavatel si zajistí dopravně inženýrské opatření včetně vydání potř
        <datum_konce_lhuty>2026-09-15T10:00:00+02:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>zahájen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>otevřená výzva</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -2379,6 +2429,24 @@ Dodavatel si zajistí dopravně inženýrské opatření včetně vydání potř
        <cas_vlozeni_na_profil>2026-09-16T12:29:38+02:00</cas_vlozeni_na_profil>
       </dokument>
       <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8794.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-11-26T16:15:27+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8795.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-11-26T16:16:14+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8796.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-11-26T16:16:41+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
        <url>https://zakazky.mesto-trebon.cz/document_download_8514.html</url>
        <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
        <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
@@ -2386,7 +2454,63 @@ Dodavatel si zajistí dopravně inženýrské opatření včetně vydání potř
       </dokument>
      </dokumenty>
      <datum_uverejneni>2026-08-18T10:52:31+02:00</datum_uverejneni>
+     <ucastnici>
+      <ucastnik>
+       <subjekt>
+        <ico>27536441</ico>
+        <nazev_subjektu>ElektroMont HB s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <role_ucastnika>dodavatel bez společné účasti</role_ucastnika>
+       <ucastnik_vyloucen>0</ucastnik_vyloucen>
+       <ucastnik_odstoupil>0</ucastnik_odstoupil>
+      </ucastnik>
+      <ucastnik>
+       <subjekt>
+        <ico>25751018</ico>
+        <nazev_subjektu>ELTODO OSVĚTLENÍ, s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <role_ucastnika>dodavatel bez společné účasti</role_ucastnika>
+       <ucastnik_vyloucen>0</ucastnik_vyloucen>
+       <ucastnik_odstoupil>0</ucastnik_odstoupil>
+      </ucastnik>
+      <ucastnik>
+       <subjekt>
+        <ico>05533821</ico>
+        <nazev_subjektu>L.M.electric s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <role_ucastnika>dodavatel bez společné účasti</role_ucastnika>
+       <ucastnik_vyloucen>0</ucastnik_vyloucen>
+       <ucastnik_odstoupil>0</ucastnik_odstoupil>
+      </ucastnik>
+      <ucastnik>
+       <subjekt>
+        <ico>28145682</ico>
+        <nazev_subjektu>PENA s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <role_ucastnika>dodavatel bez společné účasti</role_ucastnika>
+       <ucastnik_vyloucen>0</ucastnik_vyloucen>
+       <ucastnik_odstoupil>0</ucastnik_odstoupil>
+      </ucastnik>
+     </ucastnici>
+     <vybrani_dodavatele>
+      <vybrany_dodavatel>
+       <subjekt>
+        <ico>05533821</ico>
+        <nazev_subjektu>L.M.electric s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <uzavrena_smlouva_nebo_rd>1</uzavrena_smlouva_nebo_rd>
+       <smluvni_cena_s_DPH>660214.48</smluvni_cena_s_DPH>
+       <smluvni_cena_bez_DPH>545631.80</smluvni_cena_bez_DPH>
+       <role_dodavatele>dodavatel bez společné účasti</role_dodavatele>
+      </vybrany_dodavatel>
+     </vybrani_dodavatele>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
+     <datum_uzavreni_smlouvy>2026-10-06T00:00:00+02:00</datum_uzavreni_smlouvy>
     </zadavaci_postup_casti>
    </cast_zakazky>
   </casti_vz>

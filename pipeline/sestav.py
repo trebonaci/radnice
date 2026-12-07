@@ -31,6 +31,7 @@ from pipeline import harmonogram as modul_harmonogram
 from pipeline import terminy as modul_terminy
 from pipeline import relevance as modul_relevance
 from pipeline import duvody_dodatku as modul_duvody
+from pipeline import komentare_dodatku as modul_komentare
 from pipeline import ukonceni as modul_ukonceni
 from pipeline import ukazatele as modul_ukazatele
 from pipeline import mapa as modul_mapa
@@ -459,6 +460,15 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
                         dd["duvod"] = {"text": fraze, "citace": fraze, "url": url,
                                        "usneseni_cislo": u.get("cislo"),
                                        "jistota": "dolozeno", "duvod_ai": False, "zdroj": "usnesení"}
+    # krátký komentář ke každému dodatku (7. 12. 2026): AI věta s doslovnou citací z textu dodatku (anotace/dodatky.yaml)
+    raw_t = json.loads(cesta_t.read_text(encoding="utf-8")) if cesta_t.exists() else {}
+    komentare = modul_komentare.nacti(koren / "anotace" / "dodatky.yaml")
+    for k in vystup["projekty"]:
+        for c in k["casti"]:
+            for dd in c["dodatky"]:
+                km = modul_komentare.pro_dodatek(dd.get("zdroj_id"), komentare, raw_t, osoby)
+                if km:
+                    dd["komentar"] = km
     # doložené ukončení plnění stavební smlouvy z E-ZAK (#207): archiv dokončených projektů po letech
     cesta_pl = koren / "raw" / "ezak" / "plneni.json"
     plneni = json.loads(cesta_pl.read_text(encoding="utf-8")) if cesta_pl.exists() else {}
@@ -473,6 +483,16 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     # zprávy pro „Co se děje“ (#243): usnesení, změny, výběrová řízení, smlouvy, dodatky, rozpočtová opatření
     vystup["zpravy"] = modul_zpravy.sestav(vystup, okruhy_cfg, modul_zasobnik.nacti_subjekty(koren),
                                            modul_zasobnik.firmy_ico(koren))
+    for z in vystup["zpravy"]:
+        if z["druh"] == "dodatek" and z["id"].startswith("zprava-rs-"):
+            zid = z["id"].removeprefix("zprava-")
+            km = modul_komentare.pro_dodatek(zid, komentare, raw_t, osoby)
+            if not km and zid in duvod_id:      # bez AI komentáře aspoň druh změny přečtený kódem (#274)
+                d = duvod_id[zid]
+                km = {"text": d["text"][:1].upper() + d["text"][1:] + ".", "citace": d["citace"], "url": d["url"],
+                      "komentar_ai": False, "jistota": "dolozeno"}
+            if km:
+                z["komentar"] = km
     # přehled investic roku (kapitálové výdaje po změnách, #138) – jen když je rozpočet stažený
     roky = sorted({r["rok"] for r in rozpocet})
     vystup["investice"] = [modul_rozpocet_zmeny.prehled_investic(rozpocet, rozpocet_zmeny, vystup["projekty"], r)

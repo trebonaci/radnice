@@ -4933,9 +4933,19 @@
       "strana": 11,
       "text": "Nájemné                                                                                                 0,00                 0,00            0,00           185 000,00"
     },
-    "stav_zmen": "beze_zmeny",
-    "po_zmenach": null,
-    "zmeny_ro": []
+    "stav_zmen": "zmeneno",
+    "po_zmenach": {
+      "hodnota": 155000.0,
+      "mena": "CZK",
+      "jednotka": "Kč",
+      "s_dph": null,
+      "druh": "rozpocet_upraveny",
+      "po_ro": 61,
+      "zdroj_id": "ro-2026-61-01"
+    },
+    "zmeny_ro": [
+      61
+    ]
   },
   {
     "id": "rozpocet-2026-5-770-35-01",
@@ -5185,9 +5195,19 @@
       "strana": 11,
       "text": "61 Cestovné - tuzemské cesty                                                                               150,00              150,00       91 221,00           150 000,00"
     },
-    "stav_zmen": "beze_zmeny",
-    "po_zmenach": null,
-    "zmeny_ro": []
+    "stav_zmen": "zmeneno",
+    "po_zmenach": {
+      "hodnota": 180000.0,
+      "mena": "CZK",
+      "jednotka": "Kč",
+      "s_dph": null,
+      "druh": "rozpocet_upraveny",
+      "po_ro": 61,
+      "zdroj_id": "ro-2026-61-02"
+    },
+    "zmeny_ro": [
+      61
+    ]
   },
   {
     "id": "rozpocet-2026-5-770-61-02",
@@ -7787,16 +7807,17 @@
     },
     "stav_zmen": "zmeneno",
     "po_zmenach": {
-      "hodnota": 288000.0,
+      "hodnota": 338000.0,
       "mena": "CZK",
       "jednotka": "Kč",
       "s_dph": null,
       "druh": "rozpocet_upraveny",
-      "po_ro": 12,
-      "zdroj_id": "ro-2026-12-02"
+      "po_ro": 59,
+      "zdroj_id": "ro-2026-59-02"
     },
     "zmeny_ro": [
-      12
+      12,
+      59
     ]
   },
   {

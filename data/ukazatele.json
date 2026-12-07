@@ -211,61 +211,61 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 1150,
+        "hodnota": 1171,
         "podle_let": {
           "2024": 363,
           "2025": 423,
-          "2026": 364
+          "2026": 385
         }
       },
       {
         "klic": "25179896",
         "nazev": "Slatinné lázně Třeboň s.r.o.",
-        "hodnota": 503,
+        "hodnota": 532,
         "podle_let": {
           "2024": 179,
           "2025": 200,
-          "2026": 124
+          "2026": 153
         }
       },
       {
         "klic": "60816872",
         "nazev": "Základní škola Třeboň, Na Sadech 375",
-        "hodnota": 108,
+        "hodnota": 109,
         "podle_let": {
           "2024": 28,
           "2025": 47,
-          "2026": 33
+          "2026": 34
         }
       },
       {
         "klic": "28136853",
         "nazev": "Městská Vodohospodářská s.r.o.",
-        "hodnota": 92,
+        "hodnota": 94,
         "podle_let": {
           "2024": 25,
           "2025": 30,
-          "2026": 37
+          "2026": 39
         }
       },
       {
         "klic": "62502735",
         "nazev": "Technické služby Třeboň, s.r.o.",
-        "hodnota": 66,
+        "hodnota": 73,
         "podle_let": {
           "2024": 26,
           "2025": 22,
-          "2026": 18
+          "2026": 25
         }
       },
       {
         "klic": "06457665",
         "nazev": "Městská sportovní Třeboň, příspěvková organizace",
-        "hodnota": 48,
+        "hodnota": 49,
         "podle_let": {
           "2024": 7,
           "2025": 22,
-          "2026": 19
+          "2026": 20
         }
       },
       {
@@ -321,7 +321,7 @@
     "jednotka": "smluv",
     "obdobi": {
       "od": "2024-03-01",
-      "do": "2026-11-20"
+      "do": "2026-12-04"
     },
     "definice": "Smlouvy zveřejněné v registru smluv, kde je sledovaná organizace smluvní stranou. Verze téže smlouvy se počítají jednou.",
     "vypocet": "pipeline/ukazatele.py:smlouvy",
@@ -333,7 +333,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Registr zpracováváme od března 2024. Do registru se nemusí zveřejňovat smlouvy do 50 000 Kč bez DPH.",
-    "celkem": 1919
+    "celkem": 1971
   },
   {
     "id": "zakazky-organizace",
@@ -342,21 +342,21 @@
       {
         "klic": "25179896",
         "nazev": "Slatinné lázně Třeboň s.r.o.",
-        "hodnota": 113,
+        "hodnota": 114,
         "podle_let": {
           "2021": 1,
           "2022": 7,
           "2023": 15,
           "2024": 36,
           "2025": 32,
-          "2026": 22
+          "2026": 23
         },
         "podle_stavu": {
-          "dokončen": 43,
+          "dokončen": 45,
           "neuvedeno": 13,
           "ukončeno plnění": 38,
-          "zahájen": 4,
-          "zrušen": 15
+          "zahájen": 2,
+          "zrušen": 16
         }
       },
       {
@@ -373,9 +373,8 @@
           "2026": 17
         },
         "podle_stavu": {
-          "dokončen": 33,
-          "ukončeno plnění": 53,
-          "zahájen": 1,
+          "dokončen": 28,
+          "ukončeno plnění": 59,
           "zrušen": 2
         }
       }
@@ -383,7 +382,7 @@
     "jednotka": "zakázek",
     "obdobi": {
       "od": "2020-06-19",
-      "do": "2026-11-09"
+      "do": "2026-12-04"
     },
     "definice": "Zakázky zveřejněné na profilech zadavatelů v E-ZAK, podle roku zahájení.",
     "vypocet": "pipeline/ukazatele.py:zakazky",
@@ -395,7 +394,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Strojově čitelný export mají jen město, Městská Vodohospodářská a Slatinné lázně; malé zakázky se na profilu nezveřejňují.",
-    "celkem": 202
+    "celkem": 203
   },
   {
     "id": "dotace-oblasti",
@@ -511,14 +510,14 @@
       {
         "klic": "probiha",
         "nazev": "Stavba probíhá",
-        "hodnota": 15,
-        "z_toho_odhad": 15
+        "hodnota": 9,
+        "z_toho_odhad": 9
       },
       {
         "klic": "dokonceno",
         "nazev": "Dokončeno",
-        "hodnota": 18,
-        "z_toho_odhad": 18
+        "hodnota": 24,
+        "z_toho_odhad": 24
       }
     ],
     "jednotka": "akcí",
