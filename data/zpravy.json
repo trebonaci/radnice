@@ -343,7 +343,7 @@
     "datum": "2026-11-23",
     "okruh": "doprava_prostor",
     "titulek": "Dodatek č. 2 ke smlouvě o dílo: Stavební úpravy MK v ul. Souběžná v Třeboni",
-    "shrnuti": "Dodatek ke smlouvě z 23. 11. 2026 s dodavatelem VKB stavby s.r.o.",
+    "shrnuti": "Dodatek ke smlouvě z 23. 11. 2026 s dodavatelem VKB stavby s.r.o. Schválilo ho usnesení RM 26/2026-2.",
     "castka": {
       "hodnota": 135081.56,
       "druh": "dodatek",
@@ -354,6 +354,10 @@
       {
         "nazev": "Registr smluv: Dodatek č. 2 ke smlouvě o dílo: Stavební úpravy MK v ul. Souběžná v Třeboni",
         "url": "https://smlouvy.gov.cz/smlouva/40461341"
+      },
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 26/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=8"
       }
     ],
     "jistota": "naše propojení"
@@ -383,6 +387,101 @@
     }
   },
   {
+    "id": "zprava-zmena-rm-2026-j2-u53",
+    "druh": "zmena",
+    "datum": "2026-11-18",
+    "okruh": "doprava_prostor",
+    "titulek": "Zimní údržba komunikací",
+    "shrnuti": "Zimní údržba místních komunikací v Třeboni včetně místních částí se bude řídit operačním plánem na období od 1. 12. 2026 do 31. 3. 2027.",
+    "castka": null,
+    "projekt_id": null,
+    "plati_od": "2026-12-01",
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 53/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=17"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-zmena-rm-2026-j2-u29",
+    "druh": "zmena",
+    "datum": "2026-11-18",
+    "okruh": "doprava_prostor",
+    "titulek": "Technické služby Třeboň",
+    "shrnuti": "Technické služby budou od 1. 12. 2026 do 30. 11. 2027 dál zajišťovat pro město veřejné osvětlení, provoz WC, svoz odpadu, hřbitov, čištění ulic, zeleň i dětská hřiště.",
+    "castka": null,
+    "projekt_id": null,
+    "plati_od": "2026-12-01",
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 29/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-zmena-rm-2026-j2-u23",
+    "druh": "zmena",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Dům přírody Třeboňska",
+    "shrnuti": "Muzejní expozice Dům přírody Třeboňska ve Státním zámku Třeboň má od roku 2027 do konce roku 2028 zajištěné prostory a bude v ní 17 rybářských předmětů zapůjčených zdarma.",
+    "castka": null,
+    "projekt_id": null,
+    "plati_od": "2027-01-01",
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 23/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=6"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-zmena-rm-2026-j2-u20",
+    "druh": "zmena",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Kaple sv. Jana Nepomuckého",
+    "shrnuti": "Na Štědrý den 24. 12. 2026 od 10 do 12 hodin bude kaple sv. Jana Nepomuckého Na Kopečku stanovištěm, kde skauti předávají Betlémské světlo.",
+    "castka": null,
+    "projekt_id": null,
+    "plati_od": "2026-12-24",
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 20/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=5"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-zmena-rm-2026-j2-u19",
+    "druh": "zmena",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Galerie buddhistického umění",
+    "shrnuti": "V Galerii buddhistického umění ve vodárenské věži a v parku Zahrada soucitu budou do konce roku 2028 vystaveny předměty zapůjčené Národním muzeem.",
+    "castka": null,
+    "projekt_id": null,
+    "plati_od": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 19/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=5"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
     "id": "zprava-rs-40408421",
     "druh": "smlouva",
     "datum": "2026-11-18",
@@ -402,6 +501,672 @@
       }
     ],
     "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-rm-2026-j2-u52",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "spolecnosti",
+    "titulek": "Dodatek č. 2 ke smlouvě o dílo – budova G Lázní Třeboň",
+    "shrnuti": "Rada jako valná hromada schválila dodatek č. 2 smlouvy o dílo na stavební úpravy budovy G – LDA s nástavbou; smluvní cena se zvyšuje o 1 497 489,17 Kč bez DPH na 96 778 824,50 Kč bez DPH a nová lhůta realizace je do 29. 1. 2027.",
+    "castka": null,
+    "projekt_id": "lazne-budova-g",
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 52/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=16"
+      }
+    ],
+    "jistota": "naše propojení",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u51",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "spolecnosti",
+    "titulek": "Změna jednatele Slatinných lázní Třeboň",
+    "shrnuti": "Rada jako valná hromada odvolala dosavadního jednatele společnosti Slatinné lázně Třeboň a jmenovala starostu Aleše Koláře, s účinností od 19. 11. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 51/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=16"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u50",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "spolecnosti",
+    "titulek": "Změna jednatele Městské vodohospodářské",
+    "shrnuti": "Rada jako valná hromada odvolala dosavadního jednatele společnosti Městská vodohospodářská a jmenovala nového, s účinností od 19. 11. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 50/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=15"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u49",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "spolecnosti",
+    "titulek": "Změna jednatele Třeboňských lesů a rybníků",
+    "shrnuti": "Rada jako valná hromada odvolala dosavadního jednatele společnosti Třeboňské lesy a rybníky a jmenovala místostarostu Petra Koubu, s účinností od 19. 11. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 49/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=15"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u48",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "spolecnosti",
+    "titulek": "Změna jednatele Autokempu Třeboňský ráj",
+    "shrnuti": "Rada jako valná hromada odvolala dosavadní jednatelku společnosti Autokemp Třeboňský ráj a jmenovala místostarostu Petra Koubu, s účinností od 19. 11. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 48/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=15"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u47",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "spolecnosti",
+    "titulek": "Změna jednatele Technických služeb Třeboň",
+    "shrnuti": "Rada jako valná hromada odvolala dosavadního jednatele společnosti Technické služby Třeboň a jmenovala místostarostu Ondřeje Zbudila, s účinností od 19. 11. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 47/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=14"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u46",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Odpovědný politik Zdravého města Třeboň",
+    "shrnuti": "Rada odvolala dosavadní zástupkyni z pozice odpovědného politika Zdravého města Třeboň pro místní Agendu 21 a doporučila zastupitelstvu ustanovit na tuto pozici místostarostu Petra Koubu; zastupitelstvo to má projednat 14. 12. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 46/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=14"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u45",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Zástupce města ve Svazu měst a obcí Jihočeského kraje",
+    "shrnuti": "Rada odvolala dosavadního zástupce města ve Svazu měst a obcí Jihočeského kraje a delegovala místostarostu Petra Koubu.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 45/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=14"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u44",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Zástupce města v Dobrovolném svazku obcí České inspirace",
+    "shrnuti": "Rada odvolala dosavadního zástupce města v Dobrovolném svazku obcí České inspirace a delegovala starostu Aleše Koláře.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 44/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=13"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u43",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Zástupce města ve Sdružení historických sídel Čech, Moravy a Slezska",
+    "shrnuti": "Rada odvolala dosavadního zástupce města ve Sdružení historických sídel Čech, Moravy a Slezska a delegovala místostarostu Ondřeje Zbudila.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 43/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=13"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u42",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Zástupce města ve Sdružení lázeňských míst ČR",
+    "shrnuti": "Rada odvolala dosavadního zástupce města ve Sdružení lázeňských míst ČR a delegovala starostu Aleše Koláře.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 42/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=13"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u41",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Zástupce města ve sdružení Jihočeská Silva Nortica",
+    "shrnuti": "Rada odvolala dosavadního zástupce města ve sdružení Jihočeská Silva Nortica a delegovala místostarostu Petra Koubu.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 41/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=13"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u40",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "doprava_prostor",
+    "titulek": "Zástupce města v Nadaci Jihočeské cyklostezky",
+    "shrnuti": "Rada odvolala dosavadního zástupce města v Nadaci Jihočeské cyklostezky a jmenovala místostarostu Ondřeje Zbudila členem její správní rady.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 40/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=12"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u39",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Zástupce města ve Svazku obcí regionu Třeboňsko",
+    "shrnuti": "Rada odvolala dosavadního zástupce města ve Svazku obcí regionu Třeboňsko a jmenovala místostarostu Ondřeje Zbudila.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 39/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=12"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u38",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Zástupce města ve spolku Turistická oblast Třeboňsko",
+    "shrnuti": "Rada doporučila zastupitelstvu odvolat dosavadního zástupce města ve spolku Turistická oblast Třeboňsko, delegovat místostarostu Petra Koubu a navrhnout ho na předsedu spolku; zastupitelstvo to má projednat 14. 12. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 38/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=12"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u37",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Dohoda o plné moci pro vedoucího odboru rozvoje a investic",
+    "shrnuti": "Rada schválila dohodu o plné moci, kterou vedoucí odboru rozvoje a investic zastupuje město ve správním řízení a uzavírá veřejnoprávní smlouvy podle stavebního zákona.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 37/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=11"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u36",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Redakce Třeboňského světa",
+    "shrnuti": "Rada odvolala dosavadní redakci periodika Třeboňský svět a jmenovala novou.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 36/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=11"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u35",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Závěsný odznak a oddávání členy zastupitelstva",
+    "shrnuti": "Rada určila, kdo smí při obřadech užívat závěsný odznak, a doporučila zastupitelstvu pověřit členy zastupitelstva přijímáním prohlášení snoubenců; zastupitelstvo to má projednat 14. 12. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 35/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=10"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u34",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Plán veřejnosprávních kontrol příspěvkových organizací na rok 2027",
+    "shrnuti": "Rada schválila plán veřejnosprávních kontrol příspěvkových organizací zřízených městem na rok 2027.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 34/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=10"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u33",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Zápis z jednání Kulturní komise",
+    "shrnuti": "Rada vzala na vědomí zápis z 2. jednání Kulturní komise ze dne 30. 10. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 33/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=10"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u32",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Smlouva o reklamě se společností ČEZ – vánoční strom",
+    "shrnuti": "Rada schválila smlouvu o reklamě a propagaci se společností ČEZ v rámci akce Rozsvěcení vánočního stromu v Třeboni.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 32/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=10"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u31",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Povodňová komise města",
+    "shrnuti": "Rada schválila členy povodňové komise podle předloženého návrhu a uložila odboru životního prostředí informovat nového i odvolaného místopředsedu a členy komise.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 31/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=9"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u30",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "doprava_prostor",
+    "titulek": "Tržní řád – nové tržní místo a restaurační předzahrádka",
+    "shrnuti": "Rada neschválila žádost o zřízení nového tržního místa (0 hlasů pro, 7 proti), schválila zařazení restaurační předzahrádky do tržního řádu a schválila nařízení, kterým se mění a doplňuje Tržní řád.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 30/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=9"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u28",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "doprava_prostor",
+    "titulek": "Souhlas s vyhrazeným parkovacím stáním",
+    "shrnuti": "Rada souhlasila se žádostí o vyhrazené parkovací stání na místní komunikaci pro osobu těžce zdravotně postiženou.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 28/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u27",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Dodatek č. 1 ke smlouvě o překládce sítě v ulici Sídliště",
+    "shrnuti": "Rada schválila dodatek č. 1 ke smlouvě s CETIN o překládce sítě elektronických komunikací v ulici Sídliště; předmětem je změna ceny díla.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 27/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u25",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Dotace v oblasti kultury a cestovního ruchu 2026",
+    "shrnuti": "Rada schválila dotace čtyřem žadatelům v oblasti kultury a cestovního ruchu na jednorázové akce a uzavření veřejnoprávních smluv o jejich poskytnutí.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 25/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=7"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u24",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "bydleni_pece",
+    "titulek": "Nájem městského bytu na Masarykově náměstí po obálkové soutěži",
+    "shrnuti": "Rada schválila nájemní smlouvu na byt 3+1 v čp. 86/I na Masarykově náměstí na dvanáct měsíců s možností prodloužení za nabídnutých 191,17 Kč/m2 a měsíc.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 24/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=7"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u22",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "sport_kultura",
+    "titulek": "Záměr prodloužení nájmu Muzea čokolády a marcipánu",
+    "shrnuti": "Rada schválila zveřejnění záměru dodatku č. 5 k nájemní smlouvě s Muzeem čokolády a marcipánu o.p.s., který prodlouží nájem prostor v č. p. 103/I na Masarykově náměstí o dalších 10 let.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 22/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=6"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u21",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "doprava_prostor",
+    "titulek": "Záměr dodatku k pachtovní smlouvě – rybník Činátl",
+    "shrnuti": "Rada schválila zveřejnění záměru dodatku č. 2 k pachtovní smlouvě, který nahrazuje termín opravy (odbahnění a oprava hráze) rybníka Činátl do 05.05.2026 termínem nejdéle do 31.12.2029.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 21/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=6"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u18",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Ukončení nájmu míst pro směrové tabule",
+    "shrnuti": "Rada schválila ukončení nájemní smlouvy na 4 místa pro směrové tabule se společností SCANTRAVEL & HOTELPETR dohodou ke dni 31. 12. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 18/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=5"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u17",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "spolecnosti",
+    "titulek": "Prodloužení výpůjčky bývalé kotelny v Táboritské ulici",
+    "shrnuti": "Rada schválila dodatek č. 5 ke smlouvě o výpůjčce bývalé kotelny v Táboritské ulici pro Slatinné lázně Třeboň; výpůjčka se prodlužuje do 31. 12. 2027.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 17/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=4"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u16",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Ukončení nájmu části chodby v č. p. 46/II a záměr nového pronájmu pro automat",
+    "shrnuti": "Rada vzala na vědomí výpověď nájmu části chodby v č. p. 46/II na Palackého náměstí a schválila ukončení smlouvy dohodou k 31. 12. 2026. Zveřejnění záměru pronájmu stejného prostoru pro nápojový automat neschválila (0 hlasů pro, 7 proti).",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 16/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=4"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u15",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Souhlas s přesahem zateplení domu čp. 1035 v ulici Daskabát",
+    "shrnuti": "Rada souhlasila s přesahem zateplení obvodových stěn domu čp. 1035 v ulici Daskabát nad městské pozemky.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 15/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u14",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Souhlas s přesahem lodžií domu čp. 798 v ulici Souběžná",
+    "shrnuti": "Rada souhlasila s přesahem rozšířených lodžií domu čp. 798 v ulici Souběžná nad městský pozemek p. č. 1685/1.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 14/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u13",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Prodej částí pozemků v Třeboni",
+    "shrnuti": "Rada doporučila zastupitelstvu schválit prodej částí pozemků p. č. 484/1 (13 m2) a p. č. 484/3 (3 m2) v k. ú. Třeboň za 3 000 Kč/m2; zastupitelstvo to má projednat 14. 12. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 13/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u12",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Prodej pozemků ve Staré Hlíně",
+    "shrnuti": "Rada doporučila zastupitelstvu schválit prodej části pozemku p. č. 484 (34 m2) a pozemků p. č. 1118 (53 m2) a p. č. 508 (76 m2) ve Staré Hlíně za 500 Kč/m2, u pozemku p. č. 508 za 800 Kč/m2.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 12/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=2"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j2-u11",
+    "druh": "usneseni",
+    "datum": "2026-11-18",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Prodej části pozemku ve Staré Hlíně",
+    "shrnuti": "Rada doporučila zastupitelstvu schválit prodej části pozemku p. č. 25/4 o výměře 72 m2 ve Staré Hlíně za 500 Kč/m2.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 18. 11. 2026 – usnesení RM 11/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=2"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
   },
   {
     "id": "zprava-ezak-VZ-964-vyber-2026-11-18",
@@ -2839,7 +3604,14 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15072/Z-111-26-09-23-A.pdf#page=7"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Změna termínu dokončení.",
+      "citace": "Smlouvy o dílo smluvní strany mezi sebou projednaly a odsouhlasily: prodloužení termínu dokončení stavby venkovních ploch o 15 kalendářních dní",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47834229/Dodatek%20%C4%8D.%204%20-%20registr%20smluv.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-zmena-rm-2026-j111-u486",
@@ -3558,7 +4330,14 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15037/Z-110-26-09-09-A.pdf#page=6"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Změna termínu dokončení.",
+      "citace": "Smlouvy o dílo smluvní strany mezi sebou projednaly a odsouhlasily: prodloužení termínu dokončení stavby o 35 kalendářních dní",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47651085/Dodatek%20%C4%8D.%204%20registr%20smluv.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-39519089",
@@ -4150,7 +4929,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/39329195"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Vícepráce (a méněpráce, změna ceny díla).",
+      "citace": "46440, Pražská 193, 373 67, Borek, je provedení víceprací a méněprací nutných k dokončení díla v celkové ceně - 34.358,00 Kč bez DPH (- 38.481,00 K",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47433827/Dodatek%20%C4%8D.1%20ke%20SOD%20-%20kotelny%20DPS%201A%201C_anonymizovan%C3%BD.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-39303451",
@@ -4762,7 +5548,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/38959598"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Změna termínu dokončení.",
+      "citace": "Kdy se smluvní strany se dohodly na změně termínu dokončení stavby z důvodu nepříznivých klimatických podmínek, konkrétně vysokých venkovní",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47018082/Dodatek%20%C4%8D.%202._v%C4%8Detn%C4%9B%20p%C5%99%C3%ADloh_an.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-38781444",
@@ -5696,7 +6489,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/38006909"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Vícepráce (a méněpráce, změna ceny díla).",
+      "citace": "vající ve změně ceny díla, na základě provedení víceprací a méněprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/45928693/Dod%201%20s%20prilohami%20RS.pdf#page=1",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-38004941",
@@ -6084,7 +6884,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/37848145"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Vícepráce (a méněpráce, změna ceny díla).",
+      "citace": "vající ve změně ceny díla, na základě provedení méněprací a víceprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/45746453/VO%20Taboritska%20dod%201%20s%20pril%20RS.pdf#page=1",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-932-zruseni-2026-05-05",
@@ -8551,7 +9358,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35932885"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Vícepráce (a méněpráce, změna ceny díla, změna termínu dokončení).",
+      "citace": "(příloha), takto: Cena díla dle Smlouvy o dílo ze dne 10.09.2025, bez DPH 9.321.653,80 Kč Vícepráce a méněpráce dle Změnového listu č",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43582665/Dodatek%201%20s%20pril%20RS.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35966933",
