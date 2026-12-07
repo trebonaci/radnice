@@ -562,7 +562,7 @@ __GISCSS__
 .dz-list a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:9px 13px;text-decoration:none;color:var(--ink)}
 .dz-list a:hover{background:var(--soft)}
 .dz-n{font-weight:600}
-.dz-m{font-size:13px;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.dz-m{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.dz-m>span{white-space:nowrap}
 .dz-m b{color:#b91c1c;font-size:14px}
 .dz-t{background:#fef3c7;color:#92400e;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px}
 .dz-vic{margin-top:6px}.dz-vic summary{cursor:pointer;color:var(--pond);font-weight:600;font-size:14px;padding:4px 0}
@@ -1245,7 +1245,7 @@ function dodatkyZmeny(){
   const rows=dodatkyRadky(P);
   if(!rows.length)return "";
   const N=6;
-  const radek=r=>`<li class="o-${esc(r.p.okruh)}"><a href="/${r.p.id}"><span class="dz-n">${esc(rozepis(r.p.nazev))}</span><span class="dz-m">${r.navy>0?`<b>+${kc(r.navy)} s DPH</b>${r.pct?` · +${r.pct} %`:""}`:""}${r.term?`<span class="dz-t">posun termínu</span>`:""} · ${pl(r.nd,"dodatek","dodatky","dodatků")}</span></a></li>`;
+  const radek=r=>`<li class="o-${esc(r.p.okruh)}"><a href="/${r.p.id}"><span class="dz-n">${esc(rozepis(r.p.nazev))}</span><span class="dz-m">${r.navy>0?`<b>+${kc(r.navy)} s DPH</b>${r.pct?`<span>+${r.pct} %</span>`:""}`:""}${r.term?`<span class="dz-t">posun termínu</span>`:""}<span>${pl(r.nd,"dodatek","dodatky","dodatků")}</span></span></a></li>`;
   return `<section class="dodatky-zm"><h2>${svg("penize")} Dodatky, co zdražují nebo mění termín <span class="dz-pocet">${rows.length}</span></h2>
    <p class="dz-pod">Akce, u nichž dodatky zvýšily cenu nebo posunuly termín oproti původní smlouvě – a o kolik (částky jsou s DPH). Vícepráce i méněpráce se počítají, jak je uvádí registr smluv.</p>
    <ul class="dz-list">${rows.slice(0,N).map(radek).join("")}</ul>${rows.length>N?`<details class="vic dz-vic"><summary>▸ Další akce (${rows.length-N})</summary><ul class="dz-list">${rows.slice(N).map(radek).join("")}</ul></details>`:""}</section>`;
