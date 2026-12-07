@@ -83,7 +83,9 @@ jobs:
               const commitBehu = (await github.rest.repos.getCommit({owner, repo, ref: sha})).data;
               const jeBeh = pr.head.ref.startsWith('claude/beh-') && pr.user?.login === 'github-actions[bot]'
                 && commitBehu.author?.login === 'github-actions[bot]'
-                && !commitBehu.commit.message.startsWith('Address Codex review findings');
+                && !commitBehu.commit.message.startsWith('Address Codex review findings')
+                // AI komentáře k dodatkům (anotace/) nejsou data z kódu → takový běh projde Codex review (7. 12. 2026)
+                && !(commitBehu.files || []).some(f => f.filename.startsWith('anotace/'));
               // 2. Codex review tohoto commitu (souhrnný komentář s codex-review-state)
               const komentare = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr.number, per_page: 100});
               let stav = null;

@@ -215,6 +215,13 @@ def test_dodatky_zmeny_pocita_navyseni(tmp_path):
     ]
 
 
+def test_karta_ma_nahlasit_chybu():
+    """#283: karta akce má odkaz „Našli jste chybu?" – mailto na info@trebonaci.cz s předvyplněným názvem."""
+    html = build.sestav()
+    assert "mailto:info@trebonaci.cz" in html
+    assert "Našli jste chybu" in html
+
+
 def test_prehled_akce_po_terminu():
     """#283: přehled „Akce po termínu" – stavby po smluvním termínu, co podle dokladů běží, s poctivým
     caveatem (skutečný postup prací v datech nemáme)."""
@@ -308,5 +315,23 @@ def test_detail_investice_v2_jen_dolozena_data():
     assert "Zástupná ilustrace" in html and "p.foto" in html
     # feed s filtrem
     assert "function histFiltr" in html and 'data-kind=' in html
+    # pořád bez CDN
+    assert "cdn." not in html and "fonts.googleapis" not in html and "Tailwind" not in html
+
+
+def test_stranka_dodavatele():
+    """Proklik z jména dodavatele na stránku dodavatele se součtem jeho zakázek (#283, B4).
+    Sčítají se jen smluvní ceny z částí akcí (registr/E-ZAK), odděleně od rozpočtu; fyzické
+    osoby bez jména se do odkazu nedávají (zůstávají anonymní)."""
+    html = build.sestav()
+    # stránka a její směrování
+    assert "function strankaDodavatele(" in html
+    assert 'str==="dodavatel"' in html  # route v renderObsah
+    # agregace z částí akcí, oddělená od rozpočtu
+    assert "function DODget(" in html and "cena_po_dodatcich_s_dph" in html
+    assert "Dodavatel města" in html
+    # proklik z karty i z detailu jde přes dodOdkaz; anonymní FO se nelinkuje
+    assert "const dodOdkaz=" in html and "#dodavatel/" in html
+    assert 'jm==="fyzická osoba"' in html
     # pořád bez CDN
     assert "cdn." not in html and "fonts.googleapis" not in html and "Tailwind" not in html
