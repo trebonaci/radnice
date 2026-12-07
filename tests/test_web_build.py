@@ -439,3 +439,10 @@ def test_dodavatel_soucet_cen(tmp_path):
     f.write_text(js, encoding="utf-8")
     out = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
     assert sorted(out) == [["projekt-a-s", 200, 1], ["stavby-s-r-o", 2200, 3]]
+
+
+def test_vnitrni_odkazy_bez_hash():
+    """Po přechodu na čisté adresy (#307) nesmí nová část webu odkazovat na akci přes #id (přehled dodatků #302)."""
+    import re
+    html = build.sestav()
+    assert not re.search(r'href="#\$\{(?:r\.)?p\.id\}"', html)

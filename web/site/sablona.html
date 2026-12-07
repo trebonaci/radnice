@@ -1245,7 +1245,7 @@ function dodatkyZmeny(){
   const rows=dodatkyRadky(P);
   if(!rows.length)return "";
   const N=6;
-  const radek=r=>`<li class="o-${esc(r.p.okruh)}"><a href="#${r.p.id}"><span class="dz-n">${esc(rozepis(r.p.nazev))}</span><span class="dz-m">${r.navy>0?`<b>+${kc(r.navy)} s DPH</b>${r.pct?` · +${r.pct} %`:""}`:""}${r.term?`<span class="dz-t">posun termínu</span>`:""} · ${pl(r.nd,"dodatek","dodatky","dodatků")}</span></a></li>`;
+  const radek=r=>`<li class="o-${esc(r.p.okruh)}"><a href="/${r.p.id}"><span class="dz-n">${esc(rozepis(r.p.nazev))}</span><span class="dz-m">${r.navy>0?`<b>+${kc(r.navy)} s DPH</b>${r.pct?` · +${r.pct} %`:""}`:""}${r.term?`<span class="dz-t">posun termínu</span>`:""} · ${pl(r.nd,"dodatek","dodatky","dodatků")}</span></a></li>`;
   return `<section class="dodatky-zm"><h2>${svg("penize")} Dodatky, co zdražují nebo mění termín <span class="dz-pocet">${rows.length}</span></h2>
    <p class="dz-pod">Akce, u nichž dodatky zvýšily cenu nebo posunuly termín oproti původní smlouvě – a o kolik (částky jsou s DPH). Vícepráce i méněpráce se počítají, jak je uvádí registr smluv.</p>
    <ul class="dz-list">${rows.slice(0,N).map(radek).join("")}</ul>${rows.length>N?`<details class="vic dz-vic"><summary>▸ Další akce (${rows.length-N})</summary><ul class="dz-list">${rows.slice(N).map(radek).join("")}</ul></details>`:""}</section>`;
