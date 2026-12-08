@@ -455,3 +455,19 @@ def test_prirazeni_sprm_pravidlem_a_z_yaml():
     assert s["id"] == 351 and s["potvrzeno"] is True
     assert pr.prirad_sprm({"nazev": "Stavební úpravy MK"}, {"sprm": []}, akt, pravidla) == []
     assert pr.prirad_sprm({"nazev": "Stavební úpravy MK"}, {}, {}, pravidla) == []
+
+
+def test_vicedilna_zakazka_se_sdilenym_evidencnim_cislem_podle_dodavatele():
+    # Jedna zakázka, dva díly s různými vítězi; dvě skupiny smluv sdílí evidenční číslo.
+    # Pořadí vítězů je opačné než pořadí skupin → při párování „po pořadí" by se prohodily (#98).
+    zak = [{"id": "ezak-VZ-1", "role": "stavba", "url": "e", "casti": [
+        {"registr_smluv": [], "vitezove": [{"nazev": "Y s.r.o.", "smluvni": []}]},
+        {"registr_smluv": [], "vitezove": [{"nazev": "X s.r.o.", "smluvni": []}]},
+    ]}]
+    smlouvy = [dict(sml("sx", "stavba", castka=100.0, strana="X s.r.o."), evidencni_cislo_zakazky="VZ-1"),
+               dict(sml("sy", "stavba", castka=200.0, strana="Y s.r.o."), evidencni_cislo_zakazky="VZ-1")]
+    c = pr.casti_akce(zak, smlouvy)
+    skupina = {cc["dodavatel"]["nazev"]: cc["puvodni"]["zdroj_id"] for cc in c}
+    cena = {cc["dodavatel"]["nazev"]: cc["puvodni"]["bez_dph"] for cc in c}
+    assert skupina == {"Y s.r.o.": "sy", "X s.r.o.": "sx"}      # podle dodavatele, ne podle pořadí
+    assert cena == {"Y s.r.o.": 200.0, "X s.r.o.": 100.0}        # cena z té správné skupiny
