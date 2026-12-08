@@ -181,3 +181,19 @@ def test_limit_za_beh_rozpracovane_prvni_a_jistic(koren):
     volano.clear()
     _, chyby = ezak.stahni(koren, date(2026, 11, 20), vypadek, pauza=0, max_stazeni=8)
     assert len(volano) == 3 and any("server neodpovídá" in c for c in chyby)   # 3 timeouty za sebou → konec
+
+
+def test_ezak_main_zahrne_chyby_plneni(monkeypatch):
+    # XML ok, ale stahování stránek plnění selže → main() nenulově, ať `oznameni zdroje`
+    # nezamění výpad za „ok" a nezavře falešně incident (#328).
+    from pipeline.zdroje import ezak_plneni
+    monkeypatch.setattr(ezak, "stahni", lambda *a, **k: ([], []))
+    monkeypatch.setattr(ezak_plneni, "stahni", lambda *a, **k: (0, ["rs-1: HTTP 500"]))
+    assert ezak.main() == 1
+    monkeypatch.setattr(ezak_plneni, "stahni", lambda *a, **k: (3, []))
+    assert ezak.main() == 0
+
+    def pad(*a, **k):
+        raise RuntimeError("síť")
+    monkeypatch.setattr(ezak_plneni, "stahni", pad)
+    assert ezak.main() == 1

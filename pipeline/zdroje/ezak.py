@@ -152,14 +152,18 @@ def main() -> int:
           f"({datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC)")
     # datum ukončení plnění stavebních zakázek ze stránky zakázky (#207); chyba běh nezastaví
     from pipeline.zdroje import ezak_plneni
+    chyby_plneni: list[str] = []
     try:
-        nove, chyby_p = ezak_plneni.stahni()
-        print(f"E-ZAK plnění: {nove} nových zakázek, chyb {len(chyby_p)}")
-        for c in chyby_p:
+        nove, chyby_plneni = ezak_plneni.stahni()
+        print(f"E-ZAK plnění: {nove} nových zakázek, chyb {len(chyby_plneni)}")
+        for c in chyby_plneni:
             print("CHYBA plnění:", c, file=sys.stderr)
     except Exception as e:  # noqa: BLE001
+        chyby_plneni = [f"plnění: {e}"]
         print(f"CHYBA E-ZAK plnění: {e}", file=sys.stderr)
-    return 1 if chyby else 0
+    # nenulově i při chybách stahování stránek plnění, ať `oznameni zdroje` nezamění
+    # částečný výpad (XML ok, plnění chyba) za „ok" a nezavře falešně incident (#328)
+    return 1 if chyby or chyby_plneni else 0
 
 
 if __name__ == "__main__":
