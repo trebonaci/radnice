@@ -60,6 +60,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek mění cenu stavebních úprav chodníků u Husovy kaple kvůli vícepracím a méněpracím, které byly nutné k dokončení díla.",
+              "citace": "změně ceny díla, na základě provedení víceprací a méněprací nutných k dokončení díla",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/45928693/Dod%201%20s%20prilohami%20RS.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           }
         ],
@@ -986,10 +993,10 @@
     "vlastnik_subjekt_id": "00247618",
     "poznamka": null,
     "automaticka": false,
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
-    "doplaceno": false,
+    "doplaceno": true,
     "rozpocet": [],
     "schvaleny_rozpocet": [],
     "casti": [
@@ -1014,10 +1021,10 @@
           "s_dph": 1208500.92
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_947.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": null,
-          "s_dph": null
+          "bez_dph": 1024446.81,
+          "s_dph": 1239580.64
         },
         "vazba_dodatku": "dolozeno",
         "dodatky": [
@@ -1039,7 +1046,7 @@
         "neuplne_cena_po_dodatcich": [],
         "cena_po_dodatcich_s_dph": 1239580.64,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": true,
         "souhlas_ezak": false,
         "dodatky_bez_dph": 25685.72
       }
@@ -1097,12 +1104,12 @@
         "id": "ezak-VZ-947",
         "nazev": "Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
         "role": "stavba",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_947.html",
         "casti": [
           {
             "nazev": "Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 7,
             "datum_uverejneni": "2026-07-21",
             "datum_uzavreni_smlouvy": "2026-08-13",
@@ -1128,7 +1135,18 @@
                   }
                 ],
                 "nabidkova": [],
-                "zaplaceno": []
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1239580.64,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1024446.81,
+                    "s_dph": false
+                  }
+                ]
               }
             ],
             "datum_zruseni": null,
@@ -2437,6 +2455,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek upravuje rozsah prací podle Změnových listů č. 8 - 32 a prodlužuje dobu plnění o 4 kalendářní dny do 27. 5. 2026.",
+              "citace": "Doba plnění se prodlužuje přiměřeně povaze prováděným změnám, tj. o 4 kalendářní dny. Nová lhůta realizace díla je stanovena do 27. 5. 2026.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/46056313/Podepsan%C3%BD%20Dodatek%20%C4%8D.%202_anonym.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           },
           {
@@ -2453,7 +2478,14 @@
             "celkova_bez_dph": 65226157.7,
             "s_dph_dopocteno": true,
             "sazba_dph": 21,
-            "sazba_dph_zdroj": "jina_polozka_smlouvy"
+            "sazba_dph_zdroj": "jina_polozka_smlouvy",
+            "komentar": {
+              "text": "Dodatek opravuje chybu ve výkazu výměr (změnový list č. 11 – úprava skříněk), kvůli níž byla celková cena stanovena v rozporu se součtem položek.",
+              "citace": "Její odstranění proto neznamená změnu sjednaněho rozsahu plnění ani změnu způsobu jeho ocenění, ale pouze opravu výsledně celkově ceny",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/47264022/Dodatek%20%C4%8D.%203%20roz%C5%A1%C3%AD%C5%99en%C3%AD%20Balneo%20LDA.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -3211,7 +3243,14 @@
             "url": "https://smlouvy.gov.cz/smlouva/39474653",
             "s_dph_dopocteno": true,
             "sazba_dph": 21,
-            "sazba_dph_zdroj": "jina_polozka_smlouvy"
+            "sazba_dph_zdroj": "jina_polozka_smlouvy",
+            "komentar": {
+              "text": "Dodatek upravuje rozsah stavebních prací na budově G podle změnových listů a prodlužuje dobu stavby o 10 týdnů, do 30. 11. 2026.",
+              "citace": "Doba plnění se prodlužuje přiměřeně povaze prováděným změnám, tj. o 10 týdnů. Nová lhůta realizace díla je stanovena do 30.11. 2026.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/47600345/Dodatek%20%C4%8D.%201%20Stavebn%C3%AD%20%C3%BApravy%20G.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -4908,7 +4947,14 @@
             "bez_castky": false,
             "datum": "2026-05-29",
             "zdroj_id": "rs-38182725",
-            "url": "https://smlouvy.gov.cz/smlouva/38182725"
+            "url": "https://smlouvy.gov.cz/smlouva/38182725",
+            "komentar": {
+              "text": "Dodatek rozšiřuje práce o dodatečné úpravy podle změnového listu, který řeší skutečnou vzdálenost přemístění výkopku na meziskládku.",
+              "citace": "řeší skutečnou vzdálenost vodorovného přemístění výkopku nebo sypaniny na meziskládku",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/46128689/Dodatek%20%C4%8D.%201registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -4919,7 +4965,14 @@
             "bez_castky": false,
             "datum": "2026-06-29",
             "zdroj_id": "rs-38566304",
-            "url": "https://smlouvy.gov.cz/smlouva/38566304"
+            "url": "https://smlouvy.gov.cz/smlouva/38566304",
+            "komentar": {
+              "text": "Dodatek rozšiřuje dílo o dodatečné práce (přípojky vodovodu a kanalizace, prodloužení dešťové kanalizace, suchovod, vrstva chodníku) a odpočítává neprováděné práce.",
+              "citace": "spočívající v rozšíření předmětu díla o předmět výše uvedených změnových listů",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/46567344/Dodatek%20%C4%8D.%202%20-%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 3,
@@ -4941,7 +4994,14 @@
             "bez_castky": false,
             "datum": "2026-10-12",
             "zdroj_id": "rs-39894521",
-            "url": "https://smlouvy.gov.cz/smlouva/39894521"
+            "url": "https://smlouvy.gov.cz/smlouva/39894521",
+            "komentar": {
+              "text": "Dodatek rozšiřuje práce o dodatečně objednané práce ze Změnového listu č. 13 a mění cenu díla; zároveň se odpočítávají neprováděné práce.",
+              "citace": "Změnový list č. 13, který řeší dopočet dodatečně objednaných prací a odpočet neprováděných prací.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/48078405/Dodatek%20%C4%8D.%204%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -4977,10 +5037,10 @@
           "s_dph": 947430.0
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_694.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": 761000.0,
-          "s_dph": 920810.0
+          "bez_dph": 773650.0,
+          "s_dph": 936116.5
         },
         "vazba_dodatku": null,
         "dodatky": [],
@@ -4990,7 +5050,7 @@
         "neuplne_cena_po_dodatcich": [],
         "cena_po_dodatcich_s_dph": 947430.0,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": false,
         "souhlas_ezak": null,
         "dodatky_bez_dph": null
       },
@@ -5140,12 +5200,12 @@
         "id": "ezak-VZ-694",
         "nazev": "Projektová dokumentace \"Stavební úpravy MK ul. Sídliště v úseku od silnice III/15512 po REPROGEN v Třeboni\"",
         "role": "projekt",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_694.html",
         "casti": [
           {
             "nazev": "Projektová dokumentace \"Stavební úpravy MK ul. Sídliště v úseku od silnice III/15512 po REPROGEN v Třeboni\"",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 2,
             "datum_uverejneni": "2024-01-03",
             "datum_uzavreni_smlouvy": "2023-12-18",
@@ -5200,6 +5260,16 @@
                   {
                     "obdobi": "2025",
                     "hodnota": 380500.0,
+                    "s_dph": false
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 15306.5,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 12650.0,
                     "s_dph": false
                   }
                 ]
@@ -5803,7 +5873,13 @@
       "jistota": "dolozeno",
       "podle": "smlouva"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-05",
+      "citace": "Plnění smlouvy ukončeno 05.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_882.html",
+      "zakazka_id": "ezak-VZ-882",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -6021,7 +6097,14 @@
             "bez_castky": false,
             "datum": "2026-03-23",
             "zdroj_id": "rs-37282997",
-            "url": "https://smlouvy.gov.cz/smlouva/37282997"
+            "url": "https://smlouvy.gov.cz/smlouva/37282997",
+            "komentar": {
+              "text": "Dodatek rozšiřuje stavbu o odvoz nevhodné zeminy na skládku, protože vytěžená zemina se podle posudku nehodí k zásypům; termín dokončení se nemění.",
+              "citace": "Změnový list č. 1, který řeší odvoz nevhodné zeminy k zásypům na skládku.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/45102517/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -6032,7 +6115,14 @@
             "bez_castky": false,
             "datum": "2026-05-29",
             "zdroj_id": "rs-38183173",
-            "url": "https://smlouvy.gov.cz/smlouva/38183173"
+            "url": "https://smlouvy.gov.cz/smlouva/38183173",
+            "komentar": {
+              "text": "Dodatek přidává do stavby práce podle změnových listů č. 2–9 (např. upřesnění zdiva, výplní otvorů, bourání kolektorů) a upravuje cenu díla.",
+              "citace": "Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 2-9",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/46129181/Dodatek%20%C4%8D.%202%20-%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 3,
@@ -6043,7 +6133,14 @@
             "bez_castky": false,
             "datum": "2026-08-28",
             "zdroj_id": "rs-39303451",
-            "url": "https://smlouvy.gov.cz/smlouva/39303451"
+            "url": "https://smlouvy.gov.cz/smlouva/39303451",
+            "komentar": {
+              "text": "Dodatek rozšiřuje stavbu přístavby tělocvičen o dodatečné práce a dodávky uvedené ve změnových listech, například jiné rolety, podhled v šatnách či lavičky před vchodem.",
+              "citace": "Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 10-12, 14-19 a 22",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/47404903/Dodatek%20%C4%8D.%203%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 4,
@@ -6073,7 +6170,14 @@
             "bez_castky": false,
             "datum": "2026-11-02",
             "zdroj_id": "rs-40163777",
-            "url": "https://smlouvy.gov.cz/smlouva/40163777"
+            "url": "https://smlouvy.gov.cz/smlouva/40163777",
+            "komentar": {
+              "text": "Dodatek rozšiřuje stavbu tělocvičen o dodatečné práce a dodávky uvedené ve změnových listech, například o konstrukce pro boxovací pytle v tělocvičně.",
+              "citace": "Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 20, 21 a 23-42",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/48386917/Dodatek%20%C4%8D.%205%20-%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -7363,7 +7467,13 @@
       "jistota": "dolozeno",
       "podle": "dodatek č. 4"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-21",
+      "citace": "Plnění smlouvy ukončeno 21.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_901.html",
+      "zakazka_id": "ezak-VZ-901",
+      "jistota": "dolozeno"
+    },
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -7815,7 +7925,14 @@
             "bez_castky": false,
             "datum": "2025-11-20",
             "zdroj_id": "rs-35693925",
-            "url": "https://smlouvy.gov.cz/smlouva/35693925"
+            "url": "https://smlouvy.gov.cz/smlouva/35693925",
+            "komentar": {
+              "text": "Dodatek zahrnuje úpravy elektroinstalace v hale: kabelové rozvody pro informační tabule a sirény, přemístění svítidel a jejich zapuštění do podhledu.",
+              "citace": "Příprava kabelových rozvodů pro připojení sirén Technické řešení změny: D+M chybějících kabelových rozvodů k sirénám",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/43306093/Zm%C4%9Bnov%C3%A9%20listy%20%C4%8D.%20%2063%20-%2071.pdf#page=3",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 10,
@@ -7826,7 +7943,14 @@
             "bez_castky": false,
             "datum": "2025-12-02",
             "zdroj_id": "rs-35857689",
-            "url": "https://smlouvy.gov.cz/smlouva/35857689"
+            "url": "https://smlouvy.gov.cz/smlouva/35857689",
+            "komentar": {
+              "text": "Dodatek zahrnuje změnové listy k práci na hale: nerealizované položky se odečítají, mění se umístění teplotního čidla ke kotlům a přidávají se žlabovky pod terasou.",
+              "citace": "Odpočet - Nerealizovaných položek ze ZL 10 Technické řešení změny: Odpočet položek Důvod změny: Nerealizované položky z důvodu projekčních změn",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/43494961/Zm%C4%9Bnov%C3%A9%20listy%20%C4%8D.%2072%20-%2074.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -9517,7 +9641,14 @@
             "bez_castky": false,
             "datum": "2026-04-20",
             "zdroj_id": "rs-37638541",
-            "url": "https://smlouvy.gov.cz/smlouva/37638541"
+            "url": "https://smlouvy.gov.cz/smlouva/37638541",
+            "komentar": {
+              "text": "Dodatek upravuje stavbu sportovní haly: mění stropní konstrukce, řeší demolici a nově nalezenou konstrukci při výkopech a odpočítává neprováděné položky.",
+              "citace": "Změnový list č. 4, který řeší odpočet neprováděných položek z výkazu výměr.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/45507069/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -9528,7 +9659,14 @@
             "bez_castky": false,
             "datum": "2026-06-26",
             "zdroj_id": "rs-38538892",
-            "url": "https://smlouvy.gov.cz/smlouva/38538892"
+            "url": "https://smlouvy.gov.cz/smlouva/38538892",
+            "komentar": {
+              "text": "Dodatek rozšiřuje stavbu sportovní haly o dodatečné práce a dodávky ze změnových listů, např. změny ubytovacích jednotek, zásyp objektu a úpravu střešní atiky.",
+              "citace": "Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 5-9",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/46537020/Dodatek%20%C4%8D.%202%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 3,
@@ -9539,7 +9677,14 @@
             "bez_castky": false,
             "datum": "2026-08-28",
             "zdroj_id": "rs-39302679",
-            "url": "https://smlouvy.gov.cz/smlouva/39302679"
+            "url": "https://smlouvy.gov.cz/smlouva/39302679",
+            "komentar": {
+              "text": "Dodatek rozšiřuje stavbu o dodatečné práce a dodávky ze změnových listů, např. podlahu, elektro, kamerový systém, klimatizace a rozšíření příjezdové cesty.",
+              "citace": "Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 10-14 a 16",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/47403963/Dodatek%20%C4%8D.%203%20-%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 4,
@@ -11324,7 +11469,13 @@
       "jistota": "dolozeno",
       "podle": "dodatek č. 4"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-22",
+      "citace": "Plnění smlouvy ukončeno 22.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_883.html",
+      "zakazka_id": "ezak-VZ-883",
+      "jistota": "dolozeno"
+    },
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -12846,6 +12997,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek posouvá termín stavby veřejného osvětlení: zahájení 26. 10. 2026 a dokončení do 20. 11. 2026, protože se protáhlo stavební řízení.",
+              "citace": "Důvodem změny doby plnění díla je prodloužení průběhu stavebního řízení a z toho vyplývající pozdější nabytí právní moci povolení stavby.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/48324433/VO%20Brann%C3%A1%20dod%201%20RS.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           },
           {
@@ -12865,6 +13023,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek mění dobu plnění díla, protože se v některých částech stavby místo otevřeného výkopu použije bezvýkopová technologie.",
+              "citace": "bylo rozhodnuto v některých částech stavby změnit technologii provádění z otevřeného výkopu na bezvýkopovou technologii",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/48670905/VO%20Brann%C3%A1%20dod%202%20RS.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           }
         ],
@@ -13640,6 +13805,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek mění termíny stavby kolonády (dokončení dílčí části do 30. 10. 2026) a řeší vícepráce a méněpráce, například nová svítidla a stožáry místo opravy stávajících.",
+              "citace": "změně termínů zhotovení díla specifikovaných v čl. V. odst. 1., kdy se dosavadní znění",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/47433943/Dodatek%20%C4%8D.1%20ke%20SOD%20-%20kolon%C3%A1da%20Bertiny%20l%C3%A1zn%C4%9B_anonymizovan%C3%BD.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           },
           {
@@ -13659,6 +13831,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek mění rozsah díla o vícepráce – instalaci nového mostku pro chodce a cyklisty přes Zlatou stoku – a upravuje termíny dokončení.",
+              "citace": "Vícepráce – instalace nového mostku přes společnou stezku pro",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/48334961/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%202%20-%20kryc%C3%AD%20list%20s%20polo%C5%BEkov%C3%BDm%20rozpo%C4%8Dtem.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           }
         ],
@@ -14485,7 +14664,13 @@
       }
     ],
     "termin_dokonceni": null,
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-11-03",
+      "citace": "Plnění smlouvy ukončeno 03.11.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_945.html",
+      "zakazka_id": "ezak-VZ-945",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -14550,6 +14735,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek upravuje cenu díla kvůli víceprácím a méněpracím nutným k dokončení stavby, které vznikly při stavebních pracích; termín dokončení se nemění.",
+              "citace": "Termín dokončení díla se nemění.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/47433827/Dodatek%20%C4%8D.1%20ke%20SOD%20-%20kotelny%20DPS%201A%201C_anonymizovan%C3%BD.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           }
         ],
@@ -15639,7 +15831,13 @@
       "jistota": "dolozeno",
       "podle": "dodatek č. 1"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-30",
+      "citace": "Plnění smlouvy ukončeno 30.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_935.html",
+      "zakazka_id": "ezak-VZ-935",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -16824,7 +17022,13 @@
       "jistota": "dolozeno",
       "podle": "smlouva"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-01",
+      "citace": "Plnění smlouvy ukončeno 01.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_914.html",
+      "zakazka_id": "ezak-VZ-914",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -17148,7 +17352,14 @@
             "bez_castky": false,
             "datum": "2025-10-31",
             "zdroj_id": "rs-35411889",
-            "url": "https://smlouvy.gov.cz/smlouva/35411889"
+            "url": "https://smlouvy.gov.cz/smlouva/35411889",
+            "komentar": {
+              "text": "Dodatek rozšiřuje stavbu o dodatečné práce a dodávky ze změnových listů, například změnu podkladních vrstev komunikace a výměnu vodovodních přípojek.",
+              "citace": "Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 1-5",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/42982601/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -20767,7 +20978,17 @@
       "url": "https://smlouvy.gov.cz/smlouva/30443016"
     },
     "sprm": [],
-    "termin_dokonceni": null,
+    "termin_dokonceni": {
+      "zdroj_id": "rs-30443016",
+      "druh": "datum",
+      "datum": "2024-12-13",
+      "citace": "Dokončení díla: 13.12.2024",
+      "strana": 2,
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/37242668/Smlouva%20o%20d%C3%ADlo%20-%20BJ%203%20a%207%20Vrchlick%C3%A9ho%20935_anonymizovan%C3%A1.pdf#page=2",
+      "smlouva_url": "https://smlouvy.gov.cz/smlouva/30443016",
+      "jistota": "dolozeno",
+      "podle": "smlouva"
+    },
     "ukonceni_plneni": {
       "datum": "2024-12-16",
       "citace": "Plnění smlouvy ukončeno 16.12.2024",
