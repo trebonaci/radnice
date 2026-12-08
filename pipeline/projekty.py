@@ -534,8 +534,16 @@ def casti_akce(zakazky: list[dict], smlouvy: list[dict], jen_termin: dict[str, s
                 klic = next((k for k, g in volne.items() if g["puvodni"] and g["puvodni"]["url"] in odkazy), None)
                 if not klic:   # shoda podle evidenčního čísla zakázky (doloženo)
                     cislo = z["id"].removeprefix("ezak-")
-                    klic = next((k for k, g in volne.items()
-                                 if g["puvodni"] and g["puvodni"].get("evidencni_cislo_zakazky") == cislo), None)
+                    shoda = [k for k, g in volne.items()
+                             if g["puvodni"] and g["puvodni"].get("evidencni_cislo_zakazky") == cislo]
+                    if len(shoda) > 1:   # vícedílná zakázka: víc skupin sdílí evidenční číslo → podle dodavatele vítěze (#98),
+                        jmeno = v.get("jmeno_podnikatele") or v["nazev"]   # jinak by se díly přiřadily podle pořadí, ne podle toho, kdo je vyhrál
+                        podle_dod = [k for k in shoda if any(
+                            jmeno in (x["jmeno_podnikatele"] or x["nazev"]) or (v.get("ico") and x.get("ico") == v.get("ico"))
+                            for x in (volne[k]["puvodni"] or (volne[k]["dodatky"] or [{}])[0]).get("strany", []))]
+                        if podle_dod:
+                            shoda = podle_dod
+                    klic = shoda[0] if shoda else None
                 jistota = "dolozeno" if klic else None
                 if not klic:   # stejná role a stejný dodavatel, jinak jediná zakázka i skupina dané role
                     jmeno = v.get("jmeno_podnikatele") or v["nazev"]
