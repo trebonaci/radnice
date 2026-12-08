@@ -172,3 +172,12 @@ def test_podpisove_datum_bez_dvojtecky_neni_termin():
     from pipeline.terminy import z_uryvku
     t = "termín dokončení díla: NE Přílohy: 1x položkový rozpočet ZL 11 Datum 20.08.2026"
     assert (z_uryvku(t) or {}).get("datum") != "2026-08-20"
+
+
+def test_prilohy_main_vraci_nenulu_pri_castecnem_vypadku(monkeypatch):
+    # částečný úspěch (něco staženo) + zbylé chyby → nenulově, ať `oznameni zdroje`
+    # nezamění částečný výpad za „ok" a nezavře falešně incident (#326/#328).
+    monkeypatch.setattr(prilohy_smluv, "stahni", lambda *a, **k: (2, ["rs-123: HTTP 503"]))
+    assert prilohy_smluv.main() == 1
+    monkeypatch.setattr(prilohy_smluv, "stahni", lambda *a, **k: (3, []))
+    assert prilohy_smluv.main() == 0

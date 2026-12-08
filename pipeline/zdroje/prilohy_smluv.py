@@ -195,7 +195,9 @@ def main() -> int:
     print(f"Termíny ze smluv: {nove} nových smluv")
     for c in chyby:
         print("CHYBA", c, file=sys.stderr)
-    return 1 if chyby and not nove else 0
+    # nenulově při JAKÉKOLI chybě stahování, i při částečném úspěchu (shodně s ezak/registr_smluv):
+    # sledování zdrojů (oznameni zdroje) tak nezamění částečný výpad za „ok" a nezavře falešně incident.
+    return 1 if chyby else 0
 
 
 if __name__ == "__main__":
