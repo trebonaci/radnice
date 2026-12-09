@@ -53,6 +53,7 @@ function test(name, fn){tests.push([name,fn]);}
 test('one request for new SHA',async()=>{const r=await run();assert.equal(r.posts.length,1);assert.equal(r.merges,0);assert.match(r.posts[0].body,/^@codex review\n/);assert.ok(r.posts[0].body.includes(method));});
 test('old draft-toggle marker does not block user trigger',async()=>assert.equal((await run({comments:[request('github-actions[bot]',false)]})).posts.length,1));
 test('successful request is not repeated',async()=>assert.equal((await run({comments:[request()]})).posts.length,0));
+test('automated request for another SHA cannot suppress a backdated commit',async()=>{const previous=request();previous.body=previous.body.replace(sha,otherSha);assert.equal((await run({comments:[previous]})).posts.length,1);});
 test('manual user request is not repeated',async()=>assert.equal((await run({comments:[{user:{login:'trebonaci'},body:'@codex review',created_at:old}]})).posts.length,0));
 test('foreign request marker cannot suppress request',async()=>assert.equal((await run({comments:[request('outsider')]})).posts.length,1));
 test('running exact SHA suppresses duplicate',async()=>assert.equal((await run({comments:[state('running')]})).posts.length,0));

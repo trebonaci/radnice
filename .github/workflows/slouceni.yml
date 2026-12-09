@@ -111,6 +111,7 @@ jobs:
                 const kdyCommit = commitBehu.commit.committer.date;
                 const pozadano = komentare.some(k =>
                   k.user?.login === requester && k.created_at >= kdyCommit
+                  && !(k.body || '').includes(methodMarker)
                   && /(^|\n)@codex review(?:\s|$)/.test(k.body || ''));
                 if (!reviewRunning && !pozadano && !requestComment) {
                   const token = process.env.CODEX_REVIEW_REQUEST_TOKEN;

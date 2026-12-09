@@ -35,4 +35,4 @@ def test_codex_review_request_and_watchdog():
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "24 checks passed" in result.stdout
+    assert "25 checks passed" in result.stdout
