@@ -1,0 +1,491 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# 3. jednání RM volebního období 2026–2030, zdroj: issue #337.
+jednani:
+  organ: rada
+  druh: radne
+  cislo: 3
+  datum: "2026-12-02"
+  obdobi: "2026-2030"
+  pritomno: 6
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 6 členů rady města."
+  dokument_id: zapis-rm-2026-12-03
+
+body:
+  14:
+    nazev: "Nebytový prostor čp. 106/II – postoupení smlouvy o nájmu"
+  28:
+    nazev: "Příkazní smlouva - VisualVibes, s.r.o."
+
+usneseni:
+  rm-2026-j3-u54:
+    tema: Program jednání a zveřejňování zápisů
+    kategorie: [samosprava]
+    shrnuti: Rada schválila program svého 3. jednání a zveřejňování zápisů.
+    citace: "program 3. jednání rady města a schválení zveřejnění zápisů."
+
+  rm-2026-j3-u55:
+    tema: Záměr prodeje pozemků obci Majdalena
+    kategorie: [majetek_prevod]
+    shrnuti: Rada doporučila zastupitelstvu schválit zveřejnění záměru prodeje pozemků obci Majdalena; zastupitelstvo to má projednat 14. 12. 2026.
+    citace: "přímým prodejem obci Majdalena"
+    castky:
+      - hodnota: 1907750.00
+        jednotka: Kč
+        druh: jine
+        s_dph: false
+        citace: "za cenu 650,- Kč/m2 – tj. 1.907.750,- Kč, když k ceně bude účtováno DPH"
+        poznamka: Cena za první skupinu pozemků; k ceně se účtuje DPH.
+      - hodnota: 319765.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "v celkové výši 319.765,- Kč"
+        poznamka: Cena druhé skupiny pozemků podle znaleckého posudku; zdroj DPH u ní neuvádí.
+    parcely:
+      - ku: Majdalena
+        cislo: "299/3"
+        citace: "pozemků p. č. 299/3 o výměře 1376 m2"
+      - ku: Majdalena
+        cislo: "299/4"
+        citace: "p. č. 299/4 o výměře 1343 m2"
+      - ku: Majdalena
+        cislo: "298/10"
+        citace: "p. č. 298/10"
+    poznamka: Usnesení zahrnuje dvě skupiny pozemků s různým způsobem určení ceny; částky se nesčítají. Katastrální území zdroj u pozemků neuvádí, uvedeny jsou jen první tři parcely.
+
+  rm-2026-j3-u56:
+    tema: Záměr prodeje pozemku p. č. 1915/85 v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Rada doporučila zastupitelstvu schválit zveřejnění záměru prodeje pozemku p. č. 1915/85 (176 m2) v k. ú. Třeboň za 2 850 Kč/m2; zastupitelstvo to má projednat 14. 12. 2026.
+    citace: "pozemku p. č. 1915/85 o výměře 176 m2 k. ú. Třeboň"
+    castky:
+      - hodnota: 2850.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 2.850,- Kč/m2"
+    parcely:
+      - ku: Třeboň
+        cislo: "1915/85"
+        citace: "pozemku p. č. 1915/85 o výměře 176 m2 k. ú. Třeboň"
+
+  rm-2026-j3-u57:
+    tema: Výpověď nájmu částí pozemků v Třeboni
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila výpověď nájemní smlouvy z roku 2009 na části pozemků p. č. 2476/42 a p. č. 2474/1 v k. ú. Třeboň; nájem skončí 31. 3. 2027.
+    citace: "Nájemní vztah bude ukončen ke dni 31.03.2027."
+    parcely:
+      - ku: Třeboň
+        cislo: "2476/42"
+        cast: true
+        citace: "část pozemku p. č. 2476/42"
+      - ku: Třeboň
+        cislo: "2474/1"
+        cast: true
+        citace: "část pozemku p. č.\n2474/1"
+    anonymizace:
+      - retezec: "Tarekem Hassanem (jako nájemcem, IČO: 87457954, se sídlem: Budějovická 928,\nTřeboň)"
+        nahrada: "nájemcem – fyzickou osobou podnikající"
+    poznamka: Nájemce je fyzická osoba podnikající; jméno, IČO a adresu nezveřejňujeme.
+
+  rm-2026-j3-u58:
+    tema: Služebnost pro kabelové vedení NN na pozemcích v Třeboni
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zřízení služebnosti pro společnost EG.D, s.r.o. (umístění, vedení, údržba a opravy kabelového vedení NN) na pozemcích p. č. 1756/1 a p. č. 1800/1 v k. ú. Třeboň; služebnost je úplatná.
+    citace: "Služebnost bude spočívat v právu umístění, vedení, údržby a oprav"
+    parcely:
+      - ku: Třeboň
+        cislo: "1756/1"
+        citace: "p. č. 1756/1"
+      - ku: Třeboň
+        cislo: "1800/1"
+        citace: "p. č. 1800/1 k. ú. Třeboň"
+    poznamka: Výši úplaty zdroj neuvádí, odkazuje na dohodu o náhradách z 20. 6. 2022.
+
+  rm-2026-j3-u59:
+    tema: Služebnost pro kabel NN na pozemku p. č. 2485 v Třeboni
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zřízení služebnosti pro společnost EG.D, s.r.o. (uložení, vedení, údržba a opravy kabelu NN) na pozemku p. č. 2485 v k. ú. Třeboň za stanovených podmínek; pokuta za porušení závazku je 10 000 Kč.
+    citace: "které bude spočívat v právu uložení, vedení, údržby a oprav"
+    castky:
+      - hodnota: 10000.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "Pokuta za porušení závazku je stanovena ve výši 10.000,- Kč."
+        poznamka: Smluvní pokuta, ne cena služebnosti.
+    parcely:
+      - ku: Třeboň
+        cislo: "2485"
+        citace: "na pozemku p. č. 2485 k. ú."
+
+  rm-2026-j3-u60:
+    tema: Služebnost stezky a cesty na pozemku p. č. 500 v Třeboni
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zřízení služebnosti stezky a cesty na pozemku p. č. 500 v k. ú. Třeboň ve prospěch České republiky – Státního oblastního archivu v Třeboni; pro město je úplatná ve výši 10 000 Kč bez DPH.
+    citace: "Služebnost bude spočívat\nv právu stezky a cesty."
+    castky:
+      - hodnota: 10000.00
+        jednotka: Kč
+        druh: jine
+        s_dph: false
+        citace: "bude zřízena úplatně ve výši 10.000,- Kč, když k ceně\nbude účtováno DPH"
+        poznamka: Úplata za služebnost pro město jako povinného č. 1; k ceně se účtuje DPH.
+    parcely:
+      - ku: Třeboň
+        cislo: "500"
+        citace: "na pozemku p. č. 500\nk. ú. Třeboň"
+    poznamka: Další povinní jsou fyzické osoby, v zápisu je město anonymizovalo.
+
+  rm-2026-j3-u61:
+    pro_obcany:
+      kdo: "Vodovody a kanalizace"
+      text: "Plán financování obnovy vodovodů a kanalizací na období 2027–2036 doporučila rada města ke schválení zastupitelstvu, které ho má projednat 14. 12. 2026."
+      oblast: voda_odpady
+      citace: "Plán financování obnovy vodovodů a kanalizací - aktualizaci č. 3 (na období 2027-2036)."
+    tema: Plán financování obnovy vodovodů a kanalizací
+    kategorie: [voda_odpady, rozpocet]
+    shrnuti: Rada doporučila zastupitelstvu schválit aktualizaci č. 3 plánu financování obnovy vodovodů a kanalizací na období 2027–2036.
+    citace: "Plán financování obnovy vodovodů a kanalizací - aktualizaci č. 3 (na období 2027-2036)."
+
+  rm-2026-j3-u62:
+    pro_obcany:
+      kdo: "Vodné a stočné"
+      text: "Kalkulaci ceny vodného a stočného na rok 2027 schválila rada města; výši ceny zápis neuvádí, je v příloze důvodové zprávy."
+      oblast: voda_odpady
+      plati_od: "2027-01-01"
+      citace: "kalkulaci ceny pro vodné a ceny pro stočné pro kalendářní rok 2027"
+    tema: Kalkulace ceny vodného a stočného na rok 2027
+    kategorie: [voda_odpady]
+    shrnuti: Rada schválila kalkulaci ceny pro vodné a ceny pro stočné pro rok 2027 podle přílohy důvodové zprávy.
+    citace: "kalkulaci ceny pro vodné a ceny pro stočné pro kalendářní rok 2027"
+    poznamka: Konkrétní ceny jsou jen v příloze důvodové zprávy, kterou zápis neobsahuje.
+
+  rm-2026-j3-u63:
+    tema: Založení společenství vlastníků jednotek Jiráskova 11
+    kategorie: [samosprava]
+    shrnuti: Rada doporučila zastupitelstvu schválit, aby město bylo spoluzakladatelem a členem společenství vlastníků jednotek Jiráskova 11 a aby ho na schůzce zastupoval starosta.
+    citace: "jako spoluzakladatel založení společenství vlastníků s názvem „Společenství vlastníků jednotek Jiráskova 11,\nTřeboň“"
+
+  rm-2026-j3-u64:
+    tema: Založení společenství vlastníků jednotek Táboritská 566
+    kategorie: [samosprava]
+    shrnuti: Rada doporučila zastupitelstvu schválit, aby město bylo spoluzakladatelem a členem společenství vlastníků jednotek Táboritská 566 a aby ho na schůzce zastupoval starosta.
+    citace: "jako spoluzakladatel založení společenství vlastníků s názvem „Společenství vlastníků jednotek Táboritská\n566, 379 01 Třeboň“"
+
+  rm-2026-j3-u65:
+    pro_obcany:
+      kdo: "Klubovna, Na Chmelnici"
+      text: "Klubovnu číslo 2 v ulici Na Chmelnici může město v létě 2027 ve čtyřech týdenních termínech půjčit pro příměstské tábory; záměr se nejdřív zveřejní na úřední desce."
+      oblast: komunity_spolky
+      citace: "za účelem využití klubovny pro příměstské tábory"
+    tema: Výpůjčka klubovny na Chmelnici pro příměstské tábory
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zveřejnění záměru výpůjčky klubovny č. 2 v č. p. 1208/II v ulici Na Chmelnici pro příměstské tábory ve čtyřech termínech v červenci a srpnu 2027; náklady na užívání hradí půjčitel.
+    citace: "za účelem využití klubovny pro příměstské tábory"
+    parcely:
+      - ku: Třeboň
+        cislo: "760/3"
+        citace: "na parcele č. 760/3 v k. ú. Třeboň"
+
+  rm-2026-j3-u66:
+    tema: Záměr postoupení smlouvy o nájmu prostoru sloužícího podnikání
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zveřejnění záměru postoupit práva a povinnosti ze smlouvy o nájmu prostoru sloužícího podnikání z 8. 12. 2014 na společnost ALFA insolvenční, v.o.s.
+    citace: "Smlouva bude řešit postoupení"
+    anonymizace:
+      - retezec: "Mgr. Naďou Theerovou (Palackého nám. 106/II, Třeboň, IČO: 61455849)"
+        nahrada: "dosavadním nájemcem – fyzickou osobou podnikající"
+      - retezec: "Mgr. Nadi Theerové (Palackého nám. 106/II, Třeboň, IČO: 61455849)"
+        nahrada: "fyzické osoby podnikající"
+    poznamka: Původní nájemce je fyzická osoba podnikající; jméno, IČO a adresu nezveřejňujeme.
+
+  rm-2026-j3-u67:
+    tema: Nenaplněná výpůjčka nebytového prostoru v Přesece
+    kategorie: [majetek_najem]
+    shrnuti: Rada vzala na vědomí, že nedošlo k naplnění usnesení o výpůjčce nebytového prostoru v budově čp. 3 Přeseka, protože vypůjčitel od uzavření smlouvy odstoupil.
+    citace: "informaci, že nedošlo k naplnění usnesení RM č. 3/2026-1 ze dne 04.11.2026"
+    parcely:
+      - ku: Přeseka
+        cislo: "st. 17"
+        citace: "p. č. st. KN 17 k. ú. Přeseka"
+    poznamka: Vypůjčitel je fyzická osoba, v zápisu ji město anonymizovalo.
+
+  rm-2026-j3-u68:
+    tema: Změna usnesení o společenství vlastníků pro dům čp. 127
+    kategorie: [samosprava]
+    shrnuti: Rada doporučila zastupitelstvu změnit část usnesení z 21. 9. 2026 o společenství vlastníků pro dům čp. 127 v Třeboni I; zastupitelstvo to má projednat 14. 12. 2026.
+    citace: "revokaci části usnesení ZM č. 85/2026-31 ze dne 21.9.2026"
+    anonymizace:
+      - "Mgr. Lukáš Seidl"
+
+  rm-2026-j3-u69:
+    tema: Zrušení části usnesení o pravidlech pro přebírání technické infrastruktury od investorů
+    kategorie: [samosprava]
+    shrnuti: Rada zrušila bod II. usnesení z 9. 9. 2026 o přípravě obecně závazných pravidel pro budoucí nabývání technické vybavenosti území od investorů.
+    citace: "zrušení bodu č. II. usnesení RM č. 455/2026-110 ze dne 09.09.2026"
+
+  rm-2026-j3-u70:
+    tema: Rozpočtové opatření č. 62 – dohody externí trhy
+    kategorie: [rozpocet]
+    shrnuti: Rada schválila rozpočtové opatření č. 62, které navyšuje jednu příjmovou položku (pronájem pozemků – externí trhy) a tři výdajové položky na dohody a s nimi spojené odvody.
+    citace: "provedení rozpočtového opatření č. 62, které spočívá v:"
+
+  rm-2026-j3-u71:
+    tema: Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity
+    kategorie: [rozpocet, investice]
+    shrnuti: "Rada doporučila zastupitelstvu schválit rozpočtové opatření č. 63: snížení řady investičních výdajových položek a rezerv a navýšení příjmové položky úroků a položek aktivních krátkodobých operací řízení likvidity."
+    citace: "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu"
+    poznamka: Podrobné položky a částky jsou v usnesení a v tabulce rozpočtových opatření.
+
+  rm-2026-j3-u72:
+    tema: Rozpočtové opatření č. 64 – městská policie
+    kategorie: [rozpocet]
+    shrnuti: Rada schválila rozpočtové opatření č. 64, přesun peněz mezi výdajovými položkami městské policie.
+    citace: "provedení rozpočtového opatření č. 64, které spočívá v přesunutí"
+
+  rm-2026-j3-u73:
+    tema: Rozpočtové opatření č. 65 – propustky Břilice
+    kategorie: [rozpocet, investice]
+    shrnuti: Rada schválila rozpočtové opatření č. 65, přesun peněz z kanalizačních akcí v ulici Sídliště a na projekt páteře dešťové kanalizace na akci Propustky Břilice.
+    citace: "provedení rozpočtového opatření č. 65, které spočívá v přesunutí"
+
+  rm-2026-j3-u74:
+    tema: Určený zastupitel pro územní plánování
+    kategorie: [samosprava]
+    shrnuti: Rada vzala na vědomí potřebu schválit určeného zastupitele pro územní plánování a jmenovala místostarostu Petra Koubu určeným zastupitelem pro volební období 2026–2030.
+    citace: "jako určeného zastupitele pro pořizování veškeré územně plánovací dokumentace"
+
+  rm-2026-j3-u75:
+    tema: Změna Tržního řádu
+    kategorie: [samosprava]
+    shrnuti: Návrh nařízení města, které mění a doplňuje Tržní řád, nebyl schválen.
+    citace: "nařízení města Třeboně, kterým se mění a doplňuje nařízení města Třeboně č. 1/2022"
+    poznamka: Výsledek hlasování je v datech hlasování; zdroj důvod neuvádí.
+
+  rm-2026-j3-u76:
+    tema: Hospodaření příspěvkových organizací ve školství k 30. 9. 2026
+    kategorie: [prispevkove_organizace, skolstvi]
+    shrnuti: Rada vzala na vědomí hospodaření a aktualizované rozpočty příspěvkových organizací ve školství ke dni 30. 9. 2026.
+    citace: "hospodaření a aktualizované rozpočty příspěvkových organizací ve školství"
+
+  rm-2026-j3-u77:
+    tema: Odpisový plán ZŠ Třeboň, Na Sadech
+    kategorie: [prispevkove_organizace, skolstvi]
+    shrnuti: Rada schválila změnu odpisového plánu na rok 2026 pro ZŠ Třeboň, Na Sadech 375, a krytí odpisů z příspěvku zřizovatele na provoz.
+    citace: "změnu výše odpisového plánu na rok 2026"
+    castky:
+      - hodnota: 307166.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "307.166,00 Kč"
+        poznamka: Celková výše odpisů ve škole.
+      - hodnota: 785929.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "785.929,00 Kč ve školní jídelně"
+        poznamka: Celková výše odpisů ve školní jídelně.
+
+  rm-2026-j3-u78:
+    tema: Zpětvzetí žádosti o finanční dar pro ZŠ Sokolská
+    kategorie: [prispevkove_organizace, skolstvi, dotace_dary]
+    shrnuti: Rada vzala na vědomí, že ředitel ZŠ Třeboň, Sokolská 296, vzal zpět žádost o finanční dar na odměny pedagogických pracovníků.
+    citace: "o poskytnutí finančního daru"
+    anonymizace:
+      - "Mgr. Lukáše Baierlinga"
+
+  rm-2026-j3-u79:
+    tema: Výpůjčka obytné buňky
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila smlouvu o výpůjčce obytné buňky na dobu od 3. 12. 2026 do 31. 3. 2027.
+    citace: "uzavření smlouvy o výpůjčce movité věci (obytné buňky) na dobu určitou od 03.12.2026 do 31.03.2027"
+    poznamka: Vypůjčitel je fyzická osoba, v zápisu ji město anonymizovalo.
+
+  rm-2026-j3-u80:
+    tema: Příkazní smlouva na marketingové a grafické práce
+    kategorie: [verejne_zakazky]
+    shrnuti: Rada schválila příkazní smlouvu s VisualVibes, s.r.o. na marketingové, produkční, fotografické, audiovizuální a grafické práce.
+    citace: "kdy předmětem\nsmlouvy bude zajištění marketingových, produkčních, fotografických, audiovizuálních a grafických prací"
+    anonymizace:
+      - "panem Pavlem Hofmanem"
+    poznamka: Cenu zdroj neuvádí.
+
+  rm-2026-j3-u81:
+    tema: Dohody o užívání služebního mobilního telefonu s místostarosty
+    kategorie: [samosprava, personalni]
+    shrnuti: Rada schválila dohody o užívání služebního mobilního telefonu s místostarosty Petrem Koubou a Ondřejem Zbudilem.
+    citace: "uzavření Dohody o užívání služebního mobilního telefonu s místostarostou Mgr. Petrem Koubou."
+
+  rm-2026-j3-u82:
+    tema: Dohody o užívání služebního vozidla s místostarosty
+    kategorie: [samosprava, personalni]
+    shrnuti: Rada schválila dohody o užívání služebního motorového vozidla s místostarosty Petrem Koubou a Ondřejem Zbudilem.
+    citace: "uzavření Dohody o užívání služebního motorového vozidla s místostarostou Mgr. Petrem Koubou."
+
+  rm-2026-j3-u83:
+    tema: Smlouva o výkonu funkce jednatele Městské Vodohospodářské
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Městská Vodohospodářská, s.r.o.
+    citace: "uzavření smlouvy o výkonu funkce jednatele společnosti Městská Vodohospodářská, s.r.o."
+    anonymizace:
+      - "panem Pavlem\nJandou"
+
+  rm-2026-j3-u84:
+    tema: Smlouva o výkonu funkce jednatele Třeboňských lesů a rybníků
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Třeboňské lesy a rybníky, s.r.o., s místostarostou Petrem Koubou.
+    citace: "uzavření smlouvy o výkonu funkce jednatele společnosti Třeboňské lesy a rybníky, s. r. o."
+
+  rm-2026-j3-u85:
+    tema: Smlouva o výkonu funkce jednatele Technických služeb Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Technické služby Třeboň, s.r.o., s místostarostou Ondřejem Zbudilem.
+    citace: "uzavření smlouvy o výkonu funkce jednatele společnosti Technické služby Třeboň, s. r. o."
+
+  rm-2026-j3-u86:
+    tema: Smlouva o výkonu funkce jednatele Autokempu Třeboňský ráj
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Autokemp Třeboňský ráj, s.r.o., s místostarostou Petrem Koubou.
+    citace: "uzavření smlouvy o výkonu funkce jednatele společnosti Autokemp Třeboňský ráj, s.r.o."
+
+  rm-2026-j3-u87:
+    tema: Smlouva o výkonu funkce jednatele Slatinných lázní Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Slatinné lázně Třeboň, s.r.o., se starostou Alešem Kolářem.
+    citace: "uzavření smlouvy o výkonu funkce jednatele společnosti Slatinné lázně Třeboň, s.r.o."
+
+  rm-2026-j3-u88:
+    tema: Změna dozorčí rady Technických služeb Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada společnosti Technické služby Třeboň, s.r.o., s účinností od 2. 12. 2026 odvolala pět členů dozorčí rady a jmenovala pět nových.
+    citace: "s účinností od 02.12.2026 členy dozorčí rady:"
+    anonymizace:
+      - "Eduarda Janáta"
+      - "Václava Nehodu"
+      - "Tomáše Hanese"
+      - "Antonína Soukupa"
+      - "Jaroslava Pumpra"
+      - "Michala Boudu"
+      - "Mgr. Antonína Ettlera"
+      - "Pavla Bicka"
+      - "panu Petru Tětkovi"
+    poznamka: Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.
+
+  rm-2026-j3-u89:
+    tema: Změna dozorčí rady Třeboňských lesů a rybníků
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada společnosti Třeboňské lesy a rybníky s.r.o. s účinností od 2. 12. 2026 odvolala čtyři členy dozorčí rady a jmenovala čtyři nové.
+    citace: "s účinností od 02.12.2026 členy dozorčí rady:"
+    anonymizace:
+      - "Ing. Karla Korandu"
+      - "Ing. Františka Kordu"
+      - "Václava Novotného"
+      - "Josefa Pumpra"
+      - "Vladimíra Školku"
+      - "Ing. Mgr. Michala Petříka MBA, DiS."
+      - "Romana Uhlíře"
+      - "panu Danielu Dvořákovi"
+    poznamka: Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.
+
+  rm-2026-j3-u90:
+    tema: Změna dozorčí rady Slatinných lázní Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada společnosti Slatinné lázně Třeboň s.r.o. s účinností od 2. 12. 2026 odvolala pět členů dozorčí rady a jmenovala pět nových.
+    citace: "s účinností od 02.12.2026 členy dozorčí rady:"
+    anonymizace:
+      - "Ing. Zdeňka Kukačku"
+      - "prof. RNDr. Jiřího Masojídka, CSc."
+      - "Mgr. Petra Wernera"
+      - "Ing. et. Ing. Jiřího Kutu"
+      - "panu prof. JUDr. Vilému Kahounovi, Ph.D."
+    poznamka: Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.
+
+  rm-2026-j3-u91:
+    tema: Změna dozorčí rady Městské Vodohospodářské
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada společnosti Městská Vodohospodářská s.r.o. s účinností od 2. 12. 2026 odvolala čtyři členy dozorčí rady a jmenovala čtyři nové.
+    citace: "s účinností od 02.12.2026 členy dozorčí rady:"
+    anonymizace:
+      - "Zdeňka Mráze"
+      - "Karla Elexhausera"
+      - "Karla Kročáka"
+      - "Petra Duchka"
+      - "Ing. Petra Hlinku"
+      - "Ing. Martina Cepáka"
+      - "panu Ing. Miroslavu Kajanovi"
+    poznamka: Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.
+
+  rm-2026-j3-u92:
+    tema: Odměny ředitelům základních a mateřských škol
+    kategorie: [prispevkove_organizace, skolstvi, personalni]
+    shrnuti: Rada schválila odměny ředitelům a ředitelkám základních a mateřských škol podle neveřejné přílohy.
+    citace: "odměny ředitelům a ředitelkám základních a mateřských škol (dle neveřejné přílohy)"
+    poznamka: Výši odměn zdroj neuvádí, je v neveřejné příloze.
+
+  rm-2026-j3-u93:
+    tema: Odměna řediteli Městské sportovní Třeboň
+    kategorie: [prispevkove_organizace, sport, personalni]
+    shrnuti: Rada schválila odměnu řediteli příspěvkové organizace Městská sportovní Třeboň ve výši jednoho měsíčního platu.
+    citace: "odměnu řediteli příspěvkové organizace Městská sportovní Třeboň ve výši jednoho měsíčního platu"
+
+  rm-2026-j3-u94:
+    tema: Odměna ředitelce Městské knihovny Třeboň
+    kategorie: [prispevkove_organizace, kultura, personalni]
+    shrnuti: Rada schválila odměnu ředitelce příspěvkové organizace Městská knihovna Třeboň ve výši jednoho měsíčního platu.
+    citace: "odměnu ředitelce příspěvkové organizace Městská knihovna Třeboň ve výši jednoho měsíčního platu"
+
+  rm-2026-j3-u95:
+    tema: Odměny neuvolněným členům zastupitelstva a výborů
+    kategorie: [samosprava, personalni]
+    shrnuti: Rada doporučila zastupitelstvu schválit nové měsíční odměny neuvolněným členům zastupitelstva (od následujícího dne po schválení a od 1. 1. 2027) a odměnu 700 Kč za jednání výboru pro členy kontrolního a finančního výboru, kteří nejsou zastupiteli.
+    citace: "stanovení výše měsíční odměny neuvolněným členům zastupitelstva města dle tabulky"
+    castky:
+      - hodnota: 700.00
+        jednotka: Kč/jednání
+        druh: jine
+        s_dph: null
+        citace: "ve výši\n700,00 Kč za jedno jednání výboru"
+    poznamka: Výše odměn podle funkcí jsou v tabulkách v usnesení; nesčítají se.
+
+  rm-2026-j3-u96:
+    tema: Mimořádná odměna jednateli Technických služeb Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Technické služby Třeboň ve výši jednoho měsíčního platu.
+    citace: "mimořádnou odměnu jednateli společnosti Technické služby Třeboň, s. r. o."
+    anonymizace:
+      - "Petru Tětkovi"
+
+  rm-2026-j3-u97:
+    tema: Mimořádná odměna jednateli Třeboňských lesů a rybníků
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Třeboňské lesy a rybníky ve výši jednoho měsíčního platu.
+    citace: "mimořádnou odměnu jednateli společnosti Třeboňské lesy a rybníky, s. r. o."
+    anonymizace:
+      - "Danielu Dvořákovi"
+
+  rm-2026-j3-u98:
+    tema: Mimořádná odměna jednateli Městské Vodohospodářské
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Městská Vodohospodářská ve výši jednoho měsíčního platu.
+    citace: "mimořádnou odměnu jednateli společnosti Městská Vodohospodářská, s. r. o."
+    anonymizace:
+      - "Ing. Miroslavu Kajanovi"
+
+  rm-2026-j3-u99:
+    tema: Mimořádná odměna jednateli Slatinných lázní Třeboň
+    kategorie: [lazne_spolecnosti, personalni]
+    shrnuti: Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Slatinné lázně Třeboň ve výši dvou měsíčních platů.
+    citace: "mimořádnou odměnu jednateli společnosti Slatinné lázně Třeboň, s. r. o."
+    anonymizace:
+      - "prof. JUDr. Vilému Kahounovi, Ph.D."
+
+  rm-2026-j3-u100:
+    tema: Harmonogram jednání rady a zastupitelstva na 1. pololetí 2027
+    kategorie: [samosprava]
+    shrnuti: Rada vzala na vědomí harmonogram jednání rady města a zastupitelstva města na 1. pololetí 2027 a doporučila zastupitelstvu vzít jej na vědomí.
+    citace: "Harmonogram jednání Rady města Třeboně na I. pololetí 2027"

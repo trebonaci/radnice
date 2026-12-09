@@ -3443,6 +3443,28 @@
     "doklady": [
       {
         "typ": "smlouva",
+        "id": "rs-21751885",
+        "text": "Zpracování studie lokality U sv. Petra a Pavla v Třeboni",
+        "datum": "2022-09-22",
+        "ico": "00247618",
+        "url": "https://smlouvy.gov.cz/smlouva/21751885",
+        "cena": {
+          "s_dph": 235708.0,
+          "bez_dph": 194800.0,
+          "citace": [
+            "\"hodnotaVcetneDph\": \"235708\"",
+            "\"hodnotaBezDph\": \"194800\""
+          ]
+        },
+        "zaplaceno": null,
+        "dodatek": false,
+        "zapocteno": true,
+        "nezapocteno": null,
+        "stupen": "studie",
+        "jistota": "nase_propojeni"
+      },
+      {
+        "typ": "smlouva",
         "id": "rs-23209821",
         "text": "PD Stavební úpravy MK v ulici U sv. Petra a Pavla v Třeboni",
         "datum": "2023-01-25",
@@ -3601,9 +3623,9 @@
     "cena_pripravy": {
       "druh": "smluvni",
       "smlouvy": {
-        "s_dph": 1943381.0,
+        "s_dph": 2179089.0,
         "bez_dph": null,
-        "pocet": 4
+        "pocet": 5
       },
       "dodatky": {
         "s_dph": null,
@@ -3619,7 +3641,7 @@
       "bez_ceny": 0,
       "jistota": "nase_propojeni"
     },
-    "prvni_doklad": "2023-01-25",
+    "prvni_doklad": "2022-09-22",
     "odhad": null,
     "zdroj": null,
     "stavby": [
