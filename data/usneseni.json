@@ -13085,6 +13085,3414 @@
     "okruh": "doprava_prostor"
   },
   {
+    "id": "rm-2026-j3-u54",
+    "cislo": "RM 54/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 2,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      }
+    ],
+    "text": "I. schvaluje\nprogram 3. jednání rady města a schválení zveřejnění zápisů.",
+    "text_anonymizovan": false,
+    "tema": "Program jednání a zveřejňování zápisů",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila program svého 3. jednání a zveřejňování zápisů.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        2
+      ],
+      "text": "program 3. jednání rady města a schválení zveřejnění zápisů."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u55",
+    "cislo": "RM 55/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 3,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\nzveřejnění záměru prodeje pozemků p. č. 299/3 o výměře 1376 m2, p. č. 299/4 o výměře 1343 m2, p. č. 298/10\no výměře 216 m2 za cenu 650,- Kč/m2 – tj. 1.907.750,- Kč, když k ceně bude účtováno DPH a záměru prodeje\npozemků p. č. 279/74 o výměře 173 m2, p. č. 334/51 o výměře 5616 m2, p. č. 334/55 o výměře 2024 m2, p.\nč. 261/4 o výměře 334 m2, p. č. 279/44 o výměře 354 m2, p. č. 279/69 o výměře 85 m2, p. č. 279/86 o výměře\n8 m2, p. č. 567/1 o výměře 540 m2 za cenu dle znaleckého posudku v celkové výši 319.765,- Kč, přímým\nprodejem obci Majdalena (Majdalena 78, Majdalena), a za podmínky, že kupní smlouva bude ze strany\nkupujícího podepsána do 30 dnů ode dne schválení prodeje zastupitelstvem města. Kupní cena bude\nuhrazena kupujícím do 30 dnů od podpisu kupní smlouvy na účet města. Kupující hradí veškeré náklady\nspojené s vkladem do katastru nemovitostí. Sepsání kupní smlouvy zajistí právní odbor MěÚ Třeboň.\nII. ukládá\nodboru finančnímu a majetkovému předložit materiál na jednání zastupitelstva města dne 14.12.2026.",
+    "text_anonymizovan": false,
+    "tema": "Záměr prodeje pozemků obci Majdalena",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit zveřejnění záměru prodeje pozemků obci Majdalena; zastupitelstvo to má projednat 14. 12. 2026.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        2
+      ],
+      "text": "přímým prodejem obci Majdalena"
+    },
+    "castky": [
+      {
+        "hodnota": 1907750.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": false,
+        "citace": "za cenu 650,- Kč/m2 – tj. 1.907.750,- Kč, když k ceně bude účtováno DPH",
+        "poznamka": "Cena za první skupinu pozemků; k ceně se účtuje DPH.",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 319765.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "v celkové výši 319.765,- Kč",
+        "poznamka": "Cena druhé skupiny pozemků podle znaleckého posudku; zdroj DPH u ní neuvádí.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Majdalena",
+        "cislo": "299/3",
+        "citace": "pozemků p. č. 299/3 o výměře 1376 m2"
+      },
+      {
+        "ku": "Majdalena",
+        "cislo": "299/4",
+        "citace": "p. č. 299/4 o výměře 1343 m2"
+      },
+      {
+        "ku": "Majdalena",
+        "cislo": "298/10",
+        "citace": "p. č. 298/10"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Usnesení zahrnuje dvě skupiny pozemků s různým způsobem určení ceny; částky se nesčítají. Katastrální území zdroj u pozemků neuvádí, uvedeny jsou jen první tři parcely.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u56",
+    "cislo": "RM 56/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 4,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\nzveřejnění záměru prodeje pozemku p. č. 1915/85 o výměře 176 m2 k. ú. Třeboň, za cenu 2.850,- Kč/m2, a\nza podmínky, že kupní smlouva bude ze strany kupujícího podepsána do 30 dnů ode dne schválení prodeje\nzastupitelstvem města. Kupní cena bude uhrazena kupujícím do 30 dnů od podpisu kupní smlouvy na účet\nměsta. Kupující hradí veškeré náklady spojené s vkladem do katastru nemovitostí. Sepsání kupní smlouvy\nzajistí právní odbor MěÚ Třeboň.\nII. ukládá\nodboru finančnímu a majetkovému předložit materiál na jednání zastupitelstva města dne 14.12.2026.",
+    "text_anonymizovan": false,
+    "tema": "Záměr prodeje pozemku p. č. 1915/85 v Třeboni",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit zveřejnění záměru prodeje pozemku p. č. 1915/85 (176 m2) v k. ú. Třeboň za 2 850 Kč/m2; zastupitelstvo to má projednat 14. 12. 2026.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        3
+      ],
+      "text": "pozemku p. č. 1915/85 o výměře 176 m2 k. ú. Třeboň"
+    },
+    "castky": [
+      {
+        "hodnota": 2850.0,
+        "jednotka": "Kč/m2",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "za cenu 2.850,- Kč/m2",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "1915/85",
+        "citace": "pozemku p. č. 1915/85 o výměře 176 m2 k. ú. Třeboň"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u57",
+    "cislo": "RM 57/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 5,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nvýpověď z Nájemní smlouvy ze dne 05.11.2009, ve znění pozdějších dodatků, mezi městem Třeboň (jako\npronajímatelem) a nájemcem – fyzickou osobou podnikající, kdy předmětem smlouvy je část pozemku p. č. 2476/42 o výměře cca 32 m2 a část pozemku p. č.\n2474/1 o výměře cca 5 m2 oba v k. ú. Třeboň. Nájemní vztah bude ukončen ke dni 31.03.2027.\nII. ukládá\nodboru finančnímu a majetkovému předložit výpověď starostovi města k podpisu.",
+    "text_anonymizovan": true,
+    "tema": "Výpověď nájmu částí pozemků v Třeboni",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila výpověď nájemní smlouvy z roku 2009 na části pozemků p. č. 2476/42 a p. č. 2474/1 v k. ú. Třeboň; nájem skončí 31. 3. 2027.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        3
+      ],
+      "text": "Nájemní vztah bude ukončen ke dni 31.03.2027."
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "2476/42",
+        "cast": true,
+        "citace": "část pozemku p. č. 2476/42"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "2474/1",
+        "cast": true,
+        "citace": "část pozemku p. č.\n2474/1"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Nájemce je fyzická osoba podnikající; jméno, IČO a adresu nezveřejňujeme.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u58",
+    "cislo": "RM 58/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 6,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření smlouvy o zřízení služebnosti mezi městem Třeboň (povinný) a společností EG.\nD, s.r.o. (oprávněný) na pozemcích p. č. 1756/1, p. č. 1800/1 k. ú. Třeboň, když rozsah služebnosti je zpřesněn\ndle geom. plánu č. 4461-552/2026. Služebnost bude spočívat v právu umístění, vedení, údržby a oprav\nkabelového vedení NN. Služebnost bude zřízena úplatně, za cenu dle Dohody o náhradách za zřízení věcných\nbřemen na uložení technické infrastruktury (sítí) do pozemků ve vlastnictví měst a obcí a o součinnosti při\njednání s Energetickým regulačním úřadem ze dne 20.06.2022 mezi Svazem měst a obcí Jihočeského kraje\n(Jirsíkova 243/2, 370 01 České Budějovice) a společností EG. D, a.s. (Lidická 1873/36, Brno), ve prospěch\nspolečnosti EG. D, s.r.o. (Lidická 1873/36, Brno).\nII. ukládá\nodboru finančnímu a majetkovému předložit starostovi města smlouvu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost pro kabelové vedení NN na pozemcích v Třeboni",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení služebnosti pro společnost EG.D, s.r.o. (umístění, vedení, údržba a opravy kabelového vedení NN) na pozemcích p. č. 1756/1 a p. č. 1800/1 v k. ú. Třeboň; služebnost je úplatná.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        3
+      ],
+      "text": "Služebnost bude spočívat v právu umístění, vedení, údržby a oprav"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "1756/1",
+        "citace": "p. č. 1756/1"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "1800/1",
+        "citace": "p. č. 1800/1 k. ú. Třeboň"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Výši úplaty zdroj neuvádí, odkazuje na dohodu o náhradách z 20. 6. 2022.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u59",
+    "cislo": "RM 59/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 7,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření smlouvy o budoucí smlouvě o zřízení služebnosti na pozemku p. č. 2485 k. ú.\nTřeboň, ve vlastnictví města Třeboně (povinného), které bude spočívat v právu uložení, vedení, údržby a oprav\nkabelu NN. Služebnost bude zřízena úplatně, za cenu dle Dohody o náhradách za zřízení věcných břemen na\nuložení technické infrastruktury (sítí) do pozemků ve vlastnictví měst a obcí a o součinnosti při jednání s\nEnergetickým regulačním úřadem ze dne 20.06.2022 mezi Svazem měst a obcí Jihočeského kraje (Jirsíkova\n243/2, 370 01 České Budějovice) a společností EG. D, a.s. (Lidická 1873/36, Brno), ve prospěch společnosti\nEG. D, s.r.o., Lidická 1873/36, Brno (oprávněného) a za dodržení podmínek:\na) stavba bude provedena v souladu se žádostí ze dne 10.11.2026 (METRX00M7VT6),\nb) uvedení všech dotčených povrchů do původního stavu,\nc) před realizací stavby bude požádáno o zvláštní užívání místní komunikace.\nPokuta za porušení závazku je stanovena ve výši 10.000,- Kč.\nII. ukládá\nodboru finančnímu a majetkovému předložit starostovi města smlouvu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost pro kabel NN na pozemku p. č. 2485 v Třeboni",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení služebnosti pro společnost EG.D, s.r.o. (uložení, vedení, údržba a opravy kabelu NN) na pozemku p. č. 2485 v k. ú. Třeboň za stanovených podmínek; pokuta za porušení závazku je 10 000 Kč.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        4
+      ],
+      "text": "které bude spočívat v právu uložení, vedení, údržby a oprav"
+    },
+    "castky": [
+      {
+        "hodnota": 10000.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "Pokuta za porušení závazku je stanovena ve výši 10.000,- Kč.",
+        "poznamka": "Smluvní pokuta, ne cena služebnosti.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "2485",
+        "citace": "na pozemku p. č. 2485 k. ú."
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u60",
+    "cislo": "RM 60/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 8,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření Smlouvy o zřízení věcného břemene – služebnosti mezi městem Třeboň\n(povinný č.1), XXXXXXXXXXXX (XXXXXXXXXXXX XXXXXXX, povinný č. 2), paní XXXXXXXXXXXX\n(XXXXXXXXXXXX XXXXXXX, povinný č. 3), paní XXXXXXXXXXXX (XXXXXXXXXXXXXXXXXXXXX,\npovinný č. 4) a Českou republikou – Státním oblastním archivem v Třeboni (oprávněný) na pozemku p. č. 500\nk. ú. Třeboň, když rozsah služebnosti je zpřesněn dle geom. plánu č. 3734-26/2017. Služebnost bude spočívat\nv právu stezky a cesty. Služebnost pro povinného č. 1 bude zřízena úplatně ve výši 10.000,- Kč, když k ceně\nbude účtováno DPH, ve prospěch vlastníka pozemku p.č. 571/3 k. ú. Třeboň a každého dalšího vlastníka\npozemku p.č. 571/3 k. ú. Třeboň. Veškeré náklady související se sepsáním smlouvy a vkladem do katastru\nnemovitostí hradí oprávněný.\nII. ukládá\nodboru finančnímu a majetkovému předložit starostovi města smlouvy k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost stezky a cesty na pozemku p. č. 500 v Třeboni",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení služebnosti stezky a cesty na pozemku p. č. 500 v k. ú. Třeboň ve prospěch České republiky – Státního oblastního archivu v Třeboni; pro město je úplatná ve výši 10 000 Kč bez DPH.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        4
+      ],
+      "text": "Služebnost bude spočívat\nv právu stezky a cesty."
+    },
+    "castky": [
+      {
+        "hodnota": 10000.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": false,
+        "citace": "bude zřízena úplatně ve výši 10.000,- Kč, když k ceně\nbude účtováno DPH",
+        "poznamka": "Úplata za služebnost pro město jako povinného č. 1; k ceně se účtuje DPH.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "500",
+        "citace": "na pozemku p. č. 500\nk. ú. Třeboň"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Další povinní jsou fyzické osoby, v zápisu je město anonymizovalo.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (doprava)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2026-j3-u61",
+    "cislo": "RM 61/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 9,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\nPlán financování obnovy vodovodů a kanalizací - aktualizaci č. 3 (na období 2027-2036).\nII. ukládá\nodboru finančnímu a majetkovému předložit materiál na nejbližší řádné jednání zastupitelstva města\n(14.12.2026).",
+    "text_anonymizovan": false,
+    "tema": "Plán financování obnovy vodovodů a kanalizací",
+    "tema_ai": true,
+    "kategorie": [
+      "voda_odpady",
+      "rozpocet"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit aktualizaci č. 3 plánu financování obnovy vodovodů a kanalizací na období 2027–2036.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        4
+      ],
+      "text": "Plán financování obnovy vodovodů a kanalizací - aktualizaci č. 3 (na období 2027-2036)."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": {
+      "text": "Plán financování obnovy vodovodů a kanalizací na období 2027–2036 doporučila rada města ke schválení zastupitelstvu, které ho má projednat 14. 12. 2026.",
+      "kdo": "Vodovody a kanalizace",
+      "oblast": "voda_odpady",
+      "plati_od": null,
+      "citace": {
+        "dokument_id": "zapis-rm-2026-12-03",
+        "strany": [
+          4
+        ],
+        "text": "Plán financování obnovy vodovodů a kanalizací - aktualizaci č. 3 (na období 2027-2036)."
+      }
+    },
+    "pro_obcany_ai": true,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "změna zmena-rm-2026-j3-u61",
+        "název (voda)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie rozpocet"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2026-j3-u62",
+    "cislo": "RM 62/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 10,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nkalkulaci ceny pro vodné a ceny pro stočné pro kalendářní rok 2027 dle přílohy důvodové zprávy.\nII. ukládá\nodboru finančnímu a majetkovému informovat o přijatém usnesení společnost Městská Vodohospodářská,\ns.r.o.",
+    "text_anonymizovan": false,
+    "tema": "Kalkulace ceny vodného a stočného na rok 2027",
+    "tema_ai": true,
+    "kategorie": [
+      "voda_odpady"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila kalkulaci ceny pro vodné a ceny pro stočné pro rok 2027 podle přílohy důvodové zprávy.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        5
+      ],
+      "text": "kalkulaci ceny pro vodné a ceny pro stočné pro kalendářní rok 2027"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": {
+      "text": "Kalkulaci ceny vodného a stočného na rok 2027 schválila rada města; výši ceny zápis neuvádí, je v příloze důvodové zprávy.",
+      "kdo": "Vodné a stočné",
+      "oblast": "voda_odpady",
+      "plati_od": "2027-01-01",
+      "citace": {
+        "dokument_id": "zapis-rm-2026-12-03",
+        "strany": [
+          5
+        ],
+        "text": "kalkulaci ceny pro vodné a ceny pro stočné pro kalendářní rok 2027"
+      }
+    },
+    "pro_obcany_ai": true,
+    "poznamka": "Konkrétní ceny jsou jen v příloze důvodové zprávy, kterou zápis neobsahuje.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "změna zmena-rm-2026-j3-u62"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2026-j3-u63",
+    "cislo": "RM 63/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 11,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\njako spoluzakladatel založení společenství vlastníků s názvem „Společenství vlastníků jednotek Jiráskova 11,\nTřeboň“, jakožto právnické osoby způsobilé vykonávat práva a zavazovat se k povinnostem ve věcech\nspojených se správou, provozem a opravami společných částí nemovitosti (správou domu) a v dalších věcech,\nv rozsahu a způsobem, uvedeným v zákoně a v příslušných stanovách.\nII. schvaluje a doporučuje ZM schválit\n-účast města Třeboně jako řádného člena společenství vlastníků s názvem „Společenství vlastníků jednotek\nJiráskova 11, Třeboň“,\n-Stanovy společenství vlastníků s názvem „STANOVY z 30.09.2026 SVJ Jiráskova 11, Třeboň“ připojené v\npříloze.\nIII. schvaluje a doporučuje ZM delegovat\nstarostu města, Mgr. Aleše Koláře, jako zástupce města Třeboně v rámci ustanovující členské schůzce\nspolečenství vlastníků s názvem „Společenství vlastníků jednotek Jiráskova 11, Třeboň“, a to včetně\nhlasovacího práva v rámci shromáždění společenství vlastníků,\nIV. ukládá\nodboru finančnímu a majetkovému předložit podkladový materiál zastupitelstvu města na jeho jednání dne\n14.12.2026.",
+    "text_anonymizovan": false,
+    "tema": "Založení společenství vlastníků jednotek Jiráskova 11",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit, aby město bylo spoluzakladatelem a členem společenství vlastníků jednotek Jiráskova 11 a aby ho na schůzce zastupoval starosta.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        5
+      ],
+      "text": "jako spoluzakladatel založení společenství vlastníků s názvem „Společenství vlastníků jednotek Jiráskova 11,\nTřeboň“"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u64",
+    "cislo": "RM 64/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 12,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\njako spoluzakladatel založení společenství vlastníků s názvem „Společenství vlastníků jednotek Táboritská\n566, 379 01 Třeboň“, jakožto právnické osoby způsobilé vykonávat práva a zavazovat se k povinnostem ve\nvěcech spojených se správou, provozem a opravami společných částí nemovitosti (správou domu) a v dalších\nvěcech, v rozsahu a způsobem, uvedeným v zákoně a v příslušných stanovách.\nII. schvaluje a doporučuje ZM schválit\n-účast města Třeboně jako řádného člena společenství vlastníků s názvem „Společenství vlastníků jednotek\nTáboritská 566, 379 01 Třeboň“,\nZápis ze 3. jednání RM ze dne 02.12.2026\n-Stanovy společenství vlastníků s názvem „Stanovy společenství vlastníků jednotek Táboritská 566, 379 01\nTřeboň“ připojené v příloze.\nIII. schvaluje a doporučuje ZM delegovat\nstarostu města, Mgr. Aleše Koláře, jako zástupce města Třeboně v rámci ustanovující členské schůzce\nspolečenství vlastníků s názvem „Společenství vlastníků jednotek Táboritská 566, 379 01 Třeboň“, a to včetně\nhlasovacího práva v rámci shromáždění společenství vlastníků.\nIV. ukládá\nodboru finančnímu a majetkovému předložit podkladový materiál zastupitelstvu města na jeho jednání dne\n14.12.2026.",
+    "text_anonymizovan": false,
+    "tema": "Založení společenství vlastníků jednotek Táboritská 566",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit, aby město bylo spoluzakladatelem a členem společenství vlastníků jednotek Táboritská 566 a aby ho na schůzce zastupoval starosta.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        5,
+        6
+      ],
+      "text": "jako spoluzakladatel založení společenství vlastníků s názvem „Společenství vlastníků jednotek Táboritská\n566, 379 01 Třeboň“"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u65",
+    "cislo": "RM 65/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 13,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzveřejnění záměru uzavření smlouvy o výpůjčce nebytových prostor v č. p. 1208/II, ul. Na Chmelnici, Třeboň\n- klubovna číslo 2, umístěných v budově postavené na parcele č. 760/3 v k. ú. Třeboň, o výměře podlahové\nplochy 47,00 m2, a to na dobu určitou v termínech 05.07.2027 - 09.07.2027, 26.07.2027 - 30.07.2027,\n09.08.2027 - 13.08.2027 a 16.08.2027 - 20.08.2027 za účelem využití klubovny pro příměstské tábory.\nNáklady související s užíváním nebytových prostor budou hrazeny půjčitelem.\nII. ukládá\nodboru finančnímu a majetkovému zveřejnit záměr výpůjčky na úřední desce.",
+    "text_anonymizovan": false,
+    "tema": "Výpůjčka klubovny na Chmelnici pro příměstské tábory",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zveřejnění záměru výpůjčky klubovny č. 2 v č. p. 1208/II v ulici Na Chmelnici pro příměstské tábory ve čtyřech termínech v červenci a srpnu 2027; náklady na užívání hradí půjčitel.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        6
+      ],
+      "text": "za účelem využití klubovny pro příměstské tábory"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "760/3",
+        "citace": "na parcele č. 760/3 v k. ú. Třeboň"
+      }
+    ],
+    "pro_obcany": {
+      "text": "Klubovnu číslo 2 v ulici Na Chmelnici může město v létě 2027 ve čtyřech týdenních termínech půjčit pro příměstské tábory; záměr se nejdřív zveřejní na úřední desce.",
+      "kdo": "Klubovna, Na Chmelnici",
+      "oblast": "komunity_spolky",
+      "plati_od": null,
+      "citace": {
+        "dokument_id": "zapis-rm-2026-12-03",
+        "strany": [
+          6
+        ],
+        "text": "za účelem využití klubovny pro příměstské tábory"
+      }
+    },
+    "pro_obcany_ai": true,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "změna zmena-rm-2026-j3-u65",
+        "název (spolky)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "rm-2026-j3-u66",
+    "cislo": "RM 66/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 14,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzveřejnění záměru uzavření smlouvy o postoupení smlouvy o nájmu prostoru sloužícího podnikání ze dne\n08.12.2014 mezi dosavadním nájemcem – fyzickou osobou podnikající jako postupitelem,\nspolečností ALFA insolvenční, v.o.s. (Kostelní náměstí 233/1, Litoměřice-Město, 412 01 Litoměřice, IČO:\n07970692) jako postupníkem a městem Třeboň jako postoupenou stranou. Smlouva bude řešit postoupení\nveškerých práv a povinností z uvedené smlouvy o nájmu prostoru sloužícího podnikání ze dne 08.12.2014 z\npůvodního nájemce fyzické osoby podnikající na nového nájemce,\na to společnost ALFA insolvenční, v.o.s. (Kostelní náměstí 233/1, Litoměřice-Město, 412 01 Litoměřice, IČO:\n07970692).\nII. ukládá\nodboru finančnímu a majetkovému zveřejnit záměr uzavření smlouvy.",
+    "text_anonymizovan": true,
+    "tema": "Záměr postoupení smlouvy o nájmu prostoru sloužícího podnikání",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zveřejnění záměru postoupit práva a povinnosti ze smlouvy o nájmu prostoru sloužícího podnikání z 8. 12. 2014 na společnost ALFA insolvenční, v.o.s.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        6
+      ],
+      "text": "Smlouva bude řešit postoupení"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Původní nájemce je fyzická osoba podnikající; jméno, IČO a adresu nezveřejňujeme.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u67",
+    "cislo": "RM 67/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 15,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      }
+    ],
+    "text": "I. bere na vědomí\ninformaci, že nedošlo k naplnění usnesení RM č. 3/2026-1 ze dne 04.11.2026, kterým bylo schváleno uzavření\nsmlouvy o výpůjčce nebytového prostoru v budově čp. 3 Přeseka, 379 01 Třeboň, která je součástí pozemku\np. č. st. KN 17 k. ú. Přeseka o celkové výměře podlahové plochy 43,27 m2 (místnost 42,29 m2 + WC 0,98\nm2), mezi městem Třeboň (jako půjčitelem) a XXXXXXXXXXXX XXXXXXXXXXXX (jako vypůjčitelem), na\ndobu určitou od 01.01.2027 do 31.03.2027 a dále pak od 01.11.2027 do 30.11.2027 za účelem provozování\nsportovních a kulturních aktivit včetně společenských setkání, a to z důvodu odstoupení XXXXXXXXXXXX\nod uzavření smlouvy.",
+    "text_anonymizovan": false,
+    "tema": "Nenaplněná výpůjčka nebytového prostoru v Přesece",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada vzala na vědomí, že nedošlo k naplnění usnesení o výpůjčce nebytového prostoru v budově čp. 3 Přeseka, protože vypůjčitel od uzavření smlouvy odstoupil.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "sport",
+        "skupina": "mekka",
+        "zdroj": "txt-sport",
+        "duvod": "Text usnesení zmiňuje sport nebo sportoviště.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            7
+          ],
+          "text": "sportovních"
+        },
+        "stitek_ai": false,
+        "faze": null
+      },
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "txt-kultura",
+        "duvod": "Text usnesení zmiňuje kulturu.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            7
+          ],
+          "text": "kulturních"
+        },
+        "stitek_ai": false,
+        "faze": null
+      },
+      {
+        "stitek": "komunity_spolky",
+        "skupina": "mekka",
+        "zdroj": "txt-komunity-spolky",
+        "duvod": "Text usnesení zmiňuje spolek nebo komunitní či společenské aktivity.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            7
+          ],
+          "text": "společenských setkání"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        7
+      ],
+      "text": "informaci, že nedošlo k naplnění usnesení RM č. 3/2026-1 ze dne 04.11.2026"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Přeseka",
+        "cislo": "st. 17",
+        "citace": "p. č. st. KN 17 k. ú. Přeseka"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Vypůjčitel je fyzická osoba, v zápisu ji město anonymizovalo.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u68",
+    "cislo": "RM 68/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 16,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\nrevokaci části usnesení ZM č. 85/2026-31 ze dne 21.9.2026, kdy:\n•bod II. písm. a) bude nově znít takto:\nschvaluje\na) účast města Třeboně jako řádného člena společenství vlastníků s názvem „Společenství vlastníků pro dům\nčp. 127, Třeboň I“, když dle Stanov prvním předsedou, jakožto statutárním orgánem, bude [fyzická osoba],\nnarozen dne XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\n•bod III bude nově znít takto:\ndeleguje\nstarostu města, Mgr. Aleše Koláře, jako zástupce města Třeboně v rámci ustanovující členské schůzce\nspolečenství vlastníků s názvem „Společenství vlastníků pro dům čp. 127, Třeboň I“, a to včetně hlasovacího\npráva v rámci shromáždění společenství vlastníků.\nII. ukládá\nodboru finančnímu a majetkovému předložit materiál na jednání zastupitelstva města dne 14.12.2026.",
+    "text_anonymizovan": true,
+    "tema": "Změna usnesení o společenství vlastníků pro dům čp. 127",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu změnit část usnesení z 21. 9. 2026 o společenství vlastníků pro dům čp. 127 v Třeboni I; zastupitelstvo to má projednat 14. 12. 2026.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        7
+      ],
+      "text": "revokaci části usnesení ZM č. 85/2026-31 ze dne 21.9.2026"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u69",
+    "cislo": "RM 69/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 17,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzrušení bodu č. II. usnesení RM č. 455/2026-110 ze dne 09.09.2026 ve věci vypracování návrhu obecně\nzávazných pravidel pro budoucí nabývání ZTV od investorů ke schválení v orgánech města.\nII. ukládá\nodboru finančnímu a majetkovému informovat žadatele (spol. V1 – projekt s.r.o., se sídlem č. p. 10, 588 56\nBohuslavice, IČ 178 42 981) o přijatém usnesení.",
+    "text_anonymizovan": false,
+    "tema": "Zrušení části usnesení o pravidlech pro přebírání technické infrastruktury od investorů",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada zrušila bod II. usnesení z 9. 9. 2026 o přípravě obecně závazných pravidel pro budoucí nabývání technické vybavenosti území od investorů.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        7
+      ],
+      "text": "zrušení bodu č. II. usnesení RM č. 455/2026-110 ze dne 09.09.2026"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u70",
+    "cislo": "RM 70/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 18,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nprovedení rozpočtového opatření č. 62, které spočívá v:\n-navýšení příjmové položky 2131 „Pronájem - pozemky – externí trhy“, § 2141, ORJ 900, ORG 0000000001,\nUZ 0 o částku 57.582,00 Kč,\n-navýšení výdajové položky 5021 „Ostatní osobní výdaje (dohody)“, § 6171, ORJ 770, ORG 9770000000, UZ\n0 o částku 48.993,00 Kč,\n-navýšení výdajové položky 5031 „Povinné poj.na soc.zabezpečení - zaměst.a OOV“, § 6171, ORJ 770, ORG\n9770000000, UZ 0 o částku Kč 6.302,00,\n-navýšení výdajové položky 5032 „Povinné poj. na zdrav.pojištění - zaměst. a OOV“, § 6171, ORJ 770, ORG\n9770000000, UZ 0 o částku Kč 2.287,00.\nRozpočet\nRozpočet od\nSchválený       po       Rozpočtové\nČís.   RM     ÚZ          ORG             ORJ   Paragraf   Položka                                            počátku\nrozpočet    schválení    opatření\nroku po RO\nRO\nRozpočtové příjmy (Kč):\n62.           0      0000000001          900    2141       2131       300 000      300 000      + 57 582       357 582\nRozpočtové výdaje (Kč):\n62.           0      9770000000          770    6171       5021      2 200 000   2 200 000      + 48 993     2 248 993\n13 305\n0      9770000000          770    6171       5031     12 250 000                   + 6 302    13 312 038\n0      9770000000          770    6171       5032      4 420 000   4 803 130       + 2 287     4 805 417\nII. ukládá\nodboru kultury a cestovního ruchu, útvaru tajemníka a odboru finančnímu a majetkovému provést a evidovat\nRO v IS GINIS.",
+    "text_anonymizovan": false,
+    "tema": "Rozpočtové opatření č. 62 – dohody externí trhy",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila rozpočtové opatření č. 62, které navyšuje jednu příjmovou položku (pronájem pozemků – externí trhy) a tři výdajové položky na dohody a s nimi spojené odvody.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "txt-kultura",
+        "duvod": "Text usnesení zmiňuje kulturu.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            8
+          ],
+          "text": "kultury"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        8
+      ],
+      "text": "provedení rozpočtového opatření č. 62, které spočívá v:"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie rozpocet"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u71",
+    "cislo": "RM 71/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 19,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\nrozpočtové opatření č. 63, které spočívá v úpravách rozpočtu v příjmové a výdajové části rozpočtu a v části\nfinancování takto:\n-navýšení příjmové položky 2141 „Úroky“, § 6310, ORJ 800, ORG 0, UZ 0 o částku 2.000.000,00 Kč,\n-snížení výdajové položky 6121 „Ulice - realizace“, § 2212, ORJ 750, ORG 6190000000, UZ 0 o částku\n1.500.000,00 Kč,\n-snížení výdajové položky 6121 „Parkování, chodníky a stezky - realizace“, § 2219, ORJ 750, ORG\n6191000000, UZ 0 o částku 1.900.000,00 Kč,\n-snížení výdajové položky 6121 „Projekty - vodohospodářská infrastruktura“, § 2321, ORJ 750, ORG\n6020000000, UZ 0 o částku 1.500.000,00 Kč,\n-snížení výdajové položky 6122 „Energetické řešení budov města“, § 2321, ORJ 750, ORG 6203000000, UZ\n0 o částku 900.000,00 Kč,\n-snížení výdajové položky 6121 „ZŠ Na Sadech - jidelna - rekonstrukce WC“, § 3113, ORJ 750, ORG\n315000000, UZ 0 o částku 3.500.000,00 Kč,\n-snížení výdajové položky 6121 „Přístavba tělocvičen“, § 3412, ORJ 750, ORG 6230000000, UZ 0 o částku\n2.800.000,00 Kč,\nZápis ze 3. jednání RM ze dne 02.12.2026\n-snížení výdajové položky 6121 „Dětská hřiště“, § 3421, ORJ 750, ORG 6226000000, UZ 0 o částku\n4.000.000,00 Kč,\n-snížení výdajové položky 6121 „Snížení energetické náročnosti DPS 3“, § 3612, ORJ 750, ORG 6227000000,\nUZ 0 o částku 6.000.000,00 Kč,\n-snížení výdajové položky 6121 „Novostavba městského bytového domu v ul. Lázeňská“, § 3612, ORJ 750,\nORG 6228000000, UZ 0 o částku 19.800.000,00 Kč,\n-snížení výdajové položky 6121 „VO - úsporná řešení“, § 3631, ORJ 750, ORG 6150000000, UZ 0 o částku\n2.500.000,00 Kč,\n-snížení výdajové položky 6127 „Umělecké artefakty“, § 3326, ORJ 770, ORG 6222000000, UZ 0 o částku\n1.800.000,00 Kč,\n-snížení výdajové položky 6130 „Nákup pozemků“, § 3639, ORJ 800, ORG 6032000000, UZ 0 o částku\n1.000.000,00 Kč,\n-snížení výdajové položky 5901 „Rezervy běžných výdajů“, § 6409, ORJ 800, ORG 9800000000, UZ 0 o částku\n800.000,00 Kč,\n-snížení výdajové položky 6901 „Rezervy kapitálových výdajů“, § 6409, ORJ 800, ORG 6093000000, UZ 0 o\nčástku 10.000.000,00 Kč,\n-navýšení položky 8117 „Aktivní krátkodobé operace řízení likvidity – příjmy“, § 0, ORJ 800, ORG 9800000000,\nUZ 0 o částku Kč 40.000.000,00,\n-navýšení položky 8118 „Aktivní krátkodobé operace řízení likvidity – výdaje“, § 0, ORJ 800, ORG\n9800000000, UZ 0 o částku Kč 100.000.000,00.\nRozpočet od\nSchválený       Rozpočet po         Rozpočtové\nČís.   RM     ÚZ        ORG          ORJ   Paragr.   Položka                                                      počátku roku po\nrozpočet       schválení RO         opatření\nRO\nRozpočtové příjmy (Kč):\n63.           0           0          800   6310       2141       250 000            250 000         + 2 000 000       2 250 000\nRozpočtové výdaje (Kč):\n63.           0     6190000000       750   2212       6121     38 000 000        38 000 000         - 1 500 000      36 500 000\n0     6191000000       750   2219       6121      5 000 000         6 500 000          -1 900 000       4 600 000\n0     6020000000       750   2321       6121      2 000 000         2 000 000         - 1 500 000         500 000\n0     6203000000       750   2321       6122      2 000 000         2 000 000           - 900 000       1 100 000\n0      315000000       750   3113       6121      3 500 000         3 500 000         - 3 500 000                0\n56 192 143,4\n0     6230000000       750   3412       6121     70 000 000      58 992 143,49        - 2 800 000\n0     6226000000       750   3421       6121     16 800 000        16 800 000         - 4 000 000      12 800 000\n0     6227000000       750   3612       6121     14 000 000         6 085 000         - 6 000 000          85 000\n0     6228000000       750   3612       6121     20 000 000        20 000 000        - 19 800 000         200 000\n0     6150000000       750   3631       6121      9 620 000         9 620 000         - 2 500 000       7 120 000\n0     6222000000       770   3326       6127      2 000 000         1 820 000         - 1 800 000          20 000\n0     6032000000       800   3639       6130      1 000 000         1 000 000          -1 000 000                0\n0     9800000000       800   6409       5901      7 680 000         1 825 164           - 800 000       1 025 164\n0     6093000000       800   6409       6901     25 000 000      10 227 143,96       - 10 000 000      227 143,96\nFinancování (Kč):\n63.           0     9800000000       800     0        8117     40 000 000        40 000 000        + 40 000 000      80 000 000\n0     9800000000       800     0        8118                 0                  0   + 100 000 000    100 000 000\nII. ukládá\nodboru finančnímu a majetkovému předložit materiál na nejbližší řádné jednání ZM.",
+    "text_anonymizovan": false,
+    "tema": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet",
+      "investice"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit rozpočtové opatření č. 63: snížení řady investičních výdajových položek a rezerv a navýšení příjmové položky úroků a položek aktivních krátkodobých operací řízení likvidity.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "txt-investice",
+        "duvod": "Text usnesení zmiňuje stavbu, rekonstrukci nebo projektovou dokumentaci.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            8,
+            9
+          ],
+          "text": "rekonstrukce"
+        },
+        "stitek_ai": false,
+        "faze": null
+      },
+      {
+        "stitek": "sport",
+        "skupina": "mekka",
+        "zdroj": "txt-sport",
+        "duvod": "Text usnesení zmiňuje sport nebo sportoviště.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            8,
+            9
+          ],
+          "text": "hřiště"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        8,
+        9
+      ],
+      "text": "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Podrobné položky a částky jsou v usnesení a v tabulce rozpočtových opatření.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "bydleni_pece",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "bydleni_pece": [
+        "karta dps3-energie"
+      ],
+      "rozvoj_sprava": [
+        "kategorie rozpocet",
+        "kategorie investice"
+      ]
+    },
+    "okruh": "bydleni_pece"
+  },
+  {
+    "id": "rm-2026-j3-u72",
+    "cislo": "RM 72/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 20,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nprovedení rozpočtového opatření č. 64, které spočívá v přesunutí finančních prostředků ve výdajové části\nrozpočtu takto:\n-z položky 5171 „MP - opravy a udržování“, § 5311, ORJ 250, ORG 9250000000, UZ 0 v částce Kč 12.500,00,\n-do položky 5134 „MP - prádlo, oděv, obuv“, § 5311, ORJ 250, ORG 9250000000, UZ 0 v částce Kč 9.000,00,\n-do položky 5362 „MP - kolky“, § 5311, ORJ 250, ORG 9250000000, UZ 0 v částce Kč 3.500,00.\nRozpočet\nRozpočet\nod\nSchválený       po       Rozpočtové\nČís.   RM      ÚZ           ORG           ORJ       Paragraf     Položka                                             počátku\nrozpočet    schválení    opatření\nroku po\nRO\nRO\nRozpočtové výdaje (Kč):\n64.            0       9250000000        250        5311         5171         150 000     150 000      - 12 500      137 500\n0       9250000000        250        5311         5134         320 000     320 000       + 9 000      329 000\n0       9250000000        250        5311         5362           3 000       3 000       + 3 500        6 500\nII. ukládá\nměstské policii a odboru finančnímu a majetkovému provést a evidovat rozpočtové opatření v IS GINIS.",
+    "text_anonymizovan": false,
+    "tema": "Rozpočtové opatření č. 64 – městská policie",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila rozpočtové opatření č. 64, přesun peněz mezi výdajovými položkami městské policie.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        10
+      ],
+      "text": "provedení rozpočtového opatření č. 64, které spočívá v přesunutí"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie rozpocet"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u73",
+    "cislo": "RM 73/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 21,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nprovedení rozpočtového opatření č. 65, které spočívá v přesunutí finančních prostředků ve výdajové části\nrozpočtu\n-z položky 6121 Splašková kanalizace v ulici Sídliště, § 2321, ORJ 0750, ORG 6146000000, UZ 0 v částce ve\nvýši Kč 70.000,00,\n-z položky 6121 Projekt páteře dešťové kanalizace, § 2321, ORJ 0750, ORG 6010000000, UZ 0 v částce ve\nvýši Kč 90.000,00,\n-do položky 6121 Propustky Břilice, § 2321, ORJ 750, ORG 219000000, UZ 0 v částce Kč 160.000,00.\nRozpočet od\nSchválený   Rozpočet po     Rozpočtové\nČís.   RM     ÚZ          ORG         ORJ       Paragraf    Položka                                                počátku roku\nrozpočet   schválení RO     opatření\npo RO\nRozpočtové výdaje (Kč):\n65.           0      6146000000      750        2321          6121      5 100 000       5 100 000      - 70 000     5 030 000\n0      6010000000      750        2321          6121        880 000        880 000       - 90 000       790 000\n0       219000000      750        2321          6121      1 500 000       2 350 000    + 160 000      2 510 000\nII. ukládá\nodboru rozvoje a investic a odboru finančnímu a majetkovému provést a evidovat RO v IS GINIS.",
+    "text_anonymizovan": false,
+    "tema": "Rozpočtové opatření č. 65 – propustky Břilice",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet",
+      "investice"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila rozpočtové opatření č. 65, přesun peněz z kanalizačních akcí v ulici Sídliště a na projekt páteře dešťové kanalizace na akci Propustky Břilice.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "kat-investice",
+        "duvod": "Usnesení je zařazeno do kategorie Stavby, rekonstrukce, opravy, projektová dokumentace.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            10
+          ],
+          "text": "provedení rozpočtového opatření č. 65, které spočívá v přesunutí"
+        },
+        "stitek_ai": true,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        10
+      ],
+      "text": "provedení rozpočtového opatření č. 65, které spočívá v přesunutí"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "karta propustek-brilice",
+        "název (voda)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie rozpocet",
+        "kategorie investice"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2026-j3-u74",
+    "cislo": "RM 74/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 22,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. bere na vědomí a doporučuje ZM vzít na vědomí\npotřebu schválit určeného zastupitele pro územní plánování.\nII. schvaluje\nMgr. Petra Koubu jako určeného zastupitele pro pořizování veškeré územně plánovací dokumentace a\núzemně plánovacích podkladů správního území města Třeboň pro volební období 2026 - 2030.\nIII. ukládá\nodboru územního plánování a stavebního řádu předložit materiál na příštím zasedání zastupitelstva města.",
+    "text_anonymizovan": false,
+    "tema": "Určený zastupitel pro územní plánování",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada vzala na vědomí potřebu schválit určeného zastupitele pro územní plánování a jmenovala místostarostu Petra Koubu určeným zastupitelem pro volební období 2026–2030.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        11
+      ],
+      "text": "jako určeného zastupitele pro pořizování veškeré územně plánovací dokumentace"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava",
+        "název (uzemni-plan)"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u75",
+    "cislo": "RM 75/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 23,
+    "vysledek_hlasovani": "neprijato",
+    "vysledek_zapis": "NÁVRH NESCHVÁLEN – USNESENÍ NEPŘIJATO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nnařízení města Třeboně, kterým se mění a doplňuje nařízení města Třeboně č. 1/2022, kterým se vydává Tržní\nřád.\nII. ukládá\nodboru obecnímu živnostenskému úřadu zveřejnit nařízení města Třeboně, kterým se mění a doplňuje Tržní\nřád, v informačním systému Sbírky právních předpisů územních samosprávných celků a některých správních\núřadů.",
+    "text_anonymizovan": false,
+    "tema": "Změna Tržního řádu",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Návrh nařízení města, které mění a doplňuje Tržní řád, nebyl schválen.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        11
+      ],
+      "text": "nařízení města Třeboně, kterým se mění a doplňuje nařízení města Třeboně č. 1/2022"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Výsledek hlasování je v datech hlasování; zdroj důvod neuvádí.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "neprijato",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u76",
+    "cislo": "RM 76/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 24,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      }
+    ],
+    "text": "I. bere na vědomí\nhospodaření a aktualizované rozpočty příspěvkových organizací ve školství zřízených městem Třeboň ke dni\n30.09.2026",
+    "text_anonymizovan": false,
+    "tema": "Hospodaření příspěvkových organizací ve školství k 30. 9. 2026",
+    "tema_ai": true,
+    "kategorie": [
+      "prispevkove_organizace",
+      "skolstvi"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada vzala na vědomí hospodaření a aktualizované rozpočty příspěvkových organizací ve školství ke dni 30. 9. 2026.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        11
+      ],
+      "text": "hospodaření a aktualizované rozpočty příspěvkových organizací ve školství"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "skoly",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "skoly": [
+        "kategorie skolstvi",
+        "název (skoly)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie prispevkove_organizace"
+      ]
+    },
+    "okruh": "skoly"
+  },
+  {
+    "id": "rm-2026-j3-u77",
+    "cislo": "RM 77/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 25,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Zápis ze 3. jednání RM ze dne 02.12.2026\nI. schvaluje\nzměnu výše odpisového plánu na rok 2026 u Základní školy Třeboň, Na Sadech 375 na celkovou výši odpisů\nve škole 307.166,00 Kč a na 785.929,00 Kč ve školní jídelně.\nII. schvaluje\nfinanční krytí odpisů v hlavní činnosti z příspěvku zřizovatele na běžný provoz příspěvkové organizace na rok\n2026.\nIII. ukládá\nodboru školství a sociálních věcí zajistit plnění usnesení a předat výpis usnesení ředitelce ZŠ.",
+    "text_anonymizovan": false,
+    "tema": "Odpisový plán ZŠ Třeboň, Na Sadech",
+    "tema_ai": true,
+    "kategorie": [
+      "prispevkove_organizace",
+      "skolstvi"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila změnu odpisového plánu na rok 2026 pro ZŠ Třeboň, Na Sadech 375, a krytí odpisů z příspěvku zřizovatele na provoz.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        11,
+        12
+      ],
+      "text": "změnu výše odpisového plánu na rok 2026"
+    },
+    "castky": [
+      {
+        "hodnota": 307166.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "307.166,00 Kč",
+        "poznamka": "Celková výše odpisů ve škole.",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 785929.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "785.929,00 Kč ve školní jídelně",
+        "poznamka": "Celková výše odpisů ve školní jídelně.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "skoly",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "skoly": [
+        "kategorie skolstvi",
+        "název (skoly)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie prispevkove_organizace"
+      ]
+    },
+    "okruh": "skoly"
+  },
+  {
+    "id": "rm-2026-j3-u78",
+    "cislo": "RM 78/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 26,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. bere na vědomí\nzpětvzetí žádosti ředitele školy ZŠ Třeboň, Sokolská 296, [fyzická osoba] o poskytnutí finančního daru\nna úhradu odměn pedagogických pracovníků.\nII. ukládá\nodboru školství a sociálních věcí zajistit plnění usnesení a předat výpis usnesení řediteli ZŠ.",
+    "text_anonymizovan": true,
+    "tema": "Zpětvzetí žádosti o finanční dar pro ZŠ Sokolská",
+    "tema_ai": true,
+    "kategorie": [
+      "prispevkove_organizace",
+      "skolstvi",
+      "dotace_dary"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada vzala na vědomí, že ředitel ZŠ Třeboň, Sokolská 296, vzal zpět žádost o finanční dar na odměny pedagogických pracovníků.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        12
+      ],
+      "text": "o poskytnutí finančního daru"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "skoly",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "skoly": [
+        "kategorie skolstvi",
+        "název (skoly)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie prispevkove_organizace",
+        "kategorie dotace_dary"
+      ]
+    },
+    "okruh": "skoly"
+  },
+  {
+    "id": "rm-2026-j3-u79",
+    "cislo": "RM 79/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 27,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření smlouvy o výpůjčce movité věci (obytné buňky) na dobu určitou od 03.12.2026 do 31.03.2027 mezi\nměstem Třeboň jako půjčitelem a panem XXXXXXXXXXXX, nar. XXXXXXXXXXXX, trvale bytem\nXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX, jako vypůjčitelem.\nII. ukládá\nukládá odboru školství a sociálních věcí předložit smlouvu o výpůjčce starostovi města Třeboň.",
+    "text_anonymizovan": false,
+    "tema": "Výpůjčka obytné buňky",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila smlouvu o výpůjčce obytné buňky na dobu od 3. 12. 2026 do 31. 3. 2027.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        12
+      ],
+      "text": "uzavření smlouvy o výpůjčce movité věci (obytné buňky) na dobu určitou od 03.12.2026 do 31.03.2027"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Vypůjčitel je fyzická osoba, v zápisu ji město anonymizovalo.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u80",
+    "cislo": "RM 80/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 28,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření Příkazní smlouvy mezi městem Třeboň (příkazce) a VisualVibes, s.r.o. se sídlem Lublaňská 267/12,\nVinohrady, 120 00, Praha 2, zastoupená jednatelem [fyzická osoba] (příkazník), kdy předmětem\nsmlouvy bude zajištění marketingových, produkčních, fotografických, audiovizuálních a grafických prací\nZápis ze 3. jednání RM ze dne 02.12.2026\nII. ukládá\nútvaru tajemníka předložit příkazní smlouvu k podpisu a zajistit její plnění.",
+    "text_anonymizovan": true,
+    "tema": "Příkazní smlouva na marketingové a grafické práce",
+    "tema_ai": true,
+    "kategorie": [
+      "verejne_zakazky"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila příkazní smlouvu s VisualVibes, s.r.o. na marketingové, produkční, fotografické, audiovizuální a grafické práce.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        12,
+        13
+      ],
+      "text": "kdy předmětem\nsmlouvy bude zajištění marketingových, produkčních, fotografických, audiovizuálních a grafických prací"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Cenu zdroj neuvádí.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie verejne_zakazky"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u81",
+    "cislo": "RM 81/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 29,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření Dohody o užívání služebního mobilního telefonu s místostarostou Mgr. Petrem Koubou.\nII. schvaluje\nuzavření Dohody o užívání služebního mobilního telefonu s místostarostou Ing. Ondřejem Zbudilem.\nIII. ukládá\nútvaru tajemníka předložit výše uvedené dohody k podpisu smluvním stranám.",
+    "text_anonymizovan": false,
+    "tema": "Dohody o užívání služebního mobilního telefonu s místostarosty",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila dohody o užívání služebního mobilního telefonu s místostarosty Petrem Koubou a Ondřejem Zbudilem.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        13
+      ],
+      "text": "uzavření Dohody o užívání služebního mobilního telefonu s místostarostou Mgr. Petrem Koubou."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava",
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u82",
+    "cislo": "RM 82/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 30,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření Dohody o užívání služebního motorového vozidla s místostarostou Mgr. Petrem Koubou.\nII. schvaluje\nuzavření Dohody o užívání služebního motorového vozidla s místostarostou Ing. Ondřejem Zbudilem.\nIII. ukládá\nútvaru tajemníka předložit výše uvedené dohody k podpisu smluvním stranám.",
+    "text_anonymizovan": false,
+    "tema": "Dohody o užívání služebního vozidla s místostarosty",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila dohody o užívání služebního motorového vozidla s místostarosty Petrem Koubou a Ondřejem Zbudilem.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        13
+      ],
+      "text": "uzavření Dohody o užívání služebního motorového vozidla s místostarostou Mgr. Petrem Koubou."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava",
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u83",
+    "cislo": "RM 83/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 31,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1 zák. č.\n90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Městská Vodohospodářská\ns.r.o.\nI. schvaluje\nuzavření smlouvy o výkonu funkce jednatele společnosti Městská Vodohospodářská, s.r.o. s panem Pavlem\nJandou, nar. XXXXXXXXXXXX, trvale bytem XXXXXXXXXXX XXXXXXXXXXXX X,\nII. ukládá\nútvaru tajemníka zaslat vedení společnosti výpis z usnesení a zajistit uzavření smlouvy.",
+    "text_anonymizovan": false,
+    "tema": "Smlouva o výkonu funkce jednatele Městské Vodohospodářské",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Městská Vodohospodářská, s.r.o.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        13
+      ],
+      "text": "uzavření smlouvy o výkonu funkce jednatele společnosti Městská Vodohospodářská, s.r.o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u84",
+    "cislo": "RM 84/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 32,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Třeboňské lesy a\nrybníky s.r.o.\nI. schvaluje\nuzavření smlouvy o výkonu funkce jednatele společnosti Třeboňské lesy a rybníky, s. r. o., s panem Mgr.\nPetrem Koubou, nar. XXXXXXXXXXXX, trvale bytem XXXXXXXXXXXX XXXXXXXXXXXX,\nII. ukládá\nútvaru tajemníka zaslat vedení společnosti výpis z usnesení a zajistit uzavření smlouvy.",
+    "text_anonymizovan": false,
+    "tema": "Smlouva o výkonu funkce jednatele Třeboňských lesů a rybníků",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Třeboňské lesy a rybníky, s.r.o., s místostarostou Petrem Koubou.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        14
+      ],
+      "text": "uzavření smlouvy o výkonu funkce jednatele společnosti Třeboňské lesy a rybníky, s. r. o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u85",
+    "cislo": "RM 85/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 33,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Technické služby\nTřeboň, s.r.o.\nI. schvaluje\nuzavření smlouvy o výkonu funkce jednatele společnosti Technické služby Třeboň, s. r. o. s panem Ing.\nOndřejem Zbudilem, nar. XXXXXXXXXXXX, trvale bytem XXXXXXXXXXXX XXXXXXXXXXXX,\nII. ukládá\nútvaru tajemníka zaslat vedení společnosti výpis z usnesení a zajistit uzavření smlouvy.",
+    "text_anonymizovan": false,
+    "tema": "Smlouva o výkonu funkce jednatele Technických služeb Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Technické služby Třeboň, s.r.o., s místostarostou Ondřejem Zbudilem.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        14
+      ],
+      "text": "uzavření smlouvy o výkonu funkce jednatele společnosti Technické služby Třeboň, s. r. o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u86",
+    "cislo": "RM 86/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 34,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Autokemp Třeboňský\nráj, s.r.o.\nI. schvaluje\nuzavření smlouvy o výkonu funkce jednatele společnosti Autokemp Třeboňský ráj, s.r.o., s panem Mgr. Petrem\nKoubou, nar. XXXXXXXXXXXX, XXXXXXXXXXXX XXXXXXXXXXXX ,\nII. ukládá\nútvaru tajemníka zajistit podpis smlouvy a plnění usnesení.",
+    "text_anonymizovan": false,
+    "tema": "Smlouva o výkonu funkce jednatele Autokempu Třeboňský ráj",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Autokemp Třeboňský ráj, s.r.o., s místostarostou Petrem Koubou.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        14
+      ],
+      "text": "uzavření smlouvy o výkonu funkce jednatele společnosti Autokemp Třeboňský ráj, s.r.o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti",
+        "název (lazne)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u87",
+    "cislo": "RM 87/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 35,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Slatinné lázně Třeboň\ns.r.o.\nI. schvaluje\nuzavření smlouvy o výkonu funkce jednatele společnosti Slatinné lázně Třeboň, s.r.o. s panem Mgr. Alešem\nKolářem, nar. XXXXXXXXXXXX, trvale bytem XXXXXXXXXXXX XXXXXXXXXXXX,\nII. ukládá\nútvaru tajemníka zaslat vedení společnosti výpis z usnesení a zajistit uzavření smlouvy.",
+    "text_anonymizovan": false,
+    "tema": "Smlouva o výkonu funkce jednatele Slatinných lázní Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila smlouvu o výkonu funkce jednatele společnosti Slatinné lázně Třeboň, s.r.o., se starostou Alešem Kolářem.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        15
+      ],
+      "text": "uzavření smlouvy o výkonu funkce jednatele společnosti Slatinné lázně Třeboň, s.r.o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti",
+        "název (lazne)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u88",
+    "cislo": "RM 88/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 36,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "odvolava",
+        "sloveso": "odvolává"
+      },
+      {
+        "cast": "II",
+        "ukon": "jmenuje",
+        "sloveso": "jmenuje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Technické služby\nTřeboň, s.r.o.\nI. odvolává\ns účinností od 02.12.2026 členy dozorčí rady:\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXXXXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\nII. jmenuje\ns účinností od 02.12.2026 členy dozorčí rady:\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Víta Zavadila, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Ing. Martina Trubače, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXXXXXXXXXXXXXX.\nIII. ukládá\njednateli obchodní společnosti Technické služby Třeboň, s.r.o., [fyzická osoba], zajistit všechny příslušné\núkony související se zápisem této změny do obchodního rejstříku.\nIV. ukládá\nútvaru tajemníka zajistit plnění usnesení.",
+    "text_anonymizovan": true,
+    "tema": "Změna dozorčí rady Technických služeb Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada společnosti Technické služby Třeboň, s.r.o., s účinností od 2. 12. 2026 odvolala pět členů dozorčí rady a jmenovala pět nových.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        15
+      ],
+      "text": "s účinností od 02.12.2026 členy dozorčí rady:"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u89",
+    "cislo": "RM 89/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 37,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "odvolava",
+        "sloveso": "odvolává"
+      },
+      {
+        "cast": "II",
+        "ukon": "jiny",
+        "sloveso": "jmenuje,"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Třeboňské lesy a\nrybníky s.r.o.\nI. odvolává\ns účinností od 02.12.2026 členy dozorčí rady:\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\nZápis ze 3. jednání RM ze dne 02.12.2026\nII. jmenuje,\ns účinností od 02.12.2026 členy dozorčí rady:\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Ing. Ondřeje Hlinku, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\nIII. ukládá\njednateli obchodní společnosti Třeboňské lesy a rybníky s.r.o., [fyzická osoba], zajistit všechny\npříslušné úkony související se zápisem této změny do obchodního rejstříku.\nIV. ukládá\nútvaru tajemníka zajistit plnění usnesení.",
+    "text_anonymizovan": true,
+    "tema": "Změna dozorčí rady Třeboňských lesů a rybníků",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada společnosti Třeboňské lesy a rybníky s.r.o. s účinností od 2. 12. 2026 odvolala čtyři členy dozorčí rady a jmenovala čtyři nové.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        15,
+        16
+      ],
+      "text": "s účinností od 02.12.2026 členy dozorčí rady:"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u90",
+    "cislo": "RM 90/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 38,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "odvolava",
+        "sloveso": "odvolává"
+      },
+      {
+        "cast": "II",
+        "ukon": "jmenuje",
+        "sloveso": "jmenuje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Slatinné lázně Třeboň\ns.r.o.\nI. odvolává\ns účinností od 02.12.2026 členy dozorčí rady:\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Petra Kohouta, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\nII. jmenuje\ns účinností od 02.12.2026 členy dozorčí rady:\n- Mgr. Bc. Janu Polčákovou, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Ing. Jiřího Vopátka, Ph.D., nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Mgr. Stanislava Ojíře Musila, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Jana Gráfa, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Bc. Vladana Pikla, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\nIII. ukládá\njednateli obchodní společnosti Slatinné lázně Třeboň, s.r.o., [fyzická osoba], zajistit\nvšechny příslušné úkony související se zápisem této změny do obchodního rejstříku.\nIV. ukládá\nútvaru tajemníka zajistit plnění usnesení.",
+    "text_anonymizovan": true,
+    "tema": "Změna dozorčí rady Slatinných lázní Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada společnosti Slatinné lázně Třeboň s.r.o. s účinností od 2. 12. 2026 odvolala pět členů dozorčí rady a jmenovala pět nových.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        16
+      ],
+      "text": "s účinností od 02.12.2026 členy dozorčí rady:"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti",
+        "název (lazne)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u91",
+    "cislo": "RM 91/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 39,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "odvolava",
+        "sloveso": "odvolává"
+      },
+      {
+        "cast": "II",
+        "ukon": "jmenuje",
+        "sloveso": "jmenuje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1 zák. č.\n90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Městská Vodohospodářská\ns.r.o.\nI. odvolává\ns účinností od 02.12.2026 členy dozorčí rady:\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX ,\nZápis ze 3. jednání RM ze dne 02.12.2026\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\nII. jmenuje\ns účinností od 02.12.2026 členy dozorčí rady:\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Petra Kohouta, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- Bc. Radku Kaiseršatovou, nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX,\n- [fyzická osoba], nar. XXXXXXXXXXXX, bytem XXXXXXXXXXXX XXXXXXXXXXXX.\nIII. ukládá\njednateli obchodní společnosti Městská Vodohospodářská s.r.o., [fyzická osoba], zajistit všechny\npříslušné úkony související se zápisem této změny do obchodního rejstříku.\nIV. ukládá\nútvaru tajemníka zajistit plnění usnesení.",
+    "text_anonymizovan": true,
+    "tema": "Změna dozorčí rady Městské Vodohospodářské",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada společnosti Městská Vodohospodářská s.r.o. s účinností od 2. 12. 2026 odvolala čtyři členy dozorčí rady a jmenovala čtyři nové.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        16,
+        17
+      ],
+      "text": "s účinností od 02.12.2026 členy dozorčí rady:"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Členy dozorčí rady, kteří nejsou zvolenými zástupci, neuvádíme jménem.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u92",
+    "cislo": "RM 92/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 40,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nodměny ředitelům a ředitelkám základních a mateřských škol (dle neveřejné přílohy).\nII. ukládá\nodboru školství a sociálních věcí předložit odměny jednotlivých ředitelů a ředitelek k podpisu starostovi.",
+    "text_anonymizovan": false,
+    "tema": "Odměny ředitelům základních a mateřských škol",
+    "tema_ai": true,
+    "kategorie": [
+      "prispevkove_organizace",
+      "skolstvi",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila odměny ředitelům a ředitelkám základních a mateřských škol podle neveřejné přílohy.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        17
+      ],
+      "text": "odměny ředitelům a ředitelkám základních a mateřských škol (dle neveřejné přílohy)"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Výši odměn zdroj neuvádí, je v neveřejné příloze.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "skoly",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "skoly": [
+        "kategorie skolstvi",
+        "název (skoly)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie prispevkove_organizace",
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "skoly"
+  },
+  {
+    "id": "rm-2026-j3-u93",
+    "cislo": "RM 93/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 41,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nodměnu řediteli příspěvkové organizace Městská sportovní Třeboň ve výši jednoho měsíčního platu.\nII. ukládá\nodboru finančnímu a majetkovému předložit starostovi města odměnu k podpisu a podepsané zaslat řediteli\npříspěvkové organizace.",
+    "text_anonymizovan": false,
+    "tema": "Odměna řediteli Městské sportovní Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "prispevkove_organizace",
+      "sport",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila odměnu řediteli příspěvkové organizace Městská sportovní Třeboň ve výši jednoho měsíčního platu.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "sport",
+        "skupina": "mekka",
+        "zdroj": "txt-sport",
+        "duvod": "Text usnesení zmiňuje sport nebo sportoviště.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            17
+          ],
+          "text": "sportovní"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        17
+      ],
+      "text": "odměnu řediteli příspěvkové organizace Městská sportovní Třeboň ve výši jednoho měsíčního platu"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "kategorie sport",
+        "název (sport)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie prispevkove_organizace",
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "rm-2026-j3-u94",
+    "cislo": "RM 94/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 42,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nodměnu ředitelce příspěvkové organizace Městská knihovna Třeboň ve výši jednoho měsíčního platu.\nZápis ze 3. jednání RM ze dne 02.12.2026\nII. ukládá\nodboru kultury a cestovního ruchu předložit starostovi města odměnu k podpisu a podepsané zaslat ředitelce\nPO.",
+    "text_anonymizovan": false,
+    "tema": "Odměna ředitelce Městské knihovny Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "prispevkove_organizace",
+      "kultura",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila odměnu ředitelce příspěvkové organizace Městská knihovna Třeboň ve výši jednoho měsíčního platu.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "txt-kultura",
+        "duvod": "Text usnesení zmiňuje kulturu.",
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            17,
+            18
+          ],
+          "text": "kultury"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        17,
+        18
+      ],
+      "text": "odměnu ředitelce příspěvkové organizace Městská knihovna Třeboň ve výši jednoho měsíčního platu"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "kategorie kultura",
+        "název (kultura)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie prispevkove_organizace",
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "rm-2026-j3-u95",
+    "cislo": "RM 95/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 43,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\nstanovení výše měsíční odměny neuvolněným členům zastupitelstva města dle tabulky s účinností od dne\nnásledujícího po přijetí tohoto usnesení zastupitelstvem města.\nFunkce                           Odměna (v Kč)\nčlen rady města                                         11.796,00\nčlen rady a předseda výboru nebo komise                 17.670,00\npředseda výboru                                          5.874,00\nčlen výboru                                              4.911,00\nčlen zastupitelstva                                      2.937,00\nII. schvaluje a doporučuje ZM schválit\nstanovení výše měsíční odměny neuvolněným členům zastupitelstva města dle tabulky s účinností od\n01.01.2027.\nFunkce                  Odměna (v Kč)\nčlen rady města                               12.410,00\nčlen rady a předseda výboru nebo komise       18.590,00\npředseda výboru                                6.180,00\nčlen výboru                                    5.167,00\nčlen zastupitelstva                            3.090,00\nIII. schvaluje a doporučuje ZM schválit\nvyplácení odměny členům kontrolního a finančního výboru, kteří nejsou členy zastupitelstva města, ve výši\n700,00 Kč za jedno jednání výboru, s účinností od dne následujícího po přijetí tohoto usnesení zastupitelstvem\nměsta. Odměna bude vyplácena čtvrtletně.\nIV. ukládá\nútvaru tajemníka předložit materiál k projednání na nejbližší jednání zastupitelstva města.",
+    "text_anonymizovan": false,
+    "tema": "Odměny neuvolněným členům zastupitelstva a výborů",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit nové měsíční odměny neuvolněným členům zastupitelstva (od následujícího dne po schválení a od 1. 1. 2027) a odměnu 700 Kč za jednání výboru pro členy kontrolního a finančního výboru, kteří nejsou zastupiteli.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        18
+      ],
+      "text": "stanovení výše měsíční odměny neuvolněným členům zastupitelstva města dle tabulky"
+    },
+    "castky": [
+      {
+        "hodnota": 700.0,
+        "jednotka": "Kč/jednání",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "ve výši\n700,00 Kč za jedno jednání výboru",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Výše odměn podle funkcí jsou v tabulkách v usnesení; nesčítají se.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava",
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j3-u96",
+    "cislo": "RM 96/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 44,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Technické služby\nTřeboň, s.r.o.\nI. schvaluje\nmimořádnou odměnu jednateli společnosti Technické služby Třeboň, s. r. o., [fyzická osoba], a to ve výši\njednoho měsíčního platu.\nZápis ze 3. jednání RM ze dne 02.12.2026\nII. ukládá\nútvaru tajemníka zaslat výpis usnesení vedení společnosti.",
+    "text_anonymizovan": true,
+    "tema": "Mimořádná odměna jednateli Technických služeb Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Technické služby Třeboň ve výši jednoho měsíčního platu.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        18,
+        19
+      ],
+      "text": "mimořádnou odměnu jednateli společnosti Technické služby Třeboň, s. r. o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u97",
+    "cislo": "RM 97/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 45,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Třeboňské lesy a\nrybníky s.r.o.\nI. schvaluje\nmimořádnou odměnu jednateli společnosti Třeboňské lesy a rybníky, s. r. o., [fyzická osoba] ve výši\njednoho měsíčního platu.\nII. ukládá\nútvaru tajemníka zaslat výpis usnesení včetně důvodové zprávy vedení společnosti.",
+    "text_anonymizovan": true,
+    "tema": "Mimořádná odměna jednateli Třeboňských lesů a rybníků",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Třeboňské lesy a rybníky ve výši jednoho měsíčního platu.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        19
+      ],
+      "text": "mimořádnou odměnu jednateli společnosti Třeboňské lesy a rybníky, s. r. o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u98",
+    "cislo": "RM 98/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 46,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1 zák. č.\n90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Městská Vodohospodářská\ns.r.o.\nI. schvaluje\nmimořádnou odměnu jednateli společnosti Městská Vodohospodářská, s. r. o., [fyzická osoba] ve výši\njednoho měsíčního platu.\nII. ukládá\nútvaru tajemníka zaslat výpis usnesení včetně důvodové zprávy vedení společnosti.",
+    "text_anonymizovan": true,
+    "tema": "Mimořádná odměna jednateli Městské Vodohospodářské",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Městská Vodohospodářská ve výši jednoho měsíčního platu.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        19
+      ],
+      "text": "mimořádnou odměnu jednateli společnosti Městská Vodohospodářská, s. r. o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u99",
+    "cislo": "RM 99/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 47,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města Třeboně, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1\nzák. č. 90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Slatinné lázně Třeboň\ns.r.o.\nI. schvaluje\nmimořádnou odměnu jednateli společnosti Slatinné lázně Třeboň, s. r. o., [fyzická osoba],\nve výši dvou měsíčních platů.\nII. ukládá\nútvaru tajemníka zaslat výpis usnesení včetně důvodové zprávy vedení společnosti.",
+    "text_anonymizovan": true,
+    "tema": "Mimořádná odměna jednateli Slatinných lázní Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "personalni"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada schválila mimořádnou odměnu jednateli společnosti Slatinné lázně Třeboň ve výši dvou měsíčních platů.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        19
+      ],
+      "text": "mimořádnou odměnu jednateli společnosti Slatinné lázně Třeboň, s. r. o."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti",
+        "název (lazne)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie personalni"
+      ]
+    },
+    "okruh": "spolecnosti"
+  },
+  {
+    "id": "rm-2026-j3-u100",
+    "cislo": "RM 100/2026-3",
+    "jednani_id": "rm-2026-12-03",
+    "bod": 48,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      },
+      {
+        "cast": "II",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. bere na vědomí a doporučuje ZM vzít na vědomí\nHarmonogram jednání Rady města Třeboně na I. pololetí 2027 takto:\n07.01., 20.01., 03.02., 17.02., 03.03., 17.03., 31.03., 14.04., 28.04., 12.05., 26.05., 09.06., 23.06.\nII. bere na vědomí a doporučuje ZM vzít na vědomí\nHarmonogram jednání Zastupitelstva města Třeboně na I. pololetí 2027 takto: 25.01., 08.03., 26.04., 21.06.\nIII. ukládá\nútvaru tajemníka předložit harmonogram na nejbližší jednání ZM.",
+    "text_anonymizovan": false,
+    "tema": "Harmonogram jednání rady a zastupitelstva na 1. pololetí 2027",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada vzala na vědomí harmonogram jednání rady města a zastupitelstva města na 1. pololetí 2027 a doporučila zastupitelstvu vzít jej na vědomí.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-03",
+      "strany": [
+        20
+      ],
+      "text": "Harmonogram jednání Rady města Třeboně na I. pololetí 2027"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
     "id": "zm-2026-j31-u73",
     "cislo": "ZM 73/2026-31",
     "jednani_id": "zm-2026-09-21",

@@ -79,6 +79,23 @@ def test_fond_a_rozdilne_org_v_tabulce():
     assert vydaj["rozpocet"]["po_ro"] == 74200000.0 and vydaj["poznamka"] is None
 
 
+RO_65 = """I. schvaluje
+provedení rozpočtového opatření č. 65, které spočívá v přesunutí finančních prostředků ve výdajové části
+rozpočtu
+-z položky 6121 Splašková kanalizace v ulici Sídliště, § 2321, ORJ 0750, ORG 6146000000, UZ 0 v částce ve
+výši Kč 70.000,00,
+-do položky 6121 Propustky Břilice, § 2321, ORJ 750, ORG 219000000, UZ 0 v částce Kč 70.000,00.
+Rozpočtové výdaje (Kč):
+65.           0      6146000000      750        2321          6121      5 100 000       5 100 000      - 70 000     5 030 000
+0       219000000      750        2321          6121      1 500 000       2 350 000    + 70 000      2 420 000"""
+
+
+def test_castka_ve_vysi_kc():
+    zaznamy, chyby = r.polozky_ro(usn(RO_65, "rm-2026-j3-u73", "RM 73/2026-3"))
+    assert chyby == []
+    assert [z["zmena"] for z in zaznamy] == [-70000.0, 70000.0]
+
+
 def test_nesedici_tabulka_je_chyba():
     spatne = RO_57.replace("58 992 143,49", "58 992 143,48")
     _, chyby = r.polozky_ro(usn(spatne))
