@@ -216,11 +216,11 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 1171,
+        "hodnota": 1173,
         "podle_let": {
           "2024": 363,
           "2025": 423,
-          "2026": 385
+          "2026": 387
         }
       },
       {
@@ -326,7 +326,7 @@
     "jednotka": "smluv",
     "obdobi": {
       "od": "2024-03-01",
-      "do": "2026-12-04"
+      "do": "2026-12-08"
     },
     "definice": "Smlouvy zveřejněné v registru smluv, kde je sledovaná organizace smluvní stranou. Verze téže smlouvy se počítají jednou.",
     "vypocet": "pipeline/ukazatele.py:smlouvy",
@@ -338,7 +338,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Registr zpracováváme od března 2024. Do registru se nemusí zveřejňovat smlouvy do 50 000 Kč bez DPH.",
-    "celkem": 1971
+    "celkem": 1973
   },
   {
     "id": "zakazky-organizace",
@@ -378,8 +378,8 @@
           "2026": 17
         },
         "podle_stavu": {
-          "dokončen": 28,
-          "ukončeno plnění": 59,
+          "dokončen": 24,
+          "ukončeno plnění": 63,
           "zrušen": 2
         }
       }
@@ -521,14 +521,14 @@
       {
         "klic": "probiha",
         "nazev": "Stavba probíhá",
-        "hodnota": 9,
-        "z_toho_odhad": 9
+        "hodnota": 8,
+        "z_toho_odhad": 8
       },
       {
         "klic": "dokonceno",
         "nazev": "Dokončeno",
-        "hodnota": 24,
-        "z_toho_odhad": 24
+        "hodnota": 25,
+        "z_toho_odhad": 25
       }
     ],
     "jednotka": "akcí",

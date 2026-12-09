@@ -241,8 +241,8 @@
         "texty": "raw/texty/rm-2026-11-18/v1"
       }
     ],
-    "posledni_kontrola": "2026-12-07",
-    "dalsi_kontrola": "2026-12-08"
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
   },
   {
     "dokument_id": "zapis-zm-2026-06-01",
@@ -268,8 +268,8 @@
         "texty": "raw/texty/zm-2026-06-01/v1"
       }
     ],
-    "posledni_kontrola": "2026-12-07",
-    "dalsi_kontrola": "2026-12-08"
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
   },
   {
     "dokument_id": "zapis-zm-2026-04-20",
@@ -295,8 +295,8 @@
         "texty": "raw/texty/zm-2026-04-20/v1"
       }
     ],
-    "posledni_kontrola": "2026-12-07",
-    "dalsi_kontrola": "2026-12-08"
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
   },
   {
     "dokument_id": "zapis-zm-2026-03-09",
@@ -322,8 +322,8 @@
         "texty": "raw/texty/zm-2026-03-09/v1"
       }
     ],
-    "posledni_kontrola": "2026-12-07",
-    "dalsi_kontrola": "2026-12-08"
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
   },
   {
     "dokument_id": "zapis-rm-2022-10-18",
@@ -349,8 +349,8 @@
         "texty": "raw/texty/rm-2022-10-18/v1"
       }
     ],
-    "posledni_kontrola": "2026-12-07",
-    "dalsi_kontrola": "2026-12-08"
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
   },
   {
     "dokument_id": "zapis-rm-2022-10-04",
@@ -376,8 +376,8 @@
         "texty": "raw/texty/rm-2022-10-04/v1"
       }
     ],
-    "posledni_kontrola": "2026-12-07",
-    "dalsi_kontrola": "2026-12-08"
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
   },
   {
     "dokument_id": "zapis-rm-2022-09-20",
@@ -403,7 +403,34 @@
         "texty": "raw/texty/rm-2022-09-20/v1"
       }
     ],
-    "posledni_kontrola": "2026-12-07",
-    "dalsi_kontrola": "2026-12-08"
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
+  },
+  {
+    "dokument_id": "zapis-rm-2026-12-03",
+    "typ": "zapis_rada",
+    "jednani_id": "rm-2026-12-03",
+    "nazev": "Z-3-26-12-03-A.pdf",
+    "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf",
+    "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/rada-mesta/zapisy-z-jednani-rady-mesta/volebni-obdobi-2026---2030.html",
+    "vyveseno": null,
+    "stazeno": "2026-12-09",
+    "sha256": "e093ccf42438245c640b7dfd97869376624680b7d34877d46c9b3a9d653fc8f5",
+    "bytes": 534340,
+    "pocet_stran": 20,
+    "textova_vrstva": true,
+    "extrakce": "pdftotext -layout (poppler), po stranách",
+    "verze": [
+      {
+        "cislo": 1,
+        "zjisteno": "2026-12-09",
+        "sha256": "e093ccf42438245c640b7dfd97869376624680b7d34877d46c9b3a9d653fc8f5",
+        "bytes": 534340,
+        "zmena": "první zjištěná verze",
+        "texty": "raw/texty/rm-2026-12-03/v1"
+      }
+    ],
+    "posledni_kontrola": "2026-12-09",
+    "dalsi_kontrola": "2026-12-10"
   }
 ]
