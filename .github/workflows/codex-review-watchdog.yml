@@ -53,7 +53,10 @@ jobs:
               const markerPattern = /<!-- codex-review-requested:([0-9a-f]{40}):([^ ]+) -->/g;
               const requests = [];
               for (const comment of comments) {
-                if (comment.user?.login !== 'github-actions[bot]') continue;
+                const trustedRequest = comment.user?.login === 'github-actions[bot]'
+                  || (comment.user?.login === 'trebonaci'
+                    && (comment.body || '').includes('<!-- codex-review-request-method:user-comment:v1 -->'));
+                if (!trustedRequest) continue;
                 for (const match of (comment.body || '').matchAll(markerPattern)) {
                   if (match[1] === pr.head.sha) {
                     requests.push({sha: match[1], requestedAt: Date.parse(match[2]), comment});
