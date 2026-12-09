@@ -40,6 +40,8 @@ jobs:
     steps:
       - name: Sloučit PR, které splňují podmínky
         uses: actions/github-script@v8
+        env:
+          CODEX_PAT: ${{ secrets.CODEX_PAT }}
         with:
           script: |
             const {owner, repo} = context.repo;
@@ -120,10 +122,20 @@ jobs:
                   const marker = `<!-- codex-review-requested:${sha}:${new Date().toISOString()} -->`;
                   await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
                     body: `${marker}\nCodex review requested for commit ${sha.slice(0, 7)}.`});
-                  const id = (await github.graphql(`query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){id}}}`,
-                    {o: owner, r: repo, n: pr.number})).repository.pullRequest.id;
-                  await github.graphql(`mutation($id:ID!){convertPullRequestToDraft(input:{pullRequestId:$id}){clientMutationId}}`, {id});
-                  await github.graphql(`mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){clientMutationId}}`, {id});
+                  // Codex nereaguje na žádný botský spouštěč – ani „@codex review“ od bota, ani draft-toggle vyvolaný
+                  // botem (ověřeno na #332/#334, 9. 12. 2026; spouštěč review u radnice je „Při otevření PR“). Spustí
+                  // ho jen trigger od reálného uživatele. Když je token účtu trebonaci (secret CODEX_PAT) k dispozici,
+                  // napíšeme „@codex review“ jako tento uživatel; jinak fallback na dosavadní draft-toggle.
+                  const codexPat = process.env.CODEX_PAT;
+                  if (codexPat) {
+                    const patClient = new github.constructor({auth: codexPat});
+                    await patClient.rest.issues.createComment({owner, repo, issue_number: pr.number, body: '@codex review'});
+                  } else {
+                    const id = (await github.graphql(`query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){id}}}`,
+                      {o: owner, r: repo, n: pr.number})).repository.pullRequest.id;
+                    await github.graphql(`mutation($id:ID!){convertPullRequestToDraft(input:{pullRequestId:$id}){clientMutationId}}`, {id});
+                    await github.graphql(`mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){clientMutationId}}`, {id});
+                  }
                 } else if (legacyTrigger && !requestComment && !reviewRunning
                            && Date.now() - Date.parse(legacyTrigger.created_at) > 3 * 3600 * 1000
                            && !stitky.includes('potrebuje-cloveka')) {
