@@ -34,7 +34,7 @@ def _cislo(v) -> float | None:
 
 
 # výpůjčka, nájem, pacht nebo dar: fyzická osoba užívá nebo dává majetek, není dodavatelem města (#93)
-RE_NE_DODAVKA = re.compile(r"výpůjč|nájem|nájm|pacht|daru|darovac", re.I)
+RE_NE_DODAVKA = re.compile(r"výpůjč|nájem|nájm|pacht|daru|darovac|prodej|prodá|kupní|koupě|směn|převod", re.I)
 # jméno osoby: 2–4 slova s velkým počátečním písmenem, volitelně „nar. RRRR“; organizace (čísla, zkratky,
 # čárky) se po slovech nemaskují, jinak by zmizela i věcná slova předmětu (místa, názvy)
 RE_JMENO_OSOBY = re.compile(r"(?:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+(?:-[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)?\s+){1,3}"
