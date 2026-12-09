@@ -40,6 +40,8 @@ jobs:
     steps:
       - name: Sloučit PR, které splňují podmínky
         uses: actions/github-script@v8
+        env:
+          CODEX_REVIEW_REQUEST_TOKEN: ${{ secrets.CODEX_REVIEW_REQUEST_TOKEN }}
         with:
           script: |
             const {owner, repo} = context.repo;
@@ -98,38 +100,64 @@ jobs:
               const reviewBezi = stav?.status === 'running' && stav.commit_sha === sha;
               if (bezReview && !(jeBeh && !reviewBezi)) {
                 const reviewRunning = stav?.status === 'running' && stav.commit_sha === sha;
-                // Codex se sám nespustí u PR od bota ani u commitu z automatické opravy → požádat, když poslední
-                // žádost je starší než poslední commit PR (#111)
-                const commit = (await github.rest.repos.getCommit({owner, repo, ref: sha})).data;
-                const kdyCommit = commit.commit.committer.date;
-                // Pilot (#123, upřesnění Codexu #125): Codex odmítá „@codex review“ od bota → review spustit převodem PR
-                // na draft a zpět na „ready for review“. Jen u PR z denního běhu (claude/beh-*) a u commitu z automatické
-                // opravy po Codex review („Address Codex review findings“); draft PR se sem nedostane (přeskočen výše).
-                // Evidence podle PR a SHA značkou v komentáři – stejný commit se nespouští opakovaně. Úspěch = Codex
-                // review s commit_sha tohoto SHA (jakýkoli stav), ne změna stavu PR; bez něj do 3 h → potrebuje-cloveka.
+                // A user-token comment uses the manually verified trigger path. The default
+                // GITHUB_TOKEN remains responsible for all other workflow operations.
+                const requester = 'trebonaci';
                 const requestPrefix = `<!-- codex-review-requested:${sha}:`;
+                const methodMarker = '<!-- codex-review-request-method:user-comment:v1 -->';
                 const requestComment = komentare.find(k =>
-                  k.user?.login === 'github-actions[bot]' && (k.body || '').includes(requestPrefix)
-                );
-                // Starší běhy mohly vytvořit marker codex-trigger; zachováme jejich timeout.
-                const legacyMarker = `<!-- codex-trigger:pr${pr.number}:${sha} -->`;
-                const legacyTrigger = komentare.find(k => (k.body || '').includes(legacyMarker));
-                const pozadano = komentare.some(k => (k.body || '').includes('@codex review') && k.created_at >= kdyCommit
-                                                && !k.user.login.endsWith('[bot]'));
-                if (!reviewRunning && !pozadano && !requestComment && !legacyTrigger) {
+                  k.user?.login === requester && (k.body || '').includes(requestPrefix)
+                  && (k.body || '').includes(methodMarker));
+                const kdyCommit = commitBehu.commit.committer.date;
+                const pozadano = komentare.some(k =>
+                  k.user?.login === requester && k.created_at >= kdyCommit
+                  && /(^|\n)@codex review(?:\s|$)/.test(k.body || ''));
+                if (!reviewRunning && !pozadano && !requestComment) {
+                  const token = process.env.CODEX_REVIEW_REQUEST_TOKEN;
+                  if (!token) {
+                    core.setFailed(`${kdo}: missing CODEX_REVIEW_REQUEST_TOKEN; review was not requested.`);
+                    continue;
+                  }
+                  const headers = {
+                    Authorization: `Bearer ${token}`,
+                    Accept: 'application/vnd.github+json',
+                    'Content-Type': 'application/json',
+                    'User-Agent': 'radnice-codex-review-request',
+                  };
+                  // Check identity before the only write performed with this token.
+                  const identityResponse = await fetch('https://api.github.com/user', {
+                    headers, signal: AbortSignal.timeout(20000),
+                  });
+                  if (!identityResponse.ok) {
+                    core.setFailed(`${kdo}: review requester authentication failed (HTTP ${identityResponse.status}).`);
+                    continue;
+                  }
+                  const identity = await identityResponse.json();
+                  if (identity.login !== requester || identity.type !== 'User') {
+                    core.setFailed(`${kdo}: review token must belong to ${requester}. No comment was sent.`);
+                    continue;
+                  }
+                  const live = (await github.rest.pulls.get({owner, repo, pull_number: pr.number})).data;
+                  if (live.state !== 'open' || live.draft || live.head.sha !== sha
+                      || live.head.repo.full_name !== `${owner}/${repo}`
+                      || !live.labels.some(l => l.name === 'ke-kontrole')
+                      || live.labels.some(l => l.name === 'potrebuje-cloveka')) {
+                    core.info(`${kdo}: PR changed before the request; waiting for the next run.`);
+                    continue;
+                  }
                   const marker = `<!-- codex-review-requested:${sha}:${new Date().toISOString()} -->`;
-                  await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
-                    body: `${marker}\nCodex review requested for commit ${sha.slice(0, 7)}.`});
-                  const id = (await github.graphql(`query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){id}}}`,
-                    {o: owner, r: repo, n: pr.number})).repository.pullRequest.id;
-                  await github.graphql(`mutation($id:ID!){convertPullRequestToDraft(input:{pullRequestId:$id}){clientMutationId}}`, {id});
-                  await github.graphql(`mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){clientMutationId}}`, {id});
-                } else if (legacyTrigger && !requestComment && !reviewRunning
-                           && Date.now() - Date.parse(legacyTrigger.created_at) > 3 * 3600 * 1000
-                           && !stitky.includes('potrebuje-cloveka')) {
-                  await github.rest.issues.addLabels({owner, repo, issue_number: pr.number, labels: ['potrebuje-cloveka']});
-                  await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
-                    body: `Starší žádost o Codex review commitu ${sha.slice(0, 7)} se do 3 hodin nedokončila. Ondřeji, prosím zkontroluj automatickou kontrolu.`});
+                  const response = await fetch(`https://api.github.com/repos/${owner}/${repo}/issues/${pr.number}/comments`, {
+                    method: 'POST', headers,
+                    body: JSON.stringify({body: `@codex review\n\n${marker}\n${methodMarker}`}),
+                    signal: AbortSignal.timeout(20000),
+                  });
+                  if (response.status !== 201) {
+                    core.setFailed(`${kdo}: review comment failed (HTTP ${response.status}); request not confirmed.`);
+                    continue;
+                  }
+                  // A posted request is not an acknowledgement from Codex. The watchdog
+                  // still requires running/completed state for this exact commit.
+                  core.info(`${kdo}: review request posted; waiting for Codex acknowledgement on ${sha.slice(0, 7)}.`);
                 }
                 core.info(`${kdo}: čeká na Codex review commitu ${sha.slice(0, 7)}`);
                 continue;
