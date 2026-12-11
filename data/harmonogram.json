@@ -75,56 +75,6 @@
   },
   {
     "typ": "investice",
-    "id": "ulice-valy",
-    "nazev": "Ulice Valy – stavební úpravy",
-    "oblast": "doprava",
-    "faze": "dokonceno",
-    "faze_jistota": "nase_propojeni",
-    "useky": [
-      {
-        "faze": "stavba",
-        "nazev": "stavba",
-        "od": "2023-03-20",
-        "do": "2025-12-19",
-        "otevreno": false,
-        "url": "https://smlouvy.gov.cz/smlouva/23823717",
-        "jistota": "dolozeno",
-        "konec_jistota": "ukonceni_plneni",
-        "planovany_konec": null
-      }
-    ],
-    "milniky": [
-      {
-        "datum": "2025-03-03",
-        "typ": "dodatek",
-        "text": "dodatek 1 (projektová dokumentace)",
-        "url": "https://smlouvy.gov.cz/smlouva/32352348"
-      },
-      {
-        "datum": "2025-12-01",
-        "typ": "dodatek",
-        "text": "dodatek 1 (smlouva o dílo)",
-        "url": "https://smlouvy.gov.cz/smlouva/35839173"
-      },
-      {
-        "datum": "2025-12-19",
-        "typ": "dodatek",
-        "text": "dodatek 2 (smlouva o dílo)",
-        "url": "https://smlouvy.gov.cz/smlouva/36172641"
-      },
-      {
-        "datum": "2026-01-29",
-        "typ": "dodatek",
-        "text": "dodatek 3 (smlouva o dílo)",
-        "url": "https://smlouvy.gov.cz/smlouva/36612953"
-      }
-    ],
-    "odkaz": "#ulice-valy",
-    "okruh": "doprava_prostor",
-    "okruh_podle": "téma"
-  },
-  {
-    "typ": "investice",
     "id": "sportovni-hala-revitalizace",
     "nazev": "Revitalizace sportovní haly včetně občerstvení",
     "oblast": "sport",
@@ -134,10 +84,10 @@
       {
         "faze": "priprava",
         "nazev": "příprava",
-        "od": "2023-03-29",
+        "od": "2023-01-19",
         "do": "2024-02-15",
         "otevreno": false,
-        "url": "https://smlouvy.gov.cz/smlouva/23967769",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_600.html",
         "jistota": "nase_propojeni"
       },
       {
@@ -253,6 +203,56 @@
   },
   {
     "typ": "investice",
+    "id": "ulice-valy",
+    "nazev": "Ulice Valy – stavební úpravy",
+    "oblast": "doprava",
+    "faze": "dokonceno",
+    "faze_jistota": "nase_propojeni",
+    "useky": [
+      {
+        "faze": "stavba",
+        "nazev": "stavba",
+        "od": "2023-03-20",
+        "do": "2025-12-19",
+        "otevreno": false,
+        "url": "https://smlouvy.gov.cz/smlouva/23823717",
+        "jistota": "dolozeno",
+        "konec_jistota": "ukonceni_plneni",
+        "planovany_konec": null
+      }
+    ],
+    "milniky": [
+      {
+        "datum": "2025-03-03",
+        "typ": "dodatek",
+        "text": "dodatek 1 (projektová dokumentace)",
+        "url": "https://smlouvy.gov.cz/smlouva/32352348"
+      },
+      {
+        "datum": "2025-12-01",
+        "typ": "dodatek",
+        "text": "dodatek 1 (smlouva o dílo)",
+        "url": "https://smlouvy.gov.cz/smlouva/35839173"
+      },
+      {
+        "datum": "2025-12-19",
+        "typ": "dodatek",
+        "text": "dodatek 2 (smlouva o dílo)",
+        "url": "https://smlouvy.gov.cz/smlouva/36172641"
+      },
+      {
+        "datum": "2026-01-29",
+        "typ": "dodatek",
+        "text": "dodatek 3 (smlouva o dílo)",
+        "url": "https://smlouvy.gov.cz/smlouva/36612953"
+      }
+    ],
+    "odkaz": "#ulice-valy",
+    "okruh": "doprava_prostor",
+    "okruh_podle": "téma"
+  },
+  {
+    "typ": "investice",
     "id": "auto-vz-835",
     "nazev": "Chodník v Lázeňské ulici v Třeboni",
     "oblast": "doprava",
@@ -337,11 +337,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-04-13",
-        "do": "2026-10-27",
+        "do": "2026-10-01",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/37540741",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": null,
           "druh": "lhuta",
@@ -436,11 +436,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2025-11-07",
-        "do": "2026-10-12",
+        "do": "2026-10-05",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/35522661",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": null,
           "druh": "lhuta",
@@ -733,11 +733,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2025-12-23",
-        "do": "2026-10-23",
+        "do": "2026-10-22",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/36192945",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": null,
           "druh": "lhuta",
@@ -951,11 +951,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-05-25",
-        "do": "2026-11-23",
+        "do": "2026-10-30",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/38108657",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": "2026-10-30",
           "druh": "datum",
@@ -1152,11 +1152,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-05-29",
-        "do": "2026-05-29",
+        "do": "2026-11-03",
         "otevreno": false,
         "url": "https://zakazky.mesto-trebon.cz/contract_display_945.html",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": null
       }
     ],
@@ -1359,11 +1359,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-01-14",
-        "do": "2026-11-02",
+        "do": "2026-10-21",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/36387317",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": null,
           "druh": "lhuta",
@@ -1708,6 +1708,40 @@
   },
   {
     "typ": "investice",
+    "id": "auto-vz-971",
+    "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+    "oblast": "jine",
+    "faze": "dokonceno",
+    "faze_jistota": "nase_propojeni",
+    "useky": [
+      {
+        "faze": "soutez",
+        "nazev": "výběr dodavatele",
+        "od": "2026-02-16",
+        "do": "2026-03-02",
+        "otevreno": false,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+        "jistota": "dolozeno"
+      },
+      {
+        "faze": "stavba",
+        "nazev": "stavba",
+        "od": "2026-03-02",
+        "do": "2026-03-02",
+        "otevreno": false,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+        "jistota": "dolozeno",
+        "konec_jistota": "posledni_doklad",
+        "planovany_konec": null
+      }
+    ],
+    "milniky": [],
+    "odkaz": "#auto-vz-971",
+    "okruh": "rozvoj_sprava",
+    "okruh_podle": "téma"
+  },
+  {
+    "typ": "investice",
     "id": "hriste-kopecek",
     "nazev": "Dětské hřiště Kopeček",
     "oblast": "sport",
@@ -1773,7 +1807,7 @@
     "id": "fve-cov-brilice",
     "nazev": "Fotovoltaika na ČOV Břilice",
     "oblast": "voda_odpady",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "useky": [
       {
@@ -1798,11 +1832,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-10-07",
-        "do": null,
-        "otevreno": true,
+        "do": "2026-10-07",
+        "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/39840721",
         "jistota": "dolozeno",
-        "konec_jistota": null,
+        "konec_jistota": "posledni_doklad",
         "planovany_konec": {
           "datum": "2026-11-20",
           "druh": "datum",
@@ -1822,7 +1856,7 @@
     "id": "auto-vz-941",
     "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
     "oblast": "socialni",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "useky": [
       {
@@ -1838,11 +1872,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-05-18",
-        "do": null,
-        "otevreno": true,
+        "do": "2026-08-31",
+        "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/38004673",
         "jistota": "dolozeno",
-        "konec_jistota": null,
+        "konec_jistota": "posledni_doklad",
         "planovany_konec": {
           "datum": "2026-08-31",
           "druh": "datum",
@@ -1925,6 +1959,47 @@
   },
   {
     "typ": "investice",
+    "id": "auto-vz-970",
+    "nazev": "Multifunkční hřiště Branná",
+    "oblast": "sport",
+    "faze": "dokonceno",
+    "faze_jistota": "nase_propojeni",
+    "useky": [
+      {
+        "faze": "soutez",
+        "nazev": "výběr dodavatele",
+        "od": "2026-07-08",
+        "do": "2026-07-13",
+        "otevreno": false,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_970.html",
+        "jistota": "dolozeno"
+      },
+      {
+        "faze": "stavba",
+        "nazev": "stavba",
+        "od": "2026-07-13",
+        "do": "2026-10-07",
+        "otevreno": false,
+        "url": "https://smlouvy.gov.cz/smlouva/38750684",
+        "jistota": "dolozeno",
+        "konec_jistota": "posledni_doklad",
+        "planovany_konec": null
+      }
+    ],
+    "milniky": [
+      {
+        "datum": "2026-10-07",
+        "typ": "dodatek",
+        "text": "dodatek 1 (smlouva o dílo)",
+        "url": "https://smlouvy.gov.cz/smlouva/39843365"
+      }
+    ],
+    "odkaz": "#auto-vz-970",
+    "okruh": "sport_kultura",
+    "okruh_podle": "téma"
+  },
+  {
+    "typ": "investice",
     "id": "hrbitov-sv-alzbety",
     "nazev": "Hřbitov sv. Alžběty – stavební úpravy",
     "oblast": "jine",
@@ -1951,7 +2026,7 @@
     "id": "fve-zs-na-sadech",
     "nazev": "Fotovoltaika na ZŠ Na Sadech",
     "oblast": "skolstvi",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "useky": [
       {
@@ -1967,11 +2042,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-08-13",
-        "do": null,
-        "otevreno": true,
+        "do": "2026-10-12",
+        "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/39122658",
         "jistota": "dolozeno",
-        "konec_jistota": null,
+        "konec_jistota": "posledni_doklad",
         "planovany_konec": null
       }
     ],

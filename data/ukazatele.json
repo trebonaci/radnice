@@ -367,19 +367,19 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 89,
+        "hodnota": 92,
         "podle_let": {
           "2020": 1,
           "2021": 3,
           "2022": 1,
-          "2023": 13,
+          "2023": 14,
           "2024": 29,
           "2025": 25,
-          "2026": 17
+          "2026": 19
         },
         "podle_stavu": {
-          "dokončen": 28,
-          "ukončeno plnění": 59,
+          "dokončen": 21,
+          "ukončeno plnění": 69,
           "zrušen": 2
         }
       }
@@ -387,7 +387,7 @@
     "jednotka": "zakázek",
     "obdobi": {
       "od": "2020-06-19",
-      "do": "2026-12-04"
+      "do": "2026-12-10"
     },
     "definice": "Zakázky zveřejněné na profilech zadavatelů v E-ZAK, podle roku zahájení.",
     "vypocet": "pipeline/ukazatele.py:zakazky",
@@ -399,7 +399,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Strojově čitelný export mají jen město, Městská Vodohospodářská a Slatinné lázně; malé zakázky se na profilu nezveřejňují.",
-    "celkem": 203
+    "celkem": 206
   },
   {
     "id": "dotace-oblasti",
@@ -521,14 +521,14 @@
       {
         "klic": "probiha",
         "nazev": "Stavba probíhá",
-        "hodnota": 9,
-        "z_toho_odhad": 9
+        "hodnota": 6,
+        "z_toho_odhad": 6
       },
       {
         "klic": "dokonceno",
         "nazev": "Dokončeno",
-        "hodnota": 24,
-        "z_toho_odhad": 24
+        "hodnota": 29,
+        "z_toho_odhad": 29
       }
     ],
     "jednotka": "akcí",
@@ -573,7 +573,7 @@
         "bez_dph": null,
         "dodatky_s_dph": 270556.0,
         "dodatky_bez_dph": null,
-        "zaplaceno_s_dph": 1440067.0
+        "zaplaceno_s_dph": 2104357.0
       },
       {
         "klic": "25179896",
@@ -611,7 +611,7 @@
       "bez_dph": 9693500.0,
       "dodatky_s_dph": 270556.0,
       "dodatky_bez_dph": null,
-      "zaplaceno_s_dph": 1665732.0
+      "zaplaceno_s_dph": 2330022.0
     },
     "polozek": 30
   }

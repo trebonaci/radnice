@@ -644,10 +644,10 @@
     "vlastnik_subjekt_id": "00247618",
     "poznamka": null,
     "automaticka": false,
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
-    "doplaceno": false,
+    "doplaceno": true,
     "rozpocet": [],
     "schvaleny_rozpocet": [],
     "casti": [
@@ -672,10 +672,10 @@
           "s_dph": 1359419.27
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_966.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": null,
-          "s_dph": null
+          "bez_dph": 1123487.0,
+          "s_dph": 1359419.27
         },
         "vazba_dodatku": "nase_propojeni",
         "dodatky": [],
@@ -685,7 +685,7 @@
         "neuplne_cena_po_dodatcich": [],
         "cena_po_dodatcich_s_dph": 1359419.27,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": true,
         "souhlas_ezak": null,
         "dodatky_bez_dph": null
       },
@@ -776,12 +776,12 @@
         "id": "ezak-VZ-966",
         "nazev": "Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
         "role": "stavba",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_966.html",
         "casti": [
           {
             "nazev": "Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 3,
             "datum_uverejneni": "2026-10-30",
             "datum_uzavreni_smlouvy": "2026-10-07",
@@ -807,7 +807,18 @@
                   }
                 ],
                 "nabidkova": [],
-                "zaplaceno": []
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1359419.27,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1123487.0,
+                    "s_dph": false
+                  }
+                ]
               }
             ],
             "datum_zruseni": null,
@@ -986,10 +997,10 @@
     "vlastnik_subjekt_id": "00247618",
     "poznamka": null,
     "automaticka": false,
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
-    "doplaceno": false,
+    "doplaceno": true,
     "rozpocet": [],
     "schvaleny_rozpocet": [],
     "casti": [
@@ -1014,10 +1025,10 @@
           "s_dph": 1208500.92
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_947.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": null,
-          "s_dph": null
+          "bez_dph": 1024446.81,
+          "s_dph": 1239580.64
         },
         "vazba_dodatku": "dolozeno",
         "dodatky": [
@@ -1039,7 +1050,7 @@
         "neuplne_cena_po_dodatcich": [],
         "cena_po_dodatcich_s_dph": 1239580.64,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": true,
         "souhlas_ezak": false,
         "dodatky_bez_dph": 25685.72
       }
@@ -1097,12 +1108,12 @@
         "id": "ezak-VZ-947",
         "nazev": "Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
         "role": "stavba",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_947.html",
         "casti": [
           {
             "nazev": "Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 7,
             "datum_uverejneni": "2026-07-21",
             "datum_uzavreni_smlouvy": "2026-08-13",
@@ -1128,7 +1139,18 @@
                   }
                 ],
                 "nabidkova": [],
-                "zaplaceno": []
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1239580.64,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1024446.81,
+                    "s_dph": false
+                  }
+                ]
               }
             ],
             "datum_zruseni": null,
@@ -4977,10 +4999,10 @@
           "s_dph": 947430.0
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_694.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": 761000.0,
-          "s_dph": 920810.0
+          "bez_dph": 773650.0,
+          "s_dph": 936116.5
         },
         "vazba_dodatku": null,
         "dodatky": [],
@@ -4990,7 +5012,7 @@
         "neuplne_cena_po_dodatcich": [],
         "cena_po_dodatcich_s_dph": 947430.0,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": false,
         "souhlas_ezak": null,
         "dodatky_bez_dph": null
       },
@@ -5140,12 +5162,12 @@
         "id": "ezak-VZ-694",
         "nazev": "Projektová dokumentace \"Stavební úpravy MK ul. Sídliště v úseku od silnice III/15512 po REPROGEN v Třeboni\"",
         "role": "projekt",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_694.html",
         "casti": [
           {
             "nazev": "Projektová dokumentace \"Stavební úpravy MK ul. Sídliště v úseku od silnice III/15512 po REPROGEN v Třeboni\"",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 2,
             "datum_uverejneni": "2024-01-03",
             "datum_uzavreni_smlouvy": "2023-12-18",
@@ -5200,6 +5222,16 @@
                   {
                     "obdobi": "2025",
                     "hodnota": 380500.0,
+                    "s_dph": false
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 15306.5,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 12650.0,
                     "s_dph": false
                   }
                 ]
@@ -5803,7 +5835,13 @@
       "jistota": "dolozeno",
       "podle": "smlouva"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-05",
+      "citace": "Plnění smlouvy ukončeno 05.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_882.html",
+      "zakazka_id": "ezak-VZ-882",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -7363,7 +7401,13 @@
       "jistota": "dolozeno",
       "podle": "dodatek č. 4"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-21",
+      "citace": "Plnění smlouvy ukončeno 21.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_901.html",
+      "zakazka_id": "ezak-VZ-901",
+      "jistota": "dolozeno"
+    },
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -7870,6 +7914,44 @@
           "jmeno_podnikatele": null
         },
         "puvodni": {
+          "bez_dph": 1489000.0,
+          "s_dph": 1801690.0,
+          "zdroj_id": "ezak-VZ-600",
+          "url": "https://zakazky.mesto-trebon.cz/contract_display_600.html",
+          "zdroj_druh": "smluvni_ezak",
+          "muze_obsahovat_dodatky": false,
+          "zaklady_z_ezak_po_dodatcich": []
+        },
+        "vysoutezena": null,
+        "ezak_smluvni": {
+          "bez_dph": 1489000.0,
+          "s_dph": 1801690.0
+        },
+        "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_600.html",
+        "ukonceno_plneni": true,
+        "ezak_zaplaceno": {
+          "bez_dph": 1489000.0,
+          "s_dph": 1801690.0
+        },
+        "vazba_dodatku": null,
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": 1489000.0,
+        "neuplne_cena_po_dodatcich": [],
+        "cena_po_dodatcich_s_dph": 1801690.0,
+        "neuplne_cena_po_dodatcich_s_dph": [],
+        "souhlas_zaplaceno": true,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      },
+      {
+        "role": "projekt",
+        "dodavatel": {
+          "nazev": "JK - STAVPROJEKT, s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
           "bez_dph": 145000.0,
           "s_dph": 175450.0,
           "zdroj_id": "rs-35901953",
@@ -8065,20 +8147,20 @@
         "jistota": "nevime"
       },
       "smluvni_bez_dph": {
-        "celkem": 85097976.0,
+        "celkem": 86586976.0,
         "druh": "smluvni",
         "s_dph": false,
         "mena": "CZK",
-        "po_dodatcich": 110714835.1,
+        "po_dodatcich": 112203835.1,
         "neuplne": [],
         "jistota": "nase_propojeni"
       },
       "smluvni_s_dph": {
-        "celkem": 102915630.96,
+        "celkem": 104717320.96,
         "druh": "smluvni",
         "s_dph": true,
         "mena": "CZK",
-        "po_dodatcich": 133870674.51,
+        "po_dodatcich": 135672364.51,
         "neuplne": [],
         "jistota": "nase_propojeni"
       },
@@ -8095,8 +8177,8 @@
         {
           "skupina": "priprava",
           "nazev": "Projekt a výběrové řízení",
-          "casti": 4,
-          "castka": 2585165.0,
+          "casti": 5,
+          "castka": 4386855.0,
           "nezname": [],
           "druh": "smluvni",
           "s_dph": true
@@ -8112,7 +8194,7 @@
         }
       ],
       "celkova_cena_s_dph": {
-        "castka": 133870674.51,
+        "castka": 135672364.51,
         "neuplne": [],
         "druh": "smluvni",
         "s_dph": true,
@@ -8121,6 +8203,71 @@
       "schvaleny": []
     },
     "zakazky": [
+      {
+        "id": "ezak-VZ-600",
+        "nazev": "Revitalizace sportovní haly v Třeboni – projektová dokumentace",
+        "role": "projekt",
+        "stav": "ukončeno plnění",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_600.html",
+        "casti": [
+          {
+            "nazev": "Revitalizace sportovní haly v Třeboni – projektová dokumentace",
+            "stav": "ukončeno plnění",
+            "pocet_nabidek": 6,
+            "datum_uverejneni": "2023-01-19",
+            "datum_uzavreni_smlouvy": "2023-03-29",
+            "vitezove": [
+              {
+                "nazev": "JK - STAVPROJEKT, s.r.o.",
+                "jmeno_podnikatele": null,
+                "ico": "26112779",
+                "smluvni": [
+                  {
+                    "hodnota": 1801690.0,
+                    "s_dph": true,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  },
+                  {
+                    "hodnota": 1489000.0,
+                    "s_dph": false,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  }
+                ],
+                "nabidkova": [],
+                "zaplaceno": [
+                  {
+                    "obdobi": "2024",
+                    "hodnota": 1685530.0,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2024",
+                    "hodnota": 1393000.0,
+                    "s_dph": false
+                  },
+                  {
+                    "obdobi": "2025",
+                    "hodnota": 116160.0,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2025",
+                    "hodnota": 96000.0,
+                    "s_dph": false
+                  }
+                ]
+              }
+            ],
+            "datum_zruseni": null,
+            "registr_smluv": []
+          }
+        ],
+        "jistota": "nase_propojeni"
+      },
       {
         "id": "ezak-VZ-706",
         "nazev": "Stavební úpravy a revitalizace sportovní haly v Třeboni",
@@ -9037,6 +9184,23 @@
     },
     "udalosti": [
       {
+        "datum": "2023-01-19",
+        "typ": "soutez",
+        "text": "Soutěž: Revitalizace sportovní haly v Třeboni – projektová dokumentace",
+        "kategorie": "výběrové řízení",
+        "kratce": "projektová dokumentace, od vyhlášení do smlouvy 69 dní (lhůta pro nabídky 18 dní), 6 nabídek",
+        "lhuta_dni": 18,
+        "rizeni_dni": 69,
+        "po_nabidkach_dni": 51,
+        "zruseno": false,
+        "datum_zruseni": null,
+        "pocet_nabidek": 6,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_600.html",
+        "role": "projekt",
+        "zdroj_id": "ezak-VZ-600",
+        "jistota": "nase_propojeni"
+      },
+      {
         "datum": "2023-03-29",
         "typ": "smlouva",
         "kategorie": "smlouva",
@@ -9046,6 +9210,22 @@
         "zdroj_id": "rs-23967769",
         "jistota": "nase_propojeni",
         "url": "https://smlouvy.gov.cz/smlouva/23967769"
+      },
+      {
+        "datum": "2023-03-29",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "projektová dokumentace",
+        "text": "Revitalizace sportovní haly v Třeboni – projektová dokumentace",
+        "role": "projekt",
+        "zdroj_id": "ezak-VZ-600",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_600.html",
+        "jistota": "nase_propojeni",
+        "ezak_smlouva": {
+          "dodavatel": "JK - STAVPROJEKT, s.r.o.",
+          "bez_dph": 1489000.0,
+          "s_dph": 1801690.0
+        }
       },
       {
         "datum": "2024-02-02",
@@ -11324,7 +11504,13 @@
       "jistota": "dolozeno",
       "podle": "dodatek č. 4"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-22",
+      "citace": "Plnění smlouvy ukončeno 22.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_883.html",
+      "zakazka_id": "ezak-VZ-883",
+      "jistota": "dolozeno"
+    },
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -13580,6 +13766,550 @@
     "okruh_podle": "téma"
   },
   {
+    "id": "auto-vz-971",
+    "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+    "popis": "",
+    "oblast": "jine",
+    "druh": "investicni",
+    "vlastnik_subjekt_id": "00247618",
+    "poznamka": null,
+    "automaticka": true,
+    "faze": "dokonceno",
+    "faze_jistota": "nase_propojeni",
+    "dokonceni": null,
+    "doplaceno": true,
+    "rozpocet": [],
+    "schvaleny_rozpocet": [],
+    "casti": [
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "J.K. STAVEBNÍ s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": 1466800.29,
+          "s_dph": 1774828.35,
+          "zdroj_id": "ezak-VZ-971",
+          "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+          "zdroj_druh": "smluvni_ezak",
+          "muze_obsahovat_dodatky": false,
+          "zaklady_z_ezak_po_dodatcich": []
+        },
+        "vysoutezena": null,
+        "ezak_smluvni": {
+          "bez_dph": 1466800.29,
+          "s_dph": 1774828.35
+        },
+        "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+        "ukonceno_plneni": true,
+        "ezak_zaplaceno": {
+          "bez_dph": 1513491.29,
+          "s_dph": 1831324.46
+        },
+        "vazba_dodatku": null,
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": 1466800.29,
+        "neuplne_cena_po_dodatcich": [],
+        "cena_po_dodatcich_s_dph": 1774828.35,
+        "neuplne_cena_po_dodatcich_s_dph": [],
+        "souhlas_zaplaceno": false,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      }
+    ],
+    "souhrn": {
+      "rozpocet": {
+        "celkem": null,
+        "investicni": null,
+        "neinvesticni": null,
+        "druh": "rozpocet_upraveny",
+        "s_dph": null,
+        "polozek": 0,
+        "jistota": "nevime"
+      },
+      "smluvni_bez_dph": {
+        "celkem": 1466800.29,
+        "druh": "smluvni",
+        "s_dph": false,
+        "mena": "CZK",
+        "po_dodatcich": 1466800.29,
+        "neuplne": [],
+        "jistota": "nase_propojeni"
+      },
+      "smluvni_s_dph": {
+        "celkem": 1774828.35,
+        "druh": "smluvni",
+        "s_dph": true,
+        "mena": "CZK",
+        "po_dodatcich": 1774828.35,
+        "neuplne": [],
+        "jistota": "nase_propojeni"
+      },
+      "skladba_s_dph": [
+        {
+          "skupina": "stavba",
+          "nazev": "Stavba",
+          "casti": 1,
+          "castka": 1774828.35,
+          "nezname": [],
+          "druh": "smluvni",
+          "s_dph": true
+        }
+      ],
+      "celkova_cena_s_dph": {
+        "castka": 1774828.35,
+        "neuplne": [],
+        "druh": "smluvni",
+        "s_dph": true,
+        "jistota": "nase_propojeni"
+      },
+      "schvaleny": []
+    },
+    "zakazky": [
+      {
+        "id": "ezak-VZ-971",
+        "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+        "role": "stavba",
+        "stav": "ukončeno plnění",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+        "casti": [
+          {
+            "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+            "stav": "ukončeno plnění",
+            "pocet_nabidek": 5,
+            "datum_uverejneni": "2026-12-10",
+            "datum_uzavreni_smlouvy": "2026-03-02",
+            "vitezove": [
+              {
+                "nazev": "J.K. STAVEBNÍ s.r.o.",
+                "jmeno_podnikatele": null,
+                "ico": "63911345",
+                "smluvni": [
+                  {
+                    "hodnota": 1774828.35,
+                    "s_dph": true,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  },
+                  {
+                    "hodnota": 1466800.29,
+                    "s_dph": false,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  }
+                ],
+                "nabidkova": [],
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1831324.46,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1513491.29,
+                    "s_dph": false
+                  }
+                ]
+              }
+            ],
+            "datum_zruseni": null,
+            "registr_smluv": []
+          }
+        ],
+        "jistota": "nase_propojeni"
+      }
+    ],
+    "smlouvy": [],
+    "usneseni": [],
+    "posledni_dodatek": {},
+    "udalosti": [
+      {
+        "datum": "2026-02-16",
+        "typ": "soutez",
+        "text": "Soutěž: Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+        "kategorie": "výběrové řízení",
+        "kratce": "stavba, smlouva 14 dní po podání nabídek (vyhlášení zveřejněno až dodatečně), 5 nabídek",
+        "lhuta_dni": null,
+        "rizeni_dni": null,
+        "po_nabidkach_dni": 14,
+        "zruseno": false,
+        "datum_zruseni": null,
+        "pocet_nabidek": 5,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+        "role": "stavba",
+        "zdroj_id": "ezak-VZ-971",
+        "jistota": "nase_propojeni"
+      },
+      {
+        "datum": "2026-03-02",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+        "role": "stavba",
+        "zdroj_id": "ezak-VZ-971",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+        "jistota": "nase_propojeni",
+        "ezak_smlouva": {
+          "dodavatel": "J.K. STAVEBNÍ s.r.o.",
+          "bez_dph": 1466800.29,
+          "s_dph": 1774828.35
+        }
+      }
+    ],
+    "posledni_udalost": {
+      "datum": "2026-03-02",
+      "typ": "smlouva",
+      "kategorie": "smlouva",
+      "kratce": "smlouva o dílo",
+      "text": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+      "role": "stavba",
+      "zdroj_id": "ezak-VZ-971",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+      "jistota": "nase_propojeni",
+      "ezak_smlouva": {
+        "dodavatel": "J.K. STAVEBNÍ s.r.o.",
+        "bez_dph": 1466800.29,
+        "s_dph": 1774828.35
+      }
+    },
+    "sprm": [],
+    "termin_dokonceni": null,
+    "ukonceni_plneni": null,
+    "okruh": "rozvoj_sprava",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "auto-vz-970",
+    "nazev": "Multifunkční hřiště Branná",
+    "popis": "",
+    "oblast": "sport",
+    "druh": "investicni",
+    "vlastnik_subjekt_id": "00247618",
+    "poznamka": null,
+    "automaticka": true,
+    "faze": "dokonceno",
+    "faze_jistota": "nase_propojeni",
+    "dokonceni": null,
+    "doplaceno": true,
+    "rozpocet": [],
+    "schvaleny_rozpocet": [],
+    "casti": [
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "Linhart spol. s r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": 2749287.0,
+          "s_dph": 3326637.0,
+          "zdroj_id": "rs-38750684",
+          "url": "https://smlouvy.gov.cz/smlouva/38750684",
+          "zdroj_druh": "registr",
+          "muze_obsahovat_dodatky": false,
+          "zaklady_z_ezak_po_dodatcich": []
+        },
+        "vysoutezena": null,
+        "ezak_smluvni": {
+          "bez_dph": 2749287.0,
+          "s_dph": 3326637.0
+        },
+        "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_970.html",
+        "ukonceno_plneni": true,
+        "ezak_zaplaceno": {
+          "bez_dph": 2835509.0,
+          "s_dph": 3430965.89
+        },
+        "vazba_dodatku": "nase_propojeni",
+        "dodatky": [
+          {
+            "cislo": 1,
+            "bez_dph": 86222.0,
+            "s_dph": 104329.0,
+            "jen_termin": false,
+            "doklad_usneseni": null,
+            "bez_castky": false,
+            "datum": "2026-10-07",
+            "zdroj_id": "rs-39843365",
+            "url": "https://smlouvy.gov.cz/smlouva/39843365"
+          }
+        ],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": 2835509.0,
+        "neuplne_cena_po_dodatcich": [],
+        "cena_po_dodatcich_s_dph": 3430966.0,
+        "neuplne_cena_po_dodatcich_s_dph": [],
+        "souhlas_zaplaceno": true,
+        "souhlas_ezak": false,
+        "dodatky_bez_dph": 86222.0
+      }
+    ],
+    "souhrn": {
+      "rozpocet": {
+        "celkem": null,
+        "investicni": null,
+        "neinvesticni": null,
+        "druh": "rozpocet_upraveny",
+        "s_dph": null,
+        "polozek": 0,
+        "jistota": "nevime"
+      },
+      "smluvni_bez_dph": {
+        "celkem": 2749287.0,
+        "druh": "smluvni",
+        "s_dph": false,
+        "mena": "CZK",
+        "po_dodatcich": 2835509.0,
+        "neuplne": [],
+        "jistota": "nase_propojeni"
+      },
+      "smluvni_s_dph": {
+        "celkem": 3326637.0,
+        "druh": "smluvni",
+        "s_dph": true,
+        "mena": "CZK",
+        "po_dodatcich": 3430966.0,
+        "neuplne": [],
+        "jistota": "nase_propojeni"
+      },
+      "skladba_s_dph": [
+        {
+          "skupina": "stavba",
+          "nazev": "Stavba",
+          "casti": 1,
+          "castka": 3430966.0,
+          "nezname": [],
+          "druh": "smluvni",
+          "s_dph": true
+        }
+      ],
+      "celkova_cena_s_dph": {
+        "castka": 3430966.0,
+        "neuplne": [],
+        "druh": "smluvni",
+        "s_dph": true,
+        "jistota": "nase_propojeni"
+      },
+      "schvaleny": []
+    },
+    "zakazky": [
+      {
+        "id": "ezak-VZ-970",
+        "nazev": "Multifunkční hřiště Branná",
+        "role": "stavba",
+        "stav": "ukončeno plnění",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_970.html",
+        "casti": [
+          {
+            "nazev": "Multifunkční hřiště Branná",
+            "stav": "ukončeno plnění",
+            "pocet_nabidek": 1,
+            "datum_uverejneni": "2026-12-10",
+            "datum_uzavreni_smlouvy": "2026-07-13",
+            "vitezove": [
+              {
+                "nazev": "Linhart spol. s r.o.",
+                "jmeno_podnikatele": null,
+                "ico": "47052121",
+                "smluvni": [
+                  {
+                    "hodnota": 3326637.0,
+                    "s_dph": true,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  },
+                  {
+                    "hodnota": 2749287.0,
+                    "s_dph": false,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  }
+                ],
+                "nabidkova": [],
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 3430965.89,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 2835509.0,
+                    "s_dph": false
+                  }
+                ]
+              }
+            ],
+            "datum_zruseni": null,
+            "registr_smluv": []
+          }
+        ],
+        "jistota": "nase_propojeni"
+      }
+    ],
+    "smlouvy": [
+      {
+        "id": "rs-38750684",
+        "id_smlouvy": "36416456",
+        "navazuje_na": null,
+        "cislo_smlouvy": "750/9623/26",
+        "predmet": "SOD Multifunkční hřiště Branná",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2026-07-13",
+        "strany": [
+          {
+            "nazev": "Linhart spol. s r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "47052121"
+          }
+        ],
+        "castky": [
+          {
+            "hodnota": 2749287.0,
+            "s_dph": false,
+            "druh": "smluvni",
+            "mena": "CZK",
+            "jednotka": "Kč"
+          },
+          {
+            "hodnota": 3326637.0,
+            "s_dph": true,
+            "druh": "smluvni",
+            "mena": "CZK",
+            "jednotka": "Kč"
+          }
+        ],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/38750684",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      },
+      {
+        "id": "rs-39843365",
+        "id_smlouvy": "37466793",
+        "navazuje_na": "36416456",
+        "cislo_smlouvy": "750/9623/26/1",
+        "predmet": "SOD Multifunkční hřiště Branná - Dodatek č. 1",
+        "role": "stavba",
+        "dodatek_cislo": 1,
+        "datum_uzavreni": "2026-10-07",
+        "strany": [
+          {
+            "nazev": "Linhart spol. s r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "47052121"
+          }
+        ],
+        "castky": [
+          {
+            "hodnota": 86222.0,
+            "s_dph": false,
+            "druh": "smluvni",
+            "mena": "CZK",
+            "jednotka": "Kč"
+          },
+          {
+            "hodnota": 104329.0,
+            "s_dph": true,
+            "druh": "smluvni",
+            "mena": "CZK",
+            "jednotka": "Kč"
+          }
+        ],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/39843365",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      }
+    ],
+    "usneseni": [],
+    "posledni_dodatek": {
+      "stavba": 1
+    },
+    "udalosti": [
+      {
+        "datum": "2026-07-08",
+        "typ": "soutez",
+        "text": "Soutěž: Multifunkční hřiště Branná",
+        "kategorie": "výběrové řízení",
+        "kratce": "stavba, smlouva 5 dní po podání nabídek (vyhlášení zveřejněno až dodatečně), 1 nabídka",
+        "lhuta_dni": null,
+        "rizeni_dni": null,
+        "po_nabidkach_dni": 5,
+        "zruseno": false,
+        "datum_zruseni": null,
+        "pocet_nabidek": 1,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_970.html",
+        "role": "stavba",
+        "zdroj_id": "ezak-VZ-970",
+        "jistota": "nase_propojeni"
+      },
+      {
+        "datum": "2026-07-13",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "SOD Multifunkční hřiště Branná",
+        "role": "stavba",
+        "zdroj_id": "rs-38750684",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/38750684"
+      },
+      {
+        "datum": "2026-10-07",
+        "typ": "dodatek",
+        "kategorie": "smlouva",
+        "kratce": "dodatek 1 (smlouva o dílo)",
+        "text": "SOD Multifunkční hřiště Branná - Dodatek č. 1",
+        "role": "stavba",
+        "zdroj_id": "rs-39843365",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/39843365"
+      }
+    ],
+    "posledni_udalost": {
+      "datum": "2026-10-07",
+      "typ": "dodatek",
+      "kategorie": "smlouva",
+      "kratce": "dodatek 1 (smlouva o dílo)",
+      "text": "SOD Multifunkční hřiště Branná - Dodatek č. 1",
+      "role": "stavba",
+      "zdroj_id": "rs-39843365",
+      "jistota": "nase_propojeni",
+      "url": "https://smlouvy.gov.cz/smlouva/39843365"
+    },
+    "sprm": [
+      {
+        "id": 351,
+        "sprm_ai": true,
+        "citace": "hřiště",
+        "overeni": "overeno_kodem",
+        "aktivita": "Budování dětských hřišť",
+        "opatreni": "3. Sportovní infrastruktura",
+        "osa": "Kultura",
+        "stav_v_evidenci": "Hotovo",
+        "potvrzeno": false,
+        "jistota": "nase_propojeni",
+        "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
+      }
+    ],
+    "termin_dokonceni": null,
+    "ukonceni_plneni": null,
+    "okruh": "sport_kultura",
+    "okruh_podle": "téma"
+  },
+  {
     "id": "auto-vz-961",
     "nazev": "Revitalizace kolonády Bertiných lázní",
     "popis": "",
@@ -14485,7 +15215,13 @@
       }
     ],
     "termin_dokonceni": null,
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-11-03",
+      "citace": "Plnění smlouvy ukončeno 03.11.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_945.html",
+      "zakazka_id": "ezak-VZ-945",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -14498,10 +15234,10 @@
     "vlastnik_subjekt_id": "00247618",
     "poznamka": null,
     "automaticka": true,
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
-    "doplaceno": false,
+    "doplaceno": true,
     "rozpocet": [],
     "schvaleny_rozpocet": [],
     "casti": [
@@ -14526,10 +15262,10 @@
           "s_dph": 3060353.0
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_941.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": null,
-          "s_dph": null
+          "bez_dph": 2698100.0,
+          "s_dph": 3021872.0
         },
         "vazba_dodatku": "nase_propojeni",
         "dodatky": [
@@ -14561,7 +15297,7 @@
         ],
         "cena_po_dodatcich_s_dph": 3021872.0,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": true,
         "souhlas_ezak": false,
         "dodatky_bez_dph": null
       }
@@ -14621,12 +15357,12 @@
         "id": "ezak-VZ-941",
         "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
         "role": "stavba",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_941.html",
         "casti": [
           {
             "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 1,
             "datum_uverejneni": "2026-05-29",
             "datum_uzavreni_smlouvy": "2026-05-18",
@@ -14652,7 +15388,18 @@
                   }
                 ],
                 "nabidkova": [],
-                "zaplaceno": []
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 3021872.0,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 2698100.0,
+                    "s_dph": false
+                  }
+                ]
               }
             ],
             "datum_zruseni": null,
@@ -15639,7 +16386,13 @@
       "jistota": "dolozeno",
       "podle": "dodatek č. 1"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-30",
+      "citace": "Plnění smlouvy ukončeno 30.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_935.html",
+      "zakazka_id": "ezak-VZ-935",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -16824,7 +17577,13 @@
       "jistota": "dolozeno",
       "podle": "smlouva"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-10-01",
+      "citace": "Plnění smlouvy ukončeno 01.10.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_914.html",
+      "zakazka_id": "ezak-VZ-914",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
