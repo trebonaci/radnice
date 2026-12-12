@@ -74,11 +74,13 @@
           ]
         },
         "zaplaceno": {
-          "s_dph": 110715.0,
-          "bez_dph": 91500.0,
+          "s_dph": 775005.0,
+          "bez_dph": 640500.0,
           "citace": [
             "<cena_za_rok_s_dph>110715.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_bez_dph>91500.00</cena_za_rok_bez_dph>"
+            "<cena_za_rok_s_dph>664290.00</cena_za_rok_s_dph>",
+            "<cena_za_rok_bez_dph>91500.00</cena_za_rok_bez_dph>",
+            "<cena_za_rok_bez_dph>549000.00</cena_za_rok_bez_dph>"
           ]
         },
         "dodatek": false,
@@ -126,7 +128,7 @@
         "pocet": 0
       },
       "zaplaceno": {
-        "s_dph": 110715.0,
+        "s_dph": 775005.0,
         "bez_dph": null,
         "pocet": 1,
         "druh": "zaplaceno"
