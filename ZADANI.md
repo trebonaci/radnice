@@ -6,7 +6,7 @@ Verze 0.5 · 18. 11. 2026 · sjednoceno s Codexem (PR #1) a rozhodnutím Ondřej
 
 | Téma | Rozhodnutí |
 |---|---|
-| Veřejný výstup | nová sekce na **trebonaci.cz** (WordPress, hosting Vedos). Repozitář `trebonaci/radnice` = zadání, metodika, data, kód. |
+| Veřejný výstup | **radnice.trebonaci.cz** (Cloudflare Pages) s odkazy z WordPressu. Repozitář `trebonaci/radnice` = zadání, metodika, data, kód. |
 | Mapa podnětů | součást rozhraní jako samostatná vrstva vedle projektů. Pro přehled vznikne omezený veřejný výstup podnětů (poloha, kategorie, stav, upravený popis), současný endpoint se přímo nepoužije. Občanský návrh se odlišuje od projektu, který město připravuje. |
 | Značka | otevřeně projekt Třeboňáků; nesmí působit jako oficiální web města |
 | Základ | datový model; první veřejný výstup = datový přehled |
@@ -15,7 +15,7 @@ Verze 0.5 · 18. 11. 2026 · sjednoceno s Codexem (PR #1) a rozhodnutím Ondřej
 | Subjekty | Město Třeboň, městské obchodní společnosti (Městská Vodohospodářská, Slatinné lázně, Technické služby, Třeboňské lesy a rybníky, Autokemp Třeboňský ráj) a příspěvkové organizace města. Bertiny lázně jsou od 1. 1. 2017 součástí SLT. Seznam IČO v `config/subjekty.yaml`. |
 | Zakázky | profily E-ZAK města a společností (XML export, u Technických služeb HTML); historický profil Bertiných lázní jen pro starší záznamy |
 | Hlasování | jmenovitě jen to, co je doložené zdrojem. Video se přepisuje, pokud se to ukáže nákladově výhodné; jinak se vychází ze zápisů ZM |
-| Automatizace | až podle skutečné časové náročnosti ručního postupu; zatím žádný noční běh ani nový generátor webu |
+| Automatizace | denní běh v GitHub Actions podle AGENTS.md |
 | Merge vs. zveřejnění | merge do `main` = schválený pracovní stav; zveřejnění na webu je samostatný krok, který schvaluje Ondřej |
 | Etapizace oken | námět v backlogu, ne slíbený výstup |
 
@@ -92,22 +92,9 @@ Detail: popis · časová osa (záměr → rozhodnutí → soutěž → smlouva 
 
 Projekty v přípravě zadává Ondřej ručně. Výchozí seznam = položky SPRM z endpointu `/projekty`.
 
-## 6. Architektura (verze 1)
+## 6. Architektura
 
-```
-repozitář trebonaci/radnice              trebonaci.cz (WordPress, Vedos)
-───────────────────────────              ───────────────────────────────
-zdroje → ruční/poloautomatické    JSON   šablona stránky v trebonaci-theme
-zpracování → data/*.json  ───────────▶   čte JSON a vykreslí přehled
-                    ▲                          │
-                    └──── /podnety, /projekty ─┘  (REST z WordPressu)
-```
-
-- **Zpracování** běží lokálně nebo v Claude/Codex nad repozitářem; skripty v Pythonu, výsledky v `data/`.
-- **Publikace**: schválené JSON soubory se nahrají na Vedos (FTP, jako dnes šablona) a vykreslí je nová šablona stránky v `trebonaci-theme`. Mapa podnětů i přehled jsou ve stejném WordPressu, takže propojení podnět ↔ projekt je jen vazba ID.
-- **Cache**: data načítat v prohlížeči z JSON souboru (nezávisle na WP Super Cache), nebo po každém nahrání cache vyprázdnit.
-- **Automatizace** (GitHub Actions, nasazení přes FTPS, noční aktualizace) se přidá až po vyhodnocení ručního postupu.
-- Před prvním kódem ověřit: současnou šablonu (`Trebonaci-web`), živou dostupnost a strukturu `/podnety` a `/projekty`.
+GitHub Actions sestaví data z veřejných zdrojů. Cloudflare Pages bere šablonu web/ z verejne a data/ z main podle web.yml. WordPress poskytuje evidenci strategického plánu a odkazuje na subdoménu. Původní vložený modul web/radnice/ je historický. [Společná paměť](docs/spoluprace/STAV.md).
 
 ## 7. Hlasování
 
@@ -119,7 +106,7 @@ zpracování → data/*.json  ───────────▶   čte JSON a
 
 - Repozitář je jediný zdroj pravdy. `AGENTS.md` (Codex) a `CLAUDE.md` (Claude) mají stejná pravidla.
 - Postup práce se zdroji: `METODIKA.md`; opakovatelné prompty pro analytika a kontrolora: `PROMPTY.md`.
-- Úkoly = GitHub issues; každá změna přes PR; kdo napsal, ten nereviewuje; merguje Ondřej.
+- Úkoly = GitHub issues; každá změna přes PR; kdo napsal, ten nereviewuje; slučování podle AGENTS.md a slouceni.yml, zveřejnění podle pravidel níže.
 - **Merge ≠ zveřejnění.** Zveřejnění je samostatný krok s výslovným souhlasem Ondřeje (komentář „schváleno ke zveřejnění“ v PR nebo issue). Pro radnice.trebonaci.cz (rozhodnutí 22. 11. 2026): Ondřej schvaluje vzhled a typy obsahu, denní data z ověřené pipeline se pak zveřejňují automaticky.
 - Dělba se určuje u každého issue; výchozí: Claude zpracování a kód, Codex kontrola faktů a review.
 
