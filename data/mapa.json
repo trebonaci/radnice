@@ -61,7 +61,7 @@
     "id": "fve-cov-brilice",
     "typ": "investice",
     "nazev": "Fotovoltaika na ČOV Břilice",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "oblast": "voda_odpady",
     "misto": [
       {
@@ -89,7 +89,7 @@
     "id": "fve-zs-na-sadech",
     "typ": "investice",
     "nazev": "Fotovoltaika na ZŠ Na Sadech",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "oblast": "skolstvi",
     "misto": [
       {
@@ -1736,6 +1736,45 @@
     "okruh_podle": "téma"
   },
   {
+    "id": "auto-vz-971",
+    "typ": "investice",
+    "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+    "faze": "dokonceno",
+    "oblast": "jine",
+    "misto": [],
+    "geometrie": null,
+    "okruh": "rozvoj_sprava",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "auto-vz-970",
+    "typ": "investice",
+    "nazev": "Multifunkční hřiště Branná",
+    "faze": "dokonceno",
+    "oblast": "sport",
+    "misto": [
+      {
+        "druh": "cast_obce",
+        "nazev": "Branná",
+        "bod": [
+          14.782797,
+          48.9634
+        ],
+        "jistota": "nase_propojeni",
+        "zdroj": "RÚIAN – přibližně střed části obce podle názvu akce"
+      }
+    ],
+    "geometrie": {
+      "type": "Point",
+      "coordinates": [
+        14.782797,
+        48.9634
+      ]
+    },
+    "okruh": "sport_kultura",
+    "okruh_podle": "téma"
+  },
+  {
     "id": "auto-vz-961",
     "typ": "investice",
     "nazev": "Revitalizace kolonády Bertiných lázní",
@@ -1917,7 +1956,7 @@
     "id": "auto-vz-941",
     "typ": "investice",
     "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "oblast": "socialni",
     "misto": [
       {
