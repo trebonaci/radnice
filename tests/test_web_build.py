@@ -496,3 +496,4 @@ def test_karta_realizovaneho_projektu():
     assert 'const zVse=()=>Z.filter(x=>x.typ==="polozka");' in html
     assert 'const x=zVse().find(y=>"priprava-"+y.id===h)' in html
     assert "stavba má ukončené plnění" in html and 'const hotovo=x.faze==="realizovano",krok=hotovo?4:1;' in html
+    assert '(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění")' in html   # doklad o dokončení (Codex #355)
