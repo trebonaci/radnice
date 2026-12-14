@@ -1045,7 +1045,7 @@ function kartaPripravy(x){
   </div>
   <h2 class="oddil">Kde projekt je</h2>
   <ol class="faze-pruh" aria-label="Cesta projektu">${KROKY_PROCESU.map(([n,p],k)=>`<li class="${k<krok?"hot":k===krok?"ted":""}"><b>${n}</b><span>${k===krok?"tady je teď":p}</span></li>`).join("")}</ol>
-  <p class="kp-dal">${hotovo?"<b>Hotovo:</b> po projektové přípravě město zadalo stavbu a v E-ZAK je plnění ukončené.":`<b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až se začne soutěžit stavba, stane se z něj karta investice.`}</p>
+  <p class="kp-dal">${hotovo?`<b>Hotovo:</b> po projektové přípravě město zadalo stavbu a v E-ZAK je plnění ukončené: ${(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění").map(z=>`${z.url?`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(rozepis(z.nazev))}</a>`:esc(rozepis(z.nazev))} (${dat(z.datum)}, ${esc(z.stav)})`).join("; ")}.`:`<b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až se začne soutěžit stavba, stane se z něj karta investice.`}</p>
   <h2 class="oddil">Jak daleko je projektová příprava</h2>
   <p class="pozn" style="margin-top:0">Stupeň říká, co bylo <b>zadáno</b> smlouvou nebo zakázkou, ne že je hotovo.</p>
   <ol class="faze-pruh" aria-label="Stupeň projektové přípravy">${STUPEN_KRATCE.map((n,k)=>`<li class="${k<s?"hot":k===s?"ted":""}"><b>${n}</b><span>${k===s&&stupenDat(k)?"zadáno "+dat(stupenDat(k)):k<=s?"&nbsp;":"zatím ne"}</span></li>`).join("")}</ol>
