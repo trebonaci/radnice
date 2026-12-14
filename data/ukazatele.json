@@ -6,7 +6,7 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 7
+        "hodnota": 8
       },
       {
         "klic": "zastupitelstvo",
@@ -17,7 +17,7 @@
     "jednotka": "jednání",
     "obdobi": {
       "od": "2026-09-09",
-      "do": "2026-11-18"
+      "do": "2026-12-02"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
     "vypocet": "pipeline/ukazatele.py:jednani",
@@ -41,71 +41,71 @@
       {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
-        "hodnota": 42
+        "hodnota": 53
       },
       {
         "klic": "majetek_najem",
         "nazev": "Nájmy a pronájmy",
-        "hodnota": 37
+        "hodnota": 45
       },
       {
         "klic": "investice",
         "nazev": "Investice",
+        "hodnota": 32
+      },
+      {
+        "klic": "lazne_spolecnosti",
+        "nazev": "Lázně a městské firmy",
+        "hodnota": 30
+      },
+      {
+        "klic": "personalni",
+        "nazev": "Personální věci",
         "hodnota": 30
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 25
-      },
-      {
-        "klic": "kultura",
-        "nazev": "Kultura",
-        "hodnota": 17
-      },
-      {
-        "klic": "lazne_spolecnosti",
-        "nazev": "Lázně a městské firmy",
-        "hodnota": 17
+        "hodnota": 27
       },
       {
         "klic": "rozpocet",
         "nazev": "Rozpočet",
+        "hodnota": 21
+      },
+      {
+        "klic": "prispevkove_organizace",
+        "nazev": "Městské organizace",
+        "hodnota": 19
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura",
+        "hodnota": 18
+      },
+      {
+        "klic": "skolstvi",
+        "nazev": "Školy",
         "hodnota": 16
       },
       {
         "klic": "sport",
         "nazev": "Sport",
-        "hodnota": 15
+        "hodnota": 16
       },
       {
         "klic": "verejne_zakazky",
         "nazev": "Zakázky",
-        "hodnota": 14
+        "hodnota": 15
       },
       {
-        "klic": "prispevkove_organizace",
-        "nazev": "Městské organizace",
-        "hodnota": 13
-      },
-      {
-        "klic": "skolstvi",
-        "nazev": "Školy",
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
         "hodnota": 12
       },
       {
         "klic": "doprava",
         "nazev": "Doprava",
-        "hodnota": 11
-      },
-      {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 11
-      },
-      {
-        "klic": "personalni",
-        "nazev": "Personální věci",
         "hodnota": 11
       },
       {
@@ -121,7 +121,7 @@
       {
         "klic": "voda_odpady",
         "nazev": "Voda a odpady",
-        "hodnota": 6
+        "hodnota": 8
       },
       {
         "klic": "bezpecnost",
@@ -132,7 +132,7 @@
     "jednotka": "usnesení",
     "obdobi": {
       "od": "2026-09-09",
-      "do": "2026-11-18"
+      "do": "2026-12-02"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
     "vypocet": "pipeline/ukazatele.py:usneseni_oblasti",
@@ -148,8 +148,8 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 183,
-    "neprijato": 1,
+    "celkem": 230,
+    "neprijato": 2,
     "kategorie_ai": true
   },
   {
@@ -159,38 +159,38 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 22
+        "hodnota": 26
       },
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 12
+        "hodnota": 13
       },
       {
         "klic": "skoly",
         "nazev": "Školy a školky",
-        "hodnota": 13
+        "hodnota": 17
       },
       {
         "klic": "sport_kultura",
         "nazev": "Sport, kultura a spolky",
-        "hodnota": 32
+        "hodnota": 35
       },
       {
         "klic": "spolecnosti",
         "nazev": "Městské společnosti",
-        "hodnota": 15
+        "hodnota": 28
       },
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 89
+        "hodnota": 111
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
       "od": "2026-09-09",
-      "do": "2026-11-18"
+      "do": "2026-12-02"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
     "vypocet": "pipeline/ukazatele.py:usneseni_okruhy",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 183,
+    "celkem": 230,
     "kategorie_ai": true
   },
   {
@@ -216,11 +216,11 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 1171,
+        "hodnota": 1173,
         "podle_let": {
           "2024": 363,
           "2025": 423,
-          "2026": 385
+          "2026": 387
         }
       },
       {
@@ -326,7 +326,7 @@
     "jednotka": "smluv",
     "obdobi": {
       "od": "2024-03-01",
-      "do": "2026-12-04"
+      "do": "2026-12-08"
     },
     "definice": "Smlouvy zveřejněné v registru smluv, kde je sledovaná organizace smluvní stranou. Verze téže smlouvy se počítají jednou.",
     "vypocet": "pipeline/ukazatele.py:smlouvy",
@@ -338,7 +338,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Registr zpracováváme od března 2024. Do registru se nemusí zveřejňovat smlouvy do 50 000 Kč bez DPH.",
-    "celkem": 1971
+    "celkem": 1973
   },
   {
     "id": "zakazky-organizace",
@@ -378,8 +378,8 @@
           "2026": 17
         },
         "podle_stavu": {
-          "dokončen": 28,
-          "ukončeno plnění": 59,
+          "dokončen": 24,
+          "ukončeno plnění": 63,
           "zrušen": 2
         }
       }
@@ -521,14 +521,14 @@
       {
         "klic": "probiha",
         "nazev": "Stavba probíhá",
-        "hodnota": 9,
-        "z_toho_odhad": 9
+        "hodnota": 8,
+        "z_toho_odhad": 8
       },
       {
         "klic": "dokonceno",
         "nazev": "Dokončeno",
-        "hodnota": 24,
-        "z_toho_odhad": 24
+        "hodnota": 25,
+        "z_toho_odhad": 25
       }
     ],
     "jednotka": "akcí",

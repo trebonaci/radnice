@@ -938,13 +938,13 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem této veřejné zakázky je dodávka a montáž včetně prací spojených s umístěním a instalací střešní fotovoltaické elektrárny (dále FVE) o celkovém výkonu 38,7 kWp na střeše stávajícího objektu přístavby ZŠ Na Sadech v Třeboni čp. 375. Jedná se o instalaci celkem 86 ks monokrystalických křemíkových FV panelů. Akumulátorovna a napojení na odběrné místo (školní jídelna) je v sousední budově čp. 349.",
     "cpv": "09332000",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2026-07-21",
     "casti": [
       {
         "id": "947",
         "nazev": "Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "otevřená výzva",
         "datum_uverejneni": "2026-07-21",
         "lhuta_nabidek": "2026-07-30",
@@ -979,6 +979,28 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>998761.09</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-947, část 947, dodavatel č. 1"
+              },
+              {
+                "hodnota": 1239580.64,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>1239580.64</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-947, část 947, dodavatel č. 1"
+              },
+              {
+                "hodnota": 1024446.81,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>1024446.81</cena_za_rok_bez_dph>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-947, část 947, dodavatel č. 1"
               }
             ]
@@ -7355,13 +7377,13 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Jedná se o provedení stavební úpravy západní části ohradní zdi hřbitova. Stávající provedení ohradní zdi z vyzděné podezdívky a rámového pletiva v délce 52 m bude zbouráno a nahrazeno novou zdí vyzděnou z betonových tvarovek tloušťky 150 mm a pilířů 500x300 mm. Plocha prostoru mezi oplocením a garážemi bude vyklizena a upravena pro zřízení betonové plochy a koryta z betonových žlabovek.",
     "cpv": "45223500",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2025-01-15",
     "casti": [
       {
         "id": "825",
         "nazev": "Stavební úpravy západní části zdi na hřbitově v Třeboni",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "uzavřená výzva",
         "datum_uverejneni": "2025-01-15",
         "lhuta_nabidek": "2024-09-20",
@@ -7385,7 +7407,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_s_DPH>841892.59</smluvni_cena_s_DPH>",
-                "poznamka": "00247618/2025-1.xml; zakázka VZ-825, část 825, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-825, část 825, dodavatel č. 1"
               },
               {
                 "hodnota": 695779.0,
@@ -7396,7 +7418,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>695779.00</smluvni_cena_bez_DPH>",
-                "poznamka": "00247618/2025-1.xml; zakázka VZ-825, část 825, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-825, část 825, dodavatel č. 1"
               },
               {
                 "hodnota": 322231.58,
@@ -7407,7 +7429,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>322231.58</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2025-1.xml; zakázka VZ-825, část 825, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-825, část 825, dodavatel č. 1"
               },
               {
                 "hodnota": 226307.09,
@@ -7418,7 +7440,29 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>226307.09</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2025-1.xml; zakázka VZ-825, část 825, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-825, část 825, dodavatel č. 1"
+              },
+              {
+                "hodnota": 666343.82,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2025",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>666343.82</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-825, část 825, dodavatel č. 1"
+              },
+              {
+                "hodnota": 550697.37,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2025",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>550697.37</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-825, část 825, dodavatel č. 1"
               }
             ]
           }
@@ -7427,7 +7471,7 @@
       }
     ],
     "url": "https://zakazky.mesto-trebon.cz/contract_display_825.html",
-    "zdroj": "00247618/2025-1.xml"
+    "zdroj": "00247618/2026-2.xml"
   },
   {
     "id": "ezak-VZ-824",
@@ -11511,13 +11555,13 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Stavební práce na akci „Rekonstrukce ulice Novohradská a Trocnovské nám. v Třeboni – 2. etapa“. Jedná se o provedení nových zpevněných dlážděných ploch s částečným předlážděním stávající dlažbou v rozsahu 2. etapy, tj. mezi již zrekonstruovanou částí ulice Novohradská a Svinenskou bránou, provedení odvodnění zpevněných ploch sdruženou přípojkou DN 200 mm se zaústěním do stávající kanalizace před Svinenskou bránou, rekonstrukce stávajícího vodovodu výměnou, včetně přípojek, přemístění litinových sloupků a D+M městského mobiliáře (lavičky, koše).",
     "cpv": "00000000",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2024-05-30",
     "casti": [
       {
         "id": "754",
         "nazev": "Rekonstrukce ulice Novohradská a Trocnovské nám. v Třeboni – 2. etapa",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "otevřená výzva",
         "datum_uverejneni": "2024-05-30",
         "lhuta_nabidek": "2024-06-12",
@@ -11541,7 +11585,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_s_DPH>3268778.98</smluvni_cena_s_DPH>",
-                "poznamka": "00247618/2024-2.xml; zakázka VZ-754, část 754, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-754, část 754, dodavatel č. 1"
               },
               {
                 "hodnota": 2701470.23,
@@ -11552,7 +11596,29 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>2701470.23</smluvni_cena_bez_DPH>",
-                "poznamka": "00247618/2024-2.xml; zakázka VZ-754, část 754, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-754, část 754, dodavatel č. 1"
+              },
+              {
+                "hodnota": 3567485.38,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2024",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>3567485.38</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-754, část 754, dodavatel č. 1"
+              },
+              {
+                "hodnota": 2948335.02,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2024",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>2948335.02</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-754, část 754, dodavatel č. 1"
               }
             ]
           }
@@ -11561,7 +11627,7 @@
       }
     ],
     "url": "https://zakazky.mesto-trebon.cz/contract_display_754.html",
-    "zdroj": "00247618/2024-2.xml"
+    "zdroj": "00247618/2026-2.xml"
   },
   {
     "id": "ezak-VZ-744",
@@ -13900,13 +13966,13 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem plnění této veřejné zakázky jsou projekční a inženýrské služby pro vyhotovení projektové dokumentace stavby „Stavební úpravy MK ul. Sídliště v úseku od silnice III/15512 po REPROGEN v Třeboni“. Projektová dokumentace bude řešit stavební úpravy MK ulice Sídliště v úseku od křižovatky se silnicí III/15512 (Třeboň – Břilice) po napojení na ulici Daskabát u REPROGENu v Třeboni. Místo napojení na ulici Daskabát je specifikováno v projektové dokumentaci s názvem „Stavební úpravy MK v ulici Daskabát v Třeboni“ – situace pozemní komunikace část 1. Zpracovatelem této dokumentace je společnost WAY project s.r.o., Jindřichův Hradec z 05/2023. \r\nDále bude do PD zapracováno vytažení inženýrských sítí mimo půdorys úprav v místě plánovaných komunikací dle regulačního plánu – zastavitelné plochy BM 2 – celkem 4 místa. Situace regulačního plánu viz. příloha. Odkaz na regulační plán:  \r\nhttps://www.mesto-trebon.cz/cz/mestsky-urad-trebon/uzemni-plany-a-studie/trebon/uzemni-plan-trebon.html\r\nVybraný zhotovitel bude muset návrh řešení koordinovat s vlastníkem sítí: plynovodu, vedení NN a VN.\r\nV části místa rozsahu řešení připravuje společnost EG.D, a.s. - plyn překládku středotlakého plynovodu (viz. situace v příloze).\r\nDále společnost EG.D, a.s. – elektro připravuje přeložení vzdušného vedení VN do země a výstavbu trafostanice (viz. situace v příloze).\r\nSoučástí PD bude i vypracování dokumentace na překládku vodovodního řadu do prostoru komunikace (viz. nákres v příloze).",
     "cpv": "00000000",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2024-01-03",
     "casti": [
       {
         "id": "694",
         "nazev": "Projektová dokumentace \"Stavební úpravy MK ul. Sídliště v úseku od silnice III/15512 po REPROGEN v Třeboni\"",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "uzavřená výzva",
         "datum_uverejneni": "2024-01-03",
         "lhuta_nabidek": "2023-12-06",
@@ -13930,7 +13996,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_s_DPH>947430.00</smluvni_cena_s_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               },
               {
                 "hodnota": 783000.0,
@@ -13941,7 +14007,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>783000.00</smluvni_cena_bez_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -13952,7 +14018,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -13963,7 +14029,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               },
               {
                 "hodnota": 460405.0,
@@ -13974,7 +14040,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>460405.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               },
               {
                 "hodnota": 380500.0,
@@ -13985,7 +14051,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>380500.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               },
               {
                 "hodnota": 460405.0,
@@ -13996,7 +14062,7 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>460405.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               },
               {
                 "hodnota": 380500.0,
@@ -14007,7 +14073,29 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>380500.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+              },
+              {
+                "hodnota": 15306.5,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>15306.50</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
+              },
+              {
+                "hodnota": 12650.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>12650.00</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-694, část 694, dodavatel č. 1"
               }
             ]
           }
@@ -14016,7 +14104,7 @@
       }
     ],
     "url": "https://zakazky.mesto-trebon.cz/contract_display_694.html",
-    "zdroj": "00247618/2026-1.xml"
+    "zdroj": "00247618/2026-2.xml"
   },
   {
     "id": "ezak-VZ-693",
@@ -17210,7 +17298,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_s_DPH>1146475.00</smluvni_cena_s_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 947500.0,
@@ -17221,7 +17309,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>947500.00</smluvni_cena_bez_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17232,7 +17320,7 @@
                 "obdobi": "2022",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17243,7 +17331,7 @@
                 "obdobi": "2022",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 896610.0,
@@ -17254,7 +17342,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>896610.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 741000.0,
@@ -17265,7 +17353,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>741000.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17276,7 +17364,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17287,7 +17375,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17298,7 +17386,7 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17309,7 +17397,29 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+              },
+              {
+                "hodnota": 0.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
+              },
+              {
+                "hodnota": 0.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-575, část 575, dodavatel č. 1"
               }
             ]
           }
@@ -17318,7 +17428,7 @@
       }
     ],
     "url": "https://zakazky.mesto-trebon.cz/contract_display_575.html",
-    "zdroj": "00247618/2026-1.xml"
+    "zdroj": "00247618/2026-2.xml"
   },
   {
     "id": "ezak-VZ-570",
@@ -17804,7 +17914,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_s_DPH>736890.00</smluvni_cena_s_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 609000.0,
@@ -17815,7 +17925,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>609000.00</smluvni_cena_bez_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17826,7 +17936,7 @@
                 "obdobi": "2021",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17837,7 +17947,7 @@
                 "obdobi": "2021",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17848,7 +17958,7 @@
                 "obdobi": "2022",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17859,7 +17969,7 @@
                 "obdobi": "2022",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 669130.0,
@@ -17870,7 +17980,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>669130.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 553000.0,
@@ -17881,7 +17991,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>553000.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17892,7 +18002,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17903,7 +18013,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17914,7 +18024,7 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -17925,7 +18035,29 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+              },
+              {
+                "hodnota": 0.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
+              },
+              {
+                "hodnota": 0.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-455, část 455, dodavatel č. 1"
               }
             ]
           }
@@ -17934,7 +18066,7 @@
       }
     ],
     "url": "https://zakazky.mesto-trebon.cz/contract_display_455.html",
-    "zdroj": "00247618/2026-1.xml"
+    "zdroj": "00247618/2026-2.xml"
   },
   {
     "id": "ezak-VZ-433",
@@ -18270,7 +18402,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_s_DPH>1010955.00</smluvni_cena_s_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 835500.0,
@@ -18281,7 +18413,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>835500.00</smluvni_cena_bez_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 287980.0,
@@ -18292,7 +18424,7 @@
                 "obdobi": "2020",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>287980.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 238000.0,
@@ -18303,7 +18435,7 @@
                 "obdobi": "2020",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>238000.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18314,7 +18446,7 @@
                 "obdobi": "2022",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18325,7 +18457,7 @@
                 "obdobi": "2022",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 605000.0,
@@ -18336,7 +18468,7 @@
                 "obdobi": "2021",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>605000.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 500000.0,
@@ -18347,7 +18479,7 @@
                 "obdobi": "2021",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>500000.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18358,7 +18490,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18369,7 +18501,7 @@
                 "obdobi": "2023",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18380,7 +18512,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18391,7 +18523,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18402,7 +18534,7 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -18413,7 +18545,29 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+              },
+              {
+                "hodnota": 0.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
+              },
+              {
+                "hodnota": 0.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-394, část 394, dodavatel č. 1"
               }
             ]
           }
@@ -18422,6 +18576,6 @@
       }
     ],
     "url": "https://zakazky.mesto-trebon.cz/contract_display_394.html",
-    "zdroj": "00247618/2026-1.xml"
+    "zdroj": "00247618/2026-2.xml"
   }
 ]
