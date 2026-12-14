@@ -44,8 +44,8 @@ POKLES = 0.5               # výstup pod touto částí dosavadního počtu = po
 # ručně spravované soubory mimo podadresáře, které sestavení čte (#153: zásobník projektů)
 RUCNI_SOUBORY = ("data/zasobnik.yaml", "data/mista.yaml", "data/aktivity.yaml", "data/sprm_aktivity.yaml")
 # zásobník se legitimně zmenšuje (položka se stane kartou, kandidát se zařadí)
-BEZ_KONTROLY_POKLESU = {"zasobnik", "sprm_aktivity", "ukazatele", "mapa", "harmonogram", "prehled", "terminy", "zpravy"}
-VYSTUPY = ("jednani", "usneseni", "hlasovani", "zakazky", "smlouvy", "rozpoctova_opatreni", "rozpocet", "rozpocet_zmeny", "projekty", "investice", "dotace", "zasobnik", "sprm_aktivity", "ukazatele", "mapa", "mista", "zmeny", "harmonogram", "prehled", "terminy", "zpravy")
+BEZ_KONTROLY_POKLESU = {"zasobnik", "napady_vazby", "sprm_aktivity", "ukazatele", "mapa", "harmonogram", "prehled", "terminy", "zpravy"}
+VYSTUPY = ("jednani", "usneseni", "hlasovani", "zakazky", "smlouvy", "rozpoctova_opatreni", "rozpocet", "rozpocet_zmeny", "projekty", "investice", "dotace", "zasobnik", "napady_vazby", "sprm_aktivity", "ukazatele", "mapa", "mista", "zmeny", "harmonogram", "prehled", "terminy", "zpravy")
 
 
 class ZamekObsazen(Exception):

@@ -27,6 +27,7 @@ from pipeline.jmena import zakryj_jmena
 from pipeline import dotace as modul_dotace
 from pipeline import projekty as modul_projekty
 from pipeline import sprm_aktivity as modul_sprm_aktivity
+from pipeline import napady_vazby as modul_napady_vazby
 from pipeline import zasobnik as modul_zasobnik
 from pipeline import harmonogram as modul_harmonogram
 from pipeline import terminy as modul_terminy
@@ -427,6 +428,8 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     # měkké aktivity: karty míst a služeb + proud „Co se mění“ (#183); místa jsou body na mapě
     vystup["mista"], vystup["zmeny"], chyby_mi = modul_mista.sestav(koren, vystup, vystup["projekty"], vystup["zasobnik"])
     chyby += chyby_mi
+    # vazby nápadů občanů na projekty pro trebonaci.cz (#353)
+    vystup["napady_vazby"] = modul_napady_vazby.sestav(vystup["zasobnik"])
     # přehled dění na radnici pro web (#187): změny, investice a příprava, nejnovější nahoře
     vystup["prehled"] = modul_prehled.sestav(vystup["zmeny"], vystup["projekty"], vystup["zasobnik"])
     vystup["mapa"] += [{"id": m["id"], "typ": "misto", "nazev": m["nazev"], "faze": None, "oblast": m["oblast"],

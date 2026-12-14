@@ -151,7 +151,7 @@ def main() -> None:
     # načítané napříč doménami (CORS níže), aktualizuje je denní běh pipeline automaticky.
     data_cil = cil / "data"
     data_cil.mkdir(exist_ok=True)
-    for nazev in ("prehled", "ukazatele", "beh"):
+    for nazev in ("prehled", "ukazatele", "beh", "napady_vazby"):   # napady_vazby: detail nápadu na trebonaci.cz (#353)
         zdroj = KOREN / "data" / f"{nazev}.json"
         if zdroj.exists():
             shutil.copyfile(zdroj, data_cil / f"{nazev}.json")
