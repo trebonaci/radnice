@@ -188,8 +188,15 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .zs .c{white-space:nowrap;text-align:right;font-size:14px;color:var(--mute)}
 .zs details{font-size:13px;color:var(--mute);margin-top:4px}.zs details summary{cursor:pointer}.zs details li{margin:2px 0}
 .zs ul.nm{margin:6px 0 4px;padding-left:18px}.zs ul.nm li{margin:3px 0}
+.zs>a.zr{display:grid;grid-template-columns:150px minmax(0,1fr) auto 14px;gap:14px;align-items:center;padding:12px 0;text-decoration:none;color:inherit}
+.zs>a.zr+a.zr{border-top:1px solid var(--line)}.zs>a.zr:hover b{text-decoration:underline}.zs>a.zr .c small{font-size:12px}.zs>a.zr .c b{color:var(--ink)}
+.zs .sip{color:var(--mute);font-size:20px}
+.kp-meta{color:var(--mute);margin:0 0 6px}.kp-meta b{color:var(--ink)}.kp-dal{max-width:74ch;margin:0}
+.kp-dok{list-style:none;margin:0 0 10px 5px;padding:0 0 0 18px;border-left:2px solid var(--border-subtle)}
+.kp-dok li{display:grid;gap:2px;padding:0 0 14px;position:relative}.kp-dok li::before{content:"";position:absolute;left:-25px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--k-smlouva)}
+.kp-dok .kdy{font-size:13px;color:var(--mute)}.kp-dok .nz{font-style:italic}
 .rozp.zas{background:var(--soft);color:var(--ink)}
-@media(max-width:560px){.zs>div{grid-template-columns:1fr auto}.zs .st{grid-column:1/-1}}
+@media(max-width:560px){.zs>div,.zs>a.zr{grid-template-columns:1fr auto}.zs .st{grid-column:1/-1}.zs .sip{display:none}}
 .ms{background:var(--card);border-radius:var(--r-lg);padding:clamp(18px,3vw,26px);margin-bottom:18px;box-shadow:var(--shadow-card);border:1px solid var(--line)}
 .ms h3{font:700 21px/1.25 var(--font);margin:0 0 2px}.ms .po{color:var(--mute);font-size:14px;margin:0 0 12px}
 .zm{list-style:none;margin:0;padding:0}.zm li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line)}
@@ -292,6 +299,7 @@ h1:focus{outline:none}
 .us li.box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green-dark);border-radius:var(--r-md);padding:14px 18px;margin-bottom:10px;box-shadow:var(--shadow-card)}
 .us .tm{display:block;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green-dark);margin-bottom:4px}
 .zs{background:none;border:0;box-shadow:none;padding:0}.zs>div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue-dark);border-radius:var(--r-md);padding:14px 18px;margin-bottom:10px}
+.zs>a.zr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue-dark);border-radius:var(--r-md);padding:14px 18px;margin-bottom:10px}
 .zs>div+div{border-top:1px solid var(--line)}
 .temata{margin-top:4px}
 @media(max-width:640px){.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.chips button{flex:0 0 auto}}
@@ -988,10 +996,10 @@ const zPol=()=>Z.filter(x=>x.typ==="polozka"&&x.faze!=="realizovano");
 const zNam=()=>Z.filter(x=>x.typ==="namet");
 function zRadek(x){const s=STUPEN[x.pripravenost.stupen]??0;
   const nos=x.nositele.filter(n=>n.ico!=="00247618").map(n=>esc(n.nazev)).join(", ");
-  const dok=x.doklady.map(d=>`<li>${dat(d.datum)} · ${d.dodatek?"dodatek":d.typ==="smlouva"?"smlouva":"zakázka"}: ${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(rozepis(d.text))}</a>`:esc(rozepis(d.text))}${d.cena?` · <b>${kcs(d.cena.s_dph,d.cena.bez_dph)}</b>`:" · cena neuvedena"}${d.cena&&!d.zapocteno?` <span class="nz">(nezapočteno: ${esc(d.nezapocteno)})</span>`:""}${d.zaplaceno?.s_dph!=null?` · zaplaceno ${kcp(d.zaplaceno.s_dph)}`:""}</li>`).join("");
-  const sp=x.sprm?.length?`<small class="sp">${sprmText(x,true)}</small>`:"";
+  const sm=x.cena_pripravy?.smlouvy||{};
+  const cena=sm.s_dph!=null?kcp(sm.s_dph):sm.bez_dph!=null?kcp(sm.bez_dph)+" bez DPH":"bez smlouvy";
   const stavba=x.faze==="stavba"?`<small class="sp"><i>Už se soutěží stavba – patří mezi investice.</i></small>`:"";
-  return `<div id="priprava-${esc(x.id)}"><span class="st s${s}">${STUPEN_KRATCE[s]}</span><span><b>${esc(rozepis(x.nazev))}</b><small>${[nos?"nositel "+nos:"",x.doklady.length?"první doklad "+dat(x.doklady[0].datum):""].filter(Boolean).join(" · ")||"&nbsp;"}</small>${sp}${stavba}${dok?`<details><summary>Doklady (${x.doklady.length})</summary><ul>${dok}</ul></details>`:x.zdroj?.url?`<small><a href="${esc(x.zdroj.url)}" target="_blank" rel="noopener">zdroj</a></small>`:""}</span>${cenaPripravy(x)}</div>`;}
+  return `<a class="zr" id="priprava-${esc(x.id)}" href="/priprava-${esc(x.id)}"><span class="st s${s}">${STUPEN_KRATCE[s]}</span><span><b>${esc(rozepis(x.nazev))}</b><small>${nos?"nositel "+nos:"&nbsp;"}</small>${stavba}</span><span class="c"><small>cena přípravy</small><b>${cena}</b></span><span class="sip" aria-hidden="true">›</span></a>`;}
 function cenaPripravy(x){const c=x.cena_pripravy;const sm=c?.smlouvy||{};const dd=c?.dodatky||{};
   const hl=sm.s_dph!=null?kc(sm.s_dph)+(sm.bez_dph!=null?` + ${kc(sm.bez_dph)} bez DPH`:""):sm.bez_dph!=null?kc(sm.bez_dph)+" bez DPH":"–";
   const dod=dd.pocet?`<small>dodatky ${dd.s_dph!=null?plus(dd.s_dph):""}${dd.bez_dph!=null?" "+plus(dd.bez_dph)+" bez DPH":""}</small>`:"";
@@ -1000,6 +1008,47 @@ function cenaPripravy(x){const c=x.cena_pripravy;const sm=c?.smlouvy||{};const d
 function souhrnPripravy(){const u=U.find(x=>x.id==="zasobnik-priprava");if(!u)return "";
   return `<div class="souhrn">${u.hodnota.map(r=>`<div><span>${esc(r.nazev)} · ${pl(r.polozek,"projekt","projekty","projektů")}</span><small>cena přípravy podle smluv</small><b>${r.s_dph!=null?kc(r.s_dph):kc(r.bez_dph)+" bez DPH"}</b><small>${r.s_dph!=null?"s DPH":"bez DPH – smlouvy společnosti uvádějí cenu bez DPH"}${r.s_dph!=null&&r.bez_dph!=null?` · další ${kc(r.bez_dph)} bez DPH`:""}${r.dodatky_s_dph!=null?` · dodatky ${plus(r.dodatky_s_dph)}`:""}</small>${r.zaplaceno_s_dph!=null?`<small>z toho podle E-ZAK už zaplaceno ${kc(r.zaplaceno_s_dph)}</small>`:""}</div>`).join("")}</div>
   <p class="pozn" style="max-width:62ch;margin-top:-12px">Kolik stojí příprava projektů, které se zatím nestaví: smluvní ceny studií, projektových dokumentací a průzkumů (registr smluv, E-ZAK). Zakázka a smlouva na tutéž práci se počítají jednou. ${esc(u.srovnatelnost||"")}</p>`;}
+// karta projektu v zásobníku (#348): stejná páteř procesu jako u nápadů, doklady a ceny přípravy
+const KROKY_PROCESU=[["Záměr","nápad nebo opatření plánu"],["Příprava projektu","v zásobníku"],["Akční plán","peníze v rozpočtu"],["Realizace","soutěž, stavba"],["Dokončeno","v užívání"]];
+function kartaPripravy(x){
+  const r=zPol().sort((a,b)=>(STUPEN[b.pripravenost.stupen]-STUPEN[a.pripravenost.stupen])||a.nazev.localeCompare(b.nazev,"cs"));
+  const i=r.findIndex(y=>y.id===x.id);const pred=i>0?r[i-1]:null,dal=i>=0&&i<r.length-1?r[i+1]:null;
+  const s=STUPEN[x.pripravenost.stupen]??0;
+  const c=x.cena_pripravy||{};const sm=c.smlouvy||{};const dd=c.dodatky||{};
+  // částky se jen opisují z pipeline (smlouvy a dodatky zvlášť), šablona je nesčítá
+  const cenaB=sm.s_dph!=null?kcp(sm.s_dph):sm.bez_dph!=null?kcp(sm.bez_dph)+" bez DPH":"bez smlouvy";
+  const cenaS=[sm.s_dph!=null?"původní smlouvy s DPH":"",sm.bez_dph!=null&&sm.s_dph!=null?`další ${kcp(sm.bez_dph)} bez DPH`:"",dd.pocet?`${dd.pocet===1?"dodatek":"dodatky"} ${dd.s_dph!=null?plus(dd.s_dph):""}${dd.bez_dph!=null?" "+plus(dd.bez_dph)+" bez DPH":""}`:""].filter(Boolean).join(" · ");
+  const dok=x.doklady.slice().sort((a,b)=>(b.datum||"").localeCompare(a.datum||""));
+  const prvni=x.doklady.map(d=>d.datum).filter(Boolean).sort()[0];const posl=dok.find(d=>d.datum)?.datum;
+  const nos=x.nositele.map(n=>esc(n.nazev)).join(", ");
+  const stupenDat=k=>x.doklady.filter(d=>(STUPEN[d.stupen]??-1)===k&&d.datum).map(d=>d.datum).sort()[0];
+  const druhDok=d=>d.dodatek?"dodatek":d.typ==="smlouva"?"smlouva":"zakázka";
+  const radekDok=d=>`<li><span class="kdy">${dat(d.datum)} · ${druhDok(d)}${d.zapocteno===false&&d.nezapocteno?` <span class="nz">(${esc(d.nezapocteno)})</span>`:""}</span><span>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(rozepis(d.text))}</a>`:esc(rozepis(d.text))}</span><span>${d.cena?`<b>${d.dodatek?plus(d.cena.s_dph??d.cena.bez_dph):kcs(d.cena.s_dph,d.cena.bez_dph)}</b>${d.cena.s_dph!=null?" s DPH":""}`:"cena neuvedena"}${d.zaplaceno?.s_dph!=null?` · zaplaceno ${kcp(d.zaplaceno.s_dph)}`:""}</span></li>`;
+  return `<div class="zpet"><a href="/pripravovane">← Připravované projekty</a><span>${pred?`<a href="/priprava-${esc(pred.id)}" title="${esc(pred.nazev)}">‹ předchozí</a>`:""}${dal?`<a href="/priprava-${esc(dal.id)}" title="${esc(dal.nazev)}">další ›</a>`:""}</span></div>
+  <article class="karta kv2 kp o-${esc(x.okruh||"")}" id="karta-${esc(x.id)}">
+  <div class="k-stitky"><span class="pill rozhodnuti">V zásobníku · čeká na peníze v rozpočtu</span><span class="pill p-okruh">${esc(OKN[x.okruh]?.nazev||OBLAST[x.oblast]||"")}</span></div>
+  <h1 class="st" tabindex="-1">${esc(rozepis(x.nazev))}</h1>
+  <p class="kp-meta">${nos?`Nositel <b>${nos}</b>`:""}${prvni?` · připravuje se od ${dat(prvni)}`:""}${posl&&posl!==prvni?` · poslední doklad ${dat(posl)}`:""}</p>
+  ${x.popis?`<p class="popis">${esc(x.popis)}</p>`:""}
+  <div class="cisla">
+   <div class="cislo"><span>Cena přípravy podle smluv</span><b>${cenaB}</b><small>${esc(cenaS)||"studie, projekty a průzkumy"}</small></div>
+   <div class="cislo"><span>Už zaplaceno</span><b>${c.zaplaceno?.s_dph!=null?kcp(c.zaplaceno.s_dph):"–"}</b><small>${c.zaplaceno?.s_dph!=null?"podle E-ZAK":"údaj o zaplacení nemáme"}</small></div>
+   <div class="cislo"><span>Odhad ceny stavby</span><b>${x.odhad?kcp(x.odhad.hodnota):"–"}</b><small>${x.odhad?"odhad ze zdroje":"zatím neodhadnuta"}</small></div>
+  </div>
+  <h2 class="oddil">Kde projekt je</h2>
+  <ol class="faze-pruh" aria-label="Cesta projektu">${KROKY_PROCESU.map(([n,p],k)=>`<li class="${k===0?"hot":k===1?"ted":""}"><b>${n}</b><span>${k===1?"tady je teď":p}</span></li>`).join("")}</ol>
+  <p class="kp-dal"><b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až se začne soutěžit stavba, stane se z něj karta investice.</p>
+  <h2 class="oddil">Jak daleko je projektová příprava</h2>
+  <p class="pozn" style="margin-top:0">Stupeň říká, co bylo <b>zadáno</b> smlouvou nebo zakázkou, ne že je hotovo.</p>
+  <ol class="faze-pruh" aria-label="Stupeň projektové přípravy">${STUPEN_KRATCE.map((n,k)=>`<li class="${k<s?"hot":k===s?"ted":""}"><b>${n}</b><span>${k===s&&stupenDat(k)?"zadáno "+dat(stupenDat(k)):k<=s?"&nbsp;":"zatím ne"}</span></li>`).join("")}</ol>
+  ${x.faze==="stavba"?`<p class="stav"><i>Už se soutěží stavba – projekt patří mezi investice.</i></p>`:""}
+  <h2 class="oddil">Doklady</h2>
+  ${dok.length?`<ol class="kp-dok">${dok.map(radekDok).join("")}</ol><p class="pozn">Ceny opisujeme z registru smluv a E-ZAK. Zakázka a smlouva na tutéž práci se počítají jednou. Přiřazení dokladů k projektu je naše propojení podle názvu.</p>`
+   :x.zdroj?.url?`<p>Zatím bez smlouvy. Záměr dokládá <a href="${esc(x.zdroj.url)}" target="_blank" rel="noopener">${esc(x.zdroj.popis||"zdroj")}</a>.</p>`:"<p>Zatím bez dokladů.</p>"}
+  <h2 class="oddil">Vazba na Strategický plán</h2><p class="stav sp2" style="margin-top:0">${sprmText(x,false)}</p>
+  <p class="pozn" style="margin-top:18px">Zásobník je náš pracovní přehled, ne dokument schválený městem.</p>
+  <p class="nahlasit"><a href="mailto:info@trebonaci.cz?subject=${encodeURIComponent("Oprava v Otevřené radnici: "+x.nazev)}&body=${encodeURIComponent('U projektu „'+x.nazev+'" jsem našel nepřesnost:\n\n\nOdkaz na kartu: '+location.origin+"/priprava-"+x.id)}">Našli jste chybu nebo nepřesnost? Napište nám.</a></p>
+  </article>`;}
 function zasobnik(){
   const vse=zPol();const tz=x=>OBLAST[x.oblast]?x.oblast:"jine";
   const pol=vse.filter(x=>!FT.zas||tz(x)===FT.zas).sort((a,b)=>(STUPEN[b.pripravenost.stupen]-STUPEN[a.pripravenost.stupen])||a.nazev.localeCompare(b.nazev,"cs"));
@@ -1009,7 +1058,7 @@ function zasobnik(){
   return `<section><h1 class="st" tabindex="-1">Připravované projekty</h1><p class="pozn" style="font-size:15px">${pl(zPol().length,"projekt v přípravě","projekty v přípravě","projektů v přípravě")} · ${pl(zNam().length,"námět","náměty","námětů")} ze Strategického plánu</p>
   <p class="pozn" style="font-size:15px;max-width:62ch">Projekty, které se připravují, ale ještě nemají zakázku na stavbu ani peníze v rozpočtu. <b>Pracovní přehled, ne dokument schválený městem.</b> Stupeň připravenosti říká, co bylo zadáno (smlouva nebo zakázka na studii či projekt), ne že je hotovo. Odhad nákladů stavby uvádíme, jen když je ve zdroji.</p>
   ${souhrnPripravy()}
-  <h2 style="margin-top:28px">Projekty v přípravě</h2><p class="pozn" style="font-size:15px;max-width:62ch">Projekt = město nebo jeho společnost už zadaly studii, projekt nebo průzkum.</p>
+  <h2 style="margin-top:28px">Projekty v přípravě</h2><p class="pozn" style="font-size:15px;max-width:62ch">Projekt = město nebo jeho společnost už zadaly studii, projekt nebo průzkum. Doklady a ceny jsou na kartě projektu.</p>
   ${temaChips([...new Set(vse.map(tz))],FT.zas,"ztema")}${FT.zas?`<p class="pocet">${pl(pol.length,"projekt","projekty","projektů")} v tématu ${esc(OBLAST[FT.zas])} · <button class="tl" data-ztema="">Všechna témata</button></p>`:""}${ob.map(o=>`<div class="hh">${OBLAST[o]||o}</div><div class="zs">${pol.filter(x=>x.oblast===o).map(zRadek).join("")}</div>`).join("")}
   <h2 style="margin-top:34px">Náměty ze Strategického plánu</h2>
   <p class="pozn" style="font-size:15px;max-width:62ch">Námět = záměr ze <a href="${SPRM_URL}" target="_blank" rel="noopener">Strategického plánu rozvoje města</a>, ke kterému zatím není žádná smlouva. Aktivity Strategického plánu rozvoje města 2021–2030, které jsou v evidenci vedené jako „plánované“ a zatím k nim není konkrétní projekt ani investice. Bez peněz a bez termínu.</p>
@@ -1545,6 +1594,7 @@ function renderObsah(){
   if(h==="rozpocet"){const s=document.body.dataset.str;zobraz(el,investice(INV),h,"Rozpočet");posun2(s,h);return;}
   if(h==="mista"||h.startsWith("misto-")){document.body.dataset.cil="mista";if(h.startsWith("misto-"))FO.okruh=M.find(m=>"misto-"+m.id===h)?.okruh||"";const s=document.body.dataset.str;zobraz(el,mistaStranka(),"mista","Místa a služby");const t=h.startsWith("misto-")&&document.getElementById(h);t?t.scrollIntoView():posun2(s,"mista");return;}
   if(h==="projekty"){const s=document.body.dataset.str;zobraz(el,harmonogram(),h,"Projekty");posun2(s,h);casovaOsa(el);return;}
+  if(h.startsWith("priprava-")){const x=zPol().find(y=>"priprava-"+y.id===h);if(x){zobraz(el,kartaPripravy(x),"pripravovane",x.nazev);window.scrollTo(0,0);return;}}
   if(h==="pripravovane"||h.startsWith("priprava-")){const s0=document.body.dataset.str;if(h.startsWith("priprava-"))FT.zas="";zobraz(el,zasobnik(),"pripravovane","Připravované projekty");el.querySelectorAll("[data-ztema]").forEach(b=>b.onclick=()=>{FT.zas=b.dataset.ztema;history.replaceState(null,"","/pripravovane");render();});const target=document.getElementById(h);target?target.scrollIntoView():posun2(s0,"pripravovane");return;}
   if(h==="cisla"){const s=document.body.dataset.str;zobraz(el,cisla(),h,"V číslech");posun2(s,h);return;}
   if(h==="usneseni"||h.startsWith("usneseni-")){document.body.dataset.cil="usneseni";if(h==="usneseni")FU.kat="";if(h.startsWith("usneseni-")){Object.assign(FU,{organ:"",hledat:"",oblast:"",kat:h.slice(9)});FO.okruh="";}const s=document.body.dataset.str;zobraz(el,usneseniStranka(),"usneseni","Usnesení rady a zastupitelstva");usneseniOvl(el);posun2(s,"usneseni");return;}
