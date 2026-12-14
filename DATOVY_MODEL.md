@@ -95,6 +95,9 @@ Rozpracování aktivit (#331, rozhodnutí Ondřeje 8. 12. 2026): ručně spravov
 - `kandidat`: smlouva nebo zakázka na přípravu od 2023 mimo karty a položky (`doklad`, `stupen`) – podklad pro doplnění zásobníku.
 - `namet`: aktivita SPRM se stavem „Plánováno“ bez karty a bez položky (`osa`, `opatreni`, `komentar`, `zdroj`).
 
+### napady_vazby (nápady → projekty, #353)
+`data/napady_vazby.json` (`pipeline/napady_vazby.py`, servírováno i jako `radnice.trebonaci.cz/data/napady_vazby.json` pro detail nápadu na trebonaci.cz): `napad_id`, `stav_odvozeny` (`v_zasobniku` / `v_akcnim_planu` / `realizuje_se` / `hotovo` – podle nejdál pokročilého napojeného projektu; fáze položky zásobníku `zasobnik` → v zásobníku, `stavba` → realizuje se, `realizovano` → hotovo), `stav_nazev`, `projekty[]` {`id`, `nazev`, `druh` (zasobnik), `faze`, `stav`, `url`, `jistota: nase_propojeni`}. Stav nápadu od zásobníku dál se ve WordPressu nenastavuje ručně, ale přebírá odsud.
+
 ### mapa (místa akcí, #180)
 `data/mapa.json`: `id`, `typ` (investice / zasobnik / namet), `nazev`, `faze`, `oblast`, `misto[]` {`druh` ulice / adresa / budova / bod, `nazev`, `linie` nebo `bod` (WGS84 [délka, šířka]), `jistota`, `zdroj`, `ruian_kod`}, `geometrie` (GeoJSON: MultiLineString, Point, MultiPoint nebo GeometryCollection; null = místo neznáme). Ulice = celá definiční čára ulice z RÚIAN, budova = definiční bod stavebního objektu, adresa = adresní místo. Ruční `misto` v YAML karty nebo položky zásobníku je doloženo (`- ulice: Valy`, `- adresa: Na Sadech 375`, `- cp: 1` + `cast_obce: Třeboň I`, `- bod: [šířka, délka]`); místo z názvu akce je naše propojení. Body námětů SPRM jsou orientační (redakční evidence). Zdroj geometrie: `raw/ruian/` (`pipeline/zdroje/ruian.py`, VFR obce Třeboň 547336, převod S-JTSK → WGS84).
 

@@ -48,3 +48,20 @@ def test_vazba_polozky_na_napad():
     assert any("nejsou stažené" in c for c in zasobnik.zkontroluj([p], {}, None))
     assert any("není číslo" in c for c in zasobnik.zkontroluj([p | {"napady": ["x"]}], {}, zverejnene))
     assert zasobnik.napady_polozky({"id": "bez"}, None) == []
+
+
+def test_vazby_napadu_a_odvozeny_stav():
+    from pipeline import napady_vazby
+    n = lambda i: {"id": i}
+    zas = [{"typ": "polozka", "id": "a", "nazev": "A", "faze": "zasobnik", "napady": [n(5)]},
+           {"typ": "polozka", "id": "b", "nazev": "B", "faze": "stavba", "napady": [n(5), n(7)]},
+           {"typ": "polozka", "id": "c", "nazev": "C", "faze": "zasobnik", "napady": []},
+           {"typ": "namet", "id": "sprm-1"}]
+    v = napady_vazby.sestav(zas)
+    assert [x["napad_id"] for x in v] == [5, 7]
+    assert v[0]["stav_odvozeny"] == "realizuje_se" and v[0]["stav_nazev"] == "Realizuje se"   # nejdál pokročilý
+    assert [p["id"] for p in v[0]["projekty"]] == ["a", "b"]
+    assert v[0]["projekty"][0]["url"] == "https://radnice.trebonaci.cz/priprava-a"
+    assert v[0]["projekty"][0]["jistota"] == "nase_propojeni"
+    assert napady_vazby.sestav([{"typ": "polozka", "id": "d", "nazev": "D", "faze": "realizovano",
+                                 "napady": [n(1)]}])[0]["stav_odvozeny"] == "hotovo"
