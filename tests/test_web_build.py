@@ -333,8 +333,8 @@ def test_pripominky_24_11_filtr_menu_a_rozbalovani_stavu():
     html = build.sestav()
     # filtr: render si pamatuje posun a při stejné stránce ho vrací (žádný skok na začátek)
     assert "yPosun=window.scrollY" in html and "function posun2(pred,nyni)" in html
-    # nahoru se jde jen při přechodu na jinou stránku (posun2) a na kartu akce
-    assert html.count("window.scrollTo(0,0)") == 2
+    # nahoru se jde jen při přechodu na jinou stránku (posun2), na kartu akce a na kartu projektu v zásobníku (#348)
+    assert html.count("window.scrollTo(0,0)") == 3
     # menu je samostatný prvek za hlavičkou, aby lepkavost platila pro celou stránku
     assert '</header>\n<nav id="menu"' in html
     assert "nav#menu.skryte{transform:translateY(-100%)}" in html
@@ -471,3 +471,13 @@ def test_dodatky_neuplna_cena_a_termin_s_cenou(tmp_path):
     f.write_text(js, encoding="utf-8")
     out = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
     assert out == [["a", True, False], ["b", False, True]]
+
+
+def test_karta_projektu_v_zasobniku():
+    """#348: připravovaný projekt má vlastní kartu na /priprava-<id>, seznam na ni odkazuje a šablona částky nesčítá."""
+    html = build.sestav()
+    assert "function kartaPripravy(x)" in html
+    assert 'if(h.startsWith("priprava-")){const x=zPol().find(' in html
+    assert 'href="/priprava-${esc(x.id)}"' in html
+    karta = html[html.index("function kartaPripravy(x)"):html.index("function zasobnik(){")]
+    assert "sm.s_dph+" not in karta and "sm.bez_dph+" not in karta
