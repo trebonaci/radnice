@@ -15,6 +15,8 @@
 #   zdroj       {url, datum, popis} – nutné u položky bez dokladu ve smlouvách/zakázkách (jen záměr)
 #   odhad       volitelně {hodnota, s_dph, url, citace} – odhad nákladů opsaný ze zdroje
 #   sprm        volitelně [id aktivit SPRM] – potvrzené přiřazení (jinak návrh podle config/sprm_pravidla.yaml)
+#   napady      volitelně [id nápadů z mapy na trebonaci.cz] – potvrzená vazba na zveřejněný nápad (#350);
+#               nápad a projekt se neslučují, karta projektu na nápad jen odkáže
 #
 # Reálný = má veřejný doklad (smlouvu nebo zakázku na přípravu) nebo jiný uvedený veřejný zdroj.
 # Položku, ke které se objeví zakázka na stavbu, je čas převést na kartu v data/projekty/.

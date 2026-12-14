@@ -481,3 +481,10 @@ def test_karta_projektu_v_zasobniku():
     assert 'href="/priprava-${esc(x.id)}"' in html
     karta = html[html.index("function kartaPripravy(x)"):html.index("function zasobnik(){")]
     assert "sm.s_dph+" not in karta and "sm.bez_dph+" not in karta
+
+
+def test_karta_pripravy_napady_a_presmerovani():
+    """#350: blok nápadů na kartě, odznak v seznamu a přesměrování na kartu investice."""
+    html = build.sestav()
+    assert 'class="kp-napady"' in html and 'class="zn-napad"' in html
+    assert "projekt přešel do investic (#350)" in html

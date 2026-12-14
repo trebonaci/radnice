@@ -195,6 +195,12 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .kp-dok{list-style:none;margin:0 0 10px 5px;padding:0 0 0 18px;border-left:2px solid var(--border-subtle)}
 .kp-dok li{display:grid;gap:2px;padding:0 0 14px;position:relative}.kp-dok li::before{content:"";position:absolute;left:-25px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--k-smlouva)}
 .kp-dok .kdy{font-size:13px;color:var(--mute)}.kp-dok .nz{font-style:italic}
+.zn-napad{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#365314;background:var(--accent-lime-light);padding:1px 8px;border-radius:99px}
+.kp-napady{margin:28px 0 0;border:2px solid var(--accent-lime);border-radius:var(--rounded-lg);padding:18px 20px}
+.kp-napady .kp-nl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-lime-dark)}
+.kp-napady h2{font-size:18px;margin:4px 0 12px}
+.kp-napady a{display:block;text-decoration:none;color:var(--ink);background:var(--accent-lime-light);border-radius:var(--rounded-md);padding:12px 14px;margin-bottom:8px}
+.kp-napady a small{display:block;font-size:13px;color:#365314}.kp-napady a span{display:block;margin-top:4px;font-size:13.5px;font-weight:600;color:var(--tertiary)}
 .rozp.zas{background:var(--soft);color:var(--ink)}
 @media(max-width:560px){.zs>div,.zs>a.zr{grid-template-columns:1fr auto}.zs .st{grid-column:1/-1}.zs .sip{display:none}}
 .ms{background:var(--card);border-radius:var(--r-lg);padding:clamp(18px,3vw,26px);margin-bottom:18px;box-shadow:var(--shadow-card);border:1px solid var(--line)}
@@ -999,7 +1005,7 @@ function zRadek(x){const s=STUPEN[x.pripravenost.stupen]??0;
   const sm=x.cena_pripravy?.smlouvy||{};
   const cena=sm.s_dph!=null?kcp(sm.s_dph):sm.bez_dph!=null?kcp(sm.bez_dph)+" bez DPH":"bez smlouvy";
   const stavba=x.faze==="stavba"?`<small class="sp"><i>Už se soutěží stavba – patří mezi investice.</i></small>`:"";
-  return `<a class="zr" id="priprava-${esc(x.id)}" href="/priprava-${esc(x.id)}"><span class="st s${s}">${STUPEN_KRATCE[s]}</span><span><b>${esc(rozepis(x.nazev))}</b><small>${nos?"nositel "+nos:"&nbsp;"}</small>${stavba}</span><span class="c"><small>cena přípravy</small><b>${cena}</b></span><span class="sip" aria-hidden="true">›</span></a>`;}
+  return `<a class="zr" id="priprava-${esc(x.id)}" href="/priprava-${esc(x.id)}"><span class="st s${s}">${STUPEN_KRATCE[s]}</span><span><b>${esc(rozepis(x.nazev))}</b><small>${nos?"nositel "+nos:"&nbsp;"}</small>${x.napady?.length?`<span class="zn-napad">z nápadu občanů</span>`:""}${stavba}</span><span class="c"><small>cena přípravy</small><b>${cena}</b></span><span class="sip" aria-hidden="true">›</span></a>`;}
 function cenaPripravy(x){const c=x.cena_pripravy;const sm=c?.smlouvy||{};const dd=c?.dodatky||{};
   const hl=sm.s_dph!=null?kc(sm.s_dph)+(sm.bez_dph!=null?` + ${kc(sm.bez_dph)} bez DPH`:""):sm.bez_dph!=null?kc(sm.bez_dph)+" bez DPH":"–";
   const dod=dd.pocet?`<small>dodatky ${dd.s_dph!=null?plus(dd.s_dph):""}${dd.bez_dph!=null?" "+plus(dd.bez_dph)+" bez DPH":""}</small>`:"";
@@ -1045,6 +1051,7 @@ function kartaPripravy(x){
   <h2 class="oddil">Doklady</h2>
   ${dok.length?`<ol class="kp-dok">${dok.map(radekDok).join("")}</ol><p class="pozn">Ceny opisujeme z registru smluv a E-ZAK. Zakázka a smlouva na tutéž práci se počítají jednou. Přiřazení dokladů k projektu je naše propojení podle názvu.</p>`
    :x.zdroj?.url?`<p>Zatím bez smlouvy. Záměr dokládá <a href="${esc(x.zdroj.url)}" target="_blank" rel="noopener">${esc(x.zdroj.popis||"zdroj")}</a>.</p>`:"<p>Zatím bez dokladů.</p>"}
+  ${x.napady?.length?`<section class="kp-napady"><span class="kp-nl">Nápady občanů</span><h2>${x.napady.length===1?"Projekt navazuje na nápad z mapy Třeboňáků":"Projekt navazuje na nápady z mapy Třeboňáků"}</h2>${x.napady.map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.nazev)}</b><small>${pl(n.podpora,"člověk podpořil","lidé podpořili","lidí podpořilo")} · ${pl(n.diskuse,"příspěvek","příspěvky","příspěvků")} v diskusi${n.stav_nazev?" · "+esc(n.stav_nazev):""}</small><span>Diskuse a podpora na trebonaci.cz ↗</span></a>`).join("")}<p class="pozn">Nápad a projekt propojujeme my. Diskuse zůstává u nápadu, doklady a ceny jsou tady.</p></section>`:""}
   <h2 class="oddil">Vazba na Strategický plán</h2><p class="stav sp2" style="margin-top:0">${sprmText(x,false)}</p>
   <p class="pozn" style="margin-top:18px">Zásobník je náš pracovní přehled, ne dokument schválený městem.</p>
   <p class="nahlasit"><a href="mailto:info@trebonaci.cz?subject=${encodeURIComponent("Oprava v Otevřené radnici: "+x.nazev)}&body=${encodeURIComponent('U projektu „'+x.nazev+'" jsem našel nepřesnost:\n\n\nOdkaz na kartu: '+location.origin+"/priprava-"+x.id)}">Našli jste chybu nebo nepřesnost? Napište nám.</a></p>
@@ -1594,6 +1601,7 @@ function renderObsah(){
   if(h==="rozpocet"){const s=document.body.dataset.str;zobraz(el,investice(INV),h,"Rozpočet");posun2(s,h);return;}
   if(h==="mista"||h.startsWith("misto-")){document.body.dataset.cil="mista";if(h.startsWith("misto-"))FO.okruh=M.find(m=>"misto-"+m.id===h)?.okruh||"";const s=document.body.dataset.str;zobraz(el,mistaStranka(),"mista","Místa a služby");const t=h.startsWith("misto-")&&document.getElementById(h);t?t.scrollIntoView():posun2(s,"mista");return;}
   if(h==="projekty"){const s=document.body.dataset.str;zobraz(el,harmonogram(),h,"Projekty");posun2(s,h);casovaOsa(el);return;}
+  if(h.startsWith("priprava-")&&!zPol().some(y=>"priprava-"+y.id===h)&&P.some(p=>p.id===h.slice(9))){h=h.slice(9);history.replaceState(null,"","/"+h);}   // projekt přešel do investic (#350)
   if(h.startsWith("priprava-")){const x=zPol().find(y=>"priprava-"+y.id===h);if(x){zobraz(el,kartaPripravy(x),"pripravovane",x.nazev);window.scrollTo(0,0);return;}}
   if(h==="pripravovane"||h.startsWith("priprava-")){const s0=document.body.dataset.str;if(h.startsWith("priprava-"))FT.zas="";zobraz(el,zasobnik(),"pripravovane","Připravované projekty");el.querySelectorAll("[data-ztema]").forEach(b=>b.onclick=()=>{FT.zas=b.dataset.ztema;history.replaceState(null,"","/pripravovane");render();});const target=document.getElementById(h);target?target.scrollIntoView():posun2(s0,"pripravovane");return;}
   if(h==="cisla"){const s=document.body.dataset.str;zobraz(el,cisla(),h,"V číslech");posun2(s,h);return;}
