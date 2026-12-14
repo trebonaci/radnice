@@ -999,6 +999,7 @@ function investice(I){
 const STUPEN={zamer:0,studie:1,projekt:2,projekt_povoleni:3,projekt_provadeci:4};
 const STUPEN_KRATCE=["Záměr","Studie","Projekt","Projekt k povolení","Prováděcí projekt"];
 const zPol=()=>Z.filter(x=>x.typ==="polozka"&&x.faze!=="realizovano");
+const zVse=()=>Z.filter(x=>x.typ==="polozka");   // i realizované – mají kartu, odkazují na ně nápady (#350)
 const zNam=()=>Z.filter(x=>x.typ==="namet");
 function zRadek(x){const s=STUPEN[x.pripravenost.stupen]??0;
   const nos=x.nositele.filter(n=>n.ico!=="00247618").map(n=>esc(n.nazev)).join(", ");
@@ -1020,6 +1021,7 @@ function kartaPripravy(x){
   const r=zPol().sort((a,b)=>(STUPEN[b.pripravenost.stupen]-STUPEN[a.pripravenost.stupen])||a.nazev.localeCompare(b.nazev,"cs"));
   const i=r.findIndex(y=>y.id===x.id);const pred=i>0?r[i-1]:null,dal=i>=0&&i<r.length-1?r[i+1]:null;
   const s=STUPEN[x.pripravenost.stupen]??0;
+  const hotovo=x.faze==="realizovano",krok=hotovo?4:1;
   const c=x.cena_pripravy||{};const sm=c.smlouvy||{};const dd=c.dodatky||{};
   // částky se jen opisují z pipeline (smlouvy a dodatky zvlášť), šablona je nesčítá
   const cenaB=sm.s_dph!=null?kcp(sm.s_dph):sm.bez_dph!=null?kcp(sm.bez_dph)+" bez DPH":"bez smlouvy";
@@ -1032,7 +1034,7 @@ function kartaPripravy(x){
   const radekDok=d=>`<li><span class="kdy">${dat(d.datum)} · ${druhDok(d)}${d.zapocteno===false&&d.nezapocteno?` <span class="nz">(${esc(d.nezapocteno)})</span>`:""}</span><span>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(rozepis(d.text))}</a>`:esc(rozepis(d.text))}</span><span>${d.cena?`<b>${d.dodatek?plus(d.cena.s_dph??d.cena.bez_dph):kcs(d.cena.s_dph,d.cena.bez_dph)}</b>${d.cena.s_dph!=null?" s DPH":""}`:"cena neuvedena"}${d.zaplaceno?.s_dph!=null?` · zaplaceno ${kcp(d.zaplaceno.s_dph)}`:""}</span></li>`;
   return `<div class="zpet"><a href="/pripravovane">← Připravované projekty</a><span>${pred?`<a href="/priprava-${esc(pred.id)}" title="${esc(pred.nazev)}">‹ předchozí</a>`:""}${dal?`<a href="/priprava-${esc(dal.id)}" title="${esc(dal.nazev)}">další ›</a>`:""}</span></div>
   <article class="karta kv2 kp o-${esc(x.okruh||"")}" id="karta-${esc(x.id)}">
-  <div class="k-stitky"><span class="pill rozhodnuti">V zásobníku · čeká na peníze v rozpočtu</span><span class="pill p-okruh">${esc(OKN[x.okruh]?.nazev||OBLAST[x.oblast]||"")}</span></div>
+  <div class="k-stitky"><span class="pill rozhodnuti">${hotovo?"Dokončeno · stavba má ukončené plnění":"V zásobníku · čeká na peníze v rozpočtu"}</span><span class="pill p-okruh">${esc(OKN[x.okruh]?.nazev||OBLAST[x.oblast]||"")}</span></div>
   <h1 class="st" tabindex="-1">${esc(rozepis(x.nazev))}</h1>
   <p class="kp-meta">${nos?`Nositel <b>${nos}</b>`:""}${prvni?` · připravuje se od ${dat(prvni)}`:""}${posl&&posl!==prvni?` · poslední doklad ${dat(posl)}`:""}</p>
   ${x.popis?`<p class="popis">${esc(x.popis)}</p>`:""}
@@ -1042,8 +1044,8 @@ function kartaPripravy(x){
    <div class="cislo"><span>Odhad ceny stavby</span><b>${x.odhad?kcp(x.odhad.hodnota):"–"}</b><small>${x.odhad?"odhad ze zdroje":"zatím neodhadnuta"}</small></div>
   </div>
   <h2 class="oddil">Kde projekt je</h2>
-  <ol class="faze-pruh" aria-label="Cesta projektu">${KROKY_PROCESU.map(([n,p],k)=>`<li class="${k===0?"hot":k===1?"ted":""}"><b>${n}</b><span>${k===1?"tady je teď":p}</span></li>`).join("")}</ol>
-  <p class="kp-dal"><b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až se začne soutěžit stavba, stane se z něj karta investice.</p>
+  <ol class="faze-pruh" aria-label="Cesta projektu">${KROKY_PROCESU.map(([n,p],k)=>`<li class="${k<krok?"hot":k===krok?"ted":""}"><b>${n}</b><span>${k===krok?"tady je teď":p}</span></li>`).join("")}</ol>
+  <p class="kp-dal">${hotovo?"<b>Hotovo:</b> po projektové přípravě město zadalo stavbu a v E-ZAK je plnění ukončené.":`<b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až se začne soutěžit stavba, stane se z něj karta investice.`}</p>
   <h2 class="oddil">Jak daleko je projektová příprava</h2>
   <p class="pozn" style="margin-top:0">Stupeň říká, co bylo <b>zadáno</b> smlouvou nebo zakázkou, ne že je hotovo.</p>
   <ol class="faze-pruh" aria-label="Stupeň projektové přípravy">${STUPEN_KRATCE.map((n,k)=>`<li class="${k<s?"hot":k===s?"ted":""}"><b>${n}</b><span>${k===s&&stupenDat(k)?"zadáno "+dat(stupenDat(k)):k<=s?"&nbsp;":"zatím ne"}</span></li>`).join("")}</ol>
@@ -1601,8 +1603,8 @@ function renderObsah(){
   if(h==="rozpocet"){const s=document.body.dataset.str;zobraz(el,investice(INV),h,"Rozpočet");posun2(s,h);return;}
   if(h==="mista"||h.startsWith("misto-")){document.body.dataset.cil="mista";if(h.startsWith("misto-"))FO.okruh=M.find(m=>"misto-"+m.id===h)?.okruh||"";const s=document.body.dataset.str;zobraz(el,mistaStranka(),"mista","Místa a služby");const t=h.startsWith("misto-")&&document.getElementById(h);t?t.scrollIntoView():posun2(s,"mista");return;}
   if(h==="projekty"){const s=document.body.dataset.str;zobraz(el,harmonogram(),h,"Projekty");posun2(s,h);casovaOsa(el);return;}
-  if(h.startsWith("priprava-")&&!zPol().some(y=>"priprava-"+y.id===h)&&P.some(p=>p.id===h.slice(9))){h=h.slice(9);history.replaceState(null,"","/"+h);}   // projekt přešel do investic (#350)
-  if(h.startsWith("priprava-")){const x=zPol().find(y=>"priprava-"+y.id===h);if(x){zobraz(el,kartaPripravy(x),"pripravovane",x.nazev);window.scrollTo(0,0);return;}}
+  if(h.startsWith("priprava-")&&!zVse().some(y=>"priprava-"+y.id===h)&&P.some(p=>p.id===h.slice(9))){h=h.slice(9);history.replaceState(null,"","/"+h);}   // projekt přešel do investic (#350)
+  if(h.startsWith("priprava-")){const x=zVse().find(y=>"priprava-"+y.id===h);if(x){zobraz(el,kartaPripravy(x),"pripravovane",x.nazev);window.scrollTo(0,0);return;}}
   if(h==="pripravovane"||h.startsWith("priprava-")){const s0=document.body.dataset.str;if(h.startsWith("priprava-"))FT.zas="";zobraz(el,zasobnik(),"pripravovane","Připravované projekty");el.querySelectorAll("[data-ztema]").forEach(b=>b.onclick=()=>{FT.zas=b.dataset.ztema;history.replaceState(null,"","/pripravovane");render();});const target=document.getElementById(h);target?target.scrollIntoView():posun2(s0,"pripravovane");return;}
   if(h==="cisla"){const s=document.body.dataset.str;zobraz(el,cisla(),h,"V číslech");posun2(s,h);return;}
   if(h==="usneseni"||h.startsWith("usneseni-")){document.body.dataset.cil="usneseni";if(h==="usneseni")FU.kat="";if(h.startsWith("usneseni-")){Object.assign(FU,{organ:"",hledat:"",oblast:"",kat:h.slice(9)});FO.okruh="";}const s=document.body.dataset.str;zobraz(el,usneseniStranka(),"usneseni","Usnesení rady a zastupitelstva");usneseniOvl(el);posun2(s,"usneseni");return;}

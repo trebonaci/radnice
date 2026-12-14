@@ -477,7 +477,7 @@ def test_karta_projektu_v_zasobniku():
     """#348: připravovaný projekt má vlastní kartu na /priprava-<id>, seznam na ni odkazuje a šablona částky nesčítá."""
     html = build.sestav()
     assert "function kartaPripravy(x)" in html
-    assert 'if(h.startsWith("priprava-")){const x=zPol().find(' in html
+    assert 'if(h.startsWith("priprava-")){const x=zVse().find(' in html
     assert 'href="/priprava-${esc(x.id)}"' in html
     karta = html[html.index("function kartaPripravy(x)"):html.index("function zasobnik(){")]
     assert "sm.s_dph+" not in karta and "sm.bez_dph+" not in karta
@@ -488,3 +488,11 @@ def test_karta_pripravy_napady_a_presmerovani():
     html = build.sestav()
     assert 'class="kp-napady"' in html and 'class="zn-napad"' in html
     assert "projekt přešel do investic (#350)" in html
+
+
+def test_karta_realizovaneho_projektu():
+    """#350: realizovaný projekt ze zásobníku má kartu (odkazují na něj nápady), jen ho nevypisuje seznam."""
+    html = build.sestav()
+    assert 'const zVse=()=>Z.filter(x=>x.typ==="polozka");' in html
+    assert 'const x=zVse().find(y=>"priprava-"+y.id===h)' in html
+    assert "stavba má ukončené plnění" in html and 'const hotovo=x.faze==="realizovano",krok=hotovo?4:1;' in html
