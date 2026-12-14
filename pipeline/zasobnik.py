@@ -12,6 +12,10 @@ Záznamy výstupu (`typ`):
   (podklad pro doplnění zásobníku, nic se z něj nevyvozuje).
 - `namet`    – aktivita Strategického plánu se stavem „Plánováno“ v evidenci, ke které není karta ani položka.
 
+Nápady občanů (#350): položka může mít `napady: [id]` = ručně potvrzená vazba na zveřejněný nápad z mapy
+na trebonaci.cz (`raw/napady/napady.json`, `pipeline/zdroje/napady.py`). Vztah je M:N (víc nápadů k jednomu
+projektu, jeden nápad u víc projektů); nápad a projekt se neslučují. Výstup nese jen omezená veřejná pole nápadu.
+
 Odhad nákladů stavby je jen ten, který je ručně opsaný ze zdroje. Cena přípravy (#194) = smluvní ceny dokladů
 položky (registr smluv, vítěz v E-ZAK) a zaplaceno podle E-ZAK; kód sčítá zvlášť ceny s DPH a ceny uvedené jen bez
 DPH, dodatky zvlášť od původních smluv a zaplaceno zvlášť od smluvních cen. Zakázka a smlouva se stejnou smluvní cenou
@@ -20,6 +24,7 @@ DPH, dodatky zvlášť od původních smluv a zaplaceno zvlášť od smluvních 
 from __future__ import annotations
 
 import html
+import json
 import re
 from datetime import date
 from pathlib import Path
@@ -47,6 +52,7 @@ RE_PRIPRAVA = re.compile(
 RE_DPS_DUM = re.compile(r"\bDPS\s*(?:[0-9]|I\b|II\b|III\b|IA\b|IC\b)")
 RE_NE_PRIPRAVA = re.compile(r"havarijní|lázeňských procedur|rehabilitační pobyt|kybernetick", re.I)
 KANDIDATI_OD = "2023-01-01"
+NAPAD_URL = "https://trebonaci.cz/podnety/#napad-{id}"
 OBLASTI = {"doprava", "voda_odpady", "sport", "skolstvi", "socialni", "bydleni", "kultura", "lazne", "zelen", "jine"}
 
 
@@ -68,6 +74,26 @@ def nacti(koren: Path) -> list[dict]:
     if not cesta.exists():
         return []
     return (yaml.safe_load(cesta.read_text(encoding="utf-8")) or {}).get("polozky") or []
+
+
+def nacti_napady(koren: Path) -> dict[int, dict] | None:
+    """Zveřejněné nápady z `raw/napady/napady.json`; None = soubor zatím není (zdroj ještě nestažen)."""
+    cesta = koren / "raw" / "napady" / "napady.json"
+    if not cesta.exists():
+        return None
+    return {int(n["id"]): n for n in json.loads(cesta.read_text(encoding="utf-8"))}
+
+
+def napady_polozky(p: dict, napady: dict[int, dict] | None) -> list[dict]:
+    """Vazba položky na nápady: ručně v YAML (`napady: [id]`), proto naše propojení; pole jen omezená veřejná."""
+    vysledek = []
+    for i in p.get("napady") or []:
+        n = (napady or {}).get(int(i))
+        if n:
+            vysledek.append({"id": n["id"], "nazev": n["nazev"], "stav": n["stav"], "stav_nazev": n.get("stav_nazev"),
+                             "podpora": n.get("podpora", 0), "diskuse": n.get("diskuse", 0),
+                             "url": NAPAD_URL.format(id=n["id"]), "jistota": "nase_propojeni"})
+    return vysledek
 
 
 def _cena(castky: list[dict], druh: str = "smluvni") -> dict | None:
@@ -235,7 +261,7 @@ def _odhad(o: dict | None) -> dict | None:
             "druh": "odhad", "url": o.get("url"), "citace": o.get("citace"), "jistota": "dolozeno"}
 
 
-def zkontroluj(polozky: list[dict], aktivity: dict) -> list[str]:
+def zkontroluj(polozky: list[dict], aktivity: dict, napady: dict[int, dict] | None = None) -> list[str]:
     chyby, ids = [], set()
     for p in polozky:
         pid = p.get("id")
@@ -261,6 +287,13 @@ def zkontroluj(polozky: list[dict], aktivity: dict) -> list[str]:
         for i in p.get("sprm") or []:
             if aktivity and int(i) not in aktivity:
                 chyby.append(f"zásobník {pid}: aktivita SPRM {i} v evidenci není")
+        for i in p.get("napady") or []:
+            if not str(i).isdigit():
+                chyby.append(f"zásobník {pid}: id nápadu {i!r} není číslo")
+            elif napady is None:
+                chyby.append(f"zásobník {pid}: nápady zatím nejsou stažené (raw/napady/napady.json)")
+            elif int(i) not in napady:
+                chyby.append(f"zásobník {pid}: nápad {i} mezi zveřejněnými nápady není")
     return chyby
 
 
@@ -283,7 +316,8 @@ def firmy_ico(koren: Path) -> set[str]:
 def sestav(koren: Path, data: dict, projekty: list[dict]) -> tuple[list[dict], list[str]]:
     aktivity, pravidla = modul_projekty.nacti_sprm(koren)
     rucni = nacti(koren)
-    chyby = zkontroluj(rucni, aktivity)
+    napady = nacti_napady(koren)
+    chyby = zkontroluj(rucni, aktivity, napady)
     if chyby:
         return [], chyby
     subjekty = nacti_subjekty(koren)
@@ -293,6 +327,7 @@ def sestav(koren: Path, data: dict, projekty: list[dict]) -> tuple[list[dict], l
     for p in rucni:
         z = sestav_polozku(p, doklady, data, v_kartach, subjekty)
         z["sprm"] = modul_projekty.prirad_sprm(z, p, aktivity, pravidla)
+        z["napady"] = napady_polozky(p, napady)
         vysledek.append(z)
     pouzite = v_kartach | {d["id"] for z in vysledek for d in z["doklady"]}
     for d in sorted(doklady, key=lambda d: (d["datum"] or "", d["id"]), reverse=True):
