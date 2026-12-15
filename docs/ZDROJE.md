@@ -103,6 +103,16 @@ Registr udržuje historii verzí a dokumentace popisuje modifikace, přidáván�
 
 **Doporučení:** pro první pilot stáhnout jeden dump XML, ověřit jeho XSD a najít v něm výše uvedený záznam. Pak teprve implementovat parser; při každém běhu porovnávat verze i jejich platnost, ne jen přidávat nová ID.
 
+## Hlídač státu: text příloh smluv (OCR)
+
+[API Hlídače státu](https://api.hlidacstatu.cz/scalar/v2#tag/smlouvy) (hlavička `Authorization: Token <token>`, token v GitHub Secret `HLIDAC_STATU_TOKEN`) přebírá registr smluv a přílohy převádí na text, i naskenované. Id záznamu = id verze z registru (`smlouvy.gov.cz/smlouva/<id>`). Endpointy pro smlouvy:
+- `GET /api/v2/smlouvy/<id>` – detail: metadata registru + `Prilohy[]` s `PlainTextContent`, `Pages`, `PlainTextContentQuality`, `odkaz`, `hash`; u znepřístupněných smluv text „anonymizovano serverem“; klasifikace a vazby na politiky jen pro komerční licenci,
+- `GET /api/v2/smlouvy/text/<id>` – jen texty příloh (pole řetězců),
+- `GET /api/v2/smlouvy/hledat?dotaz=…&strana=…&razeni=…` – fulltext (syntaxe jako na webu, např. `ico:00247618`), stránky po 25, nejvýš 250 stran,
+- `GET /api/v2/smlouvy/kategorie` – číselník klasifikace.
+
+Použití (15. 12. 2026): `pipeline/zdroje/hlidac_statu.py` doplní úryvky do `raw/smlouvy/terminy.json` u příloh, kde PDF z registru nemá textovou vrstvu (k 15. 12. 2026 45 z 95 stažených smluv). Stav každého pokusu je u souboru v `ocr`. Struktura odpovědi je převzatá ze zdrojového kódu Hlídače (veřejný repozitář, 2021) a dokumentace; první ostrý běh ji ověří (z prostředí Clauda API nejde, stahuje běh v Actions).
+
 ## WordPress trebonaci.cz: projekty ze strategického plánu
 
 Veřejný endpoint [`/wp-json/trebonaci/v1/projekty`](https://trebonaci.cz/wp-json/trebonaci/v1/projekty) vrací JSON pole. Kontrolní vzorek měl `id: 400`, název aktivity, ID a název osy, opatření, `stav`, komentář a bodovou geometrii. Zaznamenané klíče ve vzorku: `id`, `aktivita`, `osa_id`, `osa_nazev`, `color`, `opatreni`, `stav`, `komentar`, `geometrie`, `geo_sirka`. Endpoint při čtení vracel celý seznam bez stránkování. Klíč `id` je interní ID WordPressu; karty musí používat vlastní stabilní ID a URL zdroje.
