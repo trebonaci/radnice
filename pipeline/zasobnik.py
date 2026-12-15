@@ -94,7 +94,8 @@ def _veta(text: str, m: re.Match) -> str:
     """Doslovná věta (část úryvku mezi tečkami) se shodou – citace pro kartu."""
     od = max(text.rfind(". ", 0, m.start()) + 2, 0) if text.rfind(". ", 0, m.start()) >= 0 else 0
     do = text.find(". ", m.end())
-    return text[od:(do + 1 if do >= 0 else len(text))].strip()[:400]
+    # odrážky z PDF (soukromé znaky jako U+F02D, „•“, „-“) na začátku věty do citace nepatří; zbytek je dál doslovný
+    return re.sub(r"^[\ue000-\uf8ff•\-–\s]+", "", text[od:(do + 1 if do >= 0 else len(text))]).strip()[:400]
 
 
 RE_NEZADANO = re.compile(r"\bnen[ií]\b|\bnebud\w*|\bnejsou\b|nezahrnuj\w*|neobsahuj\w*|\bmimo\b|\bkrom[ěe]\b|"
