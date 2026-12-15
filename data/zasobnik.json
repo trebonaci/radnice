@@ -2471,7 +2471,18 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
-    "napady": [],
+    "napady": [
+      {
+        "id": 1007,
+        "nazev": "Obchod",
+        "stav": "bez_stavu",
+        "stav_nazev": "Bez stavu",
+        "podpora": 0,
+        "diskuse": 0,
+        "url": "https://trebonaci.cz/podnety/#napad-1007",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "okruh": "rozvoj_sprava",
     "okruh_podle": "téma"
   },
