@@ -53,6 +53,12 @@ jobs:
         run: |
           if python -m pipeline.zdroje.prilohy_smluv; then echo "Přílohy smluv=ok" >> "$ZDROJE_STAV"; else echo "Přílohy smluv=chyba" >> "$ZDROJE_STAV"; echo "::warning::Přílohy smluv – některé PDF se nepodařilo stáhnout (viz log)"; fi
 
+      - name: Text naskenovaných příloh smluv z Hlídače státu (OCR, nejvýš 30 smluv za běh; chyba nezastaví běh)
+        env:
+          HLIDAC_STATU_TOKEN: ${{ secrets.HLIDAC_STATU_TOKEN }}
+        run: |
+          if python -m pipeline.zdroje.hlidac_statu; then echo "Hlídač státu=ok" >> "$ZDROJE_STAV"; else echo "Hlídač státu=chyba" >> "$ZDROJE_STAV"; echo "::warning::Hlídač státu – některé texty příloh se nepodařilo stáhnout (viz log)"; fi
+
       - name: Komentáře k dodatkům (AI s ověřenou citací, nejvýš 40 za běh; chyba nezastaví běh)
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
