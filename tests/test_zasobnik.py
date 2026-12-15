@@ -187,3 +187,14 @@ def test_stupen_z_textu_smlouvy():
     d = {"id": "rs-1", "text": "Zpracování projektové dokumentace"}
     assert zasobnik._stupen_dokladu(d, {"rs-1": u})[0] == "projekt_provadeci"
     assert zasobnik._stupen_dokladu(d, {}) == ("projekt", None)
+
+
+def test_stupen_z_textu_vylouceni_a_dps_dum():
+    """Nálezy Codexu v #364: vylučující věta se nepočítá, „DPS IA“ neposune citaci jinam."""
+    u = [{"url": "x", "strana": 1, "text": "Předmětem je dokumentace pro povolení stavby. "
+                                            "Dokumentace pro provedení stavby není předmětem této smlouvy."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u)
+    assert st == "projekt_povoleni" and cit["text"] == "Předmětem je dokumentace pro povolení stavby."
+    u2 = [{"url": "x", "strana": 1, "text": "DPS IA a DPS IC. Zpracování DSP. Cena činí 100 Kč. Termín je rok 2027."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u2)
+    assert st == "projekt_povoleni" and cit["text"] == "Zpracování DSP."
