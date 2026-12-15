@@ -273,7 +273,11 @@ def sestav(vystup: dict, cfg: dict, subjekty: dict[str, str] | None = None,
 
         # zadavatel podle IČO ze zdrojového záznamu (config/subjekty.yaml); bez názvu neutrálně (review #252)
         zadavatel = (subjekty or {}).get(str(z.get("subjekt_ico") or ""))
-        pridej("vyhlaseni", z.get("datum_zahajeni"), f"Výběrové řízení vyhlášeno: {z['nazev']}",
+        # zpětně zveřejněná zakázka (smlouva nebo zrušení je dřív než zahájení na profilu) není nové vyhlášení
+        zahajeni = z.get("datum_zahajeni")
+        zpetne = any((d := c.get(k)) and zahajeni and d < zahajeni
+                     for c in z.get("casti") or [] for k in ("datum_uzavreni_smlouvy", "datum_zruseni"))
+        pridej("vyhlaseni", None if zpetne else zahajeni, f"Výběrové řízení vyhlášeno: {z['nazev']}",
                (f"Zadavatel {zadavatel} vyhlásil výběrové řízení" if zadavatel else "Bylo vyhlášeno výběrové řízení")
                + f" „{z['nazev']}“ (řízení: {z.get('rezim') or 'neuvedeno'}).")
         vice_casti = len(z.get("casti") or []) > 1
