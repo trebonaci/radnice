@@ -198,3 +198,9 @@ def test_stupen_z_textu_vylouceni_a_dps_dum():
     u2 = [{"url": "x", "strana": 1, "text": "DPS IA a DPS IC. Zpracování DSP. Cena činí 100 Kč. Termín je rok 2027."}]
     st, cit = zasobnik.stupen_ze_smlouvy(u2)
     assert st == "projekt_povoleni" and cit["text"] == "Zpracování DSP."
+
+
+def test_citace_bez_odrazky_z_pdf():
+    u = [{"url": "x", "strana": 1, "text": "Délka 710 m. \uf02d Zpracování PD ve stupni DZS/DPS. Další."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u)
+    assert st == "projekt_provadeci" and cit["text"] == "Zpracování PD ve stupni DZS/DPS." and cit["text"] in u[0]["text"]
