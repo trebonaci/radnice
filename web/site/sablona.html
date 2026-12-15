@@ -944,6 +944,7 @@ function karta(p){
   ${rozpadNakladu(p)}
   <table class="t">${p.casti.map(radkyCasti).join("")}</table>
   ${sk.length>1?cenaAkce(p):`<p class="pozn">Ceny jsou s DPH. Drobné nákupy pod 50 000 Kč bez DPH se do registru smluv nezveřejňují.</p>`}
+  ${blokNapadu(p.napady)}
   <h2 class="oddil" id="k-sprm">Vazba na Strategický plán</h2><p class="stav sp2" style="margin-top:0">${sprmText(p,false)}</p>
   ${p.poznamka?`<p class="pozn" style="margin-top:18px">* ${esc(p.poznamka)}</p>`:""}
   <p class="nahlasit"><a href="mailto:info@trebonaci.cz?subject=${encodeURIComponent("Oprava v Otevřené radnici: "+p.nazev)}&body=${encodeURIComponent('U akce „'+p.nazev+'" jsem našel nepřesnost:\n\n\nOdkaz na kartu: '+location.origin+"/"+p.id)}">Našli jste chybu nebo nepřesnost? Napište nám.</a></p>
@@ -1017,6 +1018,8 @@ function souhrnPripravy(){const u=U.find(x=>x.id==="zasobnik-priprava");if(!u)re
   <p class="pozn" style="max-width:62ch;margin-top:-12px">Kolik stojí příprava projektů, které se zatím nestaví: smluvní ceny studií, projektových dokumentací a průzkumů (registr smluv, E-ZAK). Zakázka a smlouva na tutéž práci se počítají jednou. ${esc(u.srovnatelnost||"")}</p>`;}
 // karta projektu v zásobníku (#348): stejná páteř procesu jako u nápadů, doklady a ceny přípravy
 const KROKY_PROCESU=[["Záměr","nápad nebo opatření plánu"],["Příprava projektu","v zásobníku"],["Akční plán","peníze v rozpočtu"],["Realizace","soutěž, stavba"],["Dokončeno","v užívání"]];
+function blokNapadu(napady){   // nápady občanů na kartě přípravy i investice (#350)
+  return napady?.length?`<section class="kp-napady"><span class="kp-nl">Nápady občanů</span><h2>${napady.length===1?"Projekt navazuje na nápad z mapy Třeboňáků":"Projekt navazuje na nápady z mapy Třeboňáků"}</h2>${napady.map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.nazev)}</b><small>${pl(n.podpora,"člověk podpořil","lidé podpořili","lidí podpořilo")} · ${pl(n.diskuse,"příspěvek","příspěvky","příspěvků")} v diskusi${n.stav_nazev?" · "+esc(n.stav_nazev):""}</small><span>Diskuse a podpora na trebonaci.cz ↗</span></a>`).join("")}<p class="pozn">Nápad a projekt propojujeme my. Diskuse zůstává u nápadu, doklady a ceny jsou tady.</p></section>`:"";}
 function kartaPripravy(x){
   const r=zPol().sort((a,b)=>(STUPEN[b.pripravenost.stupen]-STUPEN[a.pripravenost.stupen])||a.nazev.localeCompare(b.nazev,"cs"));
   const i=r.findIndex(y=>y.id===x.id);const pred=i>0?r[i-1]:null,dal=i>=0&&i<r.length-1?r[i+1]:null;
@@ -1053,7 +1056,7 @@ function kartaPripravy(x){
   <h2 class="oddil">Doklady</h2>
   ${dok.length?`<ol class="kp-dok">${dok.map(radekDok).join("")}</ol><p class="pozn">Ceny opisujeme z registru smluv a E-ZAK. Zakázka a smlouva na tutéž práci se počítají jednou. Přiřazení dokladů k projektu je naše propojení podle názvu.</p>`
    :x.zdroj?.url?`<p>Zatím bez smlouvy. Záměr dokládá <a href="${esc(x.zdroj.url)}" target="_blank" rel="noopener">${esc(x.zdroj.popis||"zdroj")}</a>.</p>`:"<p>Zatím bez dokladů.</p>"}
-  ${x.napady?.length?`<section class="kp-napady"><span class="kp-nl">Nápady občanů</span><h2>${x.napady.length===1?"Projekt navazuje na nápad z mapy Třeboňáků":"Projekt navazuje na nápady z mapy Třeboňáků"}</h2>${x.napady.map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><b>${esc(n.nazev)}</b><small>${pl(n.podpora,"člověk podpořil","lidé podpořili","lidí podpořilo")} · ${pl(n.diskuse,"příspěvek","příspěvky","příspěvků")} v diskusi${n.stav_nazev?" · "+esc(n.stav_nazev):""}</small><span>Diskuse a podpora na trebonaci.cz ↗</span></a>`).join("")}<p class="pozn">Nápad a projekt propojujeme my. Diskuse zůstává u nápadu, doklady a ceny jsou tady.</p></section>`:""}
+  ${blokNapadu(x.napady)}
   <h2 class="oddil">Vazba na Strategický plán</h2><p class="stav sp2" style="margin-top:0">${sprmText(x,false)}</p>
   <p class="pozn" style="margin-top:18px">Zásobník je náš pracovní přehled, ne dokument schválený městem.</p>
   <p class="nahlasit"><a href="mailto:info@trebonaci.cz?subject=${encodeURIComponent("Oprava v Otevřené radnici: "+x.nazev)}&body=${encodeURIComponent('U projektu „'+x.nazev+'" jsem našel nepřesnost:\n\n\nOdkaz na kartu: '+location.origin+"/priprava-"+x.id)}">Našli jste chybu nebo nepřesnost? Napište nám.</a></p>

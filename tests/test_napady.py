@@ -65,3 +65,25 @@ def test_vazby_napadu_a_odvozeny_stav():
     assert v[0]["projekty"][0]["jistota"] == "nase_propojeni"
     assert napady_vazby.sestav([{"typ": "polozka", "id": "d", "nazev": "D", "faze": "realizovano",
                                  "napady": [n(1)]}])[0]["stav_odvozeny"] == "hotovo"
+
+
+def test_vazby_napadu_z_karty_investice():
+    """#350: nápad propojený s kartou investice – stav podle fáze karty, odkaz na /<id>."""
+    from pipeline import napady_vazby
+    n = lambda i: {"id": i}
+    zas = [{"typ": "polozka", "id": "a", "nazev": "A", "faze": "zasobnik", "napady": [n(5)]}]
+    proj = [{"id": "x", "nazev": "X", "faze": "pripravuje_se", "napady": [n(9)]},
+            {"id": "y", "nazev": "Y", "faze": "probiha", "napady": [n(5)]},
+            {"id": "z", "nazev": "Z", "faze": "dokonceno"}]
+    v = {x["napad_id"]: x for x in napady_vazby.sestav(zas, proj)}
+    assert v[9]["stav_odvozeny"] == "v_akcnim_planu" and v[9]["projekty"][0]["url"] == "https://radnice.trebonaci.cz/x"
+    assert v[5]["stav_odvozeny"] == "realizuje_se" and [p["druh"] for p in v[5]["projekty"]] == ["zasobnik", "investice"]
+    assert napady_vazby.sestav([], [{"id": "h", "nazev": "H", "faze": "dokonceno",
+                                    "napady": [n(1)]}])[0]["stav_odvozeny"] == "hotovo"
+
+
+def test_kontrola_napadu_spolecna():
+    from pipeline import zasobnik
+    assert zasobnik.chyby_napadu("projekt p", [1], {1: {}}) == []
+    assert zasobnik.chyby_napadu("projekt p", [2], {1: {}}) == ["projekt p: nápad 2 mezi zveřejněnými nápady není"]
+    assert zasobnik.chyby_napadu("projekt p", [1], None)[0].endswith("nejsou stažené (raw/napady/napady.json)")

@@ -497,3 +497,10 @@ def test_karta_realizovaneho_projektu():
     assert 'const x=zVse().find(y=>"priprava-"+y.id===h)' in html
     assert "stavba má ukončené plnění" in html and 'const hotovo=x.faze==="realizovano",krok=hotovo?4:1;' in html
     assert '(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění")' in html   # doklad o dokončení (Codex #355)
+
+
+def test_napady_na_karte_investice():
+    """#350: blok nápadů občanů sdílí karta přípravy i karta investice."""
+    html = build.sestav()
+    assert "function blokNapadu(napady)" in html
+    assert "${blokNapadu(p.napady)}" in html and "${blokNapadu(x.napady)}" in html
