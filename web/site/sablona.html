@@ -1025,6 +1025,7 @@ function kartaPripravy(x){
   const i=r.findIndex(y=>y.id===x.id);const pred=i>0?r[i-1]:null,dal=i>=0&&i<r.length-1?r[i+1]:null;
   const s=STUPEN[x.pripravenost.stupen]??0;
   const hotovo=x.faze==="realizovano",krok=hotovo?4:1;
+  const obecnyProjekt=x.pripravenost.stupen==="projekt";   // název smlouvy neříká, pro jaký stupeň (#350)
   const c=x.cena_pripravy||{};const sm=c.smlouvy||{};const dd=c.dodatky||{};
   // částky se jen opisují z pipeline (smlouvy a dodatky zvlášť), šablona je nesčítá
   const cenaB=sm.s_dph!=null?kcp(sm.s_dph):sm.bez_dph!=null?kcp(sm.bez_dph)+" bez DPH":"bez smlouvy";
@@ -1051,7 +1052,8 @@ function kartaPripravy(x){
   <p class="kp-dal">${hotovo?`<b>Hotovo:</b> po projektové přípravě město zadalo stavbu a v E-ZAK je plnění ukončené: ${(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění").map(z=>`${z.url?`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(rozepis(z.nazev))}</a>`:esc(rozepis(z.nazev))} (${dat(z.datum)}, ${esc(z.stav)})`).join("; ")}.`:`<b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až se začne soutěžit stavba, stane se z něj karta investice.`}</p>
   <h2 class="oddil">Jak daleko je projektová příprava</h2>
   <p class="pozn" style="margin-top:0">Stupeň říká, co bylo <b>zadáno</b> smlouvou nebo zakázkou, ne že je hotovo.</p>
-  <ol class="faze-pruh" aria-label="Stupeň projektové přípravy">${STUPEN_KRATCE.map((n,k)=>`<li class="${k<s?"hot":k===s?"ted":""}"><b>${n}</b><span>${k===s&&stupenDat(k)?"zadáno "+dat(stupenDat(k)):k<=s?"&nbsp;":"zatím ne"}</span></li>`).join("")}</ol>
+  <ol class="faze-pruh" aria-label="Stupeň projektové přípravy">${STUPEN_KRATCE.map((n,k)=>`<li class="${k<s?"hot":k===s?"ted":""}"><b>${n}</b><span>${k===s&&stupenDat(k)?"zadáno "+dat(stupenDat(k)):k<=s?"&nbsp;":obecnyProjekt?"nevíme":"zatím ne"}</span></li>`).join("")}</ol>
+  ${x.pripravenost.citace?`<p class="pozn">Podle textu smlouvy (str. ${x.pripravenost.citace.strana}): „${esc(x.pripravenost.citace.text)}“ <a href="${esc(x.pripravenost.citace.url)}" target="_blank" rel="noopener">smlouva ↗</a></p>`:obecnyProjekt?`<p class="pozn">Ze smlouvy zatím nevíme, jestli projekt zahrnuje i dokumentaci pro povolení nebo pro provedení stavby.</p>`:""}
   ${x.faze==="stavba"?`<p class="stav"><i>Už se soutěží stavba – projekt patří mezi investice.</i></p>`:""}
   <h2 class="oddil">Doklady</h2>
   ${dok.length?`<ol class="kp-dok">${dok.map(radekDok).join("")}</ol><p class="pozn">Ceny opisujeme z registru smluv a E-ZAK. Zakázka a smlouva na tutéž práci se počítají jednou. Přiřazení dokladů k projektu je naše propojení podle názvu.</p>`

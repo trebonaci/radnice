@@ -69,6 +69,54 @@ def stupen(text: str) -> str:
             "projekt pro stavební řízení": "projekt_povoleni"}.get(druh, "projekt")
 
 
+# Rozsah zakázky v textu smlouvy (úryvky z `raw/smlouvy/terminy.json`, `pipeline/zdroje/prilohy_smluv.py`):
+# „ve stupni pro vydání povolení stavby (DVPS)“, „pro zadání a provedení stavby (DZS/DPS)“ (15. 12. 2026).
+RE_TEXT_PROVADECI = re.compile(r"proveden[ií]\s+stavby|prov[aá]d[ěe]c\w*\s+(?:projekt|dokumentac)|\bDPS\b|\bDZS\b", re.I)
+RE_TEXT_POVOLENI = re.compile(r"povolen[ií]\s+stavby|stavebn\w*\s+povolen|spole[čc]n\w*\s+povolen|"
+                              r"[úu]zemn\w*\s+rozhodnut|\bDVPS\b|\bDSP\b|\bDUR\b", re.I)
+
+
+def nacti_uryvky_stupne(koren: Path) -> dict[str, list[dict]]:
+    """{zdroj_id: [{url, strana, text}]} úryvků o rozsahu projektové dokumentace z příloh smluv."""
+    cesta = koren / "raw" / "smlouvy" / "terminy.json"
+    if not cesta.exists():
+        return {}
+    vysledek = {}
+    for zid, z in json.loads(cesta.read_text(encoding="utf-8")).items():
+        u = [{"url": f["url"], "strana": x["strana"], "text": x["text"]}
+             for f in z.get("soubory") or [] for x in f.get("uryvky_stupne") or []]
+        if u:
+            vysledek[zid] = u
+    return vysledek
+
+
+def _veta(text: str, m: re.Match) -> str:
+    """Doslovná věta (část úryvku mezi tečkami) se shodou – citace pro kartu."""
+    od = max(text.rfind(". ", 0, m.start()) + 2, 0) if text.rfind(". ", 0, m.start()) >= 0 else 0
+    do = text.find(". ", m.end())
+    return text[od:(do + 1 if do >= 0 else len(text))].strip()[:400]
+
+
+def stupen_ze_smlouvy(uryvky: list[dict]) -> tuple[str, dict] | None:
+    """Nejvyšší stupeň, který text smlouvy výslovně zadává, s doslovnou citací (strana, URL přílohy)."""
+    for st, vzor in (("projekt_provadeci", RE_TEXT_PROVADECI), ("projekt_povoleni", RE_TEXT_POVOLENI)):
+        for u in uryvky:
+            t = RE_DPS_DUM.sub("dům s pečovatelskou službou", u["text"])
+            m = vzor.search(t)
+            if m:
+                citace = _veta(u["text"], m)
+                return st, {"text": citace, "url": u["url"], "strana": u["strana"]}
+    return None
+
+
+def _stupen_dokladu(d: dict, uryvky: dict[str, list[dict]]) -> tuple[str, dict | None]:
+    st = stupen(d["text"])
+    z_textu = stupen_ze_smlouvy(uryvky.get(d["id"]) or [])
+    if z_textu and PORADI[z_textu[0]] > PORADI[st]:
+        return z_textu
+    return st, None
+
+
 def nacti(koren: Path) -> list[dict]:
     cesta = koren / "data" / "zasobnik.yaml"
     if not cesta.exists():
@@ -218,22 +266,27 @@ def _stavby(polozka: dict, data: dict, v_kartach: set[str]) -> list[dict]:
             and modul_projekty.role(z["nazev"]) == "stavba" and modul_projekty._odpovida(z["nazev"], polozka)]
 
 
-def sestav_polozku(p: dict, doklady: list[dict], data: dict, v_kartach: set[str], subjekty: dict) -> dict:
+def sestav_polozku(p: dict, doklady: list[dict], data: dict, v_kartach: set[str], subjekty: dict,
+                   uryvky: dict[str, list[dict]] | None = None) -> dict:
+    uryvky = uryvky or {}
     moje = sorted((d for d in doklady if d["id"] not in v_kartach and modul_projekty._odpovida(d["text"], p)),
                   key=lambda d: (d["datum"] or "", d["id"]))
     pripravenost = {"stupen": "zamer", "nazev": NAZEV_STUPNE["zamer"], "doklad": None,
                     "jistota": "dolozeno" if p.get("zdroj") else "nevime"}
     for d in moje:
-        st = stupen(d["text"])
+        st, citace = _stupen_dokladu(d, uryvky)
         if PORADI[st] >= PORADI[pripravenost["stupen"]]:
             pripravenost = {"stupen": st, "nazev": NAZEV_STUPNE[st], "doklad": d, "jistota": "dolozeno"}
+            if citace:   # stupeň z textu smlouvy, ne z názvu
+                pripravenost["citace"] = citace
     nositele = list(dict.fromkeys(d["ico"] for d in moje if d["ico"]))
     return {
         "typ": "polozka", "id": p["id"], "nazev": p["nazev"], "popis": p.get("popis"), "oblast": p.get("oblast"),
         "nositele": [{"ico": i, "nazev": subjekty.get(i, i)} for i in nositele],
         "nositel_jistota": "nase_propojeni" if nositele else "nevime",
         "pripravenost": pripravenost,
-        "doklady": (dokl := [d | {"stupen": stupen(d["text"]), "jistota": "nase_propojeni"} for d in zapocti(moje)]),
+        "doklady": (dokl := [d | {"stupen": _stupen_dokladu(d, uryvky)[0], "jistota": "nase_propojeni"}
+                             for d in zapocti(moje)]),
         "cena_pripravy": cena_pripravy(dokl),
         "prvni_doklad": moje[0]["datum"] if moje else None,
         "odhad": _odhad(p.get("odhad")),
@@ -328,11 +381,12 @@ def sestav(koren: Path, data: dict, projekty: list[dict]) -> tuple[list[dict], l
     if chyby:
         return [], chyby
     subjekty = nacti_subjekty(koren)
+    uryvky = nacti_uryvky_stupne(koren)
     doklady = _doklady(data)
     v_kartach = _v_kartach(projekty)
     vysledek = []
     for p in rucni:
-        z = sestav_polozku(p, doklady, data, v_kartach, subjekty)
+        z = sestav_polozku(p, doklady, data, v_kartach, subjekty, uryvky)
         z["sprm"] = modul_projekty.prirad_sprm(z, p, aktivity, pravidla)
         z["napady"] = napady_polozky(p, napady)
         vysledek.append(z)
