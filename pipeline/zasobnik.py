@@ -98,8 +98,16 @@ def _veta(text: str, m: re.Match) -> str:
     return re.sub(r"^[\ue000-\uf8ff•\-–\s]+", "", text[od:(do + 1 if do >= 0 else len(text))]).strip()[:400]
 
 
-RE_NEZADANO = re.compile(r"\bnen[ií]\b|\bnebud\w*|\bnejsou\b|nezahrnuj\w*|neobsahuj\w*|\bmimo\b|\bkrom[ěe]\b|"
+RE_NEZADANO = re.compile(r"\bnen[ií]\b|\bnebud\w*|\bnejsou\b|nezahrnuj\w*|neobsahuj\w*|\bmimo\b|"
                          r"nen[ií]\s+sou[čc][áa]st", re.I)
+
+
+def _klauzule(text: str, m: re.Match) -> str:
+    """Část věty se shodou mezi čárkami, středníky a tečkami – výluka („nezahrnuje autorský dozor“) v jiné
+    klauzuli téže věty zadaný stupeň neruší (úklid #326)."""
+    od = max(text.rfind(z, 0, m.start()) for z in (",", ";", ". ", ":")) + 1
+    konce = [i for i in (text.find(z, m.end()) for z in (",", ";", ". ")) if i >= 0]
+    return text[od:min(konce) if konce else len(text)]
 
 
 def stupen_ze_smlouvy(uryvky: list[dict]) -> tuple[str, dict] | None:
@@ -112,7 +120,7 @@ def stupen_ze_smlouvy(uryvky: list[dict]) -> tuple[str, dict] | None:
             t = RE_DPS_DUM.sub(lambda m: "x" * len(m.group(0)), u["text"])
             for m in vzor.finditer(t):
                 citace = _veta(u["text"], m)
-                if not RE_NEZADANO.search(citace):
+                if not RE_NEZADANO.search(_klauzule(t, m)):
                     return st, {"text": citace, "url": u["url"], "strana": u["strana"]}
     return None
 

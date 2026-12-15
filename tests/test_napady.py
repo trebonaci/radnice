@@ -87,3 +87,15 @@ def test_kontrola_napadu_spolecna():
     assert zasobnik.chyby_napadu("projekt p", [1], {1: {}}) == []
     assert zasobnik.chyby_napadu("projekt p", [2], {1: {}}) == ["projekt p: nápad 2 mezi zveřejněnými nápady není"]
     assert zasobnik.chyby_napadu("projekt p", [1], None)[0].endswith("nejsou stažené (raw/napady/napady.json)")
+
+
+def test_chybne_id_napadu_u_investice_jen_nahlasi(tmp_path, monkeypatch):
+    """Úklid #326 (nález Codexu v #363): nečíselné id nápadu u karty investice je chyba kontroly, ne pád."""
+    from pipeline import projekty, zasobnik
+    monkeypatch.setattr(projekty, "nacti_projekty", lambda koren: [
+        {"id": "p", "nazev": "P", "vazby": {"hledat": ["x"]}, "napady": ["x"]}])
+    monkeypatch.setattr(projekty, "nacti_sprm", lambda koren: ({}, []))
+    monkeypatch.setattr(zasobnik, "nacti_napady", lambda koren: {1: {"id": 1}})
+    monkeypatch.setattr(projekty, "sestav_projekt", lambda p, data: {"id": p["id"]})
+    vysledek, chyby = projekty.sestav(tmp_path, {})
+    assert any("není číslo" in c for c in chyby) and "napady" not in vysledek[0]

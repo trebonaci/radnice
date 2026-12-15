@@ -204,3 +204,14 @@ def test_citace_bez_odrazky_z_pdf():
     u = [{"url": "x", "strana": 1, "text": "Délka 710 m. \uf02d Zpracování PD ve stupni DZS/DPS. Další."}]
     st, cit = zasobnik.stupen_ze_smlouvy(u)
     assert st == "projekt_provadeci" and cit["text"] == "Zpracování PD ve stupni DZS/DPS." and cit["text"] in u[0]["text"]
+
+
+def test_vyluka_jen_ve_vlastni_klauzuli():
+    """Úklid #326 (nález Codexu v #365): výluka jiné služby v téže větě stupeň neruší."""
+    u = [{"url": "x", "strana": 1, "text": "Zhotovitel zpracuje dokumentaci pro provedení stavby, která nezahrnuje autorský dozor."}]
+    assert zasobnik.stupen_ze_smlouvy(u)[0] == "projekt_provadeci"
+    u = [{"url": "x", "strana": 1, "text": "Kromě dokumentace pro povolení stavby zhotovitel zpracuje také dokumentaci pro provedení stavby."}]
+    assert zasobnik.stupen_ze_smlouvy(u)[0] == "projekt_provadeci"
+    u = [{"url": "x", "strana": 1, "text": "Předmětem je dokumentace pro povolení stavby. "
+                                           "Dokumentace pro provedení stavby není předmětem této smlouvy."}]
+    assert zasobnik.stupen_ze_smlouvy(u)[0] == "projekt_povoleni"
