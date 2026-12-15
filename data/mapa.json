@@ -1736,6 +1736,35 @@
     "okruh_podle": "téma"
   },
   {
+    "id": "auto-vz-972",
+    "typ": "investice",
+    "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "faze": "probiha",
+    "oblast": "bydleni",
+    "misto": [
+      {
+        "druh": "adresa",
+        "nazev": "Dukelská 148",
+        "bod": [
+          14.772896,
+          49.004675
+        ],
+        "ruian_kod": "14827891",
+        "jistota": "nase_propojeni",
+        "zdroj": "RÚIAN podle názvu akce"
+      }
+    ],
+    "geometrie": {
+      "type": "Point",
+      "coordinates": [
+        14.772896,
+        49.004675
+      ]
+    },
+    "okruh": "bydleni_pece",
+    "okruh_podle": "téma"
+  },
+  {
     "id": "auto-vz-971",
     "typ": "investice",
     "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
@@ -1778,7 +1807,7 @@
     "id": "auto-vz-961",
     "typ": "investice",
     "nazev": "Revitalizace kolonády Bertiných lázní",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "oblast": "kultura",
     "misto": [
       {

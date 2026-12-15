@@ -1,5 +1,22 @@
 [
   {
+    "id": "zprava-ezak-VZ-972-vyhlaseni-2026-12-15",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-15",
+    "okruh": "bydleni_pece",
+    "titulek": "Výběrové řízení vyhlášeno: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "Zadavatel Město Třeboň vyhlásil výběrové řízení „Stavební opravy bytu č. 1 Dukelská 148, Třeboň“ (řízení: Veřejné zakázky malého rozsahu).",
+    "castka": null,
+    "projekt_id": "auto-vz-972",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
     "id": "zprava-ezak-VZ-971-vyhlaseni-2026-12-10",
     "druh": "vyberove_rizeni",
     "datum": "2026-12-10",
@@ -53,7 +70,14 @@
       }
     ],
     "jistota": "naše propojení",
-    "jmeno_podnikatele": "Jiří Jokl"
+    "jmeno_podnikatele": "Jiří Jokl",
+    "komentar": {
+      "text": "Dodatek snižuje cenu díla: některé zemní a povrchové práce se neprovedou a naopak se doplní zaměření stavby, dopravní značení a bourání betonových patek po sloupech osvětlení.",
+      "citace": "Vícepráce – geodetické zaměření skutečného provedení stavby",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/49016026/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%203%20-%20kryc%C3%AD%20list%20s%20polo%C5%BEkov%C3%BDm%20rozpo%C4%8Dtem.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40679930",
@@ -74,7 +98,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/40679930"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek doplňuje stavbu o dodatečné práce (uložení nevhodné zeminy na skládce a návoz vhodné zeminy), upravuje skutečně provedené množství a odečítá neprováděné položky.",
+      "citace": "Změnový list č. 1, který řeší uložení nevhodné zeminy k zásypům na skládce a návoz vhodné zeminy do násypů do místa stavby.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48971378/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40716814",
@@ -88,14 +119,45 @@
       "druh": "smluvni",
       "s_dph": true
     },
-    "projekt_id": null,
+    "projekt_id": "auto-vz-972",
     "zdroje": [
       {
         "nazev": "Registr smluv: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
         "url": "https://smlouvy.gov.cz/smlouva/40716814"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-972:2026-12-07",
+      "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+      "pocet": 2
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-972-vyber-2026-12-07",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-07",
+    "okruh": "bydleni_pece",
+    "titulek": "Vybrán dodavatel: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "Ve výběrovém řízení „Stavební opravy bytu č. 1 Dukelská 148, Třeboň“ byla uzavřena smlouva s dodavatelem Renostav Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 1810439.21,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": "auto-vz-972",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-972:2026-12-07",
+      "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+      "pocet": 2
+    }
   },
   {
     "id": "zprava-ezak-VZ-969-vyhlaseni-2026-12-04",
@@ -230,6 +292,23 @@
     "jistota": "naše propojení"
   },
   {
+    "id": "zprava-ezak-VZ-966-ukonceni-2026-11-27",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-11-27",
+    "okruh": "doprava_prostor",
+    "titulek": "Plnění ukončeno: Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "fve-cov-brilice",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_966.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
     "id": "zprava-rs-40514758",
     "druh": "dodatek",
     "datum": "2026-11-26",
@@ -248,7 +327,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/40514758"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Dodatek upravuje cenu za správu a provoz veřejného osvětlení na období od 1. 12. 2026 do 30. 11. 2027.",
+      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48785954/Dodatek%2025%20VO%20RS.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40513214",
@@ -269,7 +355,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/40513214"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Dodatek mění cenu za čištění města a údržbu komunikací na období od 1. 12. 2026 do 30. 11. 2027.",
+      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48784146/Dodatek%2030%20komun%20RS.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40663138",
@@ -2051,6 +2144,13 @@
       "id": "sportovni-hala-ubytovani:2026-10-27",
       "nazev": "Ubytování ve sportovní hale (nástavba a přístavba)",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Dodatek upravuje smlouvu o dílo na zpracování projektové dokumentace k ubytovacímu objektu sportovní haly v Třeboni.",
+      "citace": "Smlouvu o dílo, jejímž předmětem je závazek zhotovitele zpracovat a předat objednateli projektovou dokumentaci",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48335029/Dodatek%20%C4%8D.%201%20%20-%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -2106,6 +2206,13 @@
       "id": "sportovni-hala-ubytovani:2026-10-27",
       "nazev": "Ubytování ve sportovní hale (nástavba a přístavba)",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Dodatek doplňuje do dodávky úpravy vybavení interiéru ubytování a zahrnuje zvýšené náklady na stěhování nábytku, protože nebyl umožněn příjezd k hlavnímu vchodu.",
+      "citace": "Zvýšené náklady při stěhování nábytku do objektu ubytování z důvodu neumožnění příjezdu k hlavnímu vchodu do ubytování.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48334325/Dodatek%20%C4%8D.%202%20registr%20smluv.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -2131,7 +2238,14 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15164/Z-113-26-10-21-A.pdf#page=9"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje cenu stavebních úprav ulice Budějovické kvůli vícepracím a méněpracím podle schváleného změnového listu; ostatní podmínky smlouvy zůstávají.",
+      "citace": "V ostatních částech zůstává smlouva o dílo beze změny.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48332441/Dodatek%202%20Budejovicka%20RS.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40109301",
@@ -3242,7 +3356,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/39843365"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje stavbu hřiště: některé práce odpadají (např. přesazení stromu, rozebrání oplocení) a jiné přibývají (např. delší trasa vodovodní přípojky).",
+      "citace": "Dělší trasa vodovodní přípojky bm 5,000 3 800,00 19 000,00",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48020577/Polo%C5%BEkov%C3%BD%20rozpo%C4%8Det%20pro%20Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-39840721",
@@ -3654,7 +3775,14 @@
       }
     ],
     "jistota": "naše propojení",
-    "jmeno_podnikatele": "Ing. Pavel Houška"
+    "jmeno_podnikatele": "Ing. Pavel Houška",
+    "komentar": {
+      "text": "Dodatek prodlužuje dobu plnění smlouvy na výkon koordinátora bezpečnosti práce při stavbě sportovní haly o 35 dnů, protože se prodloužily stavební práce.",
+      "citace": "prodloužení termínu plnění o 35 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47910993/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-914-ukonceni-2026-10-01",
@@ -3697,6 +3825,13 @@
       "id": "sportovni-hala-ubytovani:2026-09-30",
       "nazev": "Ubytování ve sportovní hale (nástavba a přístavba)",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Dodatek upravuje vybavení ubytování v hale: mění se provedení některých kusů nábytku (např. židle, hrany, výška skříní) a termín instalace kvůli prodloužení stavebních prací.",
+      "citace": "Změnu termínu instalace zboží v místě plnění z důvodu prodloužení termínu na dokončení stavebních prací zhotoviteli stavby.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47885661/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -3722,7 +3857,14 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15072/Z-111-26-09-23-A.pdf#page=6"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje cenu stavebních úprav Budějovické ulice podle změnového listu, který zahrnuje vícepráce a méněpráce; ostatní podmínky smlouvy zůstávají.",
+      "citace": "podle specifikace víceprací a méněprací ve schváleném Změnovém listu č. 1",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47898181/Dodatek%201%20Budejovicka%20RS.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-39725837",
@@ -3749,6 +3891,13 @@
       "id": "pristavba-telocvicen:2026-09-30",
       "nazev": "Přístavba dvou tělocvičen sportovní haly",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Dodatek prodlužuje dobu plnění smlouvy na koordinátora bezpečnosti práce o 15 dnů, protože se prodloužilo provádění stavebních prací na přístavbě tělocvičen.",
+      "citace": "prodloužení termínu plnění o 15 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47884205/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -3776,6 +3925,13 @@
       "id": "sportovni-hala-ubytovani:2026-09-30",
       "nazev": "Ubytování ve sportovní hale (nástavba a přístavba)",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Dodatek prodlužuje dobu plnění technického dozoru stavebníka o 35 dnů, protože se prodloužilo provádění stavebních prací na sportovní hale.",
+      "citace": "prodloužení termínu plnění o 35 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47883717/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -3803,7 +3959,48 @@
       "id": "pristavba-telocvicen:2026-09-30",
       "nazev": "Přístavba dvou tělocvičen sportovní haly",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Dodatek prodlužuje dobu plnění smlouvy o technický dozor stavebníka o 15 dnů, protože se prodloužilo provádění stavebních prací na přístavbě tělocvičen.",
+      "citace": "prodloužení termínu plnění o 15 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47882989/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
+  },
+  {
+    "id": "zprava-ezak-VZ-970-ukonceni-2026-09-30",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-09-30",
+    "okruh": "sport_kultura",
+    "titulek": "Plnění ukončeno: Multifunkční hřiště Branná",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Multifunkční hřiště Branná“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-970",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Multifunkční hřiště Branná",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_970.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-947-ukonceni-2026-09-30",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-09-30",
+    "okruh": "skoly",
+    "titulek": "Plnění ukončeno: Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "fve-zs-na-sadech",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_947.html"
+      }
+    ],
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-39711481",
@@ -3830,10 +4027,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a změna ceny díla, změna termínu dokončení).",
-      "citace": "Důvodem jsou zejména nepředpokládané vícepráce, které nebylo možné před zahájením stavebních prací předvídat",
+      "text": "Kvůli nepředvídaným vícepracem (odhalená kanalizace, delší veřejné osvětlení, betonové konstrukce pod vozovkou) se mění cena a termín dokončení se prodlužuje do 30. 10. 2026.",
+      "citace": "Důvodem jsou zejména nepředpokládané vícepráce, které nebylo možné před zahájením stavebních prací předvídat.",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/47867377/Dodatek%20%C4%8D.1_anonymizovan%C3%BD.pdf#page=2",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -5182,12 +5379,39 @@
       }
     ],
     "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-941:2026-08-31",
+      "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+      "pocet": 2
+    },
     "komentar": {
       "text": "Dodatek mění cenu stavby o vícepráce a méněpráce, které se ukázaly nutné při stavebních pracích; termín dokončení se nemění.",
       "citace": "Termín dokončení díla se nemění.",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/47433827/Dodatek%20%C4%8D.1%20ke%20SOD%20-%20kotelny%20DPS%201A%201C_anonymizovan%C3%BD.pdf#page=2",
       "komentar_ai": true,
       "jistota": "dolozeno"
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-941-ukonceni-2026-08-31",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-08-31",
+    "okruh": "bydleni_pece",
+    "titulek": "Plnění ukončeno: Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-941",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_941.html"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-941:2026-08-31",
+      "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+      "pocet": 2
     }
   },
   {
@@ -5256,6 +5480,30 @@
       {
         "nazev": "Registr smluv: Stavební úpravy části MK ul. Sídliště v Třeboni - v úseku od silnice III/15512 po čp. 1158 - dodatek č. 3",
         "url": "https://smlouvy.gov.cz/smlouva/39302391"
+      }
+    ],
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje cenu stavby podle změnových listů: dopočítává skutečně provedené práce na vodovodu, kanalizaci a komunikaci a odečítá neprováděné osvětlení.",
+      "citace": "Změnový list č. 11, který řeší odpočet neprováděných položek veřejného osvětlení.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47403651/Dodatek%20%C4%8D.%203%20-%20registr%20smluv.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-971-ukonceni-2026-08-24",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-08-24",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Plnění ukončeno: Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-971",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html"
       }
     ],
     "jistota": "naše propojení"
@@ -6166,7 +6414,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/38507502"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Dodatek od 1. 7. 2026 vyřazuje ze smlouvy pronajatý kopírovací stroj Konica Minolta bizhub C360i.",
+      "citace": "Tímto dodatkem se od 1.7.2026. vyřazuje ze smlouvy stroj Konica Minolta bizhub C360i",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/46500118/N131-17_anonym.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-38441142",
@@ -6575,7 +6830,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/38180737"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek snižuje rozsah stavby Svět pohybu v Třeboni o práce a dodávky, které se na místě stavby neprovádějí (méněpráce).",
+      "citace": "Méněpráce – neprováděné práce a dodávky v místě stavby",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/46126397/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20an.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-945-vyber-2026-05-29",
@@ -7211,10 +7473,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a méněpráce, změna ceny díla).",
-      "citace": "ve změně ceny díla, na základě provedení méněprací a víceprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
+      "text": "Dodatek mění cenu díla na veřejné osvětlení v Táboritské ulici, protože se při stavbě provedly méněpráce a vícepráce nutné k dokončení díla.",
+      "citace": "na základě provedení méněprací a víceprací nutných k dokončení díla",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/45746453/VO%20Taboritska%20dod%201%20s%20pril%20RS.pdf#page=1",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -8757,7 +9019,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/36612953"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje rozsah prací na stavbě: odpadá zpevněná plocha z kamenných valounů, místo ní je záhon na růže, a neprovádí se část prací na veřejném osvětlení.",
+      "citace": "Méněpráce – odpočet neprováděných prací a dodávek (místo zpevněné plochy z valounů je záhon na růže)",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/44349121/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%202%20-%20kryc%C3%AD%20list%20anonymizovan%C3%BD.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-36589129",
@@ -9196,6 +9465,13 @@
       "id": "ulice-valy:2025-12-19",
       "nazev": "Ulice Valy – stavební úpravy",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Dodatek upravuje rozsah stavby: některé práce odpadají (například plochy v majetku NPÚ) a jiné přibývají, mimo jiné kvůli změně trasy kanalizace po archeologickém nálezu.",
+      "citace": "změna trasy kanalizace z důvodu archeologicky cenného nálezu",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43856701/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20kryc%C3%AD%20anonymizovan%C3%BD.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -9565,7 +9841,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/36026805"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek snižuje cenu díla, protože se kvůli počasí neprováděly některé práce (živičný postřik a zalití rostlin) a vypustily se některé vedlejší náklady stavby.",
+      "citace": "z klimatických důvodů neprováděný živičný spojovací postřik a zalití rostlin",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43690313/Dodatek%202%20s%20pril%20RS.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-37069157",
@@ -9727,10 +10010,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a méněpráce, změna ceny díla, změna termínu dokončení).",
-      "citace": "(příloha), takto: Cena díla dle Smlouvy o dílo ze dne 10.09.2025, bez DPH 9.321.653,80 Kč Vícepráce a méněpráce dle Změnového listu č",
+      "text": "Dodatek snižuje cenu díla podle změnového listu a prodlužuje termín dokončení o 8 kalendářních dnů, protože se zvětšil rozsah prací.",
+      "citace": "prodloužení termínu dokončení díla o 8 kalendářních dnů, z důvodu zvětšení rozsahu prací dle Změnového listu č. 1",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/43582665/Dodatek%201%20s%20pril%20RS.pdf#page=2",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -9905,7 +10188,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35839173"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek mění termín dokončení stavebních úprav ulice Valy, protože na stavbě probíhá archeologický průzkum.",
+      "citace": "dochází ke změně termínu dokončení díla z důvodu prováděného archeologického průzkumu v místě stavby",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43473605/Dodatek%20%C4%8D.%201%20ke%20SOD.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35834345",
@@ -10783,7 +11073,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35224981"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje rozsah prací na rekonstrukci fasády: mění se položky u otvorových prvků, například repase a nový obloukový nadsvětlík nad vstupními dveřmi.",
+      "citace": "Repase stáv. nadsvětlíku vstupních dveří VD1 kus -1,00000",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/42767541/ZL%20%C4%8D.2.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35154005",
@@ -11022,7 +11319,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/34915761"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek rozšiřuje opravu fasády o dodatečné práce a dodávky ze změnového listu, který řeší narovnání výměr provedených oprav omítek, lešení a zábrany proti jiřičkám.",
+      "citace": "narovnání výměr skutečně provedených oprav omítek, příplatků za použití lešení a ochranných sítí, dodávku a montáž zábran proti jiřičkám",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/42407245/Dodatek%20%C4%8D.%203%20registr%20smluv.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-34875489",
@@ -11196,7 +11500,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/34862621"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje rekonstrukci fasády staré budovy ZŠ Na Sadech (západní strana, dvorní část) podle změnového listu, např. o dozdívku pod okno.",
+      "citace": "dozdívka pod okno O2 : 1,3*1,5",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/42346773/ZL%20%C4%8D.1.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-34746197",
@@ -12944,10 +13255,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a rozšíření předmětu díla, změna ceny díla, změna termínu dokončení).",
-      "citace": "na konci doplňuje o nový text, který zní: c) předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnovém listu č",
+      "text": "Dodatek rozšiřuje opravu fasády o výrobu a montáž nových konzol pod hlavní římsou a prodlužuje termín dokončení díla do 29.08.2025.",
+      "citace": "Dokončení díla: do 152 kalendářních dnů od zahájení díla – 29.08.2025",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/40751472/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -13851,10 +14162,10 @@
     "jistota": "naše propojení",
     "jmeno_podnikatele": "Jiří Jokl",
     "komentar": {
-      "text": "Vícepráce (a změna ceny díla).",
-      "citace": "ve změně ceny díla, na základě provedení požadovaných víceprací nutných k dokončení díla podle Změnového listu č",
+      "text": "Dodatek mění cenu stavby chodníku, protože se při práci ukázalo, že jsou nutné vícepráce potřebné k dokončení díla.",
+      "citace": "na základě provedení požadovaných víceprací nutných k dokončení díla podle Změnového listu č. 1",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/40303548/dod%201%20s%20pril%20RS.pdf#page=1",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -14061,10 +14372,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a změna termínu dokončení).",
-      "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/40120232/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20technologick%C3%A1%20%C5%A1achta.pdf#page=2",
-      "komentar_ai": false,
+      "text": "Dodatek posouvá termín dokončení stavebních úprav kašny kvůli většímu rozsahu prací a doplňuje práce, které se ukázaly jako nutné.",
+      "citace": "dochází ke změně termínu dokončení díla z důvodu navýšení rozsahu stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/40120232/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20technologick%C3%A1%20%C5%A1achta.pdf#page=1",
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -15883,7 +16194,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/31324028"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Při stavbě se objevily nepředvídané vícepráce a méněpráce, proto dodatek mění předmět díla u stavebních úprav pro technologii Jordánovy kašny.",
+      "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/38264672/Dodatek%20%C4%8D.%201%20-%20anonymizovan%C3%A1.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-31262584",
@@ -16948,7 +17266,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/30583216"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek mění cenu opravy hráze rybníka Veský (3. etapa) kvůli vícepracím a méněpracím uvedeným ve změnovém listu.",
+      "citace": "Vícepráce a méněpráce dle Změnového listu č. 1",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/37404884/Dodatek%20%C4%8D.%201%20ke%20SOD%20na%20opravu%203.%20et.%20hr%C3%A1ze%20rybn%C3%ADka%20Vesk%C3%BD_anonymizovan%C3%BD.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-783-cast9-vyber-2024-10-16",
