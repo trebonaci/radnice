@@ -97,15 +97,22 @@ def _veta(text: str, m: re.Match) -> str:
     return text[od:(do + 1 if do >= 0 else len(text))].strip()[:400]
 
 
+RE_NEZADANO = re.compile(r"\bnen[ií]\b|\bnebud\w*|\bnejsou\b|nezahrnuj\w*|neobsahuj\w*|\bmimo\b|\bkrom[ěe]\b|"
+                         r"nen[ií]\s+sou[čc][áa]st", re.I)
+
+
 def stupen_ze_smlouvy(uryvky: list[dict]) -> tuple[str, dict] | None:
-    """Nejvyšší stupeň, který text smlouvy výslovně zadává, s doslovnou citací (strana, URL přílohy)."""
+    """Nejvyšší stupeň, který text smlouvy výslovně zadává, s doslovnou citací (strana, URL přílohy).
+
+    Věta, která stupeň vylučuje („není předmětem“, „nebude řešit“), se nepočítá. Zkratky domu s pečovatelskou
+    službou („DPS IA“) se maskují znaky stejné délky, aby pozice shody seděly na původní text."""
     for st, vzor in (("projekt_provadeci", RE_TEXT_PROVADECI), ("projekt_povoleni", RE_TEXT_POVOLENI)):
         for u in uryvky:
-            t = RE_DPS_DUM.sub("dům s pečovatelskou službou", u["text"])
-            m = vzor.search(t)
-            if m:
+            t = RE_DPS_DUM.sub(lambda m: "x" * len(m.group(0)), u["text"])
+            for m in vzor.finditer(t):
                 citace = _veta(u["text"], m)
-                return st, {"text": citace, "url": u["url"], "strana": u["strana"]}
+                if not RE_NEZADANO.search(citace):
+                    return st, {"text": citace, "url": u["url"], "strana": u["strana"]}
     return None
 
 
