@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "napad_id": 1007,
+    "stav_odvozeny": "v_zasobniku",
+    "stav_nazev": "V zásobníku",
+    "projekty": [
+      {
+        "id": "kz-branna-prodejna",
+        "nazev": "Prodejna smíšeného zboží v kulturním zařízení v Branné",
+        "druh": "zasobnik",
+        "faze": "zasobnik",
+        "stav": "v_zasobniku",
+        "url": "https://radnice.trebonaci.cz/priprava-kz-branna-prodejna",
+        "jistota": "nase_propojeni"
+      }
+    ]
+  }
+]

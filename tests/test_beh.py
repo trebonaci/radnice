@@ -61,7 +61,7 @@ class Web:
 
 @pytest.fixture
 def koren(tmp_path):
-    for d in ("raw/texty", "anotace", "config", "data"):
+    for d in ("raw/texty", "raw/napady", "anotace", "config", "data"):   # raw/napady: vazby nápadů v zasobnik.yaml (#350)
         shutil.copytree(KOREN / d, tmp_path / d)
     shutil.copy(KOREN / "raw" / "manifest.json", tmp_path / "raw" / "manifest.json")
     jen_pilot(tmp_path)
