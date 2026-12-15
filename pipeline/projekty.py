@@ -810,10 +810,11 @@ def sestav(koren: Path, data: dict) -> tuple[list[dict], list[str]]:
         for i in p.get("sprm") or []:
             if aktivity and int(i) not in aktivity:
                 chyby.append(f"projekt {p['id']}: aktivita SPRM {i} v evidenci není")
-        chyby += modul_zasobnik.chyby_napadu(f"projekt {p['id']}", p.get("napady"), napady)
+        chyby_n = modul_zasobnik.chyby_napadu(f"projekt {p['id']}", p.get("napady"), napady)
+        chyby += chyby_n
         yaml_podle_id[p["id"]] = p
         vysledek.append(sestav_projekt(p, data))
-        if p.get("napady"):   # nápady občanů, ze kterých investice vzešla (#350) – ruční vazba
+        if p.get("napady") and not chyby_n:   # chybná vazba se jen nahlásí (úklid #326), nespadne na int()   # nápady občanů, ze kterých investice vzešla (#350) – ruční vazba
             vysledek[-1]["napady"] = modul_zasobnik.napady_polozky(p, napady)
     if not chyby:
         auto = automaticke_projekty(data, vysledek)
