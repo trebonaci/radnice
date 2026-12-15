@@ -504,3 +504,10 @@ def test_napady_na_karte_investice():
     html = build.sestav()
     assert "function blokNapadu(napady)" in html
     assert "${blokNapadu(p.napady)}" in html and "${blokNapadu(x.napady)}" in html
+
+
+def test_stupen_pripravy_citace_a_nevime():
+    """Stupeň z textu smlouvy má citaci; u obecného „projektu“ karta nepíše „zatím ne“, ale „nevíme“."""
+    html = build.sestav()
+    assert 'const obecnyProjekt=x.pripravenost.stupen==="projekt";' in html
+    assert "Podle textu smlouvy (str. ${x.pripravenost.citace.strana})" in html

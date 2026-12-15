@@ -181,3 +181,29 @@ def test_prilohy_main_vraci_nenulu_pri_castecnem_vypadku(monkeypatch):
     assert prilohy_smluv.main() == 1
     monkeypatch.setattr(prilohy_smluv, "stahni", lambda *a, **k: (3, []))
     assert prilohy_smluv.main() == 0
+
+
+def test_stazeni_smluv_pripravy_ze_zasobniku(tmp_path):
+    """Zásobník (15. 12. 2026): u původních smluv na projekt se ukládají úryvky o rozsahu (DVPS, DPS)."""
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "projekty.json").write_text("[]")
+    (tmp_path / "data" / "zasobnik.json").write_text(json.dumps([{"typ": "polozka", "doklady": [
+        {"typ": "smlouva", "id": "rs-5", "text": "Zpracování projektové dokumentace", "url": "https://smlouvy.gov.cz/smlouva/5"},
+        {"typ": "smlouva", "id": "rs-6", "text": "Zpracování PD - dodatek č. 1", "dodatek": True,
+         "url": "https://smlouvy.gov.cz/smlouva/6"},
+        {"typ": "zakazka", "id": "ezak-VZ-1", "text": "Zpracování PD", "url": "https://x"}]}]))
+    stazeno = []
+    def ziskej(u):
+        stazeno.append(u)
+        return b'<a href="/smlouva/soubor/1/SOD.pdf">S</a>' if u.endswith("/5") else b"%PDF"
+    def extrahuj(_):
+        return ["Zpracování PD ve stupni pro vydání povolení stavby (dále „DVPS“). "
+                "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“). Kontakt: Jan Novák"]
+    assert prilohy_smluv.stahni(tmp_path, ziskej, extrahuj) == (1, [])
+    assert "https://smlouvy.gov.cz/smlouva/6" not in stazeno and "https://x" not in stazeno
+    z = json.loads((tmp_path / "raw" / "smlouvy" / "terminy.json").read_text())["rs-5"]
+    assert z["uryvky_stupne"] is True
+    text = z["soubory"][0]["uryvky_stupne"][0]["text"]
+    assert "provedení stavby" in text and "Novák" not in text
+    stazeno.clear()
+    assert prilohy_smluv.stahni(tmp_path, ziskej, extrahuj) == (0, []) and stazeno == []

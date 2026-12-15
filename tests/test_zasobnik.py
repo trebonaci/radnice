@@ -170,3 +170,20 @@ def test_vicedilna_zakazka_s_jedinou_smlouvou_v_registru():
     z = zasobnik.zapocti(dokl)
     assert [d["zapocteno"] for d in z] == [False, True, True]
     assert zasobnik.cena_pripravy(z)["smlouvy"]["s_dph"] == 300.0
+
+
+def test_stupen_z_textu_smlouvy():
+    """15. 12. 2026 (Stará Hlína): název říká jen „projektová dokumentace“, text smlouvy DVPS i DZS/DPS."""
+    u = [{"url": "https://smlouvy.gov.cz/smlouva/soubor/1/SOD.pdf", "strana": 3,
+          "text": "Celková délka úprav je cca 710 m. Zpracování PD ve stupni pro vydání povolení stavby (dále „DVPS“). "
+                  "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“). Zpracování ZOV, DIO."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u)
+    assert st == "projekt_provadeci" and cit["strana"] == 3
+    assert cit["text"] == "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“)."
+    assert cit["text"] in u[0]["text"]   # doslovná citace
+    u2 = [{"url": "x", "strana": 1, "text": "Projekt ve stupni pro vydání povolení stavby (DVPS)."}]
+    assert zasobnik.stupen_ze_smlouvy(u2)[0] == "projekt_povoleni"
+    assert zasobnik.stupen_ze_smlouvy([{"url": "x", "strana": 1, "text": "Rekonstrukce DPS 1 (dům)."}]) is None
+    d = {"id": "rs-1", "text": "Zpracování projektové dokumentace"}
+    assert zasobnik._stupen_dokladu(d, {"rs-1": u})[0] == "projekt_provadeci"
+    assert zasobnik._stupen_dokladu(d, {}) == ("projekt", None)
