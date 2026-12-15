@@ -429,7 +429,7 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     vystup["mista"], vystup["zmeny"], chyby_mi = modul_mista.sestav(koren, vystup, vystup["projekty"], vystup["zasobnik"])
     chyby += chyby_mi
     # vazby nápadů občanů na projekty pro trebonaci.cz (#353)
-    vystup["napady_vazby"] = modul_napady_vazby.sestav(vystup["zasobnik"])
+    vystup["napady_vazby"] = modul_napady_vazby.sestav(vystup["zasobnik"], vystup.get("projekty"))
     # přehled dění na radnici pro web (#187): změny, investice a příprava, nejnovější nahoře
     vystup["prehled"] = modul_prehled.sestav(vystup["zmeny"], vystup["projekty"], vystup["zasobnik"])
     vystup["mapa"] += [{"id": m["id"], "typ": "misto", "nazev": m["nazev"], "faze": None, "oblast": m["oblast"],

@@ -287,13 +287,20 @@ def zkontroluj(polozky: list[dict], aktivity: dict, napady: dict[int, dict] | No
         for i in p.get("sprm") or []:
             if aktivity and int(i) not in aktivity:
                 chyby.append(f"zásobník {pid}: aktivita SPRM {i} v evidenci není")
-        for i in p.get("napady") or []:
-            if not str(i).isdigit():
-                chyby.append(f"zásobník {pid}: id nápadu {i!r} není číslo")
-            elif napady is None:
-                chyby.append(f"zásobník {pid}: nápady zatím nejsou stažené (raw/napady/napady.json)")
-            elif int(i) not in napady:
-                chyby.append(f"zásobník {pid}: nápad {i} mezi zveřejněnými nápady není")
+        chyby += chyby_napadu(f"zásobník {pid}", p.get("napady"), napady)
+    return chyby
+
+
+def chyby_napadu(kdo: str, ids: list | None, napady: dict[int, dict] | None) -> list[str]:
+    """Kontrola ruční vazby `napady: [id]` (zásobník i karty investic, #350)."""
+    chyby = []
+    for i in ids or []:
+        if not str(i).isdigit():
+            chyby.append(f"{kdo}: id nápadu {i!r} není číslo")
+        elif napady is None:
+            chyby.append(f"{kdo}: nápady zatím nejsou stažené (raw/napady/napady.json)")
+        elif int(i) not in napady:
+            chyby.append(f"{kdo}: nápad {i} mezi zveřejněnými nápady není")
     return chyby
 
 

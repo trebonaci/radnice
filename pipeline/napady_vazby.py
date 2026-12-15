@@ -6,7 +6,9 @@ ručně se ve WordPressu nastavuje jen navrženo / rozpracovává se / zamítnut
 
 Odvození stavu z fáze položky zásobníku: `zasobnik` → `v_zasobniku`, `stavba` (soutěží se stavba) →
 `realizuje_se`, `realizovano` → `hotovo`. Víc projektů u jednoho nápadu → stav nejdál pokročilého.
-Vazba je naše propojení (ruční `napady: [id]` v `data/zasobnik.yaml`).
+Karta investice: `pripravuje_se` → `v_akcnim_planu` (akce je v rozpočtu), `soutezi_se`/`probiha` →
+`realizuje_se`, `dokonceno` → `hotovo`. Vazba je naše propojení (ruční `napady: [id]` v `data/zasobnik.yaml`
+nebo v `data/projekty/<id>.yaml`).
 """
 from __future__ import annotations
 
@@ -17,8 +19,19 @@ NAZEV = {"v_zasobniku": "V zásobníku", "v_akcnim_planu": "V akčním plánu", 
          "hotovo": "Hotovo"}
 
 
-def sestav(zasobnik: list[dict]) -> list[dict]:
+# Karta investice (`data/projekty/*.yaml`, #350): je v rozpočtu města, tedy aspoň v akčním plánu.
+STAV_Z_INVESTICE = {"pripravuje_se": "v_akcnim_planu", "soutezi_se": "realizuje_se", "probiha": "realizuje_se",
+                    "dokonceno": "hotovo"}
+
+
+def sestav(zasobnik: list[dict], projekty: list[dict] | None = None) -> list[dict]:
     vazby: dict[int, list[dict]] = {}
+    for k in projekty or []:
+        for n in k.get("napady") or []:
+            vazby.setdefault(n["id"], []).append({
+                "id": k["id"], "nazev": k["nazev"], "druh": "investice", "faze": k.get("faze"),
+                "stav": STAV_Z_INVESTICE.get(k.get("faze"), "v_akcnim_planu"),
+                "url": f"{WEB}/{k['id']}", "jistota": "nase_propojeni"})
     for z in zasobnik:
         if z.get("typ") != "polozka":
             continue

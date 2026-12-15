@@ -784,6 +784,8 @@ def sestav(koren: Path, data: dict) -> tuple[list[dict], list[str]]:
         if aktivity and int(pr["sprm_id"]) not in aktivity:
             chyby.append(f"sprm_pravidla: aktivita {pr['sprm_id']} v evidenci SPRM není")
     yaml_podle_id = {}
+    from pipeline import zasobnik as modul_zasobnik   # až tady: zasobnik importuje projekty
+    napady = modul_zasobnik.nacti_napady(koren)
     for p in nacti_projekty(koren):
         for pole in ("id", "nazev", "vazby"):
             if not p.get(pole):
@@ -808,8 +810,11 @@ def sestav(koren: Path, data: dict) -> tuple[list[dict], list[str]]:
         for i in p.get("sprm") or []:
             if aktivity and int(i) not in aktivity:
                 chyby.append(f"projekt {p['id']}: aktivita SPRM {i} v evidenci není")
+        chyby += modul_zasobnik.chyby_napadu(f"projekt {p['id']}", p.get("napady"), napady)
         yaml_podle_id[p["id"]] = p
         vysledek.append(sestav_projekt(p, data))
+        if p.get("napady"):   # nápady občanů, ze kterých investice vzešla (#350) – ruční vazba
+            vysledek[-1]["napady"] = modul_zasobnik.napady_polozky(p, napady)
     if not chyby:
         auto = automaticke_projekty(data, vysledek)
         yaml_podle_id.update({p["id"]: p for p in auto})
