@@ -22,3 +22,5 @@ Veřejný přehled nabízí v hlavním menu Investice a opravy, Projekty, Usnese
 - Stávající odkazy na seznamy a detaily fungují i po zavedení filtrů.
 
 Související návrh pro [Třeboňáky](https://github.com/trebonaci/web/issues/66).
+
+[Klikací náhled seznamu projektů](nahled-ux-radnice.html) používá dvě doložené akce z dat Radnice. Odkazy v menu směřují na živé přehledy.
