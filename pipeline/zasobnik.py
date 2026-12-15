@@ -103,9 +103,10 @@ RE_NEZADANO = re.compile(r"\bnen[ií]\b|\bnebud\w*|\bnejsou\b|nezahrnuj\w*|neobs
 
 
 def _klauzule(text: str, m: re.Match) -> str:
-    """Část věty se shodou mezi čárkami, středníky a tečkami – výluka („nezahrnuje autorský dozor“) v jiné
-    klauzuli téže věty zadaný stupeň neruší (úklid #326)."""
-    od = max(text.rfind(z, 0, m.start()) for z in (",", ";", ". ", ":")) + 1
+    """Část věty, v níž může stát výluka shody. Před shodou sahá k středníku, dvojtečce nebo tečce (čárka
+    může oddělovat jen položky výčtu, na který se zápor vztahuje: „nezahrnuje DPS, DZS ani dozor“), za shodou
+    jen k nejbližší čárce – výluka další služby („…, která nezahrnuje autorský dozor“) stupeň neruší (#326)."""
+    od = max(text.rfind(z, 0, m.start()) for z in (";", ". ", ":")) + 1
     konce = [i for i in (text.find(z, m.end()) for z in (",", ";", ". ")) if i >= 0]
     return text[od:min(konce) if konce else len(text)]
 

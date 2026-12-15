@@ -215,3 +215,6 @@ def test_vyluka_jen_ve_vlastni_klauzuli():
     u = [{"url": "x", "strana": 1, "text": "Předmětem je dokumentace pro povolení stavby. "
                                            "Dokumentace pro provedení stavby není předmětem této smlouvy."}]
     assert zasobnik.stupen_ze_smlouvy(u)[0] == "projekt_povoleni"
+    u = [{"url": "x", "strana": 1, "text": "Smlouva nezahrnuje dokumentaci pro povolení stavby, "
+                                           "dokumentaci pro provedení stavby ani autorský dozor."}]
+    assert zasobnik.stupen_ze_smlouvy(u) is None
