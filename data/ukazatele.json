@@ -216,21 +216,21 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 1175,
+        "hodnota": 1177,
         "podle_let": {
           "2024": 363,
           "2025": 423,
-          "2026": 389
+          "2026": 391
         }
       },
       {
         "klic": "25179896",
         "nazev": "Slatinné lázně Třeboň s.r.o.",
-        "hodnota": 532,
+        "hodnota": 533,
         "podle_let": {
           "2024": 179,
           "2025": 200,
-          "2026": 153
+          "2026": 154
         }
       },
       {
@@ -326,7 +326,7 @@
     "jednotka": "smluv",
     "obdobi": {
       "od": "2024-03-01",
-      "do": "2026-12-09"
+      "do": "2026-12-14"
     },
     "definice": "Smlouvy zveřejněné v registru smluv, kde je sledovaná organizace smluvní stranou. Verze téže smlouvy se počítají jednou.",
     "vypocet": "pipeline/ukazatele.py:smlouvy",
@@ -338,7 +338,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Registr zpracováváme od března 2024. Do registru se nemusí zveřejňovat smlouvy do 50 000 Kč bez DPH.",
-    "celkem": 1978
+    "celkem": 1981
   },
   {
     "id": "zakazky-organizace",
@@ -569,7 +569,7 @@
         "klic": "00247618",
         "nazev": "Město Třeboň",
         "polozek": 25,
-        "s_dph": 11571497.92,
+        "s_dph": 11687173.92,
         "bez_dph": null,
         "dodatky_s_dph": 270556.0,
         "dodatky_bez_dph": null,
@@ -607,7 +607,7 @@
     "srovnatelnost": "Drobné objednávky pod 50 000 Kč bez DPH se do registru smluv nezveřejňují, proto tu chybí.",
     "druh": "smluvni",
     "celkem": {
-      "s_dph": 11571497.92,
+      "s_dph": 11687173.92,
       "bez_dph": 9693500.0,
       "dodatky_s_dph": 270556.0,
       "dodatky_bez_dph": null,

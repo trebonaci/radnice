@@ -2199,6 +2199,48 @@
   },
   {
     "typ": "zasobnik",
+    "id": "mk-orechova",
+    "nazev": "Ulice Ořechová",
+    "oblast": "doprava",
+    "faze": "zasobnik",
+    "faze_jistota": "nase_propojeni",
+    "useky": [
+      {
+        "faze": "priprava",
+        "nazev": "příprava",
+        "od": "2022-07-20",
+        "do": null,
+        "otevreno": true,
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/21109231"
+      }
+    ],
+    "milniky": [
+      {
+        "datum": "2022-07-20",
+        "typ": "smlouva",
+        "text": "Projektová dokumentace ve stupni studie dopravního řešení lokality Ořechová, Daskabát a přilehlých ulic v Třeboni",
+        "url": "https://smlouvy.gov.cz/smlouva/21109231"
+      },
+      {
+        "datum": "2026-10-23",
+        "typ": "smlouva",
+        "text": "Provedení čištění a monitoringu kamerovým průzkumem kanalizační sítě v ulici Ořechová a části ulice Souběžná v rámci předprojektové přípravy stavebních úprav místních komunikací",
+        "url": "https://smlouvy.gov.cz/smlouva/40061089"
+      },
+      {
+        "datum": "2026-11-09",
+        "typ": "smlouva",
+        "text": "Zpracování PD Stavebních úprav MK v ul. Ořechová v Třeboni",
+        "url": "https://smlouvy.gov.cz/smlouva/40277401"
+      }
+    ],
+    "odkaz": "#zasobnik",
+    "okruh": "doprava_prostor",
+    "okruh_podle": "téma"
+  },
+  {
+    "typ": "zasobnik",
     "id": "parkovaci-dum",
     "nazev": "Parkovací dům",
     "oblast": "doprava",
@@ -3101,42 +3143,6 @@
     ],
     "odkaz": "#zasobnik",
     "okruh": "spolecnosti",
-    "okruh_podle": "téma"
-  },
-  {
-    "typ": "zasobnik",
-    "id": "mk-orechova",
-    "nazev": "Ulice Ořechová",
-    "oblast": "doprava",
-    "faze": "zasobnik",
-    "faze_jistota": "nase_propojeni",
-    "useky": [
-      {
-        "faze": "priprava",
-        "nazev": "příprava",
-        "od": "2026-10-23",
-        "do": null,
-        "otevreno": true,
-        "jistota": "nase_propojeni",
-        "url": "https://smlouvy.gov.cz/smlouva/40061089"
-      }
-    ],
-    "milniky": [
-      {
-        "datum": "2026-10-23",
-        "typ": "smlouva",
-        "text": "Provedení čištění a monitoringu kamerovým průzkumem kanalizační sítě v ulici Ořechová a části ulice Souběžná v rámci předprojektové přípravy stavebních úprav místních komunikací",
-        "url": "https://smlouvy.gov.cz/smlouva/40061089"
-      },
-      {
-        "datum": "2026-11-09",
-        "typ": "smlouva",
-        "text": "Zpracování PD Stavebních úprav MK v ul. Ořechová v Třeboni",
-        "url": "https://smlouvy.gov.cz/smlouva/40277401"
-      }
-    ],
-    "odkaz": "#zasobnik",
-    "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
   {

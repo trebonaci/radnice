@@ -327,7 +327,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Ulice Ořechová",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-11-09",
     "zdroj": {
       "nazev": "Registr smluv: Zpracování PD Stavebních úprav MK v ul. Ořechová v Třeboni, 9. 11. 2026",
@@ -966,7 +966,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Dvorecká ulice v Břilicích",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-09-21",
     "zdroj": {
       "nazev": "Registr smluv: Stavební úpravy MK v ulici Dvorecké v Břilicích (zpracování PD), 21. 9. 2026",
@@ -1250,7 +1250,7 @@
     "oblast_nazev": "Voda a odpady",
     "stav": "planuje_se",
     "titulek": "Páteřní dešťová kanalizace Nový Dvůr – Jablonského",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-08-03",
     "zdroj": {
       "nazev": "Registr smluv: Zpracování drojektové dokumentace - Páteřní dešťová kanalizace v úseku Nový Dvůr - Jablonského, Třeboň, 3. 8. 2026",
@@ -1405,31 +1405,6 @@
     "okruh_podle": "téma"
   },
   {
-    "id": "zasobnik-mk-stara-hlina",
-    "druh": "zasobnik",
-    "typ": "Příprava investice",
-    "oblast": "doprava",
-    "oblast_nazev": "Doprava a ulice",
-    "stav": "planuje_se",
-    "titulek": "Místní komunikace ve Staré Hlíně (od I/34 k polní cestě)",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
-    "datum": "2026-05-18",
-    "zdroj": {
-      "nazev": "Registr smluv: Zpracování projektové dokumentace \"Stavební úpravy MK ve Staré Hlíně v úseku od silnice I/34 po polní cestu HPC 1\" - dodatek č. 2, 18. 5. 2026",
-      "url": "https://smlouvy.gov.cz/smlouva/38002721",
-      "druh": "Registr smluv",
-      "pdf": false,
-      "strana": null,
-      "datum": "2026-05-18"
-    },
-    "dalsi_krok": null,
-    "text_ai": false,
-    "stav_nazev": "Plánuje se",
-    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
-    "okruh": "doprava_prostor",
-    "okruh_podle": "téma"
-  },
-  {
     "id": "investice-chodniky-husova-kaple",
     "druh": "investice",
     "typ": "Investice",
@@ -1536,31 +1511,6 @@
     "okruh_podle": "téma"
   },
   {
-    "id": "zasobnik-parkovaci-dum",
-    "druh": "zasobnik",
-    "typ": "Příprava investice",
-    "oblast": "doprava",
-    "oblast_nazev": "Doprava a ulice",
-    "stav": "planuje_se",
-    "titulek": "Parkovací dům",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
-    "datum": "2026-04-24",
-    "zdroj": {
-      "nazev": "Registr smluv: Úprava projektové dokumentace parkovacího domu v Třeboni., 24. 4. 2026",
-      "url": "https://smlouvy.gov.cz/smlouva/37709985",
-      "druh": "Registr smluv",
-      "pdf": false,
-      "strana": null,
-      "datum": "2026-04-24"
-    },
-    "dalsi_krok": null,
-    "text_ai": false,
-    "stav_nazev": "Plánuje se",
-    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
-    "okruh": "doprava_prostor",
-    "okruh_podle": "téma"
-  },
-  {
     "id": "zasobnik-mk-jiraskova",
     "druh": "zasobnik",
     "typ": "Příprava investice",
@@ -1568,7 +1518,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Jiráskova ulice – navazující stavební úpravy",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-03-30",
     "zdroj": {
       "nazev": "Registr smluv: Stavební úpravy MK v Jiráskově ul. v Třeboni (zpracování PD), 30. 3. 2026",
@@ -1655,31 +1605,6 @@
       "pdf": false,
       "strana": null,
       "datum": "2026-02-02"
-    },
-    "dalsi_krok": null,
-    "text_ai": false,
-    "stav_nazev": "Plánuje se",
-    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
-    "okruh": "doprava_prostor",
-    "okruh_podle": "téma"
-  },
-  {
-    "id": "zasobnik-nadrazni-ulice",
-    "druh": "zasobnik",
-    "typ": "Příprava investice",
-    "oblast": "doprava",
-    "oblast_nazev": "Doprava a ulice",
-    "stav": "planuje_se",
-    "titulek": "Nádražní ulice – komunikace a chodník",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
-    "datum": "2026-01-29",
-    "zdroj": {
-      "nazev": "Registr smluv: Vypracování projektové dokumentace akce Oprava chodníku v Nádražní ulici v Třeboni, 29. 1. 2026",
-      "url": "https://smlouvy.gov.cz/smlouva/36589129",
-      "druh": "Registr smluv",
-      "pdf": false,
-      "strana": null,
-      "datum": "2026-01-29"
     },
     "dalsi_krok": null,
     "text_ai": false,
@@ -1917,7 +1842,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Most přes rybník Vítek ve Staré Hlíně",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2025-08-15",
     "zdroj": {
       "nazev": "Registr smluv: Most přes rybník Vítek v k. ú. Stará Hlína (zpracování PD)., 15. 8. 2025",
@@ -2051,7 +1976,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Účelová komunikace k domům Táboritská 670 a 1049",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2025-04-23",
     "zdroj": {
       "nazev": "Registr smluv: Účelová komunikace k domu Táboritská 670 a 1049 v Třeboni - zpracování PD, 23. 4. 2025",
@@ -2197,6 +2122,31 @@
     "okruh_podle": "téma"
   },
   {
+    "id": "zasobnik-mk-stara-hlina",
+    "druh": "zasobnik",
+    "typ": "Příprava investice",
+    "oblast": "doprava",
+    "oblast_nazev": "Doprava a ulice",
+    "stav": "planuje_se",
+    "titulek": "Místní komunikace ve Staré Hlíně (od I/34 k polní cestě)",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
+    "datum": "2024-11-12",
+    "zdroj": {
+      "nazev": "Registr smluv: Zpracování projektové dokumentace \"Stavební úpravy MK ve Staré Hlíně v úseku od silnice I/34 po polní cestu HPC 1\", 12. 11. 2024",
+      "url": "https://smlouvy.gov.cz/smlouva/30953920",
+      "druh": "Registr smluv",
+      "pdf": false,
+      "strana": null,
+      "datum": "2024-11-12"
+    },
+    "dalsi_krok": null,
+    "text_ai": false,
+    "stav_nazev": "Plánuje se",
+    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
+    "okruh": "doprava_prostor",
+    "okruh_podle": "téma"
+  },
+  {
     "id": "investice-jiraskova-oprava-vozovky",
     "druh": "investice",
     "typ": "Investice",
@@ -2281,6 +2231,31 @@
     "okruh_podle": "téma"
   },
   {
+    "id": "zasobnik-nadrazni-ulice",
+    "druh": "zasobnik",
+    "typ": "Příprava investice",
+    "oblast": "doprava",
+    "oblast_nazev": "Doprava a ulice",
+    "stav": "planuje_se",
+    "titulek": "Nádražní ulice – komunikace a chodník",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
+    "datum": "2024-02-05",
+    "zdroj": {
+      "nazev": "Registr smluv: Zpracování projektové dokumentace Stavební úpravy MK ul. Nádražní v Třeboni, 5. 2. 2024",
+      "url": "https://smlouvy.gov.cz/smlouva/27521487",
+      "druh": "Registr smluv",
+      "pdf": false,
+      "strana": null,
+      "datum": "2024-02-05"
+    },
+    "dalsi_krok": null,
+    "text_ai": false,
+    "stav_nazev": "Plánuje se",
+    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
+    "okruh": "doprava_prostor",
+    "okruh_podle": "téma"
+  },
+  {
     "id": "zasobnik-bytovy-dum-lazenska",
     "druh": "zasobnik",
     "typ": "Příprava investice",
@@ -2303,6 +2278,31 @@
     "stav_nazev": "Plánuje se",
     "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
     "okruh": "bydleni_pece",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "zasobnik-parkovaci-dum",
+    "druh": "zasobnik",
+    "typ": "Příprava investice",
+    "oblast": "doprava",
+    "oblast_nazev": "Doprava a ulice",
+    "stav": "planuje_se",
+    "titulek": "Parkovací dům",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
+    "datum": "2023-03-08",
+    "zdroj": {
+      "nazev": "Registr smluv: Parkovací dům Třeboň - zpracování PD, 8. 3. 2023",
+      "url": "https://smlouvy.gov.cz/smlouva/23690461",
+      "druh": "Registr smluv",
+      "pdf": false,
+      "strana": null,
+      "datum": "2023-03-08"
+    },
+    "dalsi_krok": null,
+    "text_ai": false,
+    "stav_nazev": "Plánuje se",
+    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
+    "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   }
 ]
