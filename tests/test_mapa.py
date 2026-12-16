@@ -175,3 +175,16 @@ def test_mista_upresnena_23_11(tmp_path):
                        ("Oprava hráze rybníka Veský – 3. etapa", [14.7275592, 48.8712358])]:
         casti, chyby = mapa.podle_nazvu(nazev, nazvy, r)
         assert chyby == [] and casti[0]["bod"] == bod and casti[0]["jistota"] == "nase_propojeni", nazev
+
+
+def test_rucne_zakreslena_trasa_je_pribizna_a_bez_dokladu(tmp_path):
+    r = mapa.Ruian(tmp_path)
+    trasa = [[49.0074, 14.7655], [49.0101, 14.7620], [49.0133, 14.7566]]
+    casti, chyby, _ = mapa.vyres_rucni([{"trasa": trasa}], r, "stezka")
+    assert chyby == [] and casti[0]["druh"] == "trasa" and casti[0]["jistota"] == "nase_propojeni"
+    assert casti[0]["linie"] == [[[14.7655, 49.0074], [14.762, 49.0101], [14.7566, 49.0133]]]
+    assert mapa._geometrie(casti)["type"] == "MultiLineString"
+    _, chyby, _ = mapa.vyres_rucni([{"trasa": [[14.76, 49.0], [14.77, 49.0]]}], r, "stezka")   # prohozené souřadnice
+    assert chyby and "trasa" in chyby[0]
+    _, chyby, _ = mapa.vyres_rucni([{"trasa": [[49.0, 14.76]]}], r, "stezka")                   # jen jeden bod
+    assert chyby

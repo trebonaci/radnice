@@ -80,3 +80,8 @@ path.gis-path.gis-sel{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgb
 .gis-map-frame{border-radius:var(--rounded-lg);overflow:hidden;border:1px solid var(--border-subtle);box-shadow:var(--shadow-ambient)}
 .gis-controls{background:var(--card);border:1px solid var(--border-subtle);border-radius:var(--rounded-lg);box-shadow:var(--shadow-ambient);padding:12px 14px;margin:0 0 10px}
 .gis-summary{font-size:13px;color:var(--mute)}
+
+/* Kreslení přibližné trasy (?kreslit=<id>, 16. 12. 2026) */
+.gis-kresleni{margin-top:10px;padding:10px;border:2px dashed #c00000;border-radius:8px}
+.gis-kresleni h2{font-size:1rem;margin:0 0 4px}
+.gis-kresleni textarea{width:100%;box-sizing:border-box;font:12px/1.4 ui-monospace,monospace}
