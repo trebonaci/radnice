@@ -221,7 +221,9 @@ function openGis(el) {
   }
 
   function choose(event, entry) {
-    if (drawing) return;                       // v režimu kreslení klik přidává bod trasy
+    // v režimu kreslení klik přidává bod trasy; klik na čáru dojde i do mapy, klik na značku ne (Leaflet ho
+    // nepropouští), proto se bod ze značky přidá tady (nález Codexu v #379)
+    if (drawing) { if (event.layer?.getLatLng && event.latlng) drawing.pridej(event.latlng); return; }
     if (!event.latlng) return select(entry,false);
     // Kliknutá značka: seznam jen pro body na stejné adrese (porovnává se poloha značky, ne kliknutí).
     // Kliknutá čára: seznam jen pro čáry přímo pod kurzorem. Body nad čárou mají přednost (leží nahoře).
@@ -241,7 +243,8 @@ function openGis(el) {
   let drawing = null;
   function startDrawing() {
     const id = gisKreslit();
-    const entry = projects.find(p => p.id === id);
+    // id v adrese je id akce (p.p.id); položky mapy mají id ve tvaru „<typ>/<id>“ (nález Codexu v #379)
+    const entry = projects.find(p => p.p.id === id || p.id === id);
     const box = document.createElement("div");
     box.className = "gis-kresleni";
     box.innerHTML = '<h2>Zakreslit přibližnou trasu</h2><p class="pozn">' +
@@ -263,9 +266,10 @@ function openGis(el) {
         "misto:\n  - trasa:\n" + body.map(b => "      - [" + b[0].toFixed(6) + ", " + b[1].toFixed(6) + "]").join("\n") +
         "\n    popis: přibližná trasa zakreslená ručně\n";
     }
-    drawing = {body};
+    const pridej = latlng => { body.push([latlng.lat,latlng.lng]); update(); };
+    drawing = {pridej};
     map.doubleClickZoom.disable();
-    map.on("click", e => { body.push([e.latlng.lat,e.latlng.lng]); update(); });
+    map.on("click", e => pridej(e.latlng));
     box.onclick = e => {
       const b = e.target.closest("[data-kr]");
       if (!b) return;
