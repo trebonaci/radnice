@@ -154,9 +154,12 @@ usneseni:
   rm-2026-j3-u62:
     pro_obcany:
       kdo: "Vodné a stočné"
-      text: "Kalkulaci ceny vodného a stočného na rok 2027 schválila rada města; výši ceny zápis neuvádí, je v příloze důvodové zprávy."
+      text: "Vodné a stočné na rok 2027 má novou kalkulaci schválenou radou města; konkrétní sazby zápis neuvádí, najdete je na webu Městské vodohospodářské."
       oblast: voda_odpady
       plati_od: "2027-01-01"
+      odkaz:
+        url: "https://www.mv-trebon.cz/c-13-vodne-a-stocne.html"
+        text: "Ceník vodného a stočného pro rok 2027 (Městská vodohospodářská)"
       citace: "kalkulaci ceny pro vodné a ceny pro stočné pro kalendářní rok 2027"
     tema: Kalkulace ceny vodného a stočného na rok 2027
     kategorie: [voda_odpady]

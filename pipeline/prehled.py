@@ -73,6 +73,7 @@ def ze_zmen(zmeny: list[dict]) -> list[dict]:
             "titulek": z.get("kdo") or "Změna pro občany", "shrnuti": z["text"],
             "datum": z.get("datum"), "zdroj": zdroj,
             "dalsi_krok": f"Platí od {_datum_cz(z['plati_od'])}." if z.get("plati_od") else None,
+            "odkaz": z.get("odkaz"),
             "text_ai": bool(z.get("pro_obcany_ai")), "misto_id": z.get("misto_id"),
         })
     return vysledek

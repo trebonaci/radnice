@@ -114,6 +114,13 @@ def zkontroluj_pro_obcany(pro: dict, text_usneseni: str | None = None) -> list[s
     od = pro.get("plati_od")
     if od is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(od)):
         chyby.append(f"plati_od není datum RRRR-MM-DD: {od!r}")
+    odkaz = pro.get("odkaz")
+    if odkaz is not None:
+        if not isinstance(odkaz, dict) or not str(odkaz.get("url") or "").startswith("https://") \
+                or not str(odkaz.get("text") or "").strip():
+            chyby.append("odkaz pro obyvatele musí mít url (https://) a text")
+        elif len(str(odkaz.get("text"))) > 100:
+            chyby.append(f"odkaz.text má {len(str(odkaz.get('text')))} znaků (nejvýš 100)")
     return chyby
 
 
@@ -289,7 +296,7 @@ def zpracuj_jednani(jednani_id: str, manifest: dict, chyby: list[str], osoby: di
             "castky": [{**c, "mena": "CZK"} for c in a.get("castky", [])],
             "parcely": a.get("parcely", []),
             "pro_obcany": {"text": pro["text"], "kdo": pro.get("kdo"), "oblast": pro.get("oblast"),
-                           "plati_od": pro.get("plati_od"),
+                           "plati_od": pro.get("plati_od"), "odkaz": pro.get("odkaz"),
                            "citace": {"dokument_id": dok["dokument_id"], "strany": u["strany"], "text": pro["citace"]}}
             if pro else None,
             "pro_obcany_ai": True if pro else None,
