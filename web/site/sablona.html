@@ -747,7 +747,7 @@ function zmenaVeta(p,e,kratce){
 function stavText(p){const f=(FAZE[p.faze]||["",""])[0];return p.faze_jistota==="nase_propojeni"?`${f} · podle dokladů`:f;}
 function stavDoklad(p){
   const st=p.udalosti.filter(e=>e.datum&&(e.typ==="smlouva"&&p.casti.some(c=>c.role==="stavba"&&c.puvodni?.zdroj_id===e.zdroj_id))).sort((a,b)=>a.datum.localeCompare(b.datum))[0];
-  const t=p.termin_dokonceni;const tt=t?(t.datum?`Dokončení podle smlouvy${t.podle&&t.podle!=="smlouva"?" ("+t.podle+")":""}: <a href="${esc(t.url)}" target="_blank" rel="noopener"><b>${dat(t.datum)}</b></a>.`:`Termín podle smlouvy: „${esc(t.citace)}“ (<a href="${esc(t.url)}" target="_blank" rel="noopener">strana ${t.strana}</a>).`):"Termín dokončení podle smlouvy zatím nemáme.";
+  const t=p.termin_dokonceni;const tt=t?(t.datum?`Dokončení podle smlouvy${t.podle&&t.podle!=="smlouva"?" ("+t.podle+")":""}: <a href="${esc(t.url)}" target="_blank" rel="noopener"><b>${dat(t.datum)}</b></a>.`:`Termín podle smlouvy: „${esc(t.citace)}“ (<a href="${esc(t.url)}" target="_blank" rel="noopener">${t.strana?"strana "+t.strana:"text naskenované smlouvy na Hlídači státu"}</a>).`):"Termín dokončení podle smlouvy zatím nemáme.";
   if(p.faze==="probiha")return st?`Odvozujeme ho z podpisu smlouvy o dílo ${dat(st.datum)}. ${tt} Skutečný postup prací v datech není.`:"Stav odvozujeme z dokladů.";
   if(p.faze==="dokonceno" && !p.dokonceni && p.ukonceni_plneni)return `Podle E-ZAK bylo plnění stavební smlouvy ukončeno ${dat(p.ukonceni_plneni.datum)}.`;
   if(p.faze==="dokonceno")return p.dokonceni?`Dokončení doloženo ${dat(String(p.dokonceni.datum))}.`:"Dokončení odvozujeme z dokladů (E-ZAK: ukončeno plnění). Den předání stavby v datech nemáme.";
@@ -1053,7 +1053,7 @@ function kartaPripravy(x){
   <h2 class="oddil">Jak daleko je projektová příprava</h2>
   <p class="pozn" style="margin-top:0">Stupeň říká, co bylo <b>zadáno</b> smlouvou nebo zakázkou, ne že je hotovo.</p>
   <ol class="faze-pruh" aria-label="Stupeň projektové přípravy">${STUPEN_KRATCE.map((n,k)=>`<li class="${k<s?"hot":k===s?"ted":""}"><b>${n}</b><span>${k===s&&stupenDat(k)?"zadáno "+dat(stupenDat(k)):k<=s?"&nbsp;":obecnyProjekt?"nevíme":"zatím ne"}</span></li>`).join("")}</ol>
-  ${x.pripravenost.citace?`<p class="pozn">Podle textu smlouvy (str. ${x.pripravenost.citace.strana}): „${esc(x.pripravenost.citace.text)}“ <a href="${esc(x.pripravenost.citace.url)}" target="_blank" rel="noopener">smlouva ↗</a></p>`:obecnyProjekt?`<p class="pozn">Ze smlouvy zatím nevíme, jestli projekt zahrnuje i dokumentaci pro povolení nebo pro provedení stavby.</p>`:""}
+  ${x.pripravenost.citace?`<p class="pozn">Podle textu smlouvy (${x.pripravenost.citace.strana?"str. "+x.pripravenost.citace.strana:"sken převedený na text Hlídačem státu"}): „${esc(x.pripravenost.citace.text)}“ <a href="${esc(x.pripravenost.citace.url)}" target="_blank" rel="noopener">smlouva ↗</a></p>`:obecnyProjekt?`<p class="pozn">Ze smlouvy zatím nevíme, jestli projekt zahrnuje i dokumentaci pro povolení nebo pro provedení stavby.</p>`:""}
   ${x.faze==="stavba"?`<p class="stav"><i>Už se soutěží stavba – projekt patří mezi investice.</i></p>`:""}
   <h2 class="oddil">Doklady</h2>
   ${dok.length?`<ol class="kp-dok">${dok.map(radekDok).join("")}</ol><p class="pozn">Ceny opisujeme z registru smluv a E-ZAK. Zakázka a smlouva na tutéž práci se počítají jednou. Přiřazení dokladů k projektu je naše propojení podle názvu.</p>`
