@@ -58,6 +58,7 @@ Tyto značky nejsou pravděpodobností a nejsou automatickým povolením k publi
 - U částky uvést typ, období a základ DPH, jsou-li k dispozici.
 - Rozlišit odhad, předpokládanou hodnotu zakázky, vysoutěženou cenu, cenu smlouvy, dodatky, rozpočet, dotaci a skutečný výdaj.
 - U časového údaje rozlišit plánovaný, smluvní a skutečný termín.
+- Dokončení stavby a uzavření smlouvy v E-ZAK jsou dvě různé události (připomínka Ondřeje 16. 12. 2026). Ukončení plnění se v E-ZAK zapisuje až po zaplacení konečné faktury (fakturace po předání, splatnost obvykle 30 dnů) a na zveřejnění má město podle zákona o zadávání veřejných zakázek další 3 měsíce. Datum z E-ZAK proto nepoužíváme jako den dokončení ani k hodnocení, zda stavba stihla termín. Do 155 dnů od smluvního termínu (`LHUTA_UZAVRENI` v `web/site/sablona.html`) se chybějící zápis v E-ZAK nevykládá jako skluz: stavba má stav „Čeká na uzavření smlouvy“ a mezi „Akce po termínu“ se nedostane. Teprve potom ji web opatrně uvede jako po termínu bez uzavření, s poznámkou, že důvod z veřejných dat nepoznáme. Den předání stavby je v interním zápisu a nevymýšlíme ho; pokud ho město zveřejní, zapíše se do YAML karty jako `dokonceni` s dokladem.
 - Výpočty dělat reprodukovatelným postupem a uchovat vstupní hodnoty; jazykový model nemá být kalkulačkou.
 - Neúplné nebo nesrovnatelné hodnoty nesčítat.
 
