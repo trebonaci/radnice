@@ -14,9 +14,9 @@ Postup (`python -m pipeline.zdroje.hlidac_statu`, krok v `beh.yml` po přílohá
 3. z textu vybere **jen úryvky** stejnými pravidly jako `prilohy_smluv` (bez osobních údajů) a uloží je
    k souboru spolu se značkou `ocr` (zdroj, odkaz na Hlídače, datum, stav).
 
-Číslo strany je u citací povinné (odkaz `#page=N`). Úryvky se proto ukládají, jen když je strana jistá:
-text OCR je rozdělený na strany znakem \\f, nebo má PDF jen jednu stranu. Jinak stav `bez_stran` (text
-existuje, ale bez stran ho zatím nepoužíváme).
+Strana: když je text OCR rozdělený na strany znakem \\f nebo má PDF jen jednu stranu, úryvek má číslo strany
+(odkaz `#page=N`). Jinak (16. 12. 2026 u všech vícestránkových skenů) má `strana: null` a stav `ok_bez_stran`;
+citace pak odkazuje na detail smlouvy u Hlídače státu (rozhodnutí Ondřeje 16. 12. 2026, `odkaz_uryvku`).
 
 Token: proměnná prostředí `HLIDAC_STATU_TOKEN` (GitHub Secret). Nikdy se nevypisuje ani neukládá.
 Bez tokenu krok nic nedělá a skončí úspěšně.
@@ -121,6 +121,8 @@ def strany_textu(text: str, stran_pdf: int) -> list[str] | None:
 
 
 def je_kandidat(soubor: dict) -> bool:
+    if (soubor.get("ocr") or {}).get("stav") == "bez_stran":
+        return True                        # zpracováno před 16. 12. 2026, kdy se text bez stran neukládal
     if "ocr" in soubor or soubor.get("preskoceno") or not soubor.get("stran"):
         return False
     if "bez_textu" in soubor:
@@ -177,14 +179,17 @@ def _dopln_soubor(s: dict, zaznam: dict, detail: dict | None) -> str:
     if ANONYMIZOVANO in text or len("".join(text.split())) < MIN_ZNAKU:
         return "bez_textu"
     strany = strany_textu(text, s.get("stran") or 0)
-    if strany is None:
-        return "bez_stran"
-    s["uryvky"] = uryvky(strany)
+    bez_stran = strany is None
+
+    def vyber(klic=None):
+        u = uryvky([text] if bez_stran else strany, *([klic] if klic else []))
+        return [x | {"strana": None} for x in u] if bez_stran else u
+    s["uryvky"] = vyber()
     if zaznam.get("uryvky_dodatku"):
-        s["uryvky_dodatku"] = uryvky(strany, RE_KLIC_DODATKU)[:MAX_URYVKU_DODATKU]
+        s["uryvky_dodatku"] = vyber(RE_KLIC_DODATKU)[:MAX_URYVKU_DODATKU]
     if zaznam.get("uryvky_stupne"):
-        s["uryvky_stupne"] = uryvky(strany, RE_KLIC_STUPNE)[:MAX_URYVKU_STUPNE]
-    return "ok"
+        s["uryvky_stupne"] = vyber(RE_KLIC_STUPNE)[:MAX_URYVKU_STUPNE]
+    return "ok_bez_stran" if bez_stran else "ok"
 
 
 def main() -> int:

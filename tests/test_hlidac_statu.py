@@ -90,7 +90,6 @@ def test_dodatek_a_priprava_dostanou_sve_uryvky(tmp_path):
     (None, "nenalezeno"),
     ({"Prilohy": []}, "priloha_nenalezena"),
     ({"Prilohy": [{"odkaz": SOD, "PlainTextContent": "-- anonymizovano serverem HlidacStatu.cz --"}]}, "bez_textu"),
-    ({"Prilohy": [{"odkaz": SOD, "PlainTextContent": "Termín dokončení díla do 30. 9. 2027. " * 10}]}, "bez_stran"),
 ])
 def test_stavy_bez_uryvku(tmp_path, detail, stav):
     _uloz(tmp_path, {"rs-9": {"url": "https://smlouvy.gov.cz/smlouva/9", "soubory": [
@@ -123,3 +122,26 @@ def test_strop_dotazu(tmp_path):
 def test_bez_tokenu_se_krok_preskoci(monkeypatch, capsys):
     monkeypatch.delenv("HLIDAC_STATU_TOKEN", raising=False)
     assert hlidac_statu.main() == 0 and "není nastaven" in capsys.readouterr().out
+
+
+def test_text_bez_stran_ma_citaci_na_hlidace(tmp_path):
+    """Vícestránkový sken, OCR bez zalomení stran: úryvek bez strany, odkaz na detail u Hlídače (16. 12. 2026)."""
+    from pipeline import terminy
+    text = TEXT.replace("\f", " ")
+    _uloz(tmp_path, {"rs-7": {"url": "https://smlouvy.gov.cz/smlouva/7", "soubory": [
+        {"url": SOD, "stran": 3, "uryvky": [], "ocr": {"stav": "bez_stran"}}]}})       # starší pokus se zopakuje
+    pocty, _ = hlidac_statu.dopln(tmp_path, lambda i: {"Prilohy": [{"odkaz": SOD, "PlainTextContent": text}]}, pauza=0)
+    assert pocty == {"ok_bez_stran": 1}
+    raw = _nacti(tmp_path)
+    s = raw["rs-7"]["soubory"][0]
+    assert s["uryvky"] and s["uryvky"][0]["strana"] is None and "Novák" not in json.dumps(s, ensure_ascii=False)
+    v, chyby = terminy.sestav(raw)
+    assert chyby == [] and v[0]["datum"] == "2027-09-30" and v[0]["strana"] is None
+    assert v[0]["url"] == "https://www.hlidacstatu.cz/Detail/7"
+
+
+def test_odkaz_uryvku():
+    s = {"url": SOD, "ocr": {"url": "https://www.hlidacstatu.cz/Detail/7"}}
+    assert prilohy_smluv.odkaz_uryvku(s, 2) == SOD + "#page=2"
+    assert prilohy_smluv.odkaz_uryvku(s, None) == "https://www.hlidacstatu.cz/Detail/7"
+    assert prilohy_smluv.odkaz_uryvku({"url": SOD}, None) == SOD

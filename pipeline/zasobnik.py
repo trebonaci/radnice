@@ -32,6 +32,7 @@ from pathlib import Path
 import yaml
 
 from pipeline import projekty as modul_projekty
+from pipeline.zdroje.prilohy_smluv import odkaz_uryvku
 
 # Stupně připravenosti (pořadí = vyšší je dál). Doklad = zadaná zakázka nebo uzavřená smlouva.
 STUPNE = [
@@ -83,7 +84,7 @@ def nacti_uryvky_stupne(koren: Path) -> dict[str, list[dict]]:
         return {}
     vysledek = {}
     for zid, z in json.loads(cesta.read_text(encoding="utf-8")).items():
-        u = [{"url": f["url"], "strana": x["strana"], "text": x["text"]}
+        u = [{"url": f["url"] if x["strana"] else odkaz_uryvku(f, None), "strana": x["strana"], "text": x["text"]}
              for f in z.get("soubory") or [] for x in f.get("uryvky_stupne") or []]
         if u:
             vysledek[zid] = u

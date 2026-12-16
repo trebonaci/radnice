@@ -111,7 +111,7 @@ Registr udržuje historii verzí a dokumentace popisuje modifikace, přidáván�
 - `GET /api/v2/smlouvy/hledat?dotaz=…&strana=…&razeni=…` – fulltext (syntaxe jako na webu, např. `ico:00247618`), stránky po 25, nejvýš 250 stran,
 - `GET /api/v2/smlouvy/kategorie` – číselník klasifikace.
 
-Použití (15. 12. 2026): `pipeline/zdroje/hlidac_statu.py` doplní úryvky do `raw/smlouvy/terminy.json` u příloh, kde PDF z registru nemá textovou vrstvu (k 15. 12. 2026 45 z 95 stažených smluv). Stav každého pokusu je u souboru v `ocr`. Struktura odpovědi je převzatá ze zdrojového kódu Hlídače (veřejný repozitář, 2021) a dokumentace; první ostrý běh ji ověří (z prostředí Clauda API nejde, stahuje běh v Actions).
+Použití (15. 12. 2026): `pipeline/zdroje/hlidac_statu.py` doplní úryvky do `raw/smlouvy/terminy.json` u příloh, kde PDF z registru nemá textovou vrstvu (k 15. 12. 2026 45 z 95 stažených smluv). Stav každého pokusu je u souboru v `ocr`. Z prostředí Clauda API nejde, stahuje běh v Actions. První běh 16. 12. 2026 (PR #373) tvar odpovědi potvrdil: 26 příloh, 9 jednostránkových s textem, 17 vícestránkových s textem **bez zalomení stran**. Úryvky z nich mají `strana: null` (stav `ok_bez_stran`) a citace odkazuje na detail smlouvy u Hlídače státu; web místo čísla strany píše, že jde o sken převedený na text (rozhodnutí Ondřeje 16. 12. 2026).
 
 ## WordPress trebonaci.cz: projekty ze strategického plánu
 
