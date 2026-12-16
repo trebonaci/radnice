@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import re
 
+from pipeline.zdroje.prilohy_smluv import odkaz_uryvku
+
 # druh změny → vzor; pořadí je priorita (hlavní důvod = první nalezený): podstata změny před jejím důsledkem
 DRUHY = [
     ("vícepráce", r"v[ií]cepr[aá]c\w*|dodate[čc]n[ýíe]\w*\s+(?:stavebn\w*\s+)?prac\w*"),
@@ -75,7 +77,7 @@ def sestav(raw: dict) -> tuple[list[dict], list[str]]:
                     if d["citace"] not in re.sub(r"\s+", " ", u["text"]):
                         chyby.append(f"{zid}: citace důvodu není v úryvku")
                         continue
-                    nalezy.append(d | {"strana": u["strana"], "url": f"{soubor['url']}#page={u['strana']}"})
+                    nalezy.append(d | {"strana": u["strana"], "url": odkaz_uryvku(soubor, u["strana"])})
         nalez = min(nalezy, key=lambda d: poradi[d["druh"]]) if nalezy else None
         if nalez:
             vse = [n for n, _ in RE_DRUHY if any(n == d["druh"] or n in d["dalsi"] for d in nalezy)]

@@ -11,6 +11,8 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from pipeline.zdroje.prilohy_smluv import odkaz_uryvku
+
 DATUM = r"(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d{2})"
 DATUM_NC = r"\d{1,2}\.\s?\d{1,2}\.\s?20\d{2}"  # nezachytávající datum pro vlečku citace lhůty
 KLIC = (r"(?:term[ií]n\w*\s+(?:dokon[čc]en\w*|p[řr]ed[aá]n[ií]\s+(?:d[ií]la|stavby|prac[ií]|v[šs]ech\s+prac[ií])\b)"
@@ -81,7 +83,8 @@ def sestav(raw: dict) -> tuple[list[dict], list[str]]:
             for u in soubor.get("uryvky", []):
                 t = z_uryvku(u["text"])
                 if t and (nalez is None or (nalez["druh"] == "lhuta" and t["druh"] == "datum")):
-                    nalez = t | {"strana": u["strana"], "url": soubor["url"], "uryvek": u["text"]}
+                    nalez = t | {"strana": u["strana"], "url": soubor["url"], "uryvek": u["text"],
+                                     "odkaz": odkaz_uryvku(soubor, u["strana"])}
             if nalez and nalez["druh"] == "datum":
                 break
         if not nalez:
@@ -91,7 +94,7 @@ def sestav(raw: dict) -> tuple[list[dict], list[str]]:
             continue
         strana = nalez["strana"]
         vysledek.append({"zdroj_id": zid, "druh": nalez["druh"], "datum": nalez["datum"], "citace": nalez["citace"],
-                         "strana": strana, "url": f"{nalez['url']}#page={strana}", "smlouva_url": zaznam.get("url"),
+                         "strana": strana, "url": nalez["odkaz"], "smlouva_url": zaznam.get("url"),
                          "jistota": "dolozeno"})
     return vysledek, chyby
 

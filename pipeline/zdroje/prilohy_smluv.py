@@ -114,6 +114,13 @@ def pripravy_ke_stazeni(zasobnik: list[dict]) -> list[tuple[str, str]]:
     return list(vysledek.items())
 
 
+def odkaz_uryvku(soubor: dict, strana: int | None) -> str:
+    """Odkaz na citovaný úryvek: strana PDF, u textu ze skenu bez stran (OCR Hlídače státu) detail smlouvy u Hlídače."""
+    if strana:
+        return f"{soubor['url']}#page={strana}"
+    return (soubor.get("ocr") or {}).get("url") or soubor["url"]
+
+
 def bez_textu(strany: list[str]) -> bool:
     """PDF bez textové vrstvy (sken): stránky jsou, ale skoro žádný text."""
     return bool(strany) and sum(len("".join(x.split())) for x in strany) < MIN_ZNAKU
