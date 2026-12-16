@@ -615,6 +615,7 @@ __GISCSS__
 .pj-leg i{display:inline-block;width:22px;height:10px;border-radius:3px;position:static}
 .pj-leg i.lg-plan{border:2px dashed var(--pj-sta);height:6px;background:transparent}
 .pj-leg i.lg-skluz{background:repeating-linear-gradient(135deg,var(--pj-red) 0 4px,#f6b8b2 4px 7px)}
+.pj-leg i.lg-uz{background:repeating-linear-gradient(135deg,#c3ccd8 0 4px,#eef1f5 4px 7px)}
 .pj-leg i.lg-m{width:9px;height:9px;background:var(--navy);transform:rotate(45deg);border-radius:1px}
 .pj-roz{font:600 13px var(--font);background:var(--soft);border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 14px;cursor:pointer;color:var(--ink)}
 .pj-hh{display:flex;align-items:center;gap:10px;margin:26px 0 8px;font-size:16px}
@@ -627,6 +628,7 @@ __GISCSS__
 .pj-st{font-weight:700;border-radius:6px;padding:1px 7px;font-size:12px}
 .pj-st.beh{background:#e0f0f5;color:var(--pj-sta)}.pj-st.plan{background:#fdf0dc;color:#9a5b00}.pj-st.hot{background:#e6f2e3;color:#2e6b2a}.pj-st.dlouho{background:#efeafa;color:#5b3fa8}
 .pj-pt{font-weight:700;color:#fff;background:var(--pj-red);border-radius:6px;padding:1px 7px;font-size:12px}
+.pj-uz{font-weight:700;color:#475569;background:#eef1f5;border-radius:6px;padding:1px 7px;font-size:12px}
 .pj-td{color:var(--ink)}.pj-c{color:var(--ink);font-weight:700}.pj-d{color:var(--mute)}
 .pj .tr{height:34px}
 .pj .tr .rk{background:#d5dbe3}.pj .tr .rq{position:absolute;top:6px;bottom:6px;width:1px;background:var(--line);opacity:.6}
@@ -645,6 +647,8 @@ __GISCSS__
 .pj .tr i.skluz{position:absolute;top:7px;height:20px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(135deg,var(--pj-red) 0 5px,#f3a59d 5px 9px);border-radius:0 6px 6px 0;z-index:1}
 .pj .tr button.pk{position:absolute;top:3px;width:4px;height:28px;margin-left:-2px;transform:none;background:var(--navy);border:0;border-radius:2px;padding:0;cursor:pointer;z-index:2}
 .pj .tr button.pk.pro{background:var(--pj-red)}
+/* uzavírání smlouvy po termínu: konečná faktura a zápis v E-ZAK (16. 12. 2026) – neutrální šedá, ne skluz */
+.pj .tr i.uzav{position:absolute;top:7px;height:20px;border-radius:0 6px 6px 0;background:repeating-linear-gradient(135deg,#c3ccd8 0 5px,#eef1f5 5px 9px);z-index:1}
 .pj .tr button.m{top:1px;z-index:2}
 .pj .osa{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;padding:8px 6px 6px;top:47px}
 .pj .osa .osa-l{font-size:12px;color:var(--mute);align-self:end}
@@ -744,12 +748,27 @@ function zmenaVeta(p,e,kratce){
   return {text:`${dat(e.datum)} ${v}.`,cena,odkaz,url:e.url,kratce:`${dat(e.datum)} · ${v.charAt(0).toUpperCase()+v.slice(1)}`};
 }
 // stav s mírou jistoty, i v seznamu (#196)
-function stavText(p){const f=(FAZE[p.faze]||["",""])[0];return p.faze_jistota==="nase_propojeni"?`${f} · podle dokladů`:f;}
+// Termín dokončení vs. uzavření smlouvy v E-ZAK (připomínka Ondřeje 16. 12. 2026). Ukončení plnění se v E-ZAK zapisuje až po
+// zaplacení konečné faktury: dodavatel fakturuje po předání (např. měsíční práce do 5. dne dalšího měsíce), splatnost je 30 dnů
+// a na zveřejnění má město podle zákona o zadávání veřejných zakázek další 3 měsíce. Datum z E-ZAK proto není den dokončení
+// a jeho chybění do ~5 měsíců po smluvním termínu neznamená skluz. Den předání stavby je v interním zápisu, veřejně ho nemáme
+// (pokud ho město zveřejní jinde, zapíše se do YAML karty jako `dokonceni` s dokladem).
+const LHUTA_UZAVRENI=155;   // dny od smluvního termínu: ~35 fakturace + 30 splatnost + 90 zápis
+const UZAVRENI_VETA="Ukončení plnění se v E-ZAK zapisuje až po zaplacení konečné faktury (splatnost bývá 30 dnů) a zákon na zápis dává městu další 3 měsíce. Den předání stavby není veřejný.";
+const dniOd=d=>Math.round((new Date(DNES)-new Date(d))/864e5);
+// "pred" = termín ještě nenastal, "uzavira" = termín uplynul, ale je běžné, že uzavření v E-ZAK ještě není, "po" = ani po lhůtě uzavření není
+function stavTerminu(p){const t=p.termin_dokonceni;if(p.faze!=="probiha"||t?.druh!=="datum"||!t.datum)return null;
+  if(t.datum>=DNES)return "pred";return dniOd(t.datum)<=LHUTA_UZAVRENI?"uzavira":"po";}
+function fazeNazev(p){return stavTerminu(p)==="uzavira"?"Čeká na uzavření smlouvy":(FAZE[p.faze]||[""])[0];}
+function stavText(p){const f=fazeNazev(p);return p.faze_jistota==="nase_propojeni"?`${f} · podle dokladů`:f;}
 function stavDoklad(p){
   const st=p.udalosti.filter(e=>e.datum&&(e.typ==="smlouva"&&p.casti.some(c=>c.role==="stavba"&&c.puvodni?.zdroj_id===e.zdroj_id))).sort((a,b)=>a.datum.localeCompare(b.datum))[0];
   const t=p.termin_dokonceni;const tt=t?(t.datum?`Dokončení podle smlouvy${t.podle&&t.podle!=="smlouva"?" ("+t.podle+")":""}: <a href="${esc(t.url)}" target="_blank" rel="noopener"><b>${dat(t.datum)}</b></a>.`:`Termín podle smlouvy: „${esc(t.citace)}“ (<a href="${esc(t.url)}" target="_blank" rel="noopener">${t.strana?"strana "+t.strana:"text naskenované smlouvy na Hlídači státu"}</a>).`):"Termín dokončení podle smlouvy zatím nemáme.";
-  if(p.faze==="probiha")return st?`Odvozujeme ho z podpisu smlouvy o dílo ${dat(st.datum)}. ${tt} Skutečný postup prací v datech není.`:"Stav odvozujeme z dokladů.";
-  if(p.faze==="dokonceno" && !p.dokonceni && p.ukonceni_plneni)return `Podle E-ZAK bylo plnění stavební smlouvy ukončeno ${dat(p.ukonceni_plneni.datum)}.`;
+  if(p.faze==="probiha"){const s=stavTerminu(p);
+    const dal=s==="uzavira"?` Termín uplynul. Že E-ZAK zatím neuvádí ukončení plnění, je v této době běžné: ${UZAVRENI_VETA}`
+      :s==="po"?` Od termínu uplynulo víc než 5 měsíců a ukončení plnění v E-ZAK zatím není. Důvod z veřejných dat nepoznáme. ${UZAVRENI_VETA}`:" Skutečný postup prací v datech není.";
+    return st?`Odvozujeme ho z podpisu smlouvy o dílo ${dat(st.datum)}. ${tt}${dal}`:`Stav odvozujeme z dokladů.${s?" "+tt+dal:""}`;}
+  if(p.faze==="dokonceno" && !p.dokonceni && p.ukonceni_plneni)return `Podle E-ZAK bylo plnění stavební smlouvy ukončeno ${dat(p.ukonceni_plneni.datum)}. Zapisuje se až po zaplacení konečné faktury, stavba tedy byla předaná nejpozději tehdy, obvykle o několik týdnů až měsíců dřív. Den předání není veřejný.`;
   if(p.faze==="dokonceno")return p.dokonceni?`Dokončení doloženo ${dat(String(p.dokonceni.datum))}.`:"Dokončení odvozujeme z dokladů (E-ZAK: ukončeno plnění). Den předání stavby v datech nemáme.";
   if(p.faze==="soutezi_se")return "Probíhá výběr dodavatele, smlouva o dílo zatím není.";
   return "Stavba zatím nemá dodavatele. Stav odvozujeme z dokladů.";}
@@ -844,9 +863,9 @@ function pruhFazi(p){
 // shrnutí nahoře v detailu stavby (audit, fáze 4): co, kolik, kdy hotovo, kdo + jak akci vede rozpočet
 function shrnutiAkce(p,dod,sch,upr){
   const [co,kolik]=hlavni(p);
-  const hot=p.dokonceni?.datum?["Dokončeno",dat(String(p.dokonceni.datum))]:p.ukonceni_plneni?.datum?["Plnění stavební smlouvy ukončeno",dat(p.ukonceni_plneni.datum)]:null;
+  const hot=p.dokonceni?.datum?["Dokončeno",dat(String(p.dokonceni.datum))]:p.ukonceni_plneni?.datum?["smlouva uzavřena v E-ZAK, stavba předaná nejpozději tehdy",dat(p.ukonceni_plneni.datum)]:null;
   const kdy=p.faze==="dokonceno"?(hot?`<b>${hot[1]}</b><small>${hot[0]}</small>`:`<b>Hotovo</b><small>datum nemáme</small>`)
-    :p.termin_dokonceni?.datum?`<b>${dat(p.termin_dokonceni.datum)}</b><small>dokončení podle smlouvy${p.termin_dokonceni.datum<DNES?" – termín už uplynul":""}</small>`
+    :p.termin_dokonceni?.datum?`<b>${dat(p.termin_dokonceni.datum)}</b><small>dokončení podle smlouvy${stavTerminu(p)==="uzavira"?" – čeká se na uzavření smlouvy v E-ZAK":stavTerminu(p)==="po"?" – termín uplynul, uzavření v E-ZAK zatím není":""}</small>`
     :p.termin_dokonceni?.druh==="lhuta"?`<b>lhůta ve smlouvě</b><small>${esc(p.termin_dokonceni.citace||"")}</small>`:`<b>–</b><small>termín zatím nemáme</small>`;
   const r=sch||(upr.celkem!=null?upr:null);   // schválený (původní) rozpočet, ne navýšený rozpočtovými opatřeními
   const vede=!r?(p.vlastnik_subjekt_id&&p.vlastnik_subjekt_id!=="00247618"?"Investuje městská společnost, její rozpočet není veřejný.":"V rozpočtu města není jako samostatná položka.")
@@ -875,8 +894,9 @@ function postupVeta(p){
     if(h)out.push(`<span class="ok">${svg("termin")}${h[0]} ${h[1]}</span>`);
   }else if(t?.datum){
     const dni=Math.round((new Date(t.datum)-new Date(DNES))/864e5);
-    const txt=dni<0?`termín ${dat(t.datum)} uplynul před ${-dni} dny`:dni===0?`termín dokončení je dnes`:`do termínu ${dat(t.datum)} zbývá ${dni} dní`;
-    out.push(`<span class="${dni<0?"warn":""}">${svg("termin")}<a href="${esc(t.url)}" target="_blank" rel="noopener">${txt}</a></span>`);
+    const s=stavTerminu(p);
+    const txt=s==="uzavira"?`termín ${dat(t.datum)} uplynul, čeká se na uzavření smlouvy v E-ZAK`:dni<0?`termín ${dat(t.datum)} uplynul před ${-dni} dny, uzavření v E-ZAK zatím není`:dni===0?`termín dokončení je dnes`:`do termínu ${dat(t.datum)} zbývá ${dni} dní`;
+    out.push(`<span class="${s==="po"?"warn":""}">${svg("termin")}<a href="${esc(t.url)}" target="_blank" rel="noopener">${txt}</a></span>`);
   }else if(t?.citace){
     out.push(`<span>${svg("termin")}<a href="${esc(t.url)}" target="_blank" rel="noopener">termín podle smlouvy: „${esc(t.citace)}"</a></span>`);
   }
@@ -925,7 +945,7 @@ function karta(p){
   const zak=p.zakazky?.[0];
   return `<article class="karta kv2 o-${esc(p.okruh)}" id="${p.id}">
   ${ilustraceOkruhu(p)}
-  <div class="k-stitky"><span class="pill ${p.faze==="probiha"?"stavba":p.faze==="dokonceno"?"zmena":"rozhodnuti"}">${esc((FAZE[p.faze]||["Akce"])[0])}</span>
+  <div class="k-stitky"><span class="pill ${p.faze==="probiha"?"stavba":p.faze==="dokonceno"?"zmena":"rozhodnuti"}">${esc(fazeNazev(p)||"Akce")}</span>
    <span class="pill p-okruh">${esc(OKN[p.okruh]?.nazev||"")}</span>${zak?`<span class="pill p-tich">Výběrové řízení ${esc(zak.id.replace(/^ezak-/,""))}</span>`:""}</div>
   <h1 class="st" tabindex="-1">${esc(rozepis(p.nazev))}</h1>
   ${shrnutiAkce(p,dod,sch,upr)}
@@ -1117,18 +1137,25 @@ function harmonogram(){
   const osa=`<div class="osa"><span class="osa-l">${HARM_CELE?"od 2023":"od "+(rok-1)}</span><div class="tr">${roky.filter(r=>r+"-01-01">=OD&&r+"-01-01"<DO&&Math.abs(x(r+"-01-01")-x(DNES))>7).map(r=>`<span class="ro" style="left:${x(r+"-01-01").toFixed(2)}%">${r}</span>`).join("")}<span class="dnes" style="left:${xd}%">dnes</span></div></div>`;
   const stavRadku=r=>r.typ==="investice"?(r.faze==="probiha"?"beh":r.faze==="dokonceno"?"hot":"plan"):r.typ==="zasobnik"?"plan":r.typ==="aktivita"?(r.faze==="dokonceno"?"hot":"dlouho"):"plan";
   const usek=(u,r)=>{const od=u.od<OD?OD:u.od, doo=u.do||DNES;if(doo<OD)return "";const l=x(od), w=Math.max(.8,x(doo)-l);
-    const popis=`${r.nazev} – ${FAZE_G[u.faze]}: ${dat(u.od)} – ${u.otevreno?"dosud":dat(u.do)}${u.konec_jistota==="posledni_doklad"?" (konec = poslední doklad ke stavbě)":u.konec_jistota==="ukonceni_plneni"?" (konec = ukončení plnění smlouvy podle E-ZAK)":""}${u.zacatek_pred_daty||u.od<OD?" (začalo dřív, než ukazuje osa)":""}`;
+    const popis=`${r.nazev} – ${FAZE_G[u.faze]}: ${dat(u.od)} – ${u.otevreno?"dosud":dat(u.do)}${u.konec_jistota==="posledni_doklad"?" (konec = poslední doklad ke stavbě)":u.konec_jistota==="ukonceni_plneni"?" (konec = uzavření smlouvy v E-ZAK po zaplacení konečné faktury; stavba byla předaná nejpozději tehdy, den předání není veřejný)":""}${u.zacatek_pred_daty||u.od<OD?" (začalo dřív, než ukazuje osa)":""}`;
     const pk=u.planovany_konec;
     const plan=u.faze==="stavba"&&u.otevreno?(pk?.datum?` Dokončení podle smlouvy${pk.podle&&pk.podle!=="smlouva"?" ("+pk.podle+")":""}: ${dat(pk.datum)}.`:pk?` Termín podle smlouvy: ${pk.citace}.`:" Termín dokončení podle smlouvy zatím nemáme."):"";
     const gi=GI.length;GI.push({t:popis+"."+plan,url:u.url,odkaz:"Otevřít doklad k začátku fáze"});
     const hotovo=u.faze==="stavba"&&!u.otevreno&&r.faze==="dokonceno";
-    const stitek=w>9?`<span>${u.faze==="stavba"?(hotovo?"hotovo":"stavba"):u.faze==="soutez"?"výběr":u.faze==="priprava"?"příprava":"průběh"}</span>`:"";
+    // hotová stavba s koncem podle E-ZAK: od smluvního termínu do zápisu v E-ZAK šedý úsek „uzavírání smlouvy“, ne stavba
+    const uz=hotovo&&u.konec_jistota==="ukonceni_plneni"&&pk?.datum&&pk.datum>u.od&&pk.datum<u.do&&u.do>=OD?pk.datum:null;
+    const w2=uz?Math.max(.8,x(uz)-l):w;
+    const stitek=w2>9?`<span>${u.faze==="stavba"?(hotovo?"hotovo":"stavba"):u.faze==="soutez"?"výběr":u.faze==="priprava"?"příprava":"průběh"}</span>`:"";
     let navic="";
-    if(pk?.datum&&u.otevreno){GI.push({t:`${r.nazev} – dokončení podle smlouvy${pk.podle&&pk.podle!=="smlouva"?" ("+pk.podle+")":""}: ${dat(pk.datum)}. Citace: „${pk.citace}“`,url:pk.url,odkaz:"Otevřít stranu smlouvy"});const gk=GI.length-1;
+    if(uz){GI.push({t:`${r.nazev} – uzavírání smlouvy: termín dokončení podle smlouvy ${dat(uz)}, ukončení plnění v E-ZAK ${dat(u.do)}. ${UZAVRENI_VETA}`,url:u.url,odkaz:"Otevřít doklad"});
+      navic=`<i class="uzav" style="left:${x(uz).toFixed(2)}%;width:${Math.max(.4,x(u.do)-x(uz)).toFixed(2)}%" data-gi="${GI.length-1}"></i>`;}
+    if(pk?.datum&&u.otevreno){const uzavira=pk.datum<=DNES&&dniOd(pk.datum)<=LHUTA_UZAVRENI;GI.push({t:`${r.nazev} – dokončení podle smlouvy${pk.podle&&pk.podle!=="smlouva"?" ("+pk.podle+")":""}: ${dat(pk.datum)}. Citace: „${pk.citace}“${pk.datum<DNES?" "+UZAVRENI_VETA:""}`,url:pk.url,odkaz:"Otevřít stranu smlouvy"});const gk=GI.length-1;
       navic=pk.datum>DNES
         ?`<i class="plan" style="left:${xd}%;width:${Math.max(0,x(pk.datum)-x(DNES)).toFixed(2)}%"></i><button type="button" class="pk" style="left:${x(pk.datum).toFixed(2)}%" data-gi="${gk}" aria-label="${esc(r.nazev)}: dokončení podle smlouvy ${dat(pk.datum)}"></button>`
-        :`<i class="skluz" style="left:${x(pk.datum).toFixed(2)}%;width:${Math.max(.8,x(DNES)-x(pk.datum)).toFixed(2)}%"></i><button type="button" class="pk pro" style="left:${x(pk.datum).toFixed(2)}%" data-gi="${gk}" aria-label="${esc(r.nazev)}: dokončení podle smlouvy ${dat(pk.datum)} – po termínu"></button>`;}
-    return `<button type="button" class="u ${u.faze}${hotovo?" hotovo":""}${u.otevreno?" otevreno":""}${u.od<OD||u.zacatek_pred_daty?" drive":""}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%" data-gi="${gi}" aria-label="${esc(popis)}">${stitek}</button>`+navic;};
+        :uzavira
+        ?`<i class="uzav" style="left:${x(pk.datum).toFixed(2)}%;width:${Math.max(.8,x(DNES)-x(pk.datum)).toFixed(2)}%"></i><button type="button" class="pk" style="left:${x(pk.datum).toFixed(2)}%" data-gi="${gk}" aria-label="${esc(r.nazev)}: dokončení podle smlouvy ${dat(pk.datum)}, čeká se na uzavření smlouvy v E-ZAK"></button>`
+        :`<i class="skluz" style="left:${x(pk.datum).toFixed(2)}%;width:${Math.max(.8,x(DNES)-x(pk.datum)).toFixed(2)}%"></i><button type="button" class="pk pro" style="left:${x(pk.datum).toFixed(2)}%" data-gi="${gk}" aria-label="${esc(r.nazev)}: dokončení podle smlouvy ${dat(pk.datum)} – uzavření v E-ZAK ani po 5 měsících není"></button>`;}
+    return `<button type="button" class="u ${u.faze}${hotovo?" hotovo":""}${u.otevreno?" otevreno":""}${u.od<OD||u.zacatek_pred_daty?" drive":""}" style="left:${l.toFixed(2)}%;width:${w2.toFixed(2)}%" data-gi="${gi}" aria-label="${esc(popis)}">${stitek}</button>`+navic;};
   const mil=(m,r)=>m.datum&&m.datum>=OD&&(m.typ==="dodatek"||m.typ==="usneseni"&&r.typ==="aktivita")?(GI.push({t:dat(m.datum)+" · "+(m.cislo?m.cislo+": ":"")+(m.text||m.typ),url:m.url,odkaz:"Otevřít dokument"}),`<button type="button" class="m" style="left:${x(m.datum).toFixed(2)}%" data-gi="${GI.length-1}" aria-label="${esc(dat(m.datum)+" · "+(m.text||m.typ))}"></button>`):"";
   const STAV={beh:["Staví se","beh"],plan:["Připravuje se","plan"],hot:["Hotovo","hot"],dlouho:["Dlouhodobý","dlouho"]};
   const meta=r=>{const s=stavRadku(r);const p=PID[r.id];const kusy=[];
@@ -1136,7 +1163,9 @@ function harmonogram(){
     kusy.push(`<span class="pj-st ${s}">${st}</span>`);
     const td=p?.termin_dokonceni;
     if(r.faze==="probiha"&&td?.druh==="datum"&&td.datum){
-      if(td.datum<DNES){const dni=Math.round((new Date(DNES)-new Date(td.datum))/864e5);kusy.push(`<span class="pj-pt">po termínu ${pl(dni,"den","dny","dní")}</span>`);}
+      const s=stavTerminu(p);
+      if(s==="uzavira")kusy.push(`<span class="pj-uz" title="${esc(UZAVRENI_VETA)}">termín ${dat(td.datum)} · čeká na uzavření smlouvy</span>`);
+      else if(s==="po"){const dni=dniOd(td.datum);kusy.push(`<span class="pj-pt" title="Ani 5 měsíců po termínu není ukončení plnění v E-ZAK.">po termínu ${pl(dni,"den","dny","dní")}</span>`);}
       else kusy.push(`<span class="pj-td">hotovo do ${dat(td.datum)}</span>`);}
     const cena=p?.souhrn?.celkova_cena_s_dph?.castka;
     if(cena)kusy.push(`<b class="pj-c" title="součet smluv s DPH">${kc(cena)}</b>`);
@@ -1163,13 +1192,13 @@ function harmonogram(){
   const tab=H.map(r=>`<tr><td>${esc(r.nazev)}</td><td>${r.useky.map(u=>`${FAZE_G[u.faze]} ${dat(u.od)} – ${u.otevreno?"dosud":dat(u.do)}`).join("<br>")}</td></tr>`).join("");
   const dl=(s,n,pod)=>`<button type="button" data-s="${s}" onclick="harmFiltr(this,'${s}')"><i class="sd ${s}"></i><span>${n}</span><b>${cis(pocet[s])}</b><small>${pod}</small></button>`;
   const kpi=`<div class="pj-kpi" role="group" aria-label="Filtr podle stavu">${dl("beh","Staví se","podle dokladů běží stavba")}${dl("plan","Připravuje se","projekt, výběr dodavatele, zásobník")}${pocet.dlouho?dl("dlouho","Dlouhodobé","územní plán a podobné"):""}${dl("hot","Hotovo","stavba podle dokladů skončila")}</div>`;
-  const leg=`<div class="pj-leg"><span><i class="u priprava"></i>příprava</span><span><i class="u soutez"></i>výběr dodavatele</span><span><i class="u stavba"></i>stavba</span><span><i class="u stavba hotovo"></i>hotovo</span><span><i class="lg-plan"></i>do termínu ze smlouvy</span><span><i class="lg-skluz"></i>po termínu</span><span><i class="lg-m"></i>dodatek</span></div>`;
+  const leg=`<div class="pj-leg"><span><i class="u priprava"></i>příprava</span><span><i class="u soutez"></i>výběr dodavatele</span><span><i class="u stavba"></i>stavba</span><span><i class="u stavba hotovo"></i>hotovo</span><span><i class="lg-plan"></i>do termínu ze smlouvy</span><span><i class="lg-uz"></i>uzavírání smlouvy (konečná faktura, zápis v E-ZAK)</span><span><i class="lg-skluz"></i>po termínu a 5 měsících bez uzavření</span><span><i class="lg-m"></i>dodatek</span></div>`;
   return `<section class="pj"><span class="eyebrow">Fáze podle smluv a úředních dokumentů</span><h1 class="st" tabindex="-1">Projekty</h1>
   <p style="max-width:64ch">Kdy se co připravovalo, soutěžilo a stavělo – podle data dokumentů, ne podle plánů města. Klepnutím na pruh se ukáže doklad.</p>
   ${kpi}${chips}
   <div class="pj-ovl">${leg}<button type="button" class="pj-roz" onclick="harmRozsah()">${HARM_CELE?"Jen poslední roky":"Celé období od 2023"}</button></div>
   ${H.length?`<div class="harm" data-f="vse">${skupHtml}</div>`:`<p class="pozn">V tomto okruhu zatím nic.</p>`}
-  <p class="pozn" style="margin-top:10px">Příprava začíná první smlouvou nebo zakázkou na studii či projekt. Konec stavby = ukončení plnění smlouvy podle E-ZAK, kde ho máme, jinak poslední doklad ke stavbě. Termín dokončení a skluz počítáme z termínu ve smlouvě nebo posledním dodatku. Cena = součet známých smluv k akci s DPH. Dlouhodobé projekty mají milníky z usnesení, naše data sahají od září 2026. <a href="#projekty-seznam" data-seznam>Projekty jako seznam</a></p>
+  <p class="pozn" style="margin-top:10px">Příprava začíná první smlouvou nebo zakázkou na studii či projekt. Konec stavby = ukončení plnění smlouvy podle E-ZAK, kde ho máme, jinak poslední doklad ke stavbě. Termín dokončení počítáme z termínu ve smlouvě nebo posledním dodatku. Ukončení plnění se v E-ZAK zapisuje až po zaplacení konečné faktury a zákon na to dává městu další 3 měsíce, proto úsek od termínu do zápisu ukazujeme šedě jako uzavírání smlouvy, ne jako skluz. Den předání stavby není veřejný. Cena = součet známých smluv k akci s DPH. Dlouhodobé projekty mají milníky z usnesení, naše data sahají od září 2026. <a href="#projekty-seznam" data-seznam>Projekty jako seznam</a></p>
   <details class="pozn" id="projekty-seznam"><summary>Projekty jako seznam</summary><table class="t"><tr><td class="r">Projekt</td><td>Úseky podle dokumentů</td></tr>${tab}</table></details>
   </section>`;
 }
@@ -1310,7 +1339,7 @@ function radekPripravy(x){const s=STUPEN[x.pripravenost.stupen]??0;
   return `<a href="/priprava-${esc(x.id)}" class="k-pripravuje_se"><span><b>${esc(rozepis(x.nazev))}</b><small class="sv">Projektuje se · ${STUPEN_KRATCE[s]}${x.doklady.length?" · první doklad "+dat(x.doklady[0].datum):""}</small></span></a>`;}
 // karta akce podle návrhu investice/ (23. 11. 2026): štítek fáze, okruh, název, cena, termín, dodavatel, odkazy; barevný okraj podle fáze
 function terminAk(p){const t=p.termin_dokonceni;if(!t||p.faze==="dokonceno")return null;
-  if(t.datum){const po=p.faze==="probiha"&&t.datum<DNES;return {k:"Dokončení podle smlouvy",h:dat(t.datum),pozn:po?"termín podle smlouvy uplynul":"",po,url:t.url};}
+  if(t.datum){const s=stavTerminu(p),po=s==="po";return {k:"Dokončení podle smlouvy",h:dat(t.datum),pozn:po?"uzavření v E-ZAK ani 5 měsíců po termínu není":s==="uzavira"?"čeká se na uzavření smlouvy v E-ZAK":"",po,url:t.url};}
   return {k:"Lhůta ve smlouvě",h:"",pozn:"„"+t.citace+"“",po:false,url:t.url};}
 function dodAk(p){const st=p.casti.filter(c=>c.role==="stavba");
   const j=[...new Set(st.map(c=>kdo(c.dodavatel)).filter(n=>n&&n!=="fyzická osoba"))];
@@ -1320,10 +1349,10 @@ function kartaAkce(p,velka,vBloku){const [co,kolik]=hlavni(p);const t=terminAk(p
   const sm=(p.casti.find(c=>c.role==="stavba")||p.casti[0])?.puvodni?.url;
   const za=(p.zakazky.find(z=>z.role==="stavba")||p.zakazky[0])?.url;
   const pu=velka?posledniUdalost(p):null;const z=pu?zmenaVeta(p,pu):null;
-  return `<article class="ak k-${p.faze} o-${esc(p.okruh)}${velka?" velka":""}"><div class="ak-h"><span class="fz">${esc(FAZE[p.faze]?.[0]||"")}${p.faze_jistota==="nase_propojeni"?" · podle dokladů":""}</span>${vBloku?"":`<span class="ok">${esc(OKN[p.okruh]?.nazev||"")}</span>`}</div>
+  return `<article class="ak k-${p.faze} o-${esc(p.okruh)}${velka?" velka":""}"><div class="ak-h"><span class="fz">${esc(fazeNazev(p))}${p.faze_jistota==="nase_propojeni"?" · podle dokladů":""}</span>${vBloku?"":`<span class="ok">${esc(OKN[p.okruh]?.nazev||"")}</span>`}</div>
    <h3><a href="/${p.id}">${esc(rozepis(p.nazev))}</a></h3>
    ${velka&&p.popis?`<p class="pop">${esc(p.popis)}</p>`:""}
-   <dl class="ak-d"><div><dt>${esc(co)}</dt><dd class="cn">${kolik||"–"}</dd></div>${t?`<div><dt>${t.k}</dt><dd${t.po?' class="po"':""}>${esc(t.h||t.pozn)}${t.h&&t.pozn?`<small class="po">${esc(t.pozn)}</small>`:""}</dd></div>`:""}
+   <dl class="ak-d"><div><dt>${esc(co)}</dt><dd class="cn">${kolik||"–"}</dd></div>${t?`<div><dt>${t.k}</dt><dd${t.po?' class="po"':""}>${esc(t.h||t.pozn)}${t.h&&t.pozn?`<small${t.po?' class="po"':""}>${esc(t.pozn)}</small>`:""}</dd></div>`:""}
    <div class="sir"><dt>Dodavatel stavby</dt><dd>${dodAk(p)}</dd></div></dl>
    ${z?`<p class="zm"><b>Nejnovější změna:</b> ${esc(z.text)}${z.url?` <a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.odkaz)}</a>`:""}</p>`:""}
    <p class="od"><a href="/${p.id}">Karta akce</a>${sm&&sm!==za?`<a href="${esc(sm)}" target="_blank" rel="noopener">${/smlouvy\.gov\.cz/.test(sm)?"Smlouva v registru smluv":"Cena podle E-ZAK"}</a>`:""}${za?`<a href="${esc(za)}" target="_blank" rel="noopener">Zakázka v E-ZAK</a>`:""}${posledni(p)?`<span class="od-datum" title="Datum nejnovějšího dokladu k akci">Naposledy ${dat(posledni(p))}</span>`:""}</p></article>`;}
@@ -1352,15 +1381,16 @@ function kpiInvestic(){const k=KPI,pc=k.pocty,c=k.cena_probihajicich,r=k.rozpoce
 // velká karta: akce, která se staví a má nejnovější doloženou změnu
 function zvyraznena(){const r=P.filter(p=>p.faze==="probiha"&&(!FO.okruh||p.okruh===FO.okruh)&&posledni(p)).sort((a,b)=>posledni(b).localeCompare(posledni(a)))[0];
   return r?`<section class="ak-nej" aria-label="Nejnovější změna mezi probíhajícími akcemi"><div class="hh">Nejnovější změna mezi probíhajícími akcemi</div>${kartaAkce(r,true)}</section>`:"";}
-// Přehled „co by člověk sám nenašel": stavby po smluvním termínu, které podle dokladů stále běží.
+// Přehled „co by člověk sám nenašel": stavby, u nichž ani po lhůtě na uzavření smlouvy (LHUTA_UZAVRENI) není v E-ZAK ukončení
+// plnění. Kratší odstup od termínu je běžný (konečná faktura, splatnost, zákonná lhůta na zápis), proto se sem nedostane.
 // Skutečný postup prací v datech nemáme – proto opatrná formulace (může být hotovo, jen chybí doklad).
 function poTerminu(){
-  const akce=P.filter(p=>p.faze==="probiha"&&p.termin_dokonceni?.druh==="datum"&&p.termin_dokonceni.datum<DNES)
-    .map(p=>({p,dni:Math.round((new Date(DNES)-new Date(p.termin_dokonceni.datum))/864e5)}))
+  const akce=P.filter(p=>stavTerminu(p)==="po")
+    .map(p=>({p,dni:dniOd(p.termin_dokonceni.datum)}))
     .sort((a,b)=>b.dni-a.dni);
   if(!akce.length)return "";
   return `<section class="po-termin"><h2>${svg("blesk")} Akce po termínu <span class="pt-pocet">${akce.length}</span></h2>
-   <p class="pt-pod">Stavby, u nichž už uplynul termín dokončení ze smlouvy a podle dokladů stále probíhají. Skutečný postup prací v datech nemáme – akce může být hotová a jen chybí doklad.</p>
+   <p class="pt-pod">Stavby, u nichž od termínu dokončení ze smlouvy uplynulo víc než 5 měsíců a E-ZAK stále neuvádí ukončení plnění. Kratší odstup je běžný: ukončení se zapisuje až po zaplacení konečné faktury a zákon na zápis dává další 3 měsíce. Skutečný postup prací ani den předání v datech nemáme – akce může být hotová a jen chybí zápis.</p>
    <ul class="pt-list">${akce.map(({p,dni})=>`<li class="o-${esc(p.okruh)}"><a href="/${p.id}"><span class="pt-n">${esc(rozepis(p.nazev))}</span><span class="pt-m">po termínu o ${pl(dni,"den","dny","dní")} · termín ${dat(p.termin_dokonceni.datum)}</span></a></li>`).join("")}</ul></section>`;
 }
 // Přehled „o kolik dodatky zdražily/posunuly akci oproti původní smlouvě" – rollup po akcích.
