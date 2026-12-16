@@ -4,11 +4,13 @@ name: Web radnice.trebonaci.cz
 # Zveřejnění (rozhodnutí Ondřeje 22. 11. 2026): vzhled a typy obsahu schvaluje Ondřej – šablona webu (`web/`)
 # se bere ze schválené větve `verejne`; denní data (`data/`) z `main` jdou ven automaticky.
 # Dokud větev `verejne` neexistuje, nasazuje se jen náhled (větev Pages `nahled`, noindex).
+# Test (16. 12. 2026, „nasaď na test“): posun větve `nahled` nasadí její šablonu s daty z `main`
+# jen na náhled https://nahled.radnice-trebonaci.pages.dev (noindex); ostrý web se nemění.
 # Sloučení přes GITHUB_TOKEN další workflow nespouští, proto i pravidelný běh.
 
 on:
   push:
-    branches: [main, verejne]
+    branches: [main, verejne, nahled]
   schedule:
     - cron: "41 */3 * * *"
   workflow_dispatch:
@@ -37,7 +39,11 @@ jobs:
       - name: Šablona webu ze schválené větve verejne
         id: sablona
         run: |
-          if git rev-parse --verify --quiet origin/verejne >/dev/null; then
+          if [ "$GITHUB_REF_NAME" = "nahled" ]; then
+            git checkout origin/nahled -- web/
+            echo "vetev=nahled" >> "$GITHUB_OUTPUT"
+            echo "nahled=--nahled" >> "$GITHUB_OUTPUT"
+          elif git rev-parse --verify --quiet origin/verejne >/dev/null; then
             git checkout origin/verejne -- web/
             echo "vetev=main" >> "$GITHUB_OUTPUT"
             echo "nahled=" >> "$GITHUB_OUTPUT"
