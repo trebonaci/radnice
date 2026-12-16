@@ -143,13 +143,14 @@ function gisCard(entry) {
     ).join('') + '<a class="gis-detail" href="' + esc(href) + '">' + (type === "investice" ? "Detail a doklady" : "Příprava a doklady") + ' →</a>';
 }
 
-// Je vrstva (bod nebo čára) na stejném místě jako kliknutá? Body se porovnávají jen s body (téměř stejná
-// poloha, ≤ GIS_BOD px), čáry jen s čárami (≤ GIS_CARA px od místa kliknutí). Dřív se bral okruh 16 px
-// kolem kliknutí pro body i čáry, takže v centru klik skoro vždy otevřel seznam několika akcí (16. 12. 2026).
-const GIS_BOD = 6, GIS_CARA = 4;
-function gisNearPoint(L, map, layer, point, druh) {
-  if (layer.getLatLng) return druh === "bod" && map.latLngToLayerPoint(layer.getLatLng()).distanceTo(point) <= GIS_BOD;
-  if (layer.getLayers) return layer.getLayers().some(child => gisNearPoint(L,map,child,point,druh));
+// Je vrstva (bod nebo čára) na stejném místě jako kliknutá? Body se porovnávají jen s body a jen na
+// stejné adrese (≤ GIS_BOD_M metrů, nezávisle na přiblížení), čáry jen s čárami (≤ GIS_CARA px od kliknutí).
+// Dřív okruh v pixelech: v oddálené mapě se pak k domu s pečovatelskou službou přidala i škola o 100 m dál
+// (Ondřej 16. 12. 2026). Značky, které se jen vizuálně překrývají, rozliší prohlížeč – klik dostane ta horní.
+const GIS_BOD_M = 5, GIS_CARA = 4;
+function gisNearPoint(L, map, layer, point, druh, latlng) {
+  if (layer.getLatLng) return druh === "bod" && map.distance(layer.getLatLng(),latlng) <= GIS_BOD_M;
+  if (layer.getLayers) return layer.getLayers().some(child => gisNearPoint(L,map,child,point,druh,latlng));
   if (druh !== "cara") return false;
   function nearLine(line) {
     if (Array.isArray(line[0])) return line.some(nearLine);
@@ -215,12 +216,13 @@ function openGis(el) {
 
   function choose(event, entry) {
     if (!event.latlng) return select(entry,false);
-    // Kliknutá značka: seznam jen pro body na téměř stejném místě (porovnává se poloha značky, ne kliknutí).
+    // Kliknutá značka: seznam jen pro body na stejné adrese (porovnává se poloha značky, ne kliknutí).
     // Kliknutá čára: seznam jen pro čáry přímo pod kurzorem. Body nad čárou mají přednost (leží nahoře).
     const bod = Boolean(event.layer?.getLatLng);
-    const point = map.latLngToLayerPoint(bod ? event.layer.getLatLng() : event.latlng);
+    const latlng = bod ? event.layer.getLatLng() : event.latlng;
+    const point = map.latLngToLayerPoint(latlng);
     const nearby = filtered.filter(p => p.id === entry.id ||
-      (shapes.has(p.id) && gisNearPoint(L,map,shapes.get(p.id),point,bod ? "bod" : "cara")));
+      (shapes.has(p.id) && gisNearPoint(L,map,shapes.get(p.id),point,bod ? "bod" : "cara",latlng)));
     if (nearby.length === 1) return select(entry,false);
     overlap.innerHTML = '<h2>Akce na tomto místě</h2><ul>' + nearby.map(gisRow).join("") + '</ul>';
     showPanel(overlap);
