@@ -219,12 +219,18 @@ function openGis(el) {
   }
 
   function emphasize() {
+    // Je-li něco vybráno, kontejner dostane třídu; CSS pak ostatní značky a čáry potlačí (sešedí),
+    // vybraná vynikne (obrys + zvětšení). Bez výběru se nepotlačuje nic.
+    canvas.classList.toggle("gis-has-selection", Boolean(gisFilters.selected));
     for (const [id,shape] of shapes) {
       const current = id === gisFilters.selected;
       shape.setStyle({weight:current ? 9 : 6});
       shape.eachLayer(function mark(layer) {
-        const pin = layer.getElement?.()?.querySelector(".gis-pin");
-        pin?.classList.toggle("selected",current);
+        const element = layer.getElement?.();
+        if (element) {
+          if (element.tagName?.toLowerCase() === "path") element.classList.toggle("gis-sel",current);
+          element.querySelector?.(".gis-pin")?.classList.toggle("selected",current);
+        }
         layer.eachLayer?.(mark);
       });
     }
