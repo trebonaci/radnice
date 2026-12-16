@@ -143,14 +143,19 @@ function gisCard(entry) {
     ).join('') + '<a class="gis-detail" href="' + esc(href) + '">' + (type === "investice" ? "Detail a doklady" : "Příprava a doklady") + ' →</a>';
 }
 
-function gisNearPoint(L, map, layer, point) {
-  if (layer.getLatLng) return map.latLngToLayerPoint(layer.getLatLng()).distanceTo(point) <= 16;
-  if (layer.getLayers) return layer.getLayers().some(child => gisNearPoint(L,map,child,point));
+// Je vrstva (bod nebo čára) na stejném místě jako kliknutá? Body se porovnávají jen s body (téměř stejná
+// poloha, ≤ GIS_BOD px), čáry jen s čárami (≤ GIS_CARA px od místa kliknutí). Dřív se bral okruh 16 px
+// kolem kliknutí pro body i čáry, takže v centru klik skoro vždy otevřel seznam několika akcí (16. 12. 2026).
+const GIS_BOD = 6, GIS_CARA = 4;
+function gisNearPoint(L, map, layer, point, druh) {
+  if (layer.getLatLng) return druh === "bod" && map.latLngToLayerPoint(layer.getLatLng()).distanceTo(point) <= GIS_BOD;
+  if (layer.getLayers) return layer.getLayers().some(child => gisNearPoint(L,map,child,point,druh));
+  if (druh !== "cara") return false;
   function nearLine(line) {
     if (Array.isArray(line[0])) return line.some(nearLine);
     return line.some((vertex,i) => i > 0 && L.LineUtil.pointToSegmentDistance(
       point, map.latLngToLayerPoint(line[i-1]), map.latLngToLayerPoint(vertex),
-    ) <= 8);
+    ) <= GIS_CARA);
   }
   return layer.getLatLngs ? nearLine(layer.getLatLngs()) : false;
 }
@@ -210,9 +215,12 @@ function openGis(el) {
 
   function choose(event, entry) {
     if (!event.latlng) return select(entry,false);
-    const point = map.latLngToLayerPoint(event.latlng);
+    // Kliknutá značka: seznam jen pro body na téměř stejném místě (porovnává se poloha značky, ne kliknutí).
+    // Kliknutá čára: seznam jen pro čáry přímo pod kurzorem. Body nad čárou mají přednost (leží nahoře).
+    const bod = Boolean(event.layer?.getLatLng);
+    const point = map.latLngToLayerPoint(bod ? event.layer.getLatLng() : event.latlng);
     const nearby = filtered.filter(p => p.id === entry.id ||
-      (shapes.has(p.id) && gisNearPoint(L,map,shapes.get(p.id),point)));
+      (shapes.has(p.id) && gisNearPoint(L,map,shapes.get(p.id),point,bod ? "bod" : "cara")));
     if (nearby.length === 1) return select(entry,false);
     overlap.innerHTML = '<h2>Akce na tomto místě</h2><ul>' + nearby.map(gisRow).join("") + '</ul>';
     showPanel(overlap);
