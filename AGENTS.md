@@ -3,6 +3,7 @@
 Tento soubor čtou všichni agenti pracující v repozitáři. Platí pro Claude i Codex stejně.
 
 ## Nejdřív přečti
+- [Společný stav Třeboňáků a Radnice](docs/spoluprace/STAV.md). Pro místní práci platí pravidla níže.
 1. `ZADANI.md`: cíl, rozsah, pravidla obsahu, fáze.
 2. `DATOVY_MODEL.md`: entity a pole.
 3. Issue, na kterém pracuješ.
