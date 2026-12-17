@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekty | Náhled Otevřené radnice</title>
+<style>
+body{margin:0;background:#f7f8fb;color:#192f45;font:1rem/1.6 system-ui}header,main{padding:1.5rem max(5vw,calc((100vw - 54rem)/2))}header{background:#18344c;color:white}header a{color:white}nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.7rem}label{display:block;font-weight:600}select{font:inherit;padding:.45rem;max-width:100%}article{padding:1rem;margin:1rem 0;background:white;border:1px solid #c8d6e0;border-radius:.5rem}article h2{margin:.25rem 0}main a{color:#075b83}a:focus-visible,select:focus-visible{outline:3px solid #ba6a00;outline-offset:3px}[aria-current]{font-weight:bold}
+</style>
+<header><strong>Otevřená radnice</strong>
+<nav aria-label="Hlavní navigace">
+<a href="https://radnice.trebonaci.cz/">Co se děje</a>
+<a href="#projekty" aria-current="page">Projekty</a>
+<a href="https://radnice.trebonaci.cz/rozpocet">Rozpočet</a>
+<a href="https://radnice.trebonaci.cz/usneseni">Usnesení</a>
+<a href="https://radnice.trebonaci.cz/mapa">Mapa a místa</a>
+</nav></header>
+<main id="projekty"><p>Pracovní náhled navigace</p><h1>Projekty</h1>
+<p>Najděte připravované i dokončené akce v jednom seznamu. U každé můžete přejít k původnímu dokladu.</p>
+<label for="stav">Stav projektu</label>
+<select id="stav"><option value="vse">Všechny stavy</option><option value="priprava">V přípravě</option><option value="dokonceno">Dokončené</option></select>
+<p id="vysledek" role="status">2 ukázkové projekty</p>
+<article data-stav="priprava"><small>V přípravě · doprava</small><h2>Parkovací dům</h2><p>Doloženým krokem je zadání úpravy projektové dokumentace.</p><a href="https://smlouvy.gov.cz/smlouva/37709985">Smlouva k projektové dokumentaci</a></article>
+<article data-stav="dokonceno"><small>Dokončené podle přehledu Radnice · doprava</small><h2>Chodníky u Husovy kaple</h2><p>Stavební úpravy chodníků. Odkaz vede na smlouvu ke stavbě.</p><a href="https://smlouvy.gov.cz/smlouva/36696441">Smlouva ke stavbě</a></article>
+</main>
+<script>
+const filtr = document.querySelector('#stav');
+const projekty = [...document.querySelectorAll('[data-stav]')];
+function zobrazProjekty() {
+  for (const projekt of projekty) {
+    projekt.hidden = filtr.value !== 'vse' && projekt.dataset.stav !== filtr.value;
+  }
+  const viditelne = projekty.filter(projekt => !projekt.hidden).length;
+  document.querySelector('#vysledek').textContent = viditelne === 1 ? '1 ukázkový projekt' : '2 ukázkové projekty';
+}
+filtr.addEventListener('change', zobrazProjekty);
+zobrazProjekty();
+</script>
+</html>
