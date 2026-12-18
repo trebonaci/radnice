@@ -4178,7 +4178,7 @@ Dodavatel si zajistí dopravně inženýrské opatření včetně vydání potř
        <datum_konce_lhuty>2026-07-03T10:00:00+02:00</datum_konce_lhuty>
       </lhuta>
      </lhuty_zadavaciho_postupu>
-     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>ukončeno plnění</stav_zadavaciho_postupu>
      <druh_zadavaciho_postupu>uzavřená výzva</druh_zadavaciho_postupu>
      <ramcova_dohoda>0</ramcova_dohoda>
      <zavedeni_dns>0</zavedeni_dns>
@@ -4356,6 +4356,13 @@ Dodavatel si zajistí dopravně inženýrské opatření včetně vydání potř
        <smluvni_cena_s_DPH>5527662.49</smluvni_cena_s_DPH>
        <smluvni_cena_bez_DPH>4568316.11</smluvni_cena_bez_DPH>
        <role_dodavatele>dodavatel bez společné účasti</role_dodavatele>
+       <plneni_dodavateli>
+        <plneni>
+         <rok_smlouvy>2026</rok_smlouvy>
+         <cena_za_rok_bez_dph>5376780.00</cena_za_rok_bez_dph>
+         <cena_za_rok_s_dph>6505903.80</cena_za_rok_s_dph>
+        </plneni>
+       </plneni_dodavateli>
       </vybrany_dodavatel>
      </vybrani_dodavatele>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
@@ -4707,6 +4714,134 @@ Dodavatel si zajistí dopravně inženýrské opatření včetně vydání potř
      </vybrani_dodavatele>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
      <datum_uzavreni_smlouvy>2026-03-02T00:00:00+01:00</datum_uzavreni_smlouvy>
+    </zadavaci_postup_casti>
+   </cast_zakazky>
+  </casti_vz>
+ </zakazka>
+ <zakazka>
+  <id_objektu>VZ-972</id_objektu>
+  <nazev_vz>Stavební opravy bytu č. 1 Dukelská 148, Třeboň</nazev_vz>
+  <druh_vz>stavební práce</druh_vz>
+  <rezim_vz>Veřejné zakázky malého rozsahu</rezim_vz>
+  <predmet_vz>Předmětem této zakázky je provedení celkové opravy bytu v bytovém domě, a to bytu č. 1 (vel. 2+1 v přízemí objektu čp. 148/I) v ulici Dukelská, Třeboň. Součástí stavebních oprav je provedení prací uvedených v technické zprávě, výkresové části a v přiloženém soupisu prací obsaženém ve výkazu výměr k ocenění.</predmet_vz>
+  <hlavni_cpv>45453100</hlavni_cpv>
+  <delena_na_casti>0</delena_na_casti>
+  <zadavaci_postupy>
+   <zadavaci_postup>
+    <id_objektu>ZP-972</id_objektu>
+   </zadavaci_postup>
+  </zadavaci_postupy>
+  <casti_vz>
+   <cast_zakazky>
+    <id_objektu>972</id_objektu>
+    <id_zadavaciho_postupu_vz>ZP-972</id_zadavaciho_postupu_vz>
+    <nazev_casti_vz>Stavební opravy bytu č. 1 Dukelská 148, Třeboň</nazev_casti_vz>
+    <druh_casti_vz>stavební práce</druh_casti_vz>
+    <rezim_casti_vz>Veřejné zakázky malého rozsahu</rezim_casti_vz>
+    <predmet_casti_vz>Předmětem této zakázky je provedení celkové opravy bytu v bytovém domě, a to bytu č. 1 (vel. 2+1 v přízemí objektu čp. 148/I) v ulici Dukelská, Třeboň. Součástí stavebních oprav je provedení prací uvedených v technické zprávě, výkresové části a v přiloženém soupisu prací obsaženém ve výkazu výměr k ocenění.</predmet_casti_vz>
+    <hlavni_cpv_casti_vz>45453100</hlavni_cpv_casti_vz>
+    <zadavaci_postup_casti>
+     <id_objektu>ZP-972</id_objektu>
+     <lhuty_zadavaciho_postupu>
+      <lhuta>
+       <druh_lhuty>lhůta podání nabídky</druh_lhuty>
+       <datum_konce_lhuty>2026-12-01T12:00:00+01:00</datum_konce_lhuty>
+      </lhuta>
+     </lhuty_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>dokončen</stav_zadavaciho_postupu>
+     <druh_zadavaciho_postupu>uzavřená výzva</druh_zadavaciho_postupu>
+     <ramcova_dohoda>0</ramcova_dohoda>
+     <zavedeni_dns>0</zavedeni_dns>
+     <dokumenty>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8821.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-15T16:26:00+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8822.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-15T16:26:23+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8820.html</url>
+       <typ_dokumentu>smlouva</typ_dokumentu>
+       <cas_vlozeni_na_profil>2026-12-15T16:25:09+01:00</cas_vlozeni_na_profil>
+       <metadata_smlouvy_nebo_rd>
+        <smluvni_strany>
+         <smluvni_strana>
+          <subjekt>
+           <ico>11774258</ico>
+           <nazev_subjektu>Renostav Třeboň s.r.o.</nazev_subjektu>
+           <zeme_sidla>CZ</zeme_sidla>
+          </subjekt>
+         </smluvni_strana>
+        </smluvni_strany>
+        <predmet_smlouvy>Předmětem této zakázky je provedení celkové opravy bytu v bytovém domě, a to bytu č. 1 (vel. 2+1 v přízemí objektu čp. 148/I) v ulici Dukelská, Třeboň. Součástí stavebních oprav je provedení prací uvedených v technické zprávě, výkresové části a v přiloženém soupisu prací obsaženém ve výkazu výměr k ocenění.</predmet_smlouvy>
+        <smluvni_cena_s_dph>1810439.21</smluvni_cena_s_dph>
+        <smluvni_cena_bez_dph>1616463.58</smluvni_cena_bez_dph>
+        <datum_uzavreni_smlouvy>2026-12-07T00:00:00+01:00</datum_uzavreni_smlouvy>
+       </metadata_smlouvy_nebo_rd>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8823.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>Ostatní</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-15T16:26:52+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8824.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>Ostatní</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-15T16:27:21+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8819.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-15T16:23:52+01:00</cas_vlozeni_na_profil>
+      </dokument>
+     </dokumenty>
+     <datum_uverejneni>2026-12-15T16:23:52+01:00</datum_uverejneni>
+     <ucastnici>
+      <ucastnik>
+       <subjekt>
+        <ico>63911345</ico>
+        <nazev_subjektu>J.K. STAVEBNÍ s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <role_ucastnika>dodavatel bez společné účasti</role_ucastnika>
+       <ucastnik_vyloucen>0</ucastnik_vyloucen>
+       <ucastnik_odstoupil>0</ucastnik_odstoupil>
+      </ucastnik>
+      <ucastnik>
+       <subjekt>
+        <ico>11774258</ico>
+        <nazev_subjektu>Renostav Třeboň s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <role_ucastnika>dodavatel bez společné účasti</role_ucastnika>
+       <ucastnik_vyloucen>0</ucastnik_vyloucen>
+       <ucastnik_odstoupil>0</ucastnik_odstoupil>
+      </ucastnik>
+     </ucastnici>
+     <vybrani_dodavatele>
+      <vybrany_dodavatel>
+       <subjekt>
+        <ico>11774258</ico>
+        <nazev_subjektu>Renostav Třeboň s.r.o.</nazev_subjektu>
+        <misto_podnikani>CZ</misto_podnikani>
+       </subjekt>
+       <uzavrena_smlouva_nebo_rd>1</uzavrena_smlouva_nebo_rd>
+       <smluvni_cena_s_DPH>1810439.21</smluvni_cena_s_DPH>
+       <smluvni_cena_bez_DPH>1616463.58</smluvni_cena_bez_DPH>
+       <role_dodavatele>dodavatel bez společné účasti</role_dodavatele>
+      </vybrany_dodavatel>
+     </vybrani_dodavatele>
+     <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
+     <datum_uzavreni_smlouvy>2026-12-07T00:00:00+01:00</datum_uzavreni_smlouvy>
     </zadavaci_postup_casti>
    </cast_zakazky>
   </casti_vz>

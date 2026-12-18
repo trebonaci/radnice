@@ -216,21 +216,21 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 1175,
+        "hodnota": 1179,
         "podle_let": {
           "2024": 363,
           "2025": 423,
-          "2026": 389
+          "2026": 393
         }
       },
       {
         "klic": "25179896",
         "nazev": "Slatinné lázně Třeboň s.r.o.",
-        "hodnota": 532,
+        "hodnota": 535,
         "podle_let": {
           "2024": 179,
           "2025": 200,
-          "2026": 153
+          "2026": 156
         }
       },
       {
@@ -296,11 +296,11 @@
       {
         "klic": "63263777",
         "nazev": "Mateřská škola Sluníčko, Třeboň",
-        "hodnota": 16,
+        "hodnota": 17,
         "podle_let": {
           "2024": 6,
           "2025": 6,
-          "2026": 4
+          "2026": 5
         }
       },
       {
@@ -326,7 +326,7 @@
     "jednotka": "smluv",
     "obdobi": {
       "od": "2024-03-01",
-      "do": "2026-12-09"
+      "do": "2026-12-16"
     },
     "definice": "Smlouvy zveřejněné v registru smluv, kde je sledovaná organizace smluvní stranou. Verze téže smlouvy se počítají jednou.",
     "vypocet": "pipeline/ukazatele.py:smlouvy",
@@ -338,7 +338,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Registr zpracováváme od března 2024. Do registru se nemusí zveřejňovat smlouvy do 50 000 Kč bez DPH.",
-    "celkem": 1978
+    "celkem": 1986
   },
   {
     "id": "zakazky-organizace",
@@ -367,7 +367,7 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 92,
+        "hodnota": 93,
         "podle_let": {
           "2020": 1,
           "2021": 3,
@@ -375,11 +375,11 @@
           "2023": 14,
           "2024": 29,
           "2025": 25,
-          "2026": 19
+          "2026": 20
         },
         "podle_stavu": {
           "dokončen": 19,
-          "ukončeno plnění": 71,
+          "ukončeno plnění": 72,
           "zrušen": 2
         }
       }
@@ -387,7 +387,7 @@
     "jednotka": "zakázek",
     "obdobi": {
       "od": "2020-06-19",
-      "do": "2026-12-10"
+      "do": "2026-12-15"
     },
     "definice": "Zakázky zveřejněné na profilech zadavatelů v E-ZAK, podle roku zahájení.",
     "vypocet": "pipeline/ukazatele.py:zakazky",
@@ -399,7 +399,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Strojově čitelný export mají jen město, Městská Vodohospodářská a Slatinné lázně; malé zakázky se na profilu nezveřejňují.",
-    "celkem": 206
+    "celkem": 207
   },
   {
     "id": "dotace-oblasti",
@@ -527,8 +527,8 @@
       {
         "klic": "dokonceno",
         "nazev": "Dokončeno",
-        "hodnota": 29,
-        "z_toho_odhad": 29
+        "hodnota": 30,
+        "z_toho_odhad": 30
       }
     ],
     "jednotka": "akcí",
