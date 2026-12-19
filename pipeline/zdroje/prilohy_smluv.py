@@ -55,6 +55,9 @@ RE_KLIC_STUPNE = re.compile(
     r"proveden[ií]\s+stavby|prov[aá]d[ěe]c\w*\s+(?:projekt|dokumentac)|\b(?:DVPS|DSP|DUR|DPS|DZS)\b", re.I)
 MAX_URYVKU_STUPNE = 6
 MAX_PRIPRAV = 25
+# méně znaků (bez mezer) v celém PDF = sken bez textové vrstvy; text pak doplní OCR z Hlídače státu
+# (`pipeline/zdroje/hlidac_statu.py`)
+MIN_ZNAKU = 100
 RE_OSOBNI = re.compile(
     r"kontakt\w*|zastoup\w+|jedn[aá]\w*\s+jm[ée]nem|jm[ée]nem|bytem|bydli\w+|trval\w+\s+pobyt\w*|"
     r"s[ií]dlo\w*|adres\w+|e-?mail\w*|\btel(?:efon\w*)?\b\.?|\bmobil\w*|podpis\w*|za\s+(?:objednatele|zhotovitele|prod[aá]vaj[ií]c[ií]ho)|"
@@ -109,6 +112,18 @@ def pripravy_ke_stazeni(zasobnik: list[dict]) -> list[tuple[str, str]]:
                     and not RE_DODATEK.search(d.get("text") or ""):
                 vysledek.setdefault(zid, url)
     return list(vysledek.items())
+
+
+def odkaz_uryvku(soubor: dict, strana: int | None) -> str:
+    """Odkaz na citovaný úryvek: strana PDF, u textu ze skenu bez stran (OCR Hlídače státu) detail smlouvy u Hlídače."""
+    if strana:
+        return f"{soubor['url']}#page={strana}"
+    return (soubor.get("ocr") or {}).get("url") or soubor["url"]
+
+
+def bez_textu(strany: list[str]) -> bool:
+    """PDF bez textové vrstvy (sken): stránky jsou, ale skoro žádný text."""
+    return bool(strany) and sum(len("".join(x.split())) for x in strany) < MIN_ZNAKU
 
 
 def odkazy_priloh(stranka: str, zaklad: str = ZAKLAD) -> list[str]:
@@ -197,7 +212,7 @@ def stahni(koren: Path = KOREN, ziskej=ziskej_url, extrahuj=extrahuj_pdftotext, 
                 obsah = ziskej(u)
                 strany = extrahuj(obsah)
                 soubor = {"url": u, "sha256": hashlib.sha256(obsah).hexdigest(), "stran": len(strany),
-                          "uryvky": uryvky(strany)}
+                          "uryvky": uryvky(strany), "bez_textu": bez_textu(strany)}
                 if je_dod:
                     soubor["uryvky_dodatku"] = uryvky(strany, RE_KLIC_DODATKU)[:MAX_URYVKU_DODATKU]
                 if je_prip:

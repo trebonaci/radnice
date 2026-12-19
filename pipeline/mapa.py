@@ -4,6 +4,8 @@ Budovy bodově, ulice liniově (celá definiční čára ulice z RÚIAN). Místo
 1. z ručního pole `misto` v `data/projekty/<id>.yaml` nebo v položce `data/zasobnik.yaml` (doloženo ručně):
    `- ulice: Valy` · `- adresa: Na Sadech 375` · `- cp: 1` + `cast_obce: Třeboň I` · `- bod: [49.0035, 14.7706]`
    nebo `usek: [[šířka, délka], ...]` se `zdroj_url` pro doložený rozsah (+ volitelně `popis`),
+   nebo `trasa: [[šířka, délka], ...]` = přibližná trasa zakreslená ručně v mapě (bez dokladu, vždy „přibližná
+   poloha“; kreslí se na mapě webu s `?kreslit`, rozhodnutí Ondřeje 16. 12. 2026),
 2. jinak z názvu akce (naše propojení): „ul. Budějovické“, „v Jateční ulici“ → ulice; „Chelčického 1“ → adresa;
    „č.p. 1/I“ → budova v části Třeboň I,
 3. náměty SPRM mají bod z evidence na trebonaci.cz.
@@ -97,24 +99,34 @@ def _geometrie(misto: list[dict]) -> dict | None:
     return casti[0] if len(casti) == 1 else {"type": "GeometryCollection", "geometries": casti}
 
 
+def _body_na_trebonsku(body) -> bool:
+    return isinstance(body, list) and len(body) >= 2 and all(
+        isinstance(b, list) and len(b) == 2 and all(isinstance(s, (float, int)) for s in b)
+        and 48.8 < b[0] < 49.2 and 14.5 < b[1] < 15.0
+        for b in body)
+
+
 def vyres_rucni(misto: list[dict], ruian: Ruian, kdo: str) -> tuple[list[dict], list[str], list[str]]:
     """Ruční `misto` → části s geometrií. Vrací (části, chyby, upozornění).
     Místo, které v RÚIAN není (překlep, jiné číslo), je jen upozornění: denní běh kvůli němu nesmí selhat."""
     casti, chyby, upozorneni = [], [], []
     for m in misto or []:
         popis = m.get("popis")
-        if "usek" in m:
+        if "trasa" in m:
+            trasa = m["trasa"]
+            if not _body_na_trebonsku(trasa):
+                chyby.append(f"mapa {kdo}: trasa potřebuje aspoň 2 body na Třeboňsku ve formátu [šířka, délka]")
+                continue
+            casti.append({"druh": "trasa", "nazev": popis or "přibližná trasa",
+                          "linie": [[[lon, lat] for lat, lon in trasa]],
+                          "jistota": "nase_propojeni", "zdroj": "přibližná trasa zakreslená ručně"})
+        elif "usek" in m:
             usek = m["usek"]
             url = m.get("zdroj_url")
             if not isinstance(url, str) or not url.startswith("https://"):
                 chyby.append(f"mapa {kdo}: úsek musí mít odkaz na zdroj rozsahu")
                 continue
-            if (not isinstance(usek, list) or len(usek) < 2 or not all(
-                isinstance(b, list) and len(b) == 2
-                and all(isinstance(s, (float, int)) for s in b)
-                and 48.8 < b[0] < 49.2 and 14.5 < b[1] < 15.0
-                for b in usek
-            )):
+            if not _body_na_trebonsku(usek):
                 chyby.append(f"mapa {kdo}: úsek potřebuje body na Třeboňsku ve formátu [šířka, délka]")
                 continue
             casti.append({"druh": "usek", "nazev": popis,

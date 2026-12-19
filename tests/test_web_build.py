@@ -510,4 +510,7 @@ def test_stupen_pripravy_citace_a_nevime():
     """Stupeň z textu smlouvy má citaci; u obecného „projektu“ karta nepíše „zatím ne“, ale „nevíme“."""
     html = build.sestav()
     assert 'const obecnyProjekt=x.pripravenost.stupen==="projekt";' in html
-    assert "Podle textu smlouvy (str. ${x.pripravenost.citace.strana})" in html
+    assert 'Podle textu smlouvy (${x.pripravenost.citace.strana?"str. "+x.pripravenost.citace.strana:' in html
+    # citace ze skenu bez čísla strany (OCR Hlídače státu, 16. 12. 2026) nesmí ukázat „str. null“
+    assert '"sken převedený na text Hlídačem státu"' in html
+    assert '${t.strana?"strana "+t.strana:"text naskenované smlouvy na Hlídači státu"}' in html

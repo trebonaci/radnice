@@ -35,6 +35,15 @@ polozky:
     nazev: Stezka podél trati z Jateční do Nádražní ulice
     oblast: doprava
     vazby: {hledat: ['[Ss]tezka podél trati']}
+    misto:                       # zakreslil Ondřej v mapě (?kreslit), 16. 12. 2026
+      - trasa:
+          - [49.015224, 14.760359]
+          - [49.013563, 14.761367]
+          - [49.011943, 14.762247]
+          - [49.010265, 14.763721]
+          - [49.009617, 14.764654]
+          - [49.009209, 14.765373]
+        popis: přibližná trasa zakreslená ručně
   - id: nadrazni-ulice
     nazev: Nádražní ulice – komunikace a chodník
     oblast: doprava
