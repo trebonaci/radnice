@@ -13,27 +13,32 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
-        "id": "rs-37709985",
-        "text": "Úprava projektové dokumentace parkovacího domu v Třeboni.",
-        "datum": "2026-04-24",
+        "id": "rs-23690461",
+        "text": "Parkovací dům Třeboň - zpracování PD",
+        "datum": "2023-03-08",
         "ico": "00247618",
-        "url": "https://smlouvy.gov.cz/smlouva/37709985",
+        "url": "https://smlouvy.gov.cz/smlouva/23690461",
         "cena": {
-          "s_dph": 239662.28,
-          "bez_dph": 198068.0,
+          "s_dph": 1179750.0,
+          "bez_dph": 975000.0,
           "citace": [
-            "\"hodnotaVcetneDph\": \"239662.28\"",
-            "\"hodnotaBezDph\": \"198068\""
+            "\"hodnotaVcetneDph\": \"1179750\"",
+            "\"hodnotaBezDph\": \"975000\""
           ]
         },
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/29368021/SOD%20Parkovac%C3%AD%20d%C5%AFm%20-%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -55,7 +60,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       },
       {
@@ -342,27 +347,32 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
-        "id": "rs-36589129",
-        "text": "Vypracování projektové dokumentace akce Oprava chodníku v Nádražní ulici v Třeboni",
-        "datum": "2026-01-29",
+        "id": "rs-27521487",
+        "text": "Zpracování projektové dokumentace Stavební úpravy MK ul. Nádražní v Třeboni",
+        "datum": "2024-02-05",
         "ico": "00247618",
-        "url": "https://smlouvy.gov.cz/smlouva/36589129",
+        "url": "https://smlouvy.gov.cz/smlouva/27521487",
         "cena": {
-          "s_dph": 144837.0,
-          "bez_dph": 119700.0,
+          "s_dph": 839740.0,
+          "bez_dph": 694000.0,
           "citace": [
-            "\"hodnotaVcetneDph\": \"144837\"",
-            "\"hodnotaBezDph\": \"119700\""
+            "\"hodnotaVcetneDph\": \"839740\"",
+            "\"hodnotaBezDph\": \"694000\""
           ]
         },
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“).",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/33875375/Smlouva%20o%20d%C3%ADlo%20-%20registr%20smluv.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -418,7 +428,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       },
       {
@@ -524,8 +534,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-40277401",
@@ -544,7 +554,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“).",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/48515313/Smlouva%20o%20d%C3%ADlo%20-%20O%C5%99echov%C3%A1_anonymizovan%C3%A1.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -588,7 +603,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -651,8 +666,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-37372101",
@@ -671,7 +686,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/45203281/SOD%20PD%20Jir%C3%A1skova%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -693,7 +713,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -803,11 +823,13 @@
           ]
         },
         "zaplaceno": {
-          "s_dph": 108658.0,
-          "bez_dph": 89800.0,
+          "s_dph": 1306921.0,
+          "bez_dph": 1080100.0,
           "citace": [
             "<cena_za_rok_s_dph>108658.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_bez_dph>89800.00</cena_za_rok_bez_dph>"
+            "<cena_za_rok_s_dph>1198263.00</cena_za_rok_s_dph>",
+            "<cena_za_rok_bez_dph>89800.00</cena_za_rok_bez_dph>",
+            "<cena_za_rok_bez_dph>990300.00</cena_za_rok_bez_dph>"
           ]
         },
         "dodatek": false,
@@ -877,7 +899,7 @@
         "pocet": 2
       },
       "zaplaceno": {
-        "s_dph": 108658.0,
+        "s_dph": 1306921.0,
         "bez_dph": null,
         "pocet": 1,
         "druh": "zaplaceno"
@@ -1204,8 +1226,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-33011944",
@@ -1224,7 +1246,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/40205084/SOD%20PD%20u%20670%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -1246,7 +1273,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -1711,8 +1738,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-38983178",
@@ -1731,7 +1758,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“).",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/47045078/SoD%20-%20registr%20smluv.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -1775,7 +1807,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -2125,8 +2157,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt_povoleni",
-      "nazev": "projekt pro povolení stavby zadán",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-31982392",
@@ -2145,7 +2177,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Kč * včetně DPH bez DPH Stavební úpravy fotbalových kabin v Břilicích - sever - DSP-DZS, IS, výkaz výměr, rozpočet.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/39018728/Objedn%C3%A1vka.pdf",
+        "strana": 1
+      }
     },
     "doklady": [
       {
@@ -2167,7 +2204,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt_povoleni",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -2729,8 +2766,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_povoleni",
+      "nazev": "projekt pro povolení stavby zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-40408421",
@@ -2748,7 +2785,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "závazných a jiných stanovisek dotčených účastníků a orgánů správního řízení pro povolení stavby/povolení záměru.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/48665053/SOD_Zhotoveni%20PD_presun%20ordinaci%20na%201.%20NP.pdf",
+        "strana": 11
+      }
     },
     "doklady": [
       {
@@ -2794,7 +2836,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_povoleni",
         "jistota": "nase_propojeni"
       }
     ],
@@ -3904,6 +3946,28 @@
     "doklady": [
       {
         "typ": "smlouva",
+        "id": "rs-20450211",
+        "text": "Smlouva o dílo na zpracování projektové dokumentace - odkanalizování lokality Holičky",
+        "datum": "2022-05-23",
+        "ico": "00247618",
+        "url": "https://smlouvy.gov.cz/smlouva/20450211",
+        "cena": {
+          "s_dph": 429550.0,
+          "bez_dph": 355000.0,
+          "citace": [
+            "\"hodnotaVcetneDph\": \"429550\"",
+            "\"hodnotaBezDph\": \"355000\""
+          ]
+        },
+        "zaplaceno": null,
+        "dodatek": false,
+        "zapocteno": true,
+        "nezapocteno": null,
+        "stupen": "projekt",
+        "jistota": "nase_propojeni"
+      },
+      {
+        "typ": "smlouva",
         "id": "rs-33452264",
         "text": "Smlouva o dílo na zpracování projektové dokumentace - odkanalizování lokality Holičky - dodatek č. 1",
         "datum": "2025-05-28",
@@ -3928,9 +3992,9 @@
     "cena_pripravy": {
       "druh": "smluvni",
       "smlouvy": {
-        "s_dph": null,
+        "s_dph": 429550.0,
         "bez_dph": null,
-        "pocet": 0
+        "pocet": 1
       },
       "dodatky": {
         "s_dph": 11495.0,
@@ -3946,7 +4010,7 @@
       "bez_ceny": 0,
       "jistota": "nase_propojeni"
     },
-    "prvni_doklad": "2025-05-28",
+    "prvni_doklad": "2022-05-23",
     "odhad": null,
     "zdroj": null,
     "stavby": [

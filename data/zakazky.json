@@ -1,5 +1,65 @@
 [
   {
+    "id": "ezak-VZ-972",
+    "subjekt_ico": "00247618",
+    "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "druh": "stavebni",
+    "rezim": "Veřejné zakázky malého rozsahu",
+    "predmet": "Předmětem této zakázky je provedení celkové opravy bytu v bytovém domě, a to bytu č. 1 (vel. 2+1 v přízemí objektu čp. 148/I) v ulici Dukelská, Třeboň. Součástí stavebních oprav je provedení prací uvedených v technické zprávě, výkresové části a v přiloženém soupisu prací obsaženém ve výkazu výměr k ocenění.",
+    "cpv": "45453100",
+    "stav": "dokončen",
+    "datum_zahajeni": "2026-12-15",
+    "casti": [
+      {
+        "id": "972",
+        "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "stav": "dokončen",
+        "druh_rizeni": "uzavřená výzva",
+        "datum_uverejneni": "2026-12-15",
+        "lhuta_nabidek": "2026-12-01",
+        "datum_uzavreni_smlouvy": "2026-12-07",
+        "datum_zruseni": null,
+        "pocet_nabidek": 2,
+        "vitezove": [
+          {
+            "nazev": "Renostav Třeboň s.r.o.",
+            "ico": "11774258",
+            "fyzicka_osoba": false,
+            "jmeno_podnikatele": null,
+            "smlouva_uzavrena": true,
+            "castky": [
+              {
+                "hodnota": 1810439.21,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_s_DPH>1810439.21</smluvni_cena_s_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-972, část 972, dodavatel č. 1"
+              },
+              {
+                "hodnota": 1616463.58,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "smluvni",
+                "obdobi": null,
+                "k_datu": null,
+                "citace": "<smluvni_cena_bez_DPH>1616463.58</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-972, část 972, dodavatel č. 1"
+              }
+            ]
+          }
+        ],
+        "registr_smluv": []
+      }
+    ],
+    "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html",
+    "zdroj": "00247618/2026-2.xml"
+  },
+  {
     "id": "ezak-VZ-971",
     "subjekt_ico": "00247618",
     "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
@@ -519,13 +579,13 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem této zakázky je obnova stávajících okrasných a funkčních prvků podél promenády před Bertinými lázněmi v části ulice Tylova, a to:\r\n-\tvýměna původního zábradlí za nové zámečnicky provedené zábradlí (ze svařených žárově pozinkovaných uzavřených ocelových profilů) podél koryta Zlaté stoky ve stávajícím úseku;\r\n-\trepase stávajících stožárů a svítidel včetně výměny kabelového vedení veřejného osvětlení a obměnu osvětlovacích bodů pro slavnostní nasvětlení pergol včetně zásuvkových krabic;\r\n-\tvýměna podpěrných konstrukcí pergol pro popínavé rostliny;\r\n-\tinstalace městského mobiliáře odpočinkových stolků se sezením a odpadkových košů;\r\n-\toprava dlážděných chodníků a betonových obrubníků poškozených po odstranění kořenů křovin včetně opravy a doplnění kamenného zdiva břehu koryta poškozeného při vrtání do patky pro ukotvení sloupků zábradlí.",
     "cpv": "45233253",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2026-09-01",
     "casti": [
       {
         "id": "961",
         "nazev": "Revitalizace kolonády Bertiných lázní",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "uzavřená výzva",
         "datum_uverejneni": "2026-09-01",
         "lhuta_nabidek": "2026-07-03",
@@ -561,6 +621,28 @@
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>4568316.11</smluvni_cena_bez_DPH>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-961, část 961, dodavatel č. 1"
+              },
+              {
+                "hodnota": 6505903.8,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>6505903.80</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-961, část 961, dodavatel č. 1"
+              },
+              {
+                "hodnota": 5376780.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>5376780.00</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-961, část 961, dodavatel č. 1"
               }
             ]
           }
@@ -579,13 +661,13 @@
     "rezim": "Veřejné zakázky malého rozsahu",
     "predmet": "Předmětem této zakázky jsou stavební práce na zkapacitnění stávajícího propustku na pozemcích p. č. 4203 a 4194 v k. ú. Břilice (silnice Břilice - Dvorce).",
     "cpv": "45221220",
-    "stav": "dokončen",
+    "stav": "ukončeno plnění",
     "datum_zahajeni": "2026-08-24",
     "casti": [
       {
         "id": "960",
         "nazev": "Zkapacitnění propustku - Třeboň, Břilice",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "druh_rizeni": "uzavřená výzva",
         "datum_uverejneni": "2026-08-24",
         "lhuta_nabidek": "2026-07-22",
@@ -620,6 +702,28 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>1791666.00</smluvni_cena_bez_DPH>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-960, část 960, dodavatel č. 1"
+              },
+              {
+                "hodnota": 2307647.91,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>2307647.91</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-960, část 960, dodavatel č. 1"
+              },
+              {
+                "hodnota": 1791666.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>1791666.00</cena_za_rok_bez_dph>",
                 "poznamka": "00247618/2026-2.xml; zakázka VZ-960, část 960, dodavatel č. 1"
               }
             ]
@@ -8502,7 +8606,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_s_DPH>987965.00</smluvni_cena_s_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
               },
               {
                 "hodnota": 816500.0,
@@ -8513,7 +8617,7 @@
                 "obdobi": null,
                 "k_datu": null,
                 "citace": "<smluvni_cena_bez_DPH>816500.00</smluvni_cena_bez_DPH>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -8524,7 +8628,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>0.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
               },
               {
                 "hodnota": 0.0,
@@ -8535,7 +8639,7 @@
                 "obdobi": "2024",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>0.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
               },
               {
                 "hodnota": 108658.0,
@@ -8546,7 +8650,7 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_s_dph>108658.00</cena_za_rok_s_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
               },
               {
                 "hodnota": 89800.0,
@@ -8557,7 +8661,29 @@
                 "obdobi": "2025",
                 "k_datu": null,
                 "citace": "<cena_za_rok_bez_dph>89800.00</cena_za_rok_bez_dph>",
-                "poznamka": "00247618/2026-1.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+              },
+              {
+                "hodnota": 1198263.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": true,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_s_dph>1198263.00</cena_za_rok_s_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
+              },
+              {
+                "hodnota": 990300.0,
+                "mena": "CZK",
+                "jednotka": "Kč",
+                "s_dph": false,
+                "druh": "zaplaceno",
+                "obdobi": "2026",
+                "k_datu": null,
+                "citace": "<cena_za_rok_bez_dph>990300.00</cena_za_rok_bez_dph>",
+                "poznamka": "00247618/2026-2.xml; zakázka VZ-811, část 811, dodavatel č. 1"
               }
             ]
           }
@@ -8566,7 +8692,7 @@
       }
     ],
     "url": "https://zakazky.mesto-trebon.cz/contract_display_811.html",
-    "zdroj": "00247618/2026-1.xml"
+    "zdroj": "00247618/2026-2.xml"
   },
   {
     "id": "ezak-VZ-810",
