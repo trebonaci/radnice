@@ -207,12 +207,18 @@ def sestav(vystup: dict, cfg: dict, subjekty: dict[str, str] | None = None,
                 if jistota_usn == "naše propojení":
                     jistota = "naše propojení"
                 shrnuti += f" Schválilo ho usnesení {usn['cislo']}."
+        konec = sm.get("ukonceni")
+        if konec:                                 # od smlouvy se odstoupilo: částku z registru neukazovat jako platnou
+            shrnuti, castka = konec["text"], None
+            organ = "rady" if konec["usneseni"].startswith("RM") else "zastupitelstva"
+            zdroje.append({"nazev": f"Zápis z jednání {organ} města, {_datum_cz(konec['datum'])} – usnesení {konec['usneseni']}",
+                           "url": konec["url"]})
         zpravy.append({
             "id": f"zprava-{sm['id']}", "druh": druh, "datum": sm["datum_uzavreni"],
             "okruh": _urci_okruh(cfg, sm["predmet"], okruh_vazby(karta_id, zas_id), okruh_firmy(sm.get("subjekt_ico"))),
             "titulek": sm["predmet"], "shrnuti": shrnuti, "castka": castka,
             "projekt_id": karta_id, "zdroje": zdroje, "jistota": jistota,
-        } | _jmeno_podnikatele(sm.get("strany") or []))
+        } | ({"stitek": konec["stitek"]} if konec else {}) | _jmeno_podnikatele(sm.get("strany") or []))
 
     # --- rozpočtová opatření (po položkách z usnesení; bez položek aspoň podle názvu)
     polozky_ro: dict[str, list[dict]] = {}

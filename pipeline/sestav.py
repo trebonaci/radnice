@@ -34,6 +34,7 @@ from pipeline import terminy as modul_terminy
 from pipeline import relevance as modul_relevance
 from pipeline import duvody_dodatku as modul_duvody
 from pipeline import komentare_dodatku as modul_komentare
+from pipeline import ukoncene_smlouvy as modul_ukoncene_smlouvy
 from pipeline import ukonceni as modul_ukonceni
 from pipeline import ukazatele as modul_ukazatele
 from pipeline import mapa as modul_mapa
@@ -406,6 +407,8 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     chyby += (chyby_z + modul_rozpocet_zmeny.zkontroluj(rozpocet_zmeny, koren)
               + modul_rozpocet_zmeny.porovnej_s_usnesenimi(rozpocet_zmeny, rozpoctova_opatreni))
     modul_rozpocet_zmeny.doplnit_rozpocet(rozpocet, rozpocet_zmeny)
+    # smlouvy, od kterých město odstoupilo: registr to neukazuje, doklad je v zápisu
+    chyby += modul_ukoncene_smlouvy.dopln(koren, smlouvy, manifest)
     vystup = {"jednani": jednani, "usneseni": usneseni, "hlasovani": hlasovani, "zakazky": zakazky,
               "smlouvy": smlouvy, "rozpoctova_opatreni": rozpoctova_opatreni, "rozpocet": rozpocet,
               "rozpocet_zmeny": rozpocet_zmeny,
