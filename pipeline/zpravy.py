@@ -218,7 +218,7 @@ def sestav(vystup: dict, cfg: dict, subjekty: dict[str, str] | None = None,
             "okruh": _urci_okruh(cfg, sm["predmet"], okruh_vazby(karta_id, zas_id), okruh_firmy(sm.get("subjekt_ico"))),
             "titulek": sm["predmet"], "shrnuti": shrnuti, "castka": castka,
             "projekt_id": karta_id, "zdroje": zdroje, "jistota": jistota,
-        } | ({"stitek": konec["stitek"]} if konec else {}) | _jmeno_podnikatele(sm.get("strany") or []))
+        } | ({"stitek": konec["stitek"], "shrnuti_ai": bool(konec.get("text_ai", True))} if konec else {}) | _jmeno_podnikatele(sm.get("strany") or []))
 
     # --- rozpočtová opatření (po položkách z usnesení; bez položek aspoň podle názvu)
     polozky_ro: dict[str, list[dict]] = {}

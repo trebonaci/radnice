@@ -37,5 +37,6 @@ def dopln(koren: Path, smlouvy: list[dict], manifest: dict[str, dict]) -> list[s
         for s in cile:
             s["ukonceni"] = {"stitek": z["stitek"], "text": " ".join(z["text"].split()), "datum": z["datum"],
                              "usneseni": z["usneseni"], "url": f"{dok['url']}#page={z['strana']}",
-                             "citace": z["citace"], "jistota": "dolozeno"}
+                             "citace": z["citace"], "jistota": "dolozeno",
+                             "text_ai": bool(z.get("text_ai", True))}   # věta je AI návrh, dokud anotace neřekne jinak
     return chyby
