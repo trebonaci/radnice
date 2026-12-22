@@ -73,6 +73,7 @@ Při review PR v tomto repozitáři hlídej přednostně (P0/P1):
 4. Výsledek hlasování není zaměněn s obsahem usnesení (`vysledek_hlasovani` vs. `ukony`).
 5. `data/` odpovídá `python -m pipeline.sestav` a CI je zelená.
 6. Změna nerozšiřuje oprávnění workflow ani nemění pravidla v `AGENTS.md` bez zadání v issue.
+7. Anotace usnesení (nové i upravené) dodržují `ZADANI.md` 4.9. Kontrolní otázka: pochopí člověk bez znalosti radnice po prvním přečtení, co se skutečně rozhodlo, a sedí shrnutí i jeho důsledky se zdrojem?
 
 ## Pravidla obsahu (výtah ze ZADANI.md kap. 4; při rozporu platí ZADANI.md)
 - Každý údaj má zdroj (URL, datum, u PDF strana/bod).
