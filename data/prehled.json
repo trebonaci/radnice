@@ -5,7 +5,7 @@
     "typ": "Investice",
     "oblast": "voda_odpady",
     "oblast_nazev": "Voda a odpady",
-    "stav": "realizuje_se",
+    "stav": "dokonceno",
     "stav_jistota": "nase_propojeni",
     "titulek": "Větší propustek v Břilicích",
     "shrnuti": "Zkapacitnění propustku v Břilicích.",
@@ -22,8 +22,8 @@
     "dalsi_krok": null,
     "karta_id": "propustek-brilice",
     "text_ai": false,
-    "stav_nazev": "Realizuje se",
-    "stav_popis": "Smlouva je uzavřená, práce probíhají.",
+    "stav_nazev": "Dokončeno",
+    "stav_popis": "Stavba je předaná nebo zaplacená.",
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -33,7 +33,7 @@
     "typ": "Investice",
     "oblast": "kultura",
     "oblast_nazev": "Kultura a památky",
-    "stav": "realizuje_se",
+    "stav": "dokonceno",
     "stav_jistota": "nase_propojeni",
     "titulek": "Revitalizace kolonády Bertiných lázní",
     "shrnuti": "",
@@ -50,9 +50,37 @@
     "dalsi_krok": null,
     "karta_id": "auto-vz-961",
     "text_ai": false,
+    "stav_nazev": "Dokončeno",
+    "stav_popis": "Stavba je předaná nebo zaplacená.",
+    "okruh": "sport_kultura",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "investice-auto-vz-972",
+    "druh": "investice",
+    "typ": "Investice",
+    "oblast": "bydleni",
+    "oblast_nazev": "Bydlení",
+    "stav": "realizuje_se",
+    "stav_jistota": "nase_propojeni",
+    "titulek": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "",
+    "posledni_udalost": "smlouva o dílo",
+    "datum": "2026-12-07",
+    "zdroj": {
+      "nazev": "Registr smluv: smlouva o dílo, 7. 12. 2026",
+      "url": "https://smlouvy.gov.cz/smlouva/40716814",
+      "druh": "Registr smluv",
+      "pdf": false,
+      "strana": null,
+      "datum": "2026-12-07"
+    },
+    "dalsi_krok": null,
+    "karta_id": "auto-vz-972",
+    "text_ai": false,
     "stav_nazev": "Realizuje se",
     "stav_popis": "Smlouva je uzavřená, práce probíhají.",
-    "okruh": "sport_kultura",
+    "okruh": "bydleni_pece",
     "okruh_podle": "téma"
   },
   {
@@ -1329,7 +1357,7 @@
     "oblast_nazev": "Lázně",
     "stav": "planuje_se",
     "titulek": "Modernizace objektu B Lázeňského domu Aurora",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána (zadavatel Slatinné lázně Třeboň s.r.o.).",
+    "shrnuti": "Připravuje se: projekt pro povolení stavby zadán (zadavatel Slatinné lázně Třeboň s.r.o.).",
     "datum": "2026-08-04",
     "zdroj": {
       "nazev": "Registr smluv: Smlouva o dílo - Zhotovení PD, příkazní činnosti a výkon AD pro Modernizaci objektu B LDA, 4. 8. 2026",
@@ -1637,31 +1665,6 @@
     "stav_nazev": "Plánuje se",
     "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
     "okruh": "rozvoj_sprava",
-    "okruh_podle": "téma"
-  },
-  {
-    "id": "zasobnik-parkovaci-dum",
-    "druh": "zasobnik",
-    "typ": "Příprava investice",
-    "oblast": "doprava",
-    "oblast_nazev": "Doprava a ulice",
-    "stav": "planuje_se",
-    "titulek": "Parkovací dům",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
-    "datum": "2026-04-24",
-    "zdroj": {
-      "nazev": "Registr smluv: Úprava projektové dokumentace parkovacího domu v Třeboni., 24. 4. 2026",
-      "url": "https://smlouvy.gov.cz/smlouva/37709985",
-      "druh": "Registr smluv",
-      "pdf": false,
-      "strana": null,
-      "datum": "2026-04-24"
-    },
-    "dalsi_krok": null,
-    "text_ai": false,
-    "stav_nazev": "Plánuje se",
-    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
-    "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
   {
@@ -2407,6 +2410,31 @@
     "stav_nazev": "Plánuje se",
     "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
     "okruh": "bydleni_pece",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "zasobnik-parkovaci-dum",
+    "druh": "zasobnik",
+    "typ": "Příprava investice",
+    "oblast": "doprava",
+    "oblast_nazev": "Doprava a ulice",
+    "stav": "planuje_se",
+    "titulek": "Parkovací dům",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
+    "datum": "2023-03-08",
+    "zdroj": {
+      "nazev": "Registr smluv: Parkovací dům Třeboň - zpracování PD, 8. 3. 2023",
+      "url": "https://smlouvy.gov.cz/smlouva/23690461",
+      "druh": "Registr smluv",
+      "pdf": false,
+      "strana": null,
+      "datum": "2023-03-08"
+    },
+    "dalsi_krok": null,
+    "text_ai": false,
+    "stav_nazev": "Plánuje se",
+    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
+    "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   }
 ]
