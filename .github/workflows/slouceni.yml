@@ -241,10 +241,10 @@ jobs:
               if (otevrene.length) { core.info(`${kdo}: ${otevrene.length} nevyřešených nálezů P0/P1`); continue; }
               try {
                 await github.rest.pulls.merge({owner, repo, pull_number: pr.number, sha, merge_method: 'squash'});
+                slouceno++;
                 await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
                   body: `Automaticky sloučeno (${sha.slice(0, 7)}): CI zelená, ${posudek ? 'posudek kontrolora' : bezReview ? 'data z denního běhu (#166)' : 'Codex review dokončeno'}, bez nevyřešených nálezů P0/P1. Sloučení ≠ zveřejnění.`});
                 core.info(`${kdo}: sloučeno`);
-                slouceno++;
                 const cil = pr.base.ref;
                 // „Closes #N“ v popisu PR: issue se při sloučení přes API nezavřou samy (#175) – zavřít výslovně.
                 // Jen při sloučení do main: u navazujícího PR do cizí větve práce v main ještě není (review #218).

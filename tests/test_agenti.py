@@ -80,6 +80,15 @@ def test_cervena_kontrola_jde_k_oprave_ale_neplati_jako_posudek(monkeypatch):
     assert a.telo_posudku("a" * 40, p).startswith("<!-- oprava-ci:v1 ")
 
 
+def test_nedostupny_log_opravu_nezastavi(monkeypatch):
+    def gh(x, vstup=None):
+        if x[-1].endswith("/logs"):
+            raise a.subprocess.CalledProcessError(1, "gh", stderr="HTTP 502")
+        return json.dumps({"check_runs": [{"id": 1, "conclusion": "failure"}]})
+    monkeypatch.setattr(a, "gh", gh)
+    assert "pipeline.sestav" in a.cervena_ci("o/r", "a" * 40)["nalezy"][0]["popis"]
+
+
 def test_fronta_omezuje_soubeh():
     u = [issue(n, "agent:claude", "obor:kod") for n in range(1, 6)]
     assert len(a.naplanuj(u, [], TED)[0]) == a.MAX_SOUBEZNE

@@ -57,7 +57,7 @@ issue (agent:claude + obor)          denní běh dat
 | Úkol blokuje jiný úkol | agent napíše `Čeká na: #číslo`, Fronta ho po zavření toho druhého spustí znovu |
 | PR je v konfliktu s `main` | `dorovnani.yml` vezme stažené zdroje z `main` a data sestaví znovu; jiný konflikt předá člověku |
 | Zdroj dat nejde stáhnout | má vlastní časový limit, zůstanou poslední data, vznikne issue „Zdroj nedostupný“ |
-| Sloučení jednoho PR způsobí konflikt v jiném | po každém sloučení hned běží další kolo Sloučení a Fronta; plánované běhy jsou jen pojistka, GitHub jich většinu vynechá |
+| Sloučení jednoho PR způsobí konflikt v jiném | po každém automatickém sloučení hned běží další kolo Sloučení a Fronta; plánované běhy jsou jen pojistka, GitHub jich většinu vynechá |
 | Denní běh selže nebo se nespustí | náhradní pokus odpoledne, Fronta ho opakuje po 30 hodinách bez úspěchu |
 | Data stojí přes 72 hodin | issue „Data se neaktualizují“, po nápravě se zavře samo |
 | Úkol nemá text zápisu | čeká ve frontě, dokud text není v `main` |
