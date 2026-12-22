@@ -32,6 +32,10 @@ const codex = (status, sha = SHA) => ['chatgpt-codex-connector[bot]', `<!-- code
   ma(await beh({komentare: [zadost(300), zadost(200), zadost(90)]}), 'stitek potrebuje-cloveka');
   ma(await beh({komentare: [posudek(0)]}), 'merge', 'zavrit issue', 'spustit web.yml');
   nic(await beh({komentare: [posudek(1)]}));
+  const rozhodci = min => [BOT, `<!-- rozhodci-zadost:${SHA}:${pred(min)} -->`, min];
+  ma(await beh({komentare: [[...posudek(1), 130]]}), 'spustit posudek.yml');     // oprava nedoběhla → rozhodčí
+  nic(await beh({komentare: [[...posudek(1), 200], rozhodci(20)]}));
+  ma(await beh({komentare: [[...posudek(1), 400], rozhodci(260), rozhodci(130)]}), 'stitek potrebuje-cloveka');
   ma(await beh({komentare: [posudek(1), posudek(0)]}), 'merge');                // rozhodčí přebil první posudek
   ma(await beh({komentare: [posudek(0, 'c'.repeat(40))]}), 'spustit posudek.yml');   // posudek jiného commitu neplatí
   ma(await beh({komentare: [['kdokoli', posudek(0)[1]]]}), 'spustit posudek.yml');   // ani od někoho jiného

@@ -58,7 +58,7 @@ jobs:
           git commit -q -m "Komentáře k dodatkům $(date -u +%F)"
           git push -q -u origin "$vetev"
           url=$(gh pr create --base main --head "$vetev" --title "Komentáře k dodatkům $(date -u +%F)" --body "$(printf '%s\n' \
-            '## Co se změnilo' '' 'Nové krátké komentáře k dodatkům smluv v `anotace/dodatky.yaml` (návrh AI). Citace, čísla a jména ověřil kód.' '' \
+            '## Co se změnilo' '' 'Nové krátké komentáře k dodatkům smluv v anotace/dodatky.yaml (návrh AI). Citace, čísla a jména ověřil kód.' '' \
             '## Jak ověřit' '' 'Komentář odpovídá citaci ze smlouvy a netvrdí nic navíc.' '' '## Zdroje dat' '' 'Registr smluv, odkaz je u každého komentáře.')")
           gh pr edit "$url" --add-label ke-kontrole
           gh workflow run ci.yml --ref "$vetev"

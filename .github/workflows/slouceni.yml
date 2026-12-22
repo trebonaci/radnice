@@ -116,9 +116,27 @@ jobs:
               let posudek = null;
               for (const k of odBota) {
                 const m = (k.body || '').match(/^<!-- posudek:v1 (\{.*?\}) -->/);
-                if (m) { try { const p = JSON.parse(m[1]); if (p.sha === sha) posudek = p; } catch (e) {} }
+                if (m) { try { const p = JSON.parse(m[1]); if (p.sha === sha) posudek = {...p, kdy: Date.parse(k.created_at)}; } catch (e) {} }
               }
-              if (posudek && posudek.p01 > 0) { core.info(`${kdo}: posudek má ${posudek.p01} závažných nálezů, čeká na opravu`); continue; }
+              if (posudek && posudek.p01 > 0) {
+                // Oprava nebo rozhodčí má na tento commit 2 hodiny; když se nic nestalo (pád, limit), zadat rozhodčího znovu.
+                const rozhodci = odBota.map(k => (k.body || '').match(/^<!-- rozhodci-zadost:([0-9a-f]{40}):(\S+) -->/))
+                  .filter(m => m && m[1] === sha).map(m => Date.parse(m[2]));
+                if (Date.now() - Math.max(posudek.kdy, ...rozhodci) < 120 * 60 * 1000) {
+                  core.info(`${kdo}: posudek má ${posudek.p01} závažných nálezů, čeká na opravu`); continue;
+                }
+                if (rozhodci.length >= 2) {
+                  await github.rest.issues.addLabels({owner, repo, issue_number: pr.number, labels: ['potrebuje-cloveka']});
+                  await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
+                    body: `Nálezy v posudku ${sha.slice(0, 7)} se nepodařilo opravit ani rozhodnout, viz běhy workflow Posudek. Předávám Ondřejovi.`});
+                  continue;
+                }
+                await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
+                  body: `<!-- rozhodci-zadost:${sha}:${new Date().toISOString()} -->\nOprava nálezů nedoběhla, commit ${sha.slice(0, 7)} posoudí rozhodčí.`});
+                await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'posudek.yml', ref: 'main',
+                  inputs: {pr: String(pr.number), sha, rozhodci: 'true'}});
+                continue;
+              }
               if (bezReview && !posudek && !(jeBeh && !reviewBezi)) {
                 const zadosti = odBota.map(k => (k.body || '').match(/^<!-- posudek-zadost:([0-9a-f]{40}):(\S+) -->/))
                   .filter(m => m && m[1] === sha).map(m => Date.parse(m[2]));
