@@ -42,8 +42,8 @@ RE_PRILOHA = re.compile(r'href="([^"]*/smlouva/soubor/\d+/[^"]+)"', re.I)
 RE_KLIC = re.compile(r"term[ií]n\w*\s+(dokon[čc]en|p[řr]ed[aá]n|pln[ěe]n|proveden)|dokon[čc]it\s+(d[ií]lo|stavbu)|datum\s+dokon[čc]en|dokon[čc]en[ií]\s+(d[ií]la|stavby)|"
                      r"p[řr]edat\s+(d[ií]lo|stavbu)|doba\s+(pln[ěe]n|proveden)|lh[ůu]t\w*\s+(?:pro\s+)?(pln[ěe]n|dokon[čc]en)", re.I)
 OKOLI = 600
-# verze 2: delší úryvek (dodatky: „ruší se věta … a nahrazuje se zněním …“); záznamy starší verze se stáhnou znovu
-VERZE_URYVKU = 2
+# verze 3: ořez jmen s tituly (i za jménem a s iniciálou); verze 2: delší úryvek (dodatky: „ruší se věta … a nahrazuje se zněním …“); záznamy starší verze se stáhnou znovu
+VERZE_URYVKU = 3
 # předmět změny v dodatku: kde dodatek říká, co mění a proč
 RE_KLIC_DODATKU = re.compile(
     r"p[řr]edm[ěe]t\w*\s+(?:tohoto\s+)?dodatk|t[ií]mto\s+dodatk|dodatk\w*\s+(?:se\s+)?(?:m[ěe]n[ií]|upravuj|dopl[ňn]uj|ru[šs][ií])|"
@@ -67,7 +67,9 @@ RE_OSOBNI = re.compile(
     r"datum\s+narozen\w*|r\.\s?[čc]\.|nar\.|"
     # titul + jméno: velké písmeno příjmení vyžadujeme i při re.I, jinak by se ořezával běžný text („doc. v příloze“)
     r"\b(?:Ing|Mgr|Bc|MUDr|JUDr|RNDr|PhDr|PaedDr|MVDr|ThDr|doc|prof|arch|Dr)\.(?:\s*(?:Ing|Mgr|Bc|arch)\.)*\s*"
-    r"(?-i:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)|"
+    r"(?-i:(?:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.\s*)*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)|"
+    # titul za jménem: řez začíná před jménem („Karel Vzorový, Ph.D.“)
+    r"(?-i:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+\s+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+),?\s*(?:Ph\.?\s?D\.|CSc\.|DiS\.|MBA\b)|"
     r"\bPh\.?\s?D\.|\bCSc\.|\bDiS\.|\bMBA\b", re.I)
 
 
@@ -147,7 +149,8 @@ def _bez_osobnich(t: str, m: re.Match) -> tuple[int, int]:
     Je-li značka osobních údajů v okolí před klíčem, úryvek začíná až klíčem; je-li za ním, končí před ní.
     """
     od, do = max(0, m.start() - 80), min(len(t), m.end() + OKOLI)
-    pred = [x for x in RE_OSOBNI.finditer(t, od, m.start())]
+    # značka může začínat před oknem (titul před jménem na hraně), proto hledáme s přesahem
+    pred = [x for x in RE_OSOBNI.finditer(t, max(0, od - 60), m.start()) if x.end() > od]
     if pred:
         od = m.start()
     po = RE_OSOBNI.search(t, m.end(), do)
