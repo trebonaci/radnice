@@ -41,6 +41,39 @@ def usn(text, uid="rm-2026-j113-u542", cislo="RM 542/2026-113"):
             "text": text, "citace": {"dokument_id": "zapis-rm-2026-10-21", "strany": [9]}}
 
 
+RO_75_2022 = """III. schvaluje
+provedení rozpočtového opatření č. 75, které spočívá v přesunutí finančních prostředků ve výdajové části
+rozpočtu:
+- z položky 5171 „Oprava komunikace na Hradečkové hrázi“, § 2212, ORJ 0750, ORG 9750000204, UZ 0, v
+částce 50.000,00 Kč,
+- do položky 5169 „Projekty na opravy a udržovací práce - ulice“, § 2212, ORJ 0750, ORG 9750000000, UZ
+0, v částce 50.000,00 Kč.
+IV. ukládá
+odboru provést RO."""
+
+RO_73_2022 = """II. schvaluje
+provedení rozpočtového opatření č. 73, které spočívá v:
+- navýšení příjmové položky 1211 "Daň z přidané hodnoty“, § 0, ORJ 800, ORG 0, UZ 0 o částku 2.000.000,00
+Kč,
+- navýšení výdajové položky 5492 „Dary-program Jčk“, § 4341, ORJ 770,
+ORG XXXXXXXXXX, UZ 481 o částku 2.000.000,00 Kč.
+III. ukládá
+odboru provést RO."""
+
+
+def test_zapis_2022_castka_bez_kc_pred_cislem_a_carka_za_uz():
+    zaznamy, chyby = r.polozky_ro(usn(RO_75_2022, "rm-2022-j109-u553", "RM 553/2022-109"))
+    assert chyby == []
+    assert [(z["smer"], z["polozka"], z["zmena"]) for z in zaznamy] == \
+        [("z", "5171", -50000.0), ("do", "5169", 50000.0)]
+
+
+def test_zapis_2022_anonymizovane_org():
+    zaznamy, chyby = r.polozky_ro(usn(RO_73_2022, "rm-2022-j109-u551", "RM 551/2022-109"))
+    assert chyby == []
+    assert [(z["polozka"], z["zmena"]) for z in zaznamy] == [("1211", 2000000.0), ("5492", 2000000.0)]
+
+
 def test_na_halere():
     assert r.na_halere("80.000,00") == 8_000_000
     assert r.na_halere("20 000") == 2_000_000
@@ -95,3 +128,14 @@ def test_presun_musi_byt_vyrovnany_a_citace_doslova():
 
 def test_usneseni_bez_ro():
     assert r.polozky_ro(usn("I. schvaluje\nprogram jednání.")) == ([], [])
+
+
+def test_dlouhy_uvod_usneseni_nespolkne_prvni_polozku():
+    """RM 550/2022-109: tabulka dotace před opatřením posunula začátek hledání a příjmová položka 2141 zmizela."""
+    uvod = "I. schvaluje\n  Žadatel" + " " * 90 + "Účel\n\n" + " " * 200 + "Činnost 2022\n"
+    zaznamy, _ = r.polozky_ro({"id": "rm-2022-j109-u550", "cislo": "RM 550/2022-109", "jednani_id": "rm-2022-09-20", "text": uvod + """III. schvaluje
+provedení rozpočtového opatření č. 72, které spočívá v:
+-navýšení příjmové položky 2141 „Úroky“, § 6310, ORJ 0800, ORG 0, UZ 0 o částku 120.000,00 Kč,
+-navýšení výdajové položky 5221 „Příspěvky v oblasti sociálních služeb a zdravotnictví“, § 3525, ORJ 0800,
+ORG 9800003148, UZ 0 o částku 120.000,00 Kč."""})
+    assert [z["polozka"] for z in zaznamy] == ["2141", "5221"]
