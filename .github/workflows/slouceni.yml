@@ -246,6 +246,15 @@ jobs:
                 if (jeBeh) await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'komentare.yml', ref: 'main'})
                   .catch(e => core.warning(`komentare.yml: ${e.message}`));
               } catch (e) {
-                core.warning(`${kdo}: sloučení selhalo: ${e.message}`);
+                const duvod = String(e.message).replace(/\s+/g, ' ').slice(0, 300);
+                core.warning(`${kdo}: sloučení selhalo: ${duvod}`);
+                // Dřív jen zápis v logu: PR vypadal hotový a stál. Teď dorovnání (nový commit) a po druhém selhání člověk.
+                const selhani = komentare.filter(k => k.user?.login === 'github-actions[bot]' && (k.body || '').startsWith('<!-- slouceni-selhalo:'));
+                if (selhani.some(k => k.body.includes(sha))) continue;
+                const dal = selhani.length < 2;
+                await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
+                  body: `<!-- slouceni-selhalo:${sha} -->\nGitHub sloučení odmítl: ${duvod}. ${dal ? 'Zkouším dorovnat větev s main.' : 'Předávám Ondřejovi.'}`});
+                if (dal) await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'dorovnani.yml', ref: 'main', inputs: {pr: String(pr.number)}});
+                else await github.rest.issues.addLabels({owner, repo, issue_number: pr.number, labels: ['potrebuje-cloveka']});
               }
             }

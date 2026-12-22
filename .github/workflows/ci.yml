@@ -1,9 +1,11 @@
 name: Kontrola
 
 on:
-  pull_request:
+  # Bez `pull_request` (22. 12. 2026): u PR, do kterého zapsal robot, založil GitHub druhý běh čekající na ruční
+  # povolení („action_required“) a kvůli němu neuznal ani zelenou kontrolu téhož commitu. Sloučit tak nešel žádný PR
+  # z automatiky. Běh z push nebo workflow_dispatch kontroluje stejný commit a povinná kontrola platí dál.
   push:
-    # main + větve agentů (PR otevřený přes GITHUB_TOKEN sám CI nespustí, výsledek z push se ale v PR zobrazí)
+    # main + větve agentů; výsledek se v PR zobrazí
     branches: [main, "claude/**", "codex/**"]
   # spouští beh.yml a claude.yml na větvích, které vytvořily přes GITHUB_TOKEN (to samo CI nespustí)
   workflow_dispatch:
