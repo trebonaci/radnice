@@ -35,6 +35,7 @@ polozky:
     nazev: Stezka podél trati z Jateční do Nádražní ulice
     oblast: doprava
     vazby: {hledat: ['[Ss]tezka podél trati']}
+    napady: [686]   # „Tudy by měla vést cyklostezka“; studie je starší než nápad
     misto:                       # zakreslil Ondřej v mapě (?kreslit), 16. 12. 2026
       - trasa:
           - [49.015224, 14.760359]
@@ -80,6 +81,7 @@ polozky:
     nazev: Podchod pod silnicí I/34
     oblast: doprava
     vazby: {hledat: ['podchodu pod silnicí I/34']}
+    napady: [790]   # „Přechod“
   - id: chodnik-sportovni-svobody
     nazev: Chodník z parkoviště ve Sportovní ulici do ulice Svobody
     oblast: doprava
