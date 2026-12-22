@@ -187,11 +187,19 @@ def najdi_osobni_udaje(text: str, osoby: dict, obdobi: str | None = None) -> lis
     for m in RE_TITUL_JMENO.finditer(text):
         if not je_zastupitel(m.group(0), osoby, obdobi):
             nalezy.append(" ".join(m.group(0).split()))
+    # Úředník může mít stejné příjmení jako zastupitel: celá jména zastupitelů daného období se nejdřív vynechají.
+    # Samotné příjmení zůstává nálezem, protože nejde poznat, komu patří.
+    zbytek = text
+    for z in osoby["zastupitele"]:
+        if obdobi is None or obdobi in z.get("obdobi", []):
+            for tvar in sorted(z["tvary"], key=len, reverse=True):
+                if tvar in zbytek:
+                    zbytek = re.sub(rf"(?<!\w){re.escape(tvar)}(?!\w)", " ", zbytek)
     for u in osoby["urednici"]:
         for v in u["varianty"]:
             hledat = v if isinstance(v, str) else v["text"]
             prijmeni = hledat.split()[-1]
-            if prijmeni[0].isupper() and prijmeni in text:
+            if prijmeni[0].isupper() and prijmeni in zbytek:
                 nalezy.append(prijmeni)
     for m in RE_ZAPSAL.finditer(text):
         if not m.group(1).startswith(("pracovn", "zapisovatel")):
