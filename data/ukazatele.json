@@ -11,12 +11,12 @@
       {
         "klic": "zastupitelstvo",
         "nazev": "Zastupitelstvo",
-        "hodnota": 3
+        "hodnota": 4
       }
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2026-06-01",
+      "od": "2026-03-09",
       "do": "2026-11-18"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
@@ -51,12 +51,12 @@
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 30
+        "hodnota": 32
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 25
+        "hodnota": 32
       },
       {
         "klic": "kultura",
@@ -131,7 +131,7 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-06-01",
+      "od": "2026-03-09",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
@@ -148,7 +148,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 185,
+    "celkem": 193,
     "neprijato": 1,
     "kategorie_ai": true
   },
@@ -164,7 +164,7 @@
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 12
+        "hodnota": 14
       },
       {
         "klic": "skoly",
@@ -184,12 +184,12 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 90
+        "hodnota": 96
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-06-01",
+      "od": "2026-03-09",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 185,
+    "celkem": 193,
     "kategorie_ai": true
   },
   {
