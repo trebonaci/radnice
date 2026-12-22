@@ -147,7 +147,8 @@ def nejvyssi_pritomnost(meta: dict) -> int:
     """Nejvyšší počet přítomných během jednání: počet na začátku + příchody - odchody."""
     stav = nejvyssi = meta["pritomno"]
     for z in sorted(meta.get("pritomnost_zmeny", []), key=lambda x: x.get("cas") or ""):
-        stav += 1 if z.get("udalost") == "prichod" else -1 if z.get("udalost") == "odchod" else 0
+        # `pocet` ze zápisu má přednost před dopočtem z příchodů a odchodů
+        stav = z.get("pocet") or stav + (1 if z.get("udalost") == "prichod" else -1 if z.get("udalost") == "odchod" else 0)
         nejvyssi = max(nejvyssi, stav)
     return nejvyssi
 

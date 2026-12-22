@@ -11,7 +11,7 @@
       {
         "klic": "zastupitelstvo",
         "nazev": "Zastupitelstvo",
-        "hodnota": 2
+        "hodnota": 3
       }
     ],
     "jednotka": "jednání",
@@ -39,13 +39,13 @@
     "nazev": "Usnesení podle oblastí",
     "hodnota": [
       {
-        "klic": "majetek_najem",
-        "nazev": "Nájmy a pronájmy",
-        "hodnota": 42
-      },
-      {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
+        "hodnota": 44
+      },
+      {
+        "klic": "majetek_najem",
+        "nazev": "Nájmy a pronájmy",
         "hodnota": 42
       },
       {
@@ -148,7 +148,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 197,
+    "celkem": 199,
     "neprijato": 1,
     "kategorie_ai": true
   },
@@ -169,7 +169,7 @@
       {
         "klic": "skoly",
         "nazev": "Školy a školky",
-        "hodnota": 13
+        "hodnota": 14
       },
       {
         "klic": "sport_kultura",
@@ -184,7 +184,7 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 93
+        "hodnota": 94
       }
     ],
     "jednotka": "usnesení",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 197,
+    "celkem": 199,
     "kategorie_ai": true
   },
   {
