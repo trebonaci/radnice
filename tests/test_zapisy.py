@@ -262,3 +262,13 @@ def test_pro_obcany_kdo_musi_byt_v_textu():
     assert zkontroluj_pro_obcany(pro, "přijetí daru Základní školou Sokolská 296") == []
     assert zkontroluj_pro_obcany(dict(pro, kdo="ZŠ Na Sadech"), "přijetí daru Základní školou Sokolská 296")
     assert zkontroluj_pro_obcany(dict(pro, kdo="x" * 61))
+
+
+def test_pro_obcany_odkaz():
+    from pipeline.sestav import zkontroluj_pro_obcany
+    base = {"text": "Vodné a stočné na rok 2027 má novou kalkulaci.", "oblast": "voda_odpady"}
+    assert zkontroluj_pro_obcany(dict(base, odkaz={
+        "url": "https://www.mv-trebon.cz/c-13-vodne-a-stocne.html", "text": "Ceník pro rok 2027"})) == []
+    assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "http://x.cz", "text": "X"}))   # bez https
+    assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "https://x.cz"}))               # bez textu
+    assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "https://x.cz", "text": "x" * 101}))  # dlouhý text

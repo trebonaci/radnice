@@ -84,6 +84,118 @@
     "okruh_podle": "téma"
   },
   {
+    "id": "zmena-rm-2026-j3-u65",
+    "druh": "zmena",
+    "typ": "Rada města",
+    "oblast": "komunity_spolky",
+    "oblast_nazev": "Komunitní život a spolky",
+    "stav": "rozhodnuto",
+    "titulek": "Klubovna, Na Chmelnici",
+    "shrnuti": "Klubovnu číslo 2 v ulici Na Chmelnici může město v létě 2027 ve čtyřech týdenních termínech půjčit pro příměstské tábory; záměr se nejdřív zveřejní na úřední desce.",
+    "datum": "2026-12-02",
+    "zdroj": {
+      "nazev": "Zápis z jednání rady města, 2. 12. 2026 – usnesení RM 65/2026-3",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=6",
+      "druh": "zápis",
+      "pdf": true,
+      "strana": 6,
+      "datum": "2026-12-02"
+    },
+    "dalsi_krok": null,
+    "odkaz": null,
+    "text_ai": true,
+    "misto_id": null,
+    "stav_nazev": "Rozhodnuto",
+    "stav_popis": "Rada nebo zastupitelstvo usnesení přijalo.",
+    "okruh": "sport_kultura",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "zmena-rm-2026-j3-u62",
+    "druh": "zmena",
+    "typ": "Rada města",
+    "oblast": "voda_odpady",
+    "oblast_nazev": "Voda a odpady",
+    "stav": "rozhodnuto",
+    "titulek": "Vodné a stočné",
+    "shrnuti": "Vodné a stočné na rok 2027 má novou kalkulaci schválenou radou města; konkrétní sazby zápis neuvádí, najdete je na webu Městské vodohospodářské.",
+    "datum": "2026-12-02",
+    "zdroj": {
+      "nazev": "Zápis z jednání rady města, 2. 12. 2026 – usnesení RM 62/2026-3",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=5",
+      "druh": "zápis",
+      "pdf": true,
+      "strana": 5,
+      "datum": "2026-12-02"
+    },
+    "dalsi_krok": "Platí od 1. 1. 2027.",
+    "odkaz": {
+      "url": "https://www.mv-trebon.cz/c-13-vodne-a-stocne.html",
+      "text": "Ceník vodného a stočného pro rok 2027 (Městská vodohospodářská)"
+    },
+    "text_ai": true,
+    "misto_id": null,
+    "stav_nazev": "Rozhodnuto",
+    "stav_popis": "Rada nebo zastupitelstvo usnesení přijalo.",
+    "okruh": "doprava_prostor",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "zmena-rm-2026-j3-u61",
+    "druh": "zmena",
+    "typ": "Rada města",
+    "oblast": "voda_odpady",
+    "oblast_nazev": "Voda a odpady",
+    "stav": "rozhodnuto",
+    "titulek": "Vodovody a kanalizace",
+    "shrnuti": "Plán financování obnovy vodovodů a kanalizací na období 2027–2036 doporučila rada města ke schválení zastupitelstvu, které ho má projednat 14. 12. 2026.",
+    "datum": "2026-12-02",
+    "zdroj": {
+      "nazev": "Zápis z jednání rady města, 2. 12. 2026 – usnesení RM 61/2026-3",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=4",
+      "druh": "zápis",
+      "pdf": true,
+      "strana": 4,
+      "datum": "2026-12-02"
+    },
+    "dalsi_krok": null,
+    "odkaz": null,
+    "text_ai": true,
+    "misto_id": null,
+    "stav_nazev": "Rozhodnuto",
+    "stav_popis": "Rada nebo zastupitelstvo usnesení přijalo.",
+    "okruh": "doprava_prostor",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "investice-dps3-energie",
+    "druh": "investice",
+    "typ": "Investice",
+    "oblast": "socialni",
+    "oblast_nazev": "Sociální služby",
+    "stav": "planuje_se",
+    "stav_jistota": "nase_propojeni",
+    "titulek": "Úspory energie v DPS 3",
+    "shrnuti": "Snížení energetické náročnosti domu s pečovatelskou službou DPS 3.",
+    "posledni_udalost": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+    "datum": "2026-12-02",
+    "zdroj": {
+      "nazev": "Zápis z jednání rady města, 2. 12. 2026 – RM 71/2026-3",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8",
+      "druh": "zápis",
+      "pdf": true,
+      "strana": 8,
+      "datum": "2026-12-02"
+    },
+    "dalsi_krok": null,
+    "karta_id": "dps3-energie",
+    "text_ai": true,
+    "stav_nazev": "Plánuje se",
+    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
+    "okruh": "bydleni_pece",
+    "okruh_podle": "téma"
+  },
+  {
     "id": "investice-lazne-budova-g",
     "druh": "investice",
     "typ": "Investice",
@@ -186,6 +298,7 @@
       "datum": "2026-11-18"
     },
     "dalsi_krok": "Platí od 1. 12. 2026.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
@@ -212,6 +325,7 @@
       "datum": "2026-11-18"
     },
     "dalsi_krok": "Platí od 1. 12. 2026.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
@@ -238,6 +352,7 @@
       "datum": "2026-11-18"
     },
     "dalsi_krok": "Platí od 1. 1. 2027.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
@@ -264,6 +379,7 @@
       "datum": "2026-11-18"
     },
     "dalsi_krok": "Platí od 24. 12. 2026.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
@@ -290,6 +406,7 @@
       "datum": "2026-11-18"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
@@ -419,6 +536,7 @@
       "datum": "2026-11-04"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "zs-sokolska",
     "stav_nazev": "Rozhodnuto",
@@ -445,6 +563,7 @@
       "datum": "2026-11-04"
     },
     "dalsi_krok": "Platí od 1. 1. 2027.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "preseka-cp3",
     "stav_nazev": "Rozhodnuto",
@@ -580,6 +699,7 @@
       "datum": "2026-10-21"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "ms-slunicko",
     "stav_nazev": "Rozhodnuto",
@@ -606,6 +726,7 @@
       "datum": "2026-10-21"
     },
     "dalsi_krok": "Platí od 1. 11. 2026.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "sportovni-hala",
     "stav_nazev": "Rozhodnuto",
@@ -632,6 +753,7 @@
       "datum": "2026-10-21"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "knihovna",
     "stav_nazev": "Rozhodnuto",
@@ -658,6 +780,7 @@
       "datum": "2026-10-21"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "zs-sokolska",
     "stav_nazev": "Rozhodnuto",
@@ -684,39 +807,12 @@
       "datum": "2026-10-21"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
     "stav_popis": "Rada nebo zastupitelstvo usnesení přijalo.",
     "okruh": "sport_kultura",
-    "okruh_podle": "téma"
-  },
-  {
-    "id": "investice-dps3-energie",
-    "druh": "investice",
-    "typ": "Investice",
-    "oblast": "socialni",
-    "oblast_nazev": "Sociální služby",
-    "stav": "planuje_se",
-    "stav_jistota": "nase_propojeni",
-    "titulek": "Úspory energie v DPS 3",
-    "shrnuti": "Snížení energetické náročnosti domu s pečovatelskou službou DPS 3.",
-    "posledni_udalost": "snížení (opatření č. 56)",
-    "datum": "2026-10-21",
-    "zdroj": {
-      "nazev": "Zápis z jednání rady města, 21. 10. 2026 – RM 527/2026-113",
-      "url": "https://www.mesto-trebon.cz/uploads/news/id15164/Z-113-26-10-21-A.pdf#page=8",
-      "druh": "zápis",
-      "pdf": true,
-      "strana": 8,
-      "datum": "2026-10-21"
-    },
-    "dalsi_krok": null,
-    "karta_id": "dps3-energie",
-    "text_ai": false,
-    "stav_nazev": "Plánuje se",
-    "stav_popis": "Město má peníze v rozpočtu nebo zadalo přípravu (studii, projekt).",
-    "okruh": "bydleni_pece",
     "okruh_podle": "téma"
   },
   {
@@ -819,6 +915,7 @@
       "datum": "2026-10-07"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "muzeum",
     "stav_nazev": "Rozhodnuto",
@@ -845,6 +942,7 @@
       "datum": "2026-10-07"
     },
     "dalsi_krok": "Platí od 31. 12. 2026.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "dum-svatopluka-cecha-20",
     "stav_nazev": "Vzato na vědomí",
@@ -927,6 +1025,7 @@
       "datum": "2026-09-23"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "zs-na-sadech",
     "stav_nazev": "Rozhodnuto",
@@ -953,6 +1052,7 @@
       "datum": "2026-09-23"
     },
     "dalsi_krok": "Platí od 1. 1. 2027.",
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
@@ -979,6 +1079,7 @@
       "datum": "2026-09-21"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": null,
     "stav_nazev": "Rozhodnuto",
@@ -1030,6 +1131,7 @@
       "datum": "2026-09-09"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "verejna-doprava",
     "stav_nazev": "Rozhodnuto",
@@ -1056,6 +1158,7 @@
       "datum": "2026-09-09"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "dps-chelcickeho",
     "stav_nazev": "Rozhodnuto",
@@ -1082,6 +1185,7 @@
       "datum": "2026-09-09"
     },
     "dalsi_krok": null,
+    "odkaz": null,
     "text_ai": true,
     "misto_id": "dps-chelcickeho",
     "stav_nazev": "Rozhodnuto",

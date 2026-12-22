@@ -46,6 +46,9 @@ v přehledu „Co se v Třeboni mění“, proto musí obstát i bez kontextu.
       text: "Klubovna v domě s pečovatelskou službou v Chelčického ulici zůstává do konce roku 2030 seniorům, šachistům, pěveckému sboru a malířům; náklady na provoz hradí město."
       oblast: socialni
       plati_od: "2027-01-01"     # jen když datum výslovně uvádí zdroj, jinak pole vynechat
+      odkaz:                     # nepovinný proklik pro obyvatele na oficiální stránku (ceník, formulář…)
+        url: "https://www.mesto-trebon.cz/…"
+        text: "Ceník pro rok 2027 (Městská vodohospodářská)"
       citace: "prodloužení doby výprůjčky do 31.12.2030"
 ```
 
@@ -68,4 +71,7 @@ investice (mají vlastní kartu), majetkové převody bez dopadu na veřejné u�
 - `kdo` = krátký název organizace nebo místa, kterého se věc týká (nejvýš 60 znaků; „ZŠ Sokolská“, „MŠ Sluníčko“,
   „Hotel Sport, sportovní hala“); zobrazí se jako nadpis karty, aby se podobné karty nepletly. Slova musí být
   v textu usnesení (sestavení to ověří, toleruje skloňování); zkratky ZŠ, MŠ, DPS jsou povolené;
-- `citace` = doslovný úsek usnesení, který větu dokládá; nesmí obsahovat řetězec z `anonymizace`.
+- `citace` = doslovný úsek usnesení, který větu dokládá; nesmí obsahovat řetězec z `anonymizace`;
+- `odkaz` (nepovinné) = proklik pro obyvatele na oficiální stránku, kde najdou podrobnost, kterou zápis
+  neobsahuje (ceník, formulář, pravidla): `url` (musí začínat `https://`) a `text` (nejvýš 100 znaků).
+  Nepřepisuje citaci ani čísla ze zápisu – jen odkazuje na zdroj pro čtenáře.
