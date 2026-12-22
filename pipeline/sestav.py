@@ -73,7 +73,10 @@ def _polozky(retezce: list) -> list[tuple[str, str]]:
 
 def anonymizuj(text: str, retezce: list) -> str:
     for r, nahrada in _polozky(retezce):
-        text = text.replace(r, nahrada)
+        # mezera v řetězci odpovídá i zalomení řádku či několika bílým znakům ve zdroji
+        vzor = r"\s+".join(re.escape(c) for c in r.split())
+        if vzor:
+            text = re.sub(vzor, lambda _m, n=nahrada: n, text)
     return text
 
 

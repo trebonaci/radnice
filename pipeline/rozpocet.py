@@ -22,16 +22,16 @@ N_TAB = r"\d{1,3}(?: \d{3})*(?:,\d{2})?"              # 2 600 000 / 59 245 143,4
 
 RE_RO = re.compile(r"rozpočtov(?:ého|é) opatření č\.\s*(\d+)")
 RE_POLOZKA = re.compile(
-    r"-\s*(?P<smer>z|do|navýšení|snížení|ponížení)\s+(?:(?P<strana>příjmové|výdajové)\s+)?položky\s+"
-    r"(?P<pol>\d{4}),?\s+(?:„(?P<nazev>[^“]+)“|(?P<nazev2>[^„“§]+?)),\s*§\s*(?P<par>\d{1,4}),\s*"
-    r"ORJ\s+(?P<orj>\d+),\s*ORG\s+(?P<org>[0-9x]+),\s*\w*UZ\s*(?P<uz>\d*)\s+"
-    rf"(?:v\s+částce\s+(?:ve\s+výši\s+)?Kč\s+(?P<c1>{N_TEXT})|o\s+částku\s+(?:Kč\s+(?P<c3>{N_TEXT})|(?P<c2>{N_TEXT})\s+Kč))")
+    r"-\s*(?P<smer>z|do|na|navýšení|snížení|ponížení)\s+(?:(?P<strana>příjmov|výdajov)(?:é|ou)\s+)?polož(?:ky|ku)\s+"
+    r"(?P<pol>\d{4}),?\s+(?:[„\"](?P<nazev>[^“\"]+)[“\"]|(?P<nazev2>[^„“§]+?)),\s*§\s*(?P<par>\d{1,4}),\s*"
+    r"ORJ\s+(?P<orj>\d+),\s*ORG\s+(?P<org>[0-9xX]+),\s*\w*UZ\s*(?P<uz>\d*),?\s+"
+    rf"(?:(?:v\s+částce|částku)\s+(?:ve\s+výši\s+)?(?:Kč\s+)?(?P<c1>{N_TEXT})(?:\s*Kč)?|o\s+částku\s+(?:Kč\s+(?P<c3>{N_TEXT})|(?P<c2>{N_TEXT})\s+Kč))")
 RE_ODDIL = re.compile(r"^Rozpočtové (?P<strana>výdaje|příjmy)(?P<fond>[^(]*)\(Kč\):\s*$")
 RE_RADEK = re.compile(
     rf"^(?:\d+\.\s+)?(?P<uz>\d+)\s+(?P<org>[0-9x]+)\s+(?P<orj>\d{{3,4}})\s+(?P<par>\d{{4}})\s+(?P<pol>\d{{4}})\s+"
     rf"(?P<sch>{N_TAB})\s{{2,}}(?P<pred>{N_TAB})\s+(?P<zn>[+-])\s*(?P<zmena>{N_TAB})\s+(?P<po>{N_TAB})$")
 
-SMER = {"z": "z", "do": "do", "navýšení": "navyseni", "snížení": "snizeni", "ponížení": "snizeni"}
+SMER = {"z": "z", "do": "do", "na": "do", "navýšení": "navyseni", "snížení": "snizeni", "ponížení": "snizeni"}
 ORGAN = {"rm": "rada", "zm": "zastupitelstvo"}
 
 
@@ -74,14 +74,14 @@ def radky_tabulky(text: str) -> list[dict]:
 def polozky_ro(u: dict) -> tuple[list[dict], list[str]]:
     """Položky RO z jednoho usnesení. Vrací (záznamy, chyby)."""
     text = u.get("text") or ""
-    m_ro = RE_RO.search(text)
+    souvisly = " ".join(text.split())
+    m_ro = RE_RO.search(souvisly)       # v témže textu, ze kterého se řeže: jinak dlouhý úvod usnesení spolkl první položky
     if not m_ro:
         return [], []
     # Rada opatření jen doporučuje zastupitelstvu: změnu provede až ZM, ne rada.
-    if re.search(r"doporučuje\s+(?:ZM|zastupitelstvu)", " ".join(text[:m_ro.start()].split())[-80:]):
+    if re.search(r"doporučuje\s+(?:ZM|zastupitelstvu)", souvisly[:m_ro.start()][-80:]):
         return [], []
     chyby: list[str] = []
-    souvisly = " ".join(text.split())
     cast = souvisly[m_ro.start():]
     vydajova_cast = re.search(r"ve výdajové části", cast[:300]) is not None
     tabulka = radky_tabulky(text)
@@ -96,7 +96,7 @@ def polozky_ro(u: dict) -> tuple[list[dict], list[str]]:
             zmena = -hodnota
         else:
             zmena = hodnota
-        strana = {"příjmové": "prijmy", "výdajové": "vydaje"}.get(m["strana"] or "")
+        strana = {"příjmov": "prijmy", "výdajov": "vydaje"}.get(m["strana"] or "")
         if strana is None and smer in ("z", "do") and vydajova_cast:
             strana = "vydaje"
         citace_text = m.group(0)

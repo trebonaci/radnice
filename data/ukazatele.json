@@ -6,7 +6,7 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 9
+        "hodnota": 10
       },
       {
         "klic": "zastupitelstvo",
@@ -16,7 +16,7 @@
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2022-10-04",
+      "od": "2022-09-20",
       "do": "2026-12-02"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
@@ -46,17 +46,17 @@
       {
         "klic": "majetek_najem",
         "nazev": "Nájmy a pronájmy",
-        "hodnota": 50
+        "hodnota": 51
       },
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 37
+        "hodnota": 40
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 35
+        "hodnota": 40
       },
       {
         "klic": "lazne_spolecnosti",
@@ -71,7 +71,7 @@
       {
         "klic": "rozpocet",
         "nazev": "Rozpočet",
-        "hodnota": 25
+        "hodnota": 30
       },
       {
         "klic": "kultura",
@@ -89,6 +89,11 @@
         "hodnota": 18
       },
       {
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
+        "hodnota": 16
+      },
+      {
         "klic": "skolstvi",
         "nazev": "Školy",
         "hodnota": 16
@@ -99,24 +104,19 @@
         "hodnota": 16
       },
       {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 13
-      },
-      {
         "klic": "voda_odpady",
         "nazev": "Voda a odpady",
-        "hodnota": 13
+        "hodnota": 16
       },
       {
         "klic": "doprava",
         "nazev": "Doprava",
-        "hodnota": 12
+        "hodnota": 13
       },
       {
         "klic": "socialni",
         "nazev": "Sociální služby",
-        "hodnota": 10
+        "hodnota": 12
       },
       {
         "klic": "ostatni",
@@ -131,7 +131,7 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2022-10-04",
+      "od": "2022-09-20",
       "do": "2026-12-02"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
@@ -148,8 +148,8 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 254,
-    "neprijato": 2,
+    "celkem": 267,
+    "neprijato": 3,
     "kategorie_ai": true
   },
   {
@@ -159,12 +159,12 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 32
+        "hodnota": 36
       },
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 15
+        "hodnota": 17
       },
       {
         "klic": "skoly",
@@ -184,12 +184,12 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 122
+        "hodnota": 129
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2022-10-04",
+      "od": "2022-09-20",
       "do": "2026-12-02"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 254,
+    "celkem": 267,
     "kategorie_ai": true
   },
   {
