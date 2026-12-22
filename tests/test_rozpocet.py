@@ -128,3 +128,14 @@ def test_presun_musi_byt_vyrovnany_a_citace_doslova():
 
 def test_usneseni_bez_ro():
     assert r.polozky_ro(usn("I. schvaluje\nprogram jednání.")) == ([], [])
+
+
+def test_dlouhy_uvod_usneseni_nespolkne_prvni_polozku():
+    """RM 550/2022-109: tabulka dotace před opatřením posunula začátek hledání a příjmová položka 2141 zmizela."""
+    uvod = "I. schvaluje\n  Žadatel" + " " * 90 + "Účel\n\n" + " " * 200 + "Činnost 2022\n"
+    zaznamy, _ = r.polozky_ro({"id": "rm-2022-j109-u550", "cislo": "RM 550/2022-109", "jednani_id": "rm-2022-09-20", "text": uvod + """III. schvaluje
+provedení rozpočtového opatření č. 72, které spočívá v:
+-navýšení příjmové položky 2141 „Úroky“, § 6310, ORJ 0800, ORG 0, UZ 0 o částku 120.000,00 Kč,
+-navýšení výdajové položky 5221 „Příspěvky v oblasti sociálních služeb a zdravotnictví“, § 3525, ORJ 0800,
+ORG 9800003148, UZ 0 o částku 120.000,00 Kč."""})
+    assert [z["polozka"] for z in zaznamy] == ["2141", "5221"]

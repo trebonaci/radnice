@@ -74,11 +74,11 @@ def radky_tabulky(text: str) -> list[dict]:
 def polozky_ro(u: dict) -> tuple[list[dict], list[str]]:
     """Položky RO z jednoho usnesení. Vrací (záznamy, chyby)."""
     text = u.get("text") or ""
-    m_ro = RE_RO.search(text)
+    souvisly = " ".join(text.split())
+    m_ro = RE_RO.search(souvisly)       # v témže textu, ze kterého se řeže: jinak dlouhý úvod usnesení spolkl první položky
     if not m_ro:
         return [], []
     chyby: list[str] = []
-    souvisly = " ".join(text.split())
     cast = souvisly[m_ro.start():]
     vydajova_cast = re.search(r"ve výdajové části", cast[:300]) is not None
     tabulka = radky_tabulky(text)
