@@ -15668,10 +15668,10 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "ceka_na_zm",
+      "stav": "konecne",
       "rada_usneseni_id": null,
-      "zm_usneseni_id": null,
-      "jistota": null
+      "zm_usneseni_id": "zm-2026-j2-u23",
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -16195,10 +16195,10 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "ceka_na_zm",
+      "stav": "konecne",
       "rada_usneseni_id": null,
-      "zm_usneseni_id": null,
-      "jistota": null
+      "zm_usneseni_id": "zm-2026-j2-u28",
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -16266,10 +16266,10 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "ceka_na_zm",
+      "stav": "konecne",
       "rada_usneseni_id": null,
-      "zm_usneseni_id": null,
-      "jistota": null
+      "zm_usneseni_id": "zm-2026-j2-u29",
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -16577,10 +16577,10 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "ceka_na_zm",
+      "stav": "konecne",
       "rada_usneseni_id": null,
-      "zm_usneseni_id": null,
-      "jistota": null
+      "zm_usneseni_id": "zm-2026-j2-u30",
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -16808,10 +16808,10 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "ceka_na_zm",
+      "stav": "konecne",
       "rada_usneseni_id": null,
-      "zm_usneseni_id": null,
-      "jistota": null
+      "zm_usneseni_id": "zm-2026-j2-u27",
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "bydleni_pece",
@@ -17021,10 +17021,10 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "ceka_na_zm",
+      "stav": "konecne",
       "rada_usneseni_id": null,
-      "zm_usneseni_id": null,
-      "jistota": null
+      "zm_usneseni_id": "zm-2026-j2-u32",
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -18521,10 +18521,10 @@
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
-      "stav": "ceka_na_zm",
+      "stav": "konecne",
       "rada_usneseni_id": null,
-      "zm_usneseni_id": null,
-      "jistota": null
+      "zm_usneseni_id": "zm-2026-j2-u36",
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -22267,9 +22267,9 @@
     "overeni": "overeno_kodem",
     "schvaleni": {
       "stav": "konecne",
-      "rada_usneseni_id": null,
+      "rada_usneseni_id": "rm-2026-j3-u56",
       "zm_usneseni_id": null,
-      "jistota": null
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -22627,17 +22627,21 @@
     "overeni": "overeno_kodem",
     "schvaleni": {
       "stav": "konecne",
-      "rada_usneseni_id": null,
+      "rada_usneseni_id": "rm-2026-j3-u71",
       "zm_usneseni_id": null,
-      "jistota": null
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "bydleni_pece",
+      "sport_kultura",
       "rozvoj_sprava"
     ],
     "okruhy_podle": {
       "bydleni_pece": [
         "karta dps3-energie"
+      ],
+      "sport_kultura": [
+        "karta pristavba-telocvicen"
       ],
       "rozvoj_sprava": [
         "kategorie rozpocet"
@@ -22701,9 +22705,9 @@
     "overeni": "overeno_kodem",
     "schvaleni": {
       "stav": "konecne",
-      "rada_usneseni_id": null,
+      "rada_usneseni_id": "rm-2026-j3-u63",
       "zm_usneseni_id": null,
-      "jistota": null
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -22772,9 +22776,9 @@
     "overeni": "overeno_kodem",
     "schvaleni": {
       "stav": "konecne",
-      "rada_usneseni_id": null,
+      "rada_usneseni_id": "rm-2026-j3-u64",
       "zm_usneseni_id": null,
-      "jistota": null
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -22832,9 +22836,9 @@
     "overeni": "overeno_kodem",
     "schvaleni": {
       "stav": "konecne",
-      "rada_usneseni_id": null,
+      "rada_usneseni_id": "rm-2026-j3-u68",
       "zm_usneseni_id": null,
-      "jistota": null
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -22907,6 +22911,7 @@
       "kdo": "Vodovody a kanalizace",
       "oblast": "voda_odpady",
       "plati_od": null,
+      "odkaz": null,
       "citace": {
         "dokument_id": "zapis-zm-2026-12-14",
         "strany": [
@@ -22992,9 +22997,9 @@
     "overeni": "overeno_kodem",
     "schvaleni": {
       "stav": "konecne",
-      "rada_usneseni_id": null,
+      "rada_usneseni_id": "rm-2026-j3-u74",
       "zm_usneseni_id": null,
-      "jistota": null
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
@@ -23302,9 +23307,9 @@
     "overeni": "overeno_kodem",
     "schvaleni": {
       "stav": "konecne",
-      "rada_usneseni_id": null,
+      "rada_usneseni_id": "rm-2026-j3-u95",
       "zm_usneseni_id": null,
-      "jistota": null
+      "jistota": "nase_propojeni"
     },
     "okruhy": [
       "rozvoj_sprava"
