@@ -112,6 +112,12 @@ def zdravi_dat(behy: list[dict], prs: list[dict], ted: datetime) -> tuple[bool, 
     return znovu, "\n".join(potize) or None
 
 
+def zive(behy: list[dict], ted: datetime | None = None) -> list[dict]:
+    """Bez běhů, které GitHub ztratil: jeden ze 7. 12. 2026 visel ve stavu „queued“ dva týdny a ubíral místo ve frontě."""
+    ted = ted or datetime.now(timezone.utc)
+    return [b for b in behy if ted - cas(b["created_at"]) < timedelta(hours=3)]
+
+
 def nacti_github(repo: str) -> tuple[list[dict], list[dict], list[dict], int]:
     def api(cesta: str) -> list:
         return [x for strana in json.loads(gh(["api", "--paginate", "--slurp", f"repos/{repo}/{cesta}"])) for x in strana]
@@ -128,7 +134,7 @@ def nacti_github(repo: str) -> tuple[list[dict], list[dict], list[dict], int]:
     behy = json.loads(gh(["api", f"repos/{repo}/actions/workflows/beh.yml/runs?per_page=30"]))["workflow_runs"]
     bezi = 0
     for stav in ("in_progress", "queued"):
-        bezi += json.loads(gh(["api", f"repos/{repo}/actions/workflows/claude.yml/runs?status={stav}&per_page=30"]))["total_count"]
+        bezi += len(zive(json.loads(gh(["api", f"repos/{repo}/actions/workflows/claude.yml/runs?status={stav}&per_page=30"]))["workflow_runs"]))
     return issues, prs, behy, bezi
 
 
@@ -136,6 +142,7 @@ def fronta(repo: str, ted: datetime | None = None) -> int:
     ted = ted or datetime.now(timezone.utc)
     issues, prs, behy, bezi = nacti_github(repo)
     spustit, predat = naplanuj(issues, prs, ted, bezi)
+    print(f"běží {bezi}, spustit {len(spustit)}, předat člověku {len(predat)}")
     chyb = 0
     for cislo, role in spustit:
         try:

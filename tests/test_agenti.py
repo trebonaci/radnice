@@ -65,6 +65,10 @@ def test_fronta_omezuje_soubeh():
     assert a.naplanuj(u, [], TED, bezi=a.MAX_SOUBEZNE)[0] == []
 
 
+def test_ztraceny_beh_neubira_misto():
+    assert len(a.zive([{"created_at": (TED - timedelta(hours=h)).isoformat()} for h in (1, 400)], TED)) == 1
+
+
 def beh(hodin, conclusion="success", status="completed"):
     return {"created_at": (TED - timedelta(hours=hodin)).isoformat(), "conclusion": conclusion, "status": status}
 
