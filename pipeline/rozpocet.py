@@ -20,16 +20,16 @@ from pipeline.zapisy import normalizuj
 N_TEXT = r"\d{1,3}(?:[. ]\d{3})*(?:,\d{2})?"          # 80.000,00 / 20 000 / 1.165.000,00
 N_TAB = r"\d{1,3}(?: \d{3})*(?:,\d{2})?"              # 2 600 000 / 59 245 143,49
 
-RE_RO = re.compile(r"rozpočtového opatření č\.\s*(\d+)")
+RE_RO = re.compile(r"rozpočtov(?:ého|é) opatření č\.\s*(\d+)")
 RE_POLOZKA = re.compile(
     r"-\s*(?P<smer>z|do|navýšení|snížení|ponížení)\s+(?:(?P<strana>příjmové|výdajové)\s+)?položky\s+"
-    r"(?P<pol>\d{4}),?\s+(?:„(?P<nazev>[^“]+)“|(?P<nazev2>[^„“§]+?)),\s*§\s*(?P<par>\d{4}),\s*"
+    r"(?P<pol>\d{4}),?\s+(?:„(?P<nazev>[^“]+)“|(?P<nazev2>[^„“§]+?)),\s*§\s*(?P<par>\d{1,4}),\s*"
     r"ORJ\s+(?P<orj>\d+),\s*ORG\s+(?P<org>[0-9x]+),\s*\w*UZ\s*(?P<uz>\d*)\s+"
-    rf"(?:v\s+částce\s+(?:ve\s+výši\s+)?Kč\s+(?P<c1>{N_TEXT})|o\s+částku\s+(?P<c2>{N_TEXT})\s+Kč)")
+    rf"(?:v\s+částce\s+(?:ve\s+výši\s+)?Kč\s+(?P<c1>{N_TEXT})|o\s+částku\s+(?:Kč\s+(?P<c3>{N_TEXT})|(?P<c2>{N_TEXT})\s+Kč))")
 RE_ODDIL = re.compile(r"^Rozpočtové (?P<strana>výdaje|příjmy)(?P<fond>[^(]*)\(Kč\):\s*$")
 RE_RADEK = re.compile(
     rf"^(?:\d+\.\s+)?(?P<uz>\d+)\s+(?P<org>[0-9x]+)\s+(?P<orj>\d{{3,4}})\s+(?P<par>\d{{4}})\s+(?P<pol>\d{{4}})\s+"
-    rf"(?P<sch>{N_TAB})\s+(?P<pred>{N_TAB})\s+(?P<zn>[+-])\s*(?P<zmena>{N_TAB})\s+(?P<po>{N_TAB})$")
+    rf"(?P<sch>{N_TAB})\s{{2,}}(?P<pred>{N_TAB})\s+(?P<zn>[+-])\s*(?P<zmena>{N_TAB})\s+(?P<po>{N_TAB})$")
 
 SMER = {"z": "z", "do": "do", "navýšení": "navyseni", "snížení": "snizeni", "ponížení": "snizeni"}
 ORGAN = {"rm": "rada", "zm": "zastupitelstvo"}
@@ -87,7 +87,7 @@ def polozky_ro(u: dict) -> tuple[list[dict], list[str]]:
     zaznamy = []
     for i, m in enumerate(RE_POLOZKA.finditer(cast), start=1):
         smer = SMER[m["smer"]]
-        castka_text = m["c1"] or m["c2"]
+        castka_text = m["c1"] or m["c2"] or m["c3"]
         hodnota = na_halere(castka_text)
         if smer in ("z", "snizeni"):
             zmena = -hodnota

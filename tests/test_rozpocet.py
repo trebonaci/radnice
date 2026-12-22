@@ -1,6 +1,34 @@
 """Rozpočtová opatření z textu usnesení (pipeline/rozpocet.py). Texty doslova ze zápisů RM/ZM 2026."""
 from pipeline import rozpocet as r
 
+RO_62 = """I. schvaluje
+provedení rozpočtového opatření č. 62, které spočívá v:
+-navýšení příjmové položky 2131 „Pronájem - pozemky“, § 2141, ORJ 900, ORG 0000000001,
+UZ 0 o částku 57.582,00 Kč,
+-navýšení výdajové položky 5031 „Povinné poj.“, § 6171, ORJ 770, ORG
+9770000000, UZ 0 o částku Kč 6.302,00,
+-navýšení položky 8117 „Operace“, § 0, ORJ 800, ORG 9800000000,
+UZ 0 o částku Kč 40.000.000,00.
+Rozpočtové příjmy (Kč):
+62.           0      0000000001          900    2141       2131       300 000      300 000      + 57 582       357 582
+Rozpočtové výdaje (Kč):
+0      9770000000          770    6171       5031     12 250 000                   + 6 302    13 312 038
+"""
+
+
+def test_castka_kc_pred_cislem_par_0_a_chybejici_sloupec():
+    z, chyby = r.polozky_ro({"id": "rm-2026-j3-u70", "cislo": "70/2026-RM", "jednani_id": "x", "text": RO_62})
+    assert [p["polozka"] for p in z] == ["2131", "5031", "8117"]
+    assert [p["zmena"] for p in z] == [57582.0, 6302.0, 40000000.0]
+    assert chyby == []
+
+
+def test_tvar_rozpoctove_opatreni():
+    text = RO_62.replace("rozpočtového opatření č. 62", "rozpočtové opatření č. 63")
+    z, _ = r.polozky_ro({"id": "rm-2026-j3-u71", "cislo": "71/2026-RM", "jednani_id": "x", "text": text})
+    assert z and z[0]["cislo_ro"] == 63
+
+
 RO_57 = """I. schvaluje
 provedení rozpočtového opatření č. 57, které spočívá v přesunutí finančních prostředků ve výdajové části
 rozpočtu
