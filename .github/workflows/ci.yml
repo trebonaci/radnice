@@ -1,16 +1,15 @@
 name: Kontrola
 
 on:
-  pull_request:
+  # Bez `pull_request` (22. 12. 2026): u PR, do kterého zapsal robot, by vznikl jen druhý běh čekající na ruční povolení.
   push:
-    # main + větve agentů (PR otevřený přes GITHUB_TOKEN sám CI nespustí, výsledek z push se ale v PR zobrazí)
+    # main + větve agentů; výsledek se v PR zobrazí
     branches: [main, "claude/**", "codex/**"]
   # spouští beh.yml a claude.yml na větvích, které vytvořily přes GITHUB_TOKEN (to samo CI nespustí)
   workflow_dispatch:
 
 permissions:
   contents: read
-  actions: write   # jen pro spuštění Sloučení po ručně spuštěné kontrole (#160)
 
 jobs:
   kontrola:
@@ -45,10 +44,27 @@ jobs:
       - name: Testy
         run: python -m pytest -v
 
-      # Kontrolu spuštěnou přes workflow_dispatch (PR z běhu, oprava po review) založil GITHUB_TOKEN a její
-      # dokončení proto nespustí workflow_run ve Sloučení – PR by čekal na hodinový běh (#160). Spustit hned.
+  # Výsledek kontroly spuštěné přes workflow_dispatch (PR od robotů) GitHub do povinné kontroly nepočítá, i když je zelená
+  # („Required status check is expected“; dokumentace „Checks from some workflow jobs are not evaluated“). Proto se skutečný
+  # výsledek, úspěch i chyba, zapíše jako stav téhož commitu. Teprve potom se spustí Sloučení.
+  vysledek:
+    needs: kontrola
+    if: always() && github.event_name == 'workflow_dispatch' && needs.kontrola.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      statuses: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VYSLEDEK: ${{ needs.kontrola.result }}
+    steps:
+      - name: Zapsat výsledek ke commitu
+        run: |
+          stav=failure; [ "$VYSLEDEK" = "success" ] && stav=success
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state="$stav" -f context=kontrola \
+            -f description="Kontrola spuštěná automatikou: $VYSLEDEK" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
       - name: Spustit Sloučení
-        if: success() && github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'claude/')
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: startsWith(github.ref_name, 'claude/')
         run: gh workflow run slouceni.yml --ref main --repo "$GITHUB_REPOSITORY"
