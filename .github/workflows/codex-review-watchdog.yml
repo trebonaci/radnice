@@ -2,11 +2,11 @@ name: Codex review watchdog
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
-  # GitHub plánované běhy při zátěži odkládá o hodiny (#238): hlídač se spouští i po každé kontrole a sloučení,
-  # které běží při jakékoli aktivitě v repozitáři. Běh je idempotentní (značka codex-review-timeout).
+    - cron: "41 * * * *"
+  # GitHub plánované běhy při zátěži odkládá o hodiny (#238): hlídač se spouští i po každé Kontrole.
+  # Po „Sloučení“ ne: v prosinci 2026 tak vzniklo asi 460 z 681 běhů bez užitku. Běh je idempotentní (značka codex-review-timeout).
   workflow_run:
-    workflows: ["Kontrola", "Sloučení"]
+    workflows: ["Kontrola"]
     types: [completed]
   workflow_dispatch:
 
