@@ -1,0 +1,211 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Historické jednání (staré volební období): anotovaná jsou jen usnesení relevantní k investicím (pipeline/relevance.py).
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+jednani:
+  organ: rada
+  cislo: 112
+  datum: "2022-10-18"
+  obdobi: "2022-2026"
+  pritomno: 7
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 7 členů rady města."
+  dokument_id: zapis-rm-2022-10-18
+
+usneseni:
+  rm-2022-j112-u584:
+    tema: Záměr prodeje pozemku v Břilicích
+    kategorie: [majetek_prevod]
+    shrnuti: Rada doporučila zastupitelstvu schválit zveřejnění záměru prodat pozemek o výměře 108 m2 v Břilicích za 500 Kč/m2 plus DPH.
+    citace: "zveřejnění záměru prodeje pozemku p.č. 521/113 o výměře 108 m2"
+    castky:
+      - hodnota: 500
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: false
+        citace: "kupní cenu 500,- Kč/m2 + DPH"
+        poznamka: Kupní cena za metr čtverečný, DPH se k ceně připočte.
+    parcely:
+      - ku: Břilice
+        cislo: "521/113"
+        citace: "pozemku p.č. 521/113 o výměře 108 m2 (ostatní plocha, jiná plocha) k.ú. Břilice"
+    poznamka: Jde o zveřejnění záměru, ne o prodej; o něm rozhoduje zastupitelstvo.
+
+  rm-2022-j112-u589:
+    tema: Služebnost pro kabel NN v Břilicích
+    kategorie: [majetek_najem, investice]
+    shrnuti: Rada schválila zřízení úplatné služebnosti pro uložení kabelu nízkého napětí na pozemcích města v k. ú. Břilice ve prospěch společnosti EG.D.
+    citace: "Služebnost bude spočívat v právu umístění, vedení, údržby a oprav kabelu NN, uzemnění."
+    parcely:
+      - ku: Břilice
+        cislo: "2136/4"
+        citace: "p. č. KN 2136/4, p. č. KN 3174, p. č. KN 3185, p. č. KN 4223/1 v k. ú. Břilice"
+
+  rm-2022-j112-u590:
+    tema: Služebnost pro plynovod a přípojky v Třeboni
+    kategorie: [majetek_najem, investice]
+    shrnuti: Rada schválila zřízení úplatné služebnosti pro středotlaký plynovod a dvě přípojky na pozemcích města v k. ú. Třeboň ve prospěch společnosti EG.D.
+    citace: "Služebnost bude spočívat v právu umístění, vedení, údržby a oprav STL plynovodu, 2 x STL přípojky."
+    parcely:
+      - ku: Třeboň
+        cislo: "1749/1"
+        citace: "p. č. KN 1749/1, p. č. KN 1756/1 v k. ú. Třeboň"
+
+  rm-2022-j112-u591:
+    tema: Služebnost pro plynovod v Třeboni
+    kategorie: [majetek_najem, investice]
+    shrnuti: Rada schválila zřízení úplatné služebnosti pro středotlaký plynovod na pozemcích města v k. ú. Třeboň ve prospěch společnosti EG.D.
+    citace: "Služebnost bude spočívat v právu umístění, vedení, údržby a oprav STL plynovodu."
+    parcely:
+      - ku: Třeboň
+        cislo: "1910/15"
+        citace: "p. č. KN 1910/15, p. č. KN 1910/54 v k. ú. Třeboň"
+
+  rm-2022-j112-u592:
+    tema: Služebnost pro splaškovou kanalizační přípojku v Břilicích
+    kategorie: [majetek_najem, voda_odpady, investice]
+    shrnuti: Rada schválila smlouvu o budoucí smlouvě o zřízení úplatné služebnosti pro splaškovou kanalizační přípojku na pozemku města v k. ú. Břilice; pokuta za porušení závazku je 10 000 Kč.
+    citace: "které bude spočívat v právu uložení, vedení, údržby a oprav splaškové kanalizační přípojky"
+    castky:
+      - hodnota: 10000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "Pokuta za porušení závazku je stanovena ve výši 10.000,- Kč."
+        poznamka: Smluvní pokuta, ne cena služebnosti.
+    parcely:
+      - ku: Břilice
+        cislo: "2136/5"
+        citace: "na pozemku p. č. KN 2136/5 v k. ú. Břilice"
+
+  rm-2022-j112-u593:
+    tema: Dotace v oblasti sociálních služeb a zdravotnictví a rozpočtové opatření č. 82
+    kategorie: [dotace_dary, socialni, rozpocet]
+    shrnuti: Rada schválila dotace dvěma žadatelům v oblasti sociálních služeb a zdravotnictví a rozpočtové opatření č. 82, které přesouvá peníze mezi položkami příspěvků.
+    citace: "schvaluje poskytnutí dotací žadatelům v oblasti sociálních služeb a zdravotnictví"
+    poznamka: Nejde o investici; zařazeno jen proto, že text obsahuje rozpočtové opatření. Dotace čte pipeline/dotace.py.
+
+  rm-2022-j112-u595:
+    tema: Dotace v oblasti kultury a cestovního ruchu
+    kategorie: [dotace_dary, kultura]
+    shrnuti: Rada schválila dvě dotace na jednorázové akce a doporučila zastupitelstvu schválit dotaci 120 000 Kč na zimní abonentní koncerty.
+    citace: "schvaluje a doporučuje ZM schválit poskytnutí dotace žadateli v oblasti kultury a cestovního ruchu"
+    poznamka: Nejde o investici; zařazeno automaticky podle slova „akce“. Dotace čte pipeline/dotace.py.
+
+  rm-2022-j112-u603:
+    tema: Převzetí projektové dokumentace polní cesty u Staré Hlíny
+    kategorie: [investice, majetek_prevod]
+    shrnuti: Rada schválila bezúplatné převzetí projektové dokumentace polní cesty VPC 23 u Staré Hlíny do majetku města od Státního pozemkového úřadu.
+    citace: "bezúplatné převzetí projektové dokumentace „Polní cesta VPC 23 v k. ú. Stará Hlína“ do majetku města Třeboně"
+
+  rm-2022-j112-u609:
+    tema: Dodatek č. 5 ke smlouvě o dílo – ulice Libušina a Tyršova
+    kategorie: [investice, verejne_zakazky]
+    shrnuti: Rada schválila dodatek č. 5 ke smlouvě o dílo na stavební úpravy místních komunikací Libušina a Tyršova; cena díla se zvyšuje o 57 102,13 Kč bez DPH a celková cena se mění na 24 795 297,47 Kč bez DPH.
+    citace: "cena díla zvyšuje o 57.102,13 Kč bez DPH (69.093,58 Kč vč. DPH), celková cena díla se mění na částku 24.795.297,47 Kč bez DPH (30.002.309,94 Kč vč. DPH)"
+    castky:
+      - hodnota: 57102.13
+        jednotka: Kč
+        druh: dodatek
+        s_dph: false
+        citace: "cena díla zvyšuje o 57.102,13 Kč bez DPH"
+      - hodnota: 69093.58
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "(69.093,58 Kč vč. DPH)"
+      - hodnota: 24795297.47
+        jednotka: Kč
+        druh: smluvni
+        s_dph: false
+        citace: "celková cena díla se mění na částku 24.795.297,47 Kč bez DPH"
+      - hodnota: 30002309.94
+        jednotka: Kč
+        druh: smluvni
+        s_dph: true
+        citace: "(30.002.309,94 Kč vč. DPH)"
+
+  rm-2022-j112-u610:
+    tema: Rozpočtové opatření č. 84 a dodatek ke smlouvě o svozu odpadu
+    kategorie: [rozpocet, voda_odpady, lazne_spolecnosti]
+    shrnuti: Rada schválila rozpočtové opatření č. 84, které přesouvá 400 000 Kč na smlouvy s Technickými službami o odpadech, a dodatek č. 22 ke smlouvě o svozu odpadu.
+    citace: "schvaluje návrh dodatku č. 22 ke Smlouvě o svozu pevného domovního odpadu"
+    poznamka: Nejde o investici; zařazeno automaticky podle rozpočtového opatření. Položky čte pipeline/rozpocet.py.
+
+  rm-2022-j112-u611:
+    tema: Rozpočtové opatření č. 85 – oprava střechy klubovny v Přesece
+    kategorie: [rozpocet, investice]
+    shrnuti: Rada schválila rozpočtové opatření č. 85, které přesouvá 200 000 Kč na opravu havarijního stavu střechy klubovny v Přesece.
+    citace: "schvaluje rozpočtové opatření č. 85 na opravu havarijního stavu střechy klubovny v Přesece"
+    castky:
+      - hodnota: 200000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "částku ve výši 200.000,00 Kč"
+
+  rm-2022-j112-u612:
+    tema: Dodatek č. 1 ke smlouvě o dílo – ulice Komenského a Polní
+    kategorie: [investice, verejne_zakazky]
+    shrnuti: Rada schválila dodatek č. 1 ke smlouvě o dílo na stavební úpravy místních komunikací v ulici Komenského a 1. etapě ulice Polní; dodatek prodlužuje termín dokončení díla.
+    citace: "jehož předmětem je prodloužení termínu dokončení díla z důvodu prodloužení termínu dokončení stavebních prací jiných investorů, které probíhaly na staveništi"
+    poznamka: Usnesení žádnou změnu ceny neuvádí.
+
+  rm-2022-j112-u613:
+    tema: Smluvní pokuta zhotoviteli stavby – ulice Libušina a Tyršova
+    kategorie: [investice, verejne_zakazky]
+    shrnuti: Rada schválila uplatnění smluvní pokuty 285 145,95 Kč vůči zhotoviteli stavby za nedodržení termínu dokončení díla.
+    citace: "schvaluje uplatnění smluvní pokuty vůči společnosti EUROVIA CS, a. s."
+    castky:
+      - hodnota: 285145.95
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "ve výši 285.145,95 Kč"
+        poznamka: Smluvní pokuta, ne cena díla.
+
+  rm-2022-j112-u614:
+    tema: Rozpočtové opatření č. 83 – knihovna
+    kategorie: [rozpocet, kultura]
+    shrnuti: Rada schválila rozpočtové opatření č. 83, které přesouvá 100 000 Kč z položky Knihovna do položky Knihovna DHIM.
+    citace: "schvaluje provedení rozpočtového opatření č. 83"
+    castky:
+      - hodnota: 100000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "v částce Kč 100.000,00"
+
+  rm-2022-j112-u615:
+    tema: Dodatek č. 7 ke smlouvě o dílo – čistírna odpadních vod a kanalizace Branná
+    kategorie: [investice, verejne_zakazky, voda_odpady]
+    shrnuti: Rada schválila dodatek č. 7 ke smlouvě o dílo na čistírnu odpadních vod a kanalizaci Branná; cena roste o 1 019 644,98 Kč bez DPH, dokončení se posouvá do 25. 11. 2022. Rada také schválila smluvní pokutu 70 000 Kč za porušení předpisů o bezpečnosti práce.
+    citace: "úprava doby plnění spočívající především ve změně dokončení díla do 25. 11. 2022"
+    castky:
+      - hodnota: 1019644.98
+        jednotka: Kč
+        druh: dodatek
+        s_dph: false
+        citace: "navyšují celkovou cenu díla o částku 1 019 644,98 Kč bez DPH"
+      - hodnota: 1233770.43
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "1 233 770,43 Kč vč. DPH"
+      - hodnota: 70000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "smluvní pokutu ve výši 70 000,00 Kč"
+        poznamka: Smluvní pokuta, ne cena díla.
+
+  rm-2022-j112-u617:
+    tema: Rozpočtové opatření č. 86 – veřejné osvětlení
+    kategorie: [rozpocet, investice]
+    shrnuti: Rada schválila rozpočtové opatření č. 86, které přesouvá 220 000 Kč z parkovacích automatů a sportovní haly do položky veřejné osvětlení.
+    citace: "schvaluje provedení rozpočtového opatření č. 86"
+    castky:
+      - hodnota: 220000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "v částce 220.000,00 Kč"
