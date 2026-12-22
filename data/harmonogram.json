@@ -75,6 +75,62 @@
   },
   {
     "typ": "investice",
+    "id": "lazne-balneo-etapa1",
+    "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+    "oblast": "lazne",
+    "faze": "dokonceno",
+    "faze_jistota": "nase_propojeni",
+    "useky": [
+      {
+        "faze": "stavba",
+        "nazev": "stavba",
+        "od": "2022-06-15",
+        "do": "2026-08-24",
+        "otevreno": false,
+        "url": "https://smlouvy.gov.cz/smlouva/20786063",
+        "jistota": "dolozeno",
+        "konec_jistota": "ukonceni_plneni",
+        "planovany_konec": null
+      }
+    ],
+    "milniky": [
+      {
+        "datum": "2024-08-28",
+        "typ": "soutez",
+        "text": "projektová dokumentace, řízení zrušeno 24. 9. 2024 po 27 dnech",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_795.html"
+      },
+      {
+        "datum": "2026-04-01",
+        "typ": "dodatek",
+        "text": "dodatek 1 (smlouva o dílo)",
+        "url": "https://smlouvy.gov.cz/smlouva/37435037"
+      },
+      {
+        "datum": "2026-05-25",
+        "typ": "dodatek",
+        "text": "dodatek 2 (smlouva o dílo)",
+        "url": "https://smlouvy.gov.cz/smlouva/38120049"
+      },
+      {
+        "datum": "2026-08-17",
+        "typ": "dodatek",
+        "text": "dodatek 3 (smlouva o dílo)",
+        "url": "https://smlouvy.gov.cz/smlouva/39177962"
+      },
+      {
+        "datum": "2026-09-09",
+        "typ": "usneseni",
+        "text": "Převod technického zhodnocení z majetku lázní na město",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15037/Z-110-26-09-09-A.pdf#page=8"
+      }
+    ],
+    "odkaz": "#lazne-balneo-etapa1",
+    "okruh": "spolecnosti",
+    "okruh_podle": "téma"
+  },
+  {
+    "typ": "investice",
     "id": "sportovni-hala-revitalizace",
     "nazev": "Revitalizace sportovní haly včetně občerstvení",
     "oblast": "sport",
@@ -627,80 +683,6 @@
     ],
     "odkaz": "#auto-vz-823",
     "okruh": "doprava_prostor",
-    "okruh_podle": "téma"
-  },
-  {
-    "typ": "investice",
-    "id": "lazne-balneo-etapa1",
-    "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
-    "oblast": "lazne",
-    "faze": "dokonceno",
-    "faze_jistota": "nase_propojeni",
-    "useky": [
-      {
-        "faze": "priprava",
-        "nazev": "příprava",
-        "od": "2024-08-28",
-        "do": "2025-08-21",
-        "otevreno": false,
-        "url": "https://zakazky.mesto-trebon.cz/contract_display_795.html",
-        "jistota": "nase_propojeni"
-      },
-      {
-        "faze": "soutez",
-        "nazev": "výběr dodavatele",
-        "od": "2025-08-21",
-        "do": "2025-10-24",
-        "otevreno": false,
-        "url": "https://zakazky.mesto-trebon.cz/contract_display_880.html",
-        "jistota": "dolozeno"
-      },
-      {
-        "faze": "stavba",
-        "nazev": "stavba",
-        "od": "2025-10-24",
-        "do": "2026-08-24",
-        "otevreno": false,
-        "url": "https://smlouvy.gov.cz/smlouva/35362133",
-        "jistota": "dolozeno",
-        "konec_jistota": "ukonceni_plneni",
-        "planovany_konec": null
-      }
-    ],
-    "milniky": [
-      {
-        "datum": "2024-08-28",
-        "typ": "soutez",
-        "text": "projektová dokumentace, řízení zrušeno 24. 9. 2024 po 27 dnech",
-        "url": "https://zakazky.mesto-trebon.cz/contract_display_795.html"
-      },
-      {
-        "datum": "2026-04-01",
-        "typ": "dodatek",
-        "text": "dodatek 1 (smlouva o dílo)",
-        "url": "https://smlouvy.gov.cz/smlouva/37435037"
-      },
-      {
-        "datum": "2026-05-25",
-        "typ": "dodatek",
-        "text": "dodatek 2 (smlouva o dílo)",
-        "url": "https://smlouvy.gov.cz/smlouva/38120049"
-      },
-      {
-        "datum": "2026-08-17",
-        "typ": "dodatek",
-        "text": "dodatek 3 (smlouva o dílo)",
-        "url": "https://smlouvy.gov.cz/smlouva/39177962"
-      },
-      {
-        "datum": "2026-09-09",
-        "typ": "usneseni",
-        "text": "Převod technického zhodnocení z majetku lázní na město",
-        "url": "https://www.mesto-trebon.cz/uploads/news/id15037/Z-110-26-09-09-A.pdf#page=8"
-      }
-    ],
-    "odkaz": "#lazne-balneo-etapa1",
-    "okruh": "spolecnosti",
     "okruh_podle": "téma"
   },
   {
@@ -1733,11 +1715,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-03-02",
-        "do": "2026-03-02",
+        "do": "2026-08-24",
         "otevreno": false,
         "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": null
       }
     ],
@@ -1838,11 +1820,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-10-07",
-        "do": "2026-10-07",
+        "do": "2026-11-27",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/39840721",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": "2026-11-20",
           "druh": "datum",
@@ -1882,7 +1864,7 @@
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/38004673",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": "2026-08-31",
           "druh": "datum",
@@ -1909,7 +1891,7 @@
     "id": "auto-vz-961",
     "nazev": "Revitalizace kolonády Bertiných lázní",
     "oblast": "kultura",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "useky": [
       {
@@ -1925,11 +1907,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-07-10",
-        "do": null,
-        "otevreno": true,
+        "do": "2026-12-08",
+        "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/38721704",
         "jistota": "dolozeno",
-        "konec_jistota": null,
+        "konec_jistota": "posledni_doklad",
         "planovany_konec": {
           "datum": "2026-12-09",
           "druh": "datum",
@@ -1990,11 +1972,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-07-13",
-        "do": "2026-10-07",
+        "do": "2026-09-30",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/38750684",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": null
       }
     ],
@@ -2054,11 +2036,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-08-13",
-        "do": "2026-10-12",
+        "do": "2026-09-30",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/39122658",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": null
       }
     ],
@@ -2085,7 +2067,7 @@
     "id": "propustek-brilice",
     "nazev": "Větší propustek v Břilicích",
     "oblast": "voda_odpady",
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "useky": [
       {
@@ -2101,11 +2083,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-08-10",
-        "do": null,
-        "otevreno": true,
+        "do": "2026-12-08",
+        "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/39062598",
         "jistota": "dolozeno",
-        "konec_jistota": null,
+        "konec_jistota": "posledni_doklad",
         "planovany_konec": null
       }
     ],
@@ -2192,8 +2174,49 @@
         "jistota": "nase_propojeni"
       }
     ],
-    "milniky": [],
+    "milniky": [
+      {
+        "datum": "2026-12-14",
+        "typ": "usneseni",
+        "text": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15338/Z-02-26-12-14-A.pdf#page=7"
+      }
+    ],
     "odkaz": "#dps3-energie",
+    "okruh": "bydleni_pece",
+    "okruh_podle": "téma"
+  },
+  {
+    "typ": "investice",
+    "id": "auto-vz-972",
+    "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "oblast": "bydleni",
+    "faze": "probiha",
+    "faze_jistota": "nase_propojeni",
+    "useky": [
+      {
+        "faze": "soutez",
+        "nazev": "výběr dodavatele",
+        "od": "2026-12-01",
+        "do": "2026-12-07",
+        "otevreno": false,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html",
+        "jistota": "dolozeno"
+      },
+      {
+        "faze": "stavba",
+        "nazev": "stavba",
+        "od": "2026-12-07",
+        "do": null,
+        "otevreno": true,
+        "url": "https://smlouvy.gov.cz/smlouva/40716814",
+        "jistota": "dolozeno",
+        "konec_jistota": null,
+        "planovany_konec": null
+      }
+    ],
+    "milniky": [],
+    "odkaz": "#auto-vz-972",
     "okruh": "bydleni_pece",
     "okruh_podle": "téma"
   },

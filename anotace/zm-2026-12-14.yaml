@@ -1,0 +1,293 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+jednani:
+  organ: zastupitelstvo
+  cislo: 2
+  druh: radne
+  datum: "2026-12-14"
+  obdobi: "2026-2030"
+  pritomno: 24
+  clenu: 25
+  citace: "Přítomni: dle prezenční listiny přítomno 24 členů ZM."
+  dokument_id: zapis-zm-2026-12-14
+
+body:
+  10:
+    anonymizace:
+      - retezec: "Ing. Lubomíra Skálu"
+        nahrada: "člena výboru"
+  27:
+    anonymizace:
+      - retezec: "Ing. Martinu Blažkovi, LL.M., a npor. Mgr. Jiřímu Řimnáčovi"
+        nahrada: "dvěma jmenovaným osobám"
+
+usneseni:
+  zm-2026-j2-u12:
+    tema: Program jednání, návrhová komise a ověřovatelé zápisu
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo schválilo program jednání, návrhovou komisi a ověřovatele zápisu.
+    citace: "program jednání."
+  zm-2026-j2-u13:
+    tema: Zpráva o plnění usnesení zastupitelstva
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo vzalo na vědomí zprávu o plnění usnesení z jednání 21. 9. 2026 a zprávu o plnění požadavků zastupitelů.
+    citace: "zprávu o plnění usnesení zastupitelstva města přijatých na jednání zastupitelstva města dne 21.09.2026."
+  zm-2026-j2-u14:
+    tema: Přehled rozpočtových opatření provedených radou
+    kategorie: [rozpocet]
+    shrnuti: Zastupitelstvo vzalo na vědomí přehled rozpočtových opatření, která provedla rada města od 9. 9. 2026 do 4. 11. 2026.
+    citace: "přehled rozpočtových opatření provedených radou města od 09.09.2026 do 04.11.2026"
+  zm-2026-j2-u15:
+    tema: Zřízení finančního a kontrolního výboru
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo zřídilo finanční a kontrolní výbor pro volební období 2026-2030, každý o pěti členech včetně předsedy.
+    citace: "počet členů finančního výboru pro volební období 2026-2030 v počtu 5 včetně předsedy."
+  zm-2026-j2-u16:
+    tema: Volební komise
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo zvolilo tříčlennou volební komisi.
+    citace: "volební komisi ve složení:"
+  zm-2026-j2-u17:
+    tema: Způsob volby předsedů a členů výborů
+    kategorie: [samosprava]
+    shrnuti: Předsedové a členové finančního a kontrolního výboru byli voleni veřejným hlasováním; protinávrh na tajnou volbu nebyl schválen.
+    citace: "volbu předsedy a členů finančního výboru pro volební období 2026-2030 veřejným hlasováním."
+  zm-2026-j2-u18:
+    tema: Volba předsedy kontrolního výboru
+    kategorie: [samosprava]
+    shrnuti: Předsedou kontrolního výboru byl zvolen Bc. Vladan Pikl, MPA.
+    citace: "předsedou kontrolního výboru pro volební období 2026-2030 Bc. Vladana Pikla, MPA."
+  zm-2026-j2-u19:
+    tema: Volba členů kontrolního výboru
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo zvolilo čtyři členy kontrolního výboru.
+    citace: "členy kontrolního výboru pro volební období 2026-2030"
+  zm-2026-j2-u20:
+    tema: Volba předsedy finančního výboru
+    kategorie: [samosprava]
+    shrnuti: Předsedou finančního výboru byl zvolen Ing. Jiří Vopátek, Ph.D.
+    citace: "předsedou finančního výboru pro volební období 2026-2030 Ing. Jiřího Vopátka, Ph.D."
+  zm-2026-j2-u21:
+    tema: Volba členů finančního výboru
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo zvolilo čtyři členy finančního výboru.
+    citace: "členy finančního výboru pro volební období 2026-2030"
+  zm-2026-j2-u22:
+    tema: Záměr prodeje pozemků v Majdaleně obci Majdalena
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodat pět pozemků obci Majdalena; jde o záměr, ne o schválený prodej.
+    citace: "zveřejnění záměru prodeje p. č. 299/3 o výměře 1376 m2, p. č. 299/4 o výměře 1343 m2, p. č. 298/10 o výměře 216 m2"
+    castky:
+      - hodnota: 650.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: false
+        citace: "za cenu 650,- Kč/m2 – tj. 1.907.750,- Kč, když k ceně bude účtováno DPH"
+        poznamka: Cena za m2 u pozemků p. č. 299/3, 299/4 a 298/10; k ceně se účtuje DPH.
+      - hodnota: 1907750.00
+        jednotka: Kč
+        druh: jine
+        s_dph: false
+        citace: "za cenu 650,- Kč/m2 – tj. 1.907.750,- Kč, když k ceně bude účtováno DPH"
+        poznamka: Cena za pozemky p. č. 299/3, 299/4 a 298/10 podle usnesení; k ceně se účtuje DPH.
+      - hodnota: 22755.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "za cenu dle znaleckého posudku v celkové výši 22.755,- Kč"
+        poznamka: Cena za pozemky p. č. 279/74 a 261/4 podle znaleckého posudku; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Majdalena
+        cislo: "299/3"
+        citace: "p. č. 299/3 o výměře 1376 m2"
+      - ku: Majdalena
+        cislo: "299/4"
+        citace: "p. č. 299/4 o výměře 1343 m2"
+      - ku: Majdalena
+        cislo: "298/10"
+        citace: "p. č. 298/10 o výměře 216 m2"
+      - ku: Majdalena
+        cislo: "279/74"
+        citace: "p. č. 279/74 o výměře 173 m2"
+      - ku: Majdalena
+        cislo: "261/4"
+        citace: "p. č. 261/4 o výměře 334 m2"
+    poznamka: Jde o záměr prodeje, ne o schválený prodej.
+  zm-2026-j2-u23:
+    tema: Záměr prodeje pozemku p. č. 1915/85 v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje pozemku o výměře 176 m2 za 2 850 Kč/m2; jde o záměr, ne o schválený prodej.
+    citace: "zveřejnění záměru prodeje pozemku p. č. 1915/85 o výměře 176 m2 k. ú. Třeboň, za cenu 2.850,- Kč/m2"
+    castky:
+      - hodnota: 2850.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 2.850,- Kč/m2"
+        poznamka: Cena za m2 v záměru prodeje; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "1915/85"
+        citace: "pozemku p. č. 1915/85 o výměře 176 m2 k. ú. Třeboň"
+    poznamka: Jde o záměr prodeje, ne o schválený prodej.
+  zm-2026-j2-u24:
+    tema: Prodej částí pozemků p. č. 484/1 a 484/3 v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo prodej částí dvou pozemků o výměře 13 m2 a 3 m2 fyzické osobě za 3 000 Kč/m2.
+    citace: "prodej části pozemku p. č. 484/1 (dle geometrického plánu č. 4449-47/2026) díl a o výměře 13 m2, části pozemku p. č. 484/3 (dle geometrického plánu č. 4449-47/2026) díl b o výměře 3 m2 k. ú. Třeboň"
+    castky:
+      - hodnota: 3000.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 3.000,00 Kč/m2"
+        poznamka: Cena za m2 při prodeji; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "484/1"
+        cast: true
+        citace: "části pozemku p. č. 484/1 (dle geometrického plánu č. 4449-47/2026) díl a o výměře 13 m2"
+      - ku: Třeboň
+        cislo: "484/3"
+        cast: true
+        citace: "části pozemku p. č. 484/3 (dle geometrického plánu č. 4449-47/2026) díl b o výměře 3 m2"
+    anonymizace:
+      - retezec: "panu\nRadimu Vonešovi (Dukelská 144, Třeboň)"
+        nahrada: "fyzické osobě"
+  zm-2026-j2-u25:
+    tema: Prodej části pozemku p. č. 25/4 ve Staré Hlíně
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo prodej části pozemku o výměře 72 m2 fyzické osobě za 500 Kč/m2.
+    citace: "předmětem prodeje je část pozemku p. č. 25/4 o výměře 72 m2 v k. ú. Stará Hlína"
+    castky:
+      - hodnota: 500.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 500,00 Kč/m2"
+        poznamka: Cena za m2 při prodeji; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Stará Hlína
+        cislo: "25/4"
+        cast: true
+        citace: "část pozemku p. č. 25/4 o výměře 72 m2 v k. ú. Stará Hlína"
+  zm-2026-j2-u26:
+    tema: Prodej pozemků ve Staré Hlíně (p. č. 484, 1118, 508)
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo prodej části pozemku p. č. 484 a pozemků p. č. 1118 a 508 fyzické osobě; cena je 500 Kč/m2, u pozemku p. č. 508 800 Kč/m2.
+    citace: "část pozemku p. č. 484 o výměře 34 m2 (dle GP č. 322-21/2026 pozemek p. č. 484/2), pozemek p. č. 1118 o výměře 53 m2 vše v k. ú. Stará Hlína"
+    castky:
+      - hodnota: 500.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "pozemek p. č. 1118 o výměře 53 m2 vše v k. ú. Stará Hlína za cenu 500,00 Kč/m2"
+        poznamka: Cena za m2 u části pozemku p. č. 484 a pozemku p. č. 1118; zda je s DPH, zdroj neuvádí.
+      - hodnota: 800.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "pozemek p. č. 508 o výměře 76 m2 v k. ú. Stará Hlína za cenu 800,00 Kč/m2"
+        poznamka: Cena za m2 u pozemku p. č. 508; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Stará Hlína
+        cislo: "484"
+        cast: true
+        citace: "část pozemku p. č. 484 o výměře 34 m2"
+      - ku: Stará Hlína
+        cislo: "1118"
+        citace: "pozemek p. č. 1118 o výměře 53 m2"
+      - ku: Stará Hlína
+        cislo: "508"
+        citace: "pozemek p. č. 508 o výměře 76 m2"
+  zm-2026-j2-u27:
+    tema: Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity
+    kategorie: [rozpocet]
+    shrnuti: Zastupitelstvo schválilo rozpočtové opatření č. 63, které snižuje výdaje u řady akcí (nejvíc o 19 800 000 Kč u novostavby bytového domu v Lázeňské ulici) a navyšuje položky krátkodobých operací řízení likvidity.
+    citace: "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu v příjmové a výdajové části rozpočtu a v části financování takto:"
+    castky:
+      - hodnota: 19800000.00
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "snížení výdajové položky 6121 „Novostavba městského bytového domu v ul. Lázeňská“, § 3612, ORJ 750, ORG 6228000000, UZ 0 o částku 19.800.000,00 Kč"
+    poznamka: Částky jsou přesuny mezi rozpočtovými položkami, ne ceny zakázek ani výdaje. Důvod snížení zdroj neuvádí. Všechny položky čte samostatně kód z textu usnesení.
+  zm-2026-j2-u28:
+    tema: Založení Společenství vlastníků jednotek Jiráskova 11
+    kategorie: [majetek_najem]
+    shrnuti: Zastupitelstvo schválilo, že město bude spoluzakladatelem a členem společenství vlastníků pro dům Jiráskova 11; zastupovat ho bude starosta.
+    citace: "založení společenství vlastníků s názvem „Společenství vlastníků jednotek Jiráskova 11, Třeboň“"
+  zm-2026-j2-u29:
+    tema: Založení Společenství vlastníků jednotek Táboritská 566
+    kategorie: [majetek_najem]
+    shrnuti: Zastupitelstvo schválilo, že město bude spoluzakladatelem a členem společenství vlastníků pro dům Táboritská 566; zastupovat ho bude starosta.
+    citace: "založení společenství vlastníků s názvem „Společenství vlastníků jednotek Táboritská 566, 379 01 Třeboň“"
+  zm-2026-j2-u30:
+    tema: Změna usnesení o Společenství vlastníků pro dům čp. 127
+    kategorie: [majetek_najem]
+    shrnuti: Zastupitelstvo změnilo část usnesení z 21. 9. 2026 o členství města ve Společenství vlastníků pro dům čp. 127, Třeboň I; město zastupuje starosta.
+    citace: "revokaci části usnesení ZM č. 85/2026-31 ze dne 21.9.2026"
+    anonymizace:
+      - retezec: "Mgr. Lukáš Seidl"
+        nahrada: "fyzická osoba"
+    poznamka: Usnesení uvádí i první předsedkyni nebo předsedu společenství (fyzická osoba); údaje o ní jsou anonymizovány.
+  zm-2026-j2-u31:
+    tema: Plán financování obnovy vodovodů a kanalizací, aktualizace č. 3
+    kategorie: [voda_odpady, investice]
+    shrnuti: Zastupitelstvo schválilo třetí aktualizaci plánu financování obnovy vodovodů a kanalizací na období 2027-2036.
+    citace: "Plán financování obnovy vodovodů a kanalizací - aktualizaci č. 3 (na období 2027-2036)"
+    pro_obcany:
+      kdo: "Vodovody a kanalizace"
+      text: "Město má schválenou třetí aktualizaci plánu financování obnovy vodovodů a kanalizací na roky 2027 až 2036."
+      oblast: voda_odpady
+      citace: "Plán financování obnovy vodovodů a kanalizací - aktualizaci č. 3 (na období 2027-2036)"
+    poznamka: Obsah plánu je v příloze podkladového materiálu, kterou nemáme; čísla z něj neuvádíme.
+  zm-2026-j2-u32:
+    tema: Určený zastupitel pro územní plánování
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo určilo Mgr. Petra Koubu zastupitelem pro pořizování územně plánovací dokumentace pro volební období 2026 – 2030.
+    citace: "Mgr. Petra Koubu jako určeného zastupitele pro pořizování veškeré územně plánovací dokumentace"
+  zm-2026-j2-u33:
+    tema: Změna zástupce města ve spolku Turistická oblast Třeboňsko
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo odvolalo starostu Mgr. Aleše Koláře ze zastoupení města ve spolku a delegovalo místostarostu Mgr. Petra Koubu, také jako kandidáta na předsedu spolku.
+    citace: "delegování místostarosty Třeboně Mgr. Petra Kouby jako zástupce města Třeboně ve spolku „Turistická oblast Třeboňsko, z.s.“"
+  zm-2026-j2-u34:
+    tema: Odpovědný politik projektu Zdravé město Třeboň
+    kategorie: [samosprava]
+    shrnuti: Odpovědným politikem projektu Zdravé město Třeboň je místostarosta Mgr. Petr Kouba.
+    citace: "místostarostu Mgr. Petra Koubu odpovědným politikem v rámci projektu Zdravé město Třeboň."
+  zm-2026-j2-u35:
+    tema: Pověření členů zastupitelstva přijímat prohlášení snoubenců
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo pověřilo členy zastupitelstva pro volební období 2026-2030 přijímáním prohlášení snoubenců o vstupu do manželství.
+    citace: "k úřednímu výkonu přijetí prohlášení snoubenců, že spolu vstupují do manželství."
+  zm-2026-j2-u36:
+    tema: Odměny neuvolněným členům zastupitelstva a členům výborů
+    kategorie: [personalni]
+    shrnuti: Zastupitelstvo stanovilo měsíční odměny neuvolněným členům zastupitelstva (nové výše od 1. 1. 2027) a odměnu 700 Kč za jednání výboru pro členy výborů, kteří nejsou zastupiteli.
+    citace: "vyplácení odměny členům kontrolního a finančního výboru, kteří nejsou členy zastupitelstva města, ve výši 700,00 Kč za jedno jednání výboru"
+    castky:
+      - hodnota: 700.00
+        jednotka: Kč/jednání výboru
+        druh: jine
+        s_dph: null
+        citace: "ve výši 700,00 Kč za jedno jednání výboru"
+        poznamka: Odměna člena výboru, který není členem zastupitelstva; vyplácí se čtvrtletně.
+      - hodnota: 2937.00
+        jednotka: Kč/měsíc
+        druh: jine
+        s_dph: null
+        citace: "člen zastupitelstva 2.937,00"
+        poznamka: Měsíční odměna člena zastupitelstva od dne následujícího po přijetí usnesení.
+      - hodnota: 3090.00
+        jednotka: Kč/měsíc
+        druh: jine
+        s_dph: null
+        citace: "člen zastupitelstva 3.090,00"
+        poznamka: Měsíční odměna člena zastupitelstva s účinností od 1. 1. 2027.
+    poznamka: Usnesení obsahuje dvě tabulky odměn podle funkcí (od následujícího dne a od 1. 1. 2027); uvedeny jsou jen vybrané částky.
+  zm-2026-j2-u37:
+    tema: Harmonogram jednání rady a zastupitelstva na 1. pololetí 2027
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo vzalo na vědomí termíny jednání rady a zastupitelstva na 1. pololetí 2027; zastupitelstvo se sejde 25. 1., 8. 3., 26. 4. a 21. 6.
+    citace: "25.01., 08.03., 26.04., 21.06."

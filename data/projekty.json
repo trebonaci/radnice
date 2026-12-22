@@ -591,6 +591,26 @@
         "overeni": "overeno_kodem",
         "vysledek_hlasovani": "prijato",
         "jistota": "dolozeno"
+      },
+      {
+        "id": "zm-2026-j2-u27",
+        "cislo": "ZM 27/2026-2",
+        "datum": "2026-12-14",
+        "tema": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+        "tema_ai": true,
+        "shrnuti": "Zastupitelstvo schválilo rozpočtové opatření č. 63, které snižuje výdaje u řady akcí (nejvíc o 19 800 000 Kč u novostavby bytového domu v Lázeňské ulici) a navyšuje položky krátkodobých operací řízení likvidity.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-zm-2026-12-14",
+          "strany": [
+            7,
+            8
+          ],
+          "text": "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu v příjmové a výdajové části rozpočtu a v části financování takto:"
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "nase_propojeni"
       }
     ],
     "posledni_dodatek": {},
@@ -607,20 +627,33 @@
         "jistota": "dolozeno",
         "usneseni_cislo": "RM 527/2026-113",
         "url": "https://www.mesto-trebon.cz/uploads/news/id15164/Z-113-26-10-21-A.pdf#page=8"
+      },
+      {
+        "datum": "2026-12-14",
+        "typ": "usneseni",
+        "text": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+        "kategorie": "zastupitelstvo",
+        "kratce": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+        "text_ai": true,
+        "overeni": "overeno_kodem",
+        "usneseni_cislo": "ZM 27/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15338/Z-02-26-12-14-A.pdf#page=7",
+        "zdroj_id": "zm-2026-j2-u27",
+        "jistota": "nase_propojeni"
       }
     ],
     "posledni_udalost": {
-      "datum": "2026-10-21",
-      "typ": "rozpocet",
-      "text": "Rozpočtové opatření č. 56",
-      "kategorie": "rozpočet",
-      "kratce": "snížení (opatření č. 56)",
-      "zmena": -1165000.0,
-      "polozka": "Snížení energetické náročnosti DPS 3",
-      "zdroj_id": "rm-2026-j113-u527-p1",
-      "jistota": "dolozeno",
-      "usneseni_cislo": "RM 527/2026-113",
-      "url": "https://www.mesto-trebon.cz/uploads/news/id15164/Z-113-26-10-21-A.pdf#page=8"
+      "datum": "2026-12-14",
+      "typ": "usneseni",
+      "text": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+      "kategorie": "zastupitelstvo",
+      "kratce": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+      "text_ai": true,
+      "overeni": "overeno_kodem",
+      "usneseni_cislo": "ZM 27/2026-2",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15338/Z-02-26-12-14-A.pdf#page=7",
+      "zdroj_id": "zm-2026-j2-u27",
+      "jistota": "nase_propojeni"
     },
     "sprm": [
       {
@@ -991,7 +1024,13 @@
       "jistota": "dolozeno",
       "podle": "smlouva"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-11-27",
+      "citace": "Plnění smlouvy ukončeno 27.11.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_966.html",
+      "zakazka_id": "ezak-VZ-966",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1363,7 +1402,13 @@
       }
     ],
     "termin_dokonceni": null,
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-09-30",
+      "citace": "Plnění smlouvy ukončeno 30.09.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_947.html",
+      "zakazka_id": "ezak-VZ-947",
+      "jistota": "dolozeno"
+    },
     "okruh": "skoly",
     "okruh_podle": "téma"
   },
@@ -2524,6 +2569,174 @@
         "dodatky_bez_dph": 895597.7
       },
       {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "fashion IREA s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": null,
+          "s_dph": null,
+          "zdroj_id": "rs-20786251",
+          "url": "https://smlouvy.gov.cz/smlouva/20786251"
+        },
+        "vazba_dodatku": "dolozeno",
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": null,
+        "neuplne_cena_po_dodatcich": [
+          "původní cena není známa"
+        ],
+        "cena_po_dodatcich_s_dph": null,
+        "neuplne_cena_po_dodatcich_s_dph": [
+          "původní cena není známa"
+        ],
+        "souhlas_zaplaceno": null,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      },
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "fashion IREA s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": null,
+          "s_dph": null,
+          "zdroj_id": "rs-20786187",
+          "url": "https://smlouvy.gov.cz/smlouva/20786187"
+        },
+        "vazba_dodatku": "dolozeno",
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": null,
+        "neuplne_cena_po_dodatcich": [
+          "původní cena není známa"
+        ],
+        "cena_po_dodatcich_s_dph": null,
+        "neuplne_cena_po_dodatcich_s_dph": [
+          "původní cena není známa"
+        ],
+        "souhlas_zaplaceno": null,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      },
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "fashion IREA s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": null,
+          "s_dph": null,
+          "zdroj_id": "rs-20786063",
+          "url": "https://smlouvy.gov.cz/smlouva/20786063"
+        },
+        "vazba_dodatku": "dolozeno",
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": null,
+        "neuplne_cena_po_dodatcich": [
+          "původní cena není známa"
+        ],
+        "cena_po_dodatcich_s_dph": null,
+        "neuplne_cena_po_dodatcich_s_dph": [
+          "původní cena není známa"
+        ],
+        "souhlas_zaplaceno": null,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      },
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "fashion IREA s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": null,
+          "s_dph": null,
+          "zdroj_id": "rs-20786019",
+          "url": "https://smlouvy.gov.cz/smlouva/20786019"
+        },
+        "vazba_dodatku": "dolozeno",
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": null,
+        "neuplne_cena_po_dodatcich": [
+          "původní cena není známa"
+        ],
+        "cena_po_dodatcich_s_dph": null,
+        "neuplne_cena_po_dodatcich_s_dph": [
+          "původní cena není známa"
+        ],
+        "souhlas_zaplaceno": null,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      },
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "fashion IREA s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": null,
+          "s_dph": null,
+          "zdroj_id": "rs-20750611",
+          "url": "https://smlouvy.gov.cz/smlouva/20750611"
+        },
+        "vazba_dodatku": "dolozeno",
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": null,
+        "neuplne_cena_po_dodatcich": [
+          "původní cena není známa"
+        ],
+        "cena_po_dodatcich_s_dph": null,
+        "neuplne_cena_po_dodatcich_s_dph": [
+          "původní cena není známa"
+        ],
+        "souhlas_zaplaceno": null,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      },
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "fashion IREA s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": null,
+          "s_dph": null,
+          "zdroj_id": "rs-20750559",
+          "url": "https://smlouvy.gov.cz/smlouva/20750559"
+        },
+        "vazba_dodatku": "dolozeno",
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": null,
+        "neuplne_cena_po_dodatcich": [
+          "původní cena není známa"
+        ],
+        "cena_po_dodatcich_s_dph": null,
+        "neuplne_cena_po_dodatcich_s_dph": [
+          "původní cena není známa"
+        ],
+        "souhlas_zaplaceno": null,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      },
+      {
         "role": "projekt",
         "dodavatel": {
           "nazev": "A-Z eko ateliér s.r.o.",
@@ -2616,7 +2829,14 @@
         "s_dph": false,
         "mena": "CZK",
         "po_dodatcich": 67613157.7,
-        "neuplne": [],
+        "neuplne": [
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba"
+        ],
         "jistota": "nase_propojeni"
       },
       "smluvni_s_dph": {
@@ -2625,16 +2845,30 @@
         "s_dph": true,
         "mena": "CZK",
         "po_dodatcich": 81730020.22,
-        "neuplne": [],
+        "neuplne": [
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba"
+        ],
         "jistota": "nase_propojeni"
       },
       "skladba_s_dph": [
         {
           "skupina": "stavba",
           "nazev": "Stavba",
-          "casti": 1,
+          "casti": 7,
           "castka": 78923650.22,
-          "nezname": [],
+          "nezname": [
+            "stavba",
+            "stavba",
+            "stavba",
+            "stavba",
+            "stavba",
+            "stavba"
+          ],
           "druh": "smluvni",
           "s_dph": true
         },
@@ -2659,7 +2893,14 @@
       ],
       "celkova_cena_s_dph": {
         "castka": 81730020.22,
-        "neuplne": [],
+        "neuplne": [
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba",
+          "stavba"
+        ],
         "druh": "smluvni",
         "s_dph": true,
         "jistota": "nase_propojeni"
@@ -2865,6 +3106,138 @@
     ],
     "smlouvy": [
       {
+        "id": "rs-20750559",
+        "id_smlouvy": "19307627",
+        "navazuje_na": null,
+        "cislo_smlouvy": "10OB220574",
+        "predmet": "Objednávka pracovních oděvú pro ZÚ - balneo",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2022-06-15",
+        "strany": [
+          {
+            "nazev": "fashion IREA s.r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "29443148"
+          }
+        ],
+        "castky": [],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/20750559",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      },
+      {
+        "id": "rs-20750611",
+        "id_smlouvy": "19307667",
+        "navazuje_na": null,
+        "cislo_smlouvy": "10OB220572",
+        "predmet": "Objednávka pracovních oděvú pro ZÚ - balneo",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2022-06-15",
+        "strany": [
+          {
+            "nazev": "fashion IREA s.r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "29443148"
+          }
+        ],
+        "castky": [],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/20750611",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      },
+      {
+        "id": "rs-20786019",
+        "id_smlouvy": "19338271",
+        "navazuje_na": null,
+        "cislo_smlouvy": "10OB220576",
+        "predmet": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2022-06-15",
+        "strany": [
+          {
+            "nazev": "fashion IREA s.r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "29443148"
+          }
+        ],
+        "castky": [],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/20786019",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      },
+      {
+        "id": "rs-20786063",
+        "id_smlouvy": "19338307",
+        "navazuje_na": null,
+        "cislo_smlouvy": "10OB220573",
+        "predmet": "Objednávka pracovních oděvů pro zdravotní úsek-balneo",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2022-06-15",
+        "strany": [
+          {
+            "nazev": "fashion IREA s.r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "29443148"
+          }
+        ],
+        "castky": [],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/20786063",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      },
+      {
+        "id": "rs-20786187",
+        "id_smlouvy": "19338427",
+        "navazuje_na": null,
+        "cislo_smlouvy": "20OB220113",
+        "predmet": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2022-06-19",
+        "strany": [
+          {
+            "nazev": "fashion IREA s.r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "29443148"
+          }
+        ],
+        "castky": [],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/20786187",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      },
+      {
+        "id": "rs-20786251",
+        "id_smlouvy": "19338479",
+        "navazuje_na": null,
+        "cislo_smlouvy": "20OB220114",
+        "predmet": "Objednávka pracovních oděvů část F - průřez balneo, fyzioterapie a zdravotní sestry",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2022-06-19",
+        "strany": [
+          {
+            "nazev": "fashion IREA s.r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "29443148"
+          }
+        ],
+        "castky": [],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/20786251",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      },
+      {
         "id": "rs-35362133",
         "id_smlouvy": "33170113",
         "navazuje_na": null,
@@ -3011,6 +3384,72 @@
       "stavba": 3
     },
     "udalosti": [
+      {
+        "datum": "2022-06-15",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Objednávka pracovních oděvů pro zdravotní úsek-balneo",
+        "role": "stavba",
+        "zdroj_id": "rs-20786063",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/20786063"
+      },
+      {
+        "datum": "2022-06-15",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "role": "stavba",
+        "zdroj_id": "rs-20786019",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/20786019"
+      },
+      {
+        "datum": "2022-06-15",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Objednávka pracovních oděvú pro ZÚ - balneo",
+        "role": "stavba",
+        "zdroj_id": "rs-20750611",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/20750611"
+      },
+      {
+        "datum": "2022-06-15",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Objednávka pracovních oděvú pro ZÚ - balneo",
+        "role": "stavba",
+        "zdroj_id": "rs-20750559",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/20750559"
+      },
+      {
+        "datum": "2022-06-19",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Objednávka pracovních oděvů část F - průřez balneo, fyzioterapie a zdravotní sestry",
+        "role": "stavba",
+        "zdroj_id": "rs-20786251",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/20786251"
+      },
+      {
+        "datum": "2022-06-19",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "role": "stavba",
+        "zdroj_id": "rs-20786187",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/20786187"
+      },
       {
         "datum": "2024-08-28",
         "typ": "soutez",
@@ -7514,10 +7953,10 @@
     "vlastnik_subjekt_id": "00247618",
     "poznamka": null,
     "automaticka": false,
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
-    "doplaceno": false,
+    "doplaceno": true,
     "rozpocet": [],
     "schvaleny_rozpocet": [
       {
@@ -7574,10 +8013,10 @@
           "s_dph": 2167915.86
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_960.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": null,
-          "s_dph": null
+          "bez_dph": 1791666.0,
+          "s_dph": 2307647.91
         },
         "vazba_dodatku": "nase_propojeni",
         "dodatky": [
@@ -7599,7 +8038,7 @@
         "neuplne_cena_po_dodatcich": [],
         "cena_po_dodatcich_s_dph": 2307647.91,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": true,
         "souhlas_ezak": false,
         "dodatky_bez_dph": 115481.03
       }
@@ -7676,12 +8115,12 @@
         "id": "ezak-VZ-960",
         "nazev": "Zkapacitnění propustku - Třeboň, Břilice",
         "role": "stavba",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_960.html",
         "casti": [
           {
             "nazev": "Zkapacitnění propustku - Třeboň, Břilice",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 2,
             "datum_uverejneni": "2026-08-24",
             "datum_uzavreni_smlouvy": "2026-08-10",
@@ -7707,7 +8146,18 @@
                   }
                 ],
                 "nabidkova": [],
-                "zaplaceno": []
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 2307647.91,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 1791666.0,
+                    "s_dph": false
+                  }
+                ]
               }
             ],
             "datum_zruseni": null,
@@ -14037,6 +14487,243 @@
     "okruh_podle": "téma"
   },
   {
+    "id": "auto-vz-972",
+    "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "popis": "",
+    "oblast": "bydleni",
+    "druh": "investicni",
+    "vlastnik_subjekt_id": "00247618",
+    "poznamka": null,
+    "automaticka": true,
+    "faze": "probiha",
+    "faze_jistota": "nase_propojeni",
+    "dokonceni": null,
+    "doplaceno": false,
+    "rozpocet": [],
+    "schvaleny_rozpocet": [],
+    "casti": [
+      {
+        "role": "stavba",
+        "dodavatel": {
+          "nazev": "Renostav Třeboň s.r.o.",
+          "jmeno_podnikatele": null
+        },
+        "puvodni": {
+          "bez_dph": 1616463.58,
+          "s_dph": 1810439.21,
+          "zdroj_id": "rs-40716814",
+          "url": "https://smlouvy.gov.cz/smlouva/40716814",
+          "zdroj_druh": "registr",
+          "muze_obsahovat_dodatky": false,
+          "zaklady_z_ezak_po_dodatcich": []
+        },
+        "vysoutezena": null,
+        "ezak_smluvni": {
+          "bez_dph": 1616463.58,
+          "s_dph": 1810439.21
+        },
+        "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_972.html",
+        "ukonceno_plneni": false,
+        "ezak_zaplaceno": {
+          "bez_dph": null,
+          "s_dph": null
+        },
+        "vazba_dodatku": "nase_propojeni",
+        "dodatky": [],
+        "chybi_dodatky": [],
+        "obsahuje_dopocet_dph": false,
+        "cena_po_dodatcich": 1616463.58,
+        "neuplne_cena_po_dodatcich": [],
+        "cena_po_dodatcich_s_dph": 1810439.21,
+        "neuplne_cena_po_dodatcich_s_dph": [],
+        "souhlas_zaplaceno": null,
+        "souhlas_ezak": null,
+        "dodatky_bez_dph": null
+      }
+    ],
+    "souhrn": {
+      "rozpocet": {
+        "celkem": null,
+        "investicni": null,
+        "neinvesticni": null,
+        "druh": "rozpocet_upraveny",
+        "s_dph": null,
+        "polozek": 0,
+        "jistota": "nevime"
+      },
+      "smluvni_bez_dph": {
+        "celkem": 1616463.58,
+        "druh": "smluvni",
+        "s_dph": false,
+        "mena": "CZK",
+        "po_dodatcich": 1616463.58,
+        "neuplne": [],
+        "jistota": "nase_propojeni"
+      },
+      "smluvni_s_dph": {
+        "celkem": 1810439.21,
+        "druh": "smluvni",
+        "s_dph": true,
+        "mena": "CZK",
+        "po_dodatcich": 1810439.21,
+        "neuplne": [],
+        "jistota": "nase_propojeni"
+      },
+      "skladba_s_dph": [
+        {
+          "skupina": "stavba",
+          "nazev": "Stavba",
+          "casti": 1,
+          "castka": 1810439.21,
+          "nezname": [],
+          "druh": "smluvni",
+          "s_dph": true
+        }
+      ],
+      "celkova_cena_s_dph": {
+        "castka": 1810439.21,
+        "neuplne": [],
+        "druh": "smluvni",
+        "s_dph": true,
+        "jistota": "nase_propojeni"
+      },
+      "schvaleny": []
+    },
+    "zakazky": [
+      {
+        "id": "ezak-VZ-972",
+        "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "role": "stavba",
+        "stav": "dokončen",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html",
+        "casti": [
+          {
+            "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+            "stav": "dokončen",
+            "pocet_nabidek": 2,
+            "datum_uverejneni": "2026-12-15",
+            "datum_uzavreni_smlouvy": "2026-12-07",
+            "vitezove": [
+              {
+                "nazev": "Renostav Třeboň s.r.o.",
+                "jmeno_podnikatele": null,
+                "ico": "11774258",
+                "smluvni": [
+                  {
+                    "hodnota": 1810439.21,
+                    "s_dph": true,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  },
+                  {
+                    "hodnota": 1616463.58,
+                    "s_dph": false,
+                    "druh": "smluvni",
+                    "mena": "CZK",
+                    "jednotka": "Kč"
+                  }
+                ],
+                "nabidkova": [],
+                "zaplaceno": []
+              }
+            ],
+            "datum_zruseni": null,
+            "registr_smluv": []
+          }
+        ],
+        "jistota": "nase_propojeni"
+      }
+    ],
+    "smlouvy": [
+      {
+        "id": "rs-40716814",
+        "id_smlouvy": "38306210",
+        "navazuje_na": null,
+        "cislo_smlouvy": "750/9919/26",
+        "predmet": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "role": "stavba",
+        "dodatek_cislo": null,
+        "datum_uzavreni": "2026-12-07",
+        "strany": [
+          {
+            "nazev": "Renostav Třeboň s.r.o.",
+            "jmeno_podnikatele": null,
+            "ico": "11774258"
+          }
+        ],
+        "castky": [
+          {
+            "hodnota": 1616463.58,
+            "s_dph": false,
+            "druh": "smluvni",
+            "mena": "CZK",
+            "jednotka": "Kč"
+          },
+          {
+            "hodnota": 1810439.21,
+            "s_dph": true,
+            "druh": "smluvni",
+            "mena": "CZK",
+            "jednotka": "Kč"
+          }
+        ],
+        "cena_neuvedena": false,
+        "url": "https://smlouvy.gov.cz/smlouva/40716814",
+        "evidencni_cislo_zakazky": null,
+        "jistota": "nase_propojeni"
+      }
+    ],
+    "usneseni": [],
+    "posledni_dodatek": {},
+    "udalosti": [
+      {
+        "datum": "2026-12-01",
+        "typ": "soutez",
+        "text": "Soutěž: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "kategorie": "výběrové řízení",
+        "kratce": "stavba, smlouva 6 dní po podání nabídek (vyhlášení zveřejněno až dodatečně), 2 nabídky",
+        "lhuta_dni": null,
+        "rizeni_dni": null,
+        "po_nabidkach_dni": 6,
+        "zruseno": false,
+        "datum_zruseni": null,
+        "pocet_nabidek": 2,
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html",
+        "role": "stavba",
+        "zdroj_id": "ezak-VZ-972",
+        "jistota": "nase_propojeni"
+      },
+      {
+        "datum": "2026-12-07",
+        "typ": "smlouva",
+        "kategorie": "smlouva",
+        "kratce": "smlouva o dílo",
+        "text": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "role": "stavba",
+        "zdroj_id": "rs-40716814",
+        "jistota": "nase_propojeni",
+        "url": "https://smlouvy.gov.cz/smlouva/40716814"
+      }
+    ],
+    "posledni_udalost": {
+      "datum": "2026-12-07",
+      "typ": "smlouva",
+      "kategorie": "smlouva",
+      "kratce": "smlouva o dílo",
+      "text": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+      "role": "stavba",
+      "zdroj_id": "rs-40716814",
+      "jistota": "nase_propojeni",
+      "url": "https://smlouvy.gov.cz/smlouva/40716814"
+    },
+    "sprm": [],
+    "termin_dokonceni": null,
+    "ukonceni_plneni": null,
+    "okruh": "bydleni_pece",
+    "okruh_podle": "téma"
+  },
+  {
     "id": "auto-vz-971",
     "nazev": "Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
     "popis": "",
@@ -14252,7 +14939,13 @@
     },
     "sprm": [],
     "termin_dokonceni": null,
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-08-24",
+      "citace": "Plnění smlouvy ukončeno 24.08.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html",
+      "zakazka_id": "ezak-VZ-971",
+      "jistota": "dolozeno"
+    },
     "okruh": "rozvoj_sprava",
     "okruh_podle": "téma"
   },
@@ -14588,7 +15281,13 @@
       }
     ],
     "termin_dokonceni": null,
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-09-30",
+      "citace": "Plnění smlouvy ukončeno 30.09.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_970.html",
+      "zakazka_id": "ezak-VZ-970",
+      "jistota": "dolozeno"
+    },
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -14601,10 +15300,10 @@
     "vlastnik_subjekt_id": "00247618",
     "poznamka": null,
     "automaticka": true,
-    "faze": "probiha",
+    "faze": "dokonceno",
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
-    "doplaceno": false,
+    "doplaceno": true,
     "rozpocet": [],
     "schvaleny_rozpocet": [],
     "casti": [
@@ -14629,10 +15328,10 @@
           "s_dph": 5527662.49
         },
         "ezak_url": "https://zakazky.mesto-trebon.cz/contract_display_961.html",
-        "ukonceno_plneni": false,
+        "ukonceno_plneni": true,
         "ezak_zaplaceno": {
-          "bez_dph": null,
-          "s_dph": null
+          "bez_dph": 5376780.0,
+          "s_dph": 6505903.8
         },
         "vazba_dodatku": "nase_propojeni",
         "dodatky": [
@@ -14708,7 +15407,7 @@
         ],
         "cena_po_dodatcich_s_dph": 6505903.81,
         "neuplne_cena_po_dodatcich_s_dph": [],
-        "souhlas_zaplaceno": null,
+        "souhlas_zaplaceno": true,
         "souhlas_ezak": false,
         "dodatky_bez_dph": 929016.0
       },
@@ -14848,12 +15547,12 @@
         "id": "ezak-VZ-961",
         "nazev": "Revitalizace kolonády Bertiných lázní",
         "role": "stavba",
-        "stav": "dokončen",
+        "stav": "ukončeno plnění",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_961.html",
         "casti": [
           {
             "nazev": "Revitalizace kolonády Bertiných lázní",
-            "stav": "dokončen",
+            "stav": "ukončeno plnění",
             "pocet_nabidek": 1,
             "datum_uverejneni": "2026-09-01",
             "datum_uzavreni_smlouvy": "2026-07-10",
@@ -14879,7 +15578,18 @@
                   }
                 ],
                 "nabidkova": [],
-                "zaplaceno": []
+                "zaplaceno": [
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 6505903.8,
+                    "s_dph": true
+                  },
+                  {
+                    "obdobi": "2026",
+                    "hodnota": 5376780.0,
+                    "s_dph": false
+                  }
+                ]
               }
             ],
             "datum_zruseni": null,
@@ -15919,7 +16629,13 @@
       "jistota": "dolozeno",
       "podle": "smlouva"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-08-31",
+      "citace": "Plnění smlouvy ukončeno 31.08.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_941.html",
+      "zakazka_id": "ezak-VZ-941",
+      "jistota": "dolozeno"
+    },
     "okruh": "bydleni_pece",
     "okruh_podle": "téma"
   },
