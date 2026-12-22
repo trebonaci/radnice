@@ -64,7 +64,8 @@ jobs:
             git add -A
             git commit -q --no-edit
           fi
-          python -m pipeline.sestav || predat "Po sloučení s větví $ZAKLAD neprošlo sestavení dat."
+          # neprojde-li sestavení, ukáže to Kontrola a Sloučení zadá opravu
+          python -m pipeline.sestav || echo "::warning::Sestavení po sloučení neprošlo"
           git add -A data
           git diff --cached --quiet || git commit -q -m "Sestavit data po sloučení $ZAKLAD"
           git push origin "HEAD:refs/heads/$VETEV"

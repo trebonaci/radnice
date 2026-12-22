@@ -59,6 +59,27 @@ def test_opakovani_a_predani_cloveku():
     assert a.naplanuj(u(pokus("data", 1, "nekdo")), [], TED)[0] == [(8, "data")]      # cizí komentář nic neblokuje
 
 
+def test_agent_zapise_na_co_ceka():
+    """Redaktor narazí na chybu kódu, založí úkol datařovi a po jeho zavření pokračuje; nepočítá se to jako nezdar."""
+    k = [pokus("redaktor", 9), pokus("redaktor", 6), {"author": "claude[bot]", "body": "Brání mi čtečka.\n\nČeká na: #30"}]
+    u = issue(20, "agent:claude", "obor:texty", comments=k)
+    assert a.naplanuj([u, issue(30)], [], TED) == ([], [])
+    assert a.naplanuj([u], [], TED) == ([(20, "redaktor")], [])
+    u["comments"][-1]["author"] = "nekdo"
+    assert a.naplanuj([u, issue(30)], [], TED)[1]      # cizí komentář závislost nezaloží
+    assert a.zavislosti("Čeká na: žádné") == set()
+
+
+def test_cervena_kontrola_jde_k_oprave_ale_neplati_jako_posudek(monkeypatch):
+    log = "2026-12-22T13:00:00.1Z CHYBA: RO č. 73 bez položek\n2026-12-22T13:00:00.1Z CHYBA: jednani: osobní údaj ve výstupu: 'Ing. Jana Vzorová'\n2026-12-22T13:00:00.2Z nic"
+    monkeypatch.setattr(a, "gh", lambda x, vstup=None: log if x[-1].endswith("/logs")
+                        else json.dumps({"check_runs": [{"id": 1, "conclusion": "failure"}]}))
+    p = a.cervena_ci("o/r", "a" * 40)
+    assert "RO č. 73" in p["nalezy"][0]["popis"] and " nic" not in p["nalezy"][0]["popis"]
+    assert "Vzorová" not in p["nalezy"][0]["popis"] and "osobní údaj ve výstupu" in p["nalezy"][0]["popis"]
+    assert a.telo_posudku("a" * 40, p).startswith("<!-- oprava-ci:v1 ")
+
+
 def test_fronta_omezuje_soubeh():
     u = [issue(n, "agent:claude", "obor:kod") for n in range(1, 6)]
     assert len(a.naplanuj(u, [], TED)[0]) == a.MAX_SOUBEZNE
