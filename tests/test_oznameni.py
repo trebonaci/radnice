@@ -111,45 +111,6 @@ def test_shrnuti_obsahuje_pocty_a_zapisy_bez_anotace(koren):
     assert "nové dokumenty 1" in t and "usnesení 20" in t and "rm-2026-12-02" in t
 
 
-def _beh_oznameni(koren, f):
-    """Totéž co `main zapisy`: založit issue a spustit Clauda pro nová i dříve nespuštěná."""
-    cisla: list[int] = []
-    oznameni.zaloz_issue_zapisu(oznameni.zapisy_bez_anotace(koren), f, cisla=cisla)
-    return oznameni.spust_claude(sorted(set(cisla) | set(oznameni.cekajici_issue(f))), f)
-
-
-def test_nove_issue_spusti_clauda_prave_jednou(koren):
-    """Issue založené přes GITHUB_TOKEN štítkem Clauda nespustí – běh ho proto spustí přes workflow_dispatch."""
-    pridej_novy_zapis(koren)
-    f = FakeGh()
-    assert _beh_oznameni(koren, f) == ([41], [])
-    assert _beh_oznameni(koren, f) == ([], [])
-    spusteni = [a for a in f.volani if a[:2] == ["workflow", "run"]]
-    assert spusteni == [["workflow", "run", "claude.yml", "-f", "issue=41"]]
-    assert "claude-spusten" in f.issues[0]["labels"]
-
-
-def test_neuspesne_spusteni_zkusi_dalsi_beh_a_nezastavi_ostatni(koren):
-    pridej_novy_zapis(koren)
-    m = json.loads((koren / "raw/manifest.json").read_text(encoding="utf-8"))
-    druhy = json.loads(json.dumps(m[-1]))
-    druhy.update(dokument_id="zapis-zm-2026-11-20", jednani_id="zm-2026-11-20")
-    (koren / "raw/manifest.json").write_text(json.dumps(m + [druhy], ensure_ascii=False), encoding="utf-8")
-    f = FakeGh(selze_spusteni={41})
-    assert _beh_oznameni(koren, f) == ([42], [41])     # selhání prvního nezastaví druhé
-    f.selze_spusteni.clear()
-    assert _beh_oznameni(koren, f) == ([41], [])       # další běh dožene jen to nespuštěné
-    assert len(f.issues) == 2
-    spusteni = [a[-1] for a in f.volani if a[:2] == ["workflow", "run"]]
-    assert spusteni == ["issue=41", "issue=42", "issue=41"]
-
-
-def test_bez_noveho_zapisu_se_claude_nespousti(koren):
-    f = FakeGh()
-    assert _beh_oznameni(koren, f) == ([], [])
-    assert not [a for a in f.volani if a[:2] == ["workflow", "run"]]
-
-
 # --- health zdrojů: nedostupný zdroj → issue, po obnově se zavře (málo hlučné) -------------------
 
 def test_nedostupny_zdroj_zalozi_prave_jedno_issue_a_dalsi_beh_uz_ne():

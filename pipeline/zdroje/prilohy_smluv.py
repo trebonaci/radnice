@@ -26,6 +26,7 @@ import html
 import json
 import re
 import sys
+import time
 from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
@@ -55,6 +56,7 @@ RE_KLIC_STUPNE = re.compile(
     r"proveden[ií]\s+stavby|prov[aá]d[ěe]c\w*\s+(?:projekt|dokumentac)|\b(?:DVPS|DSP|DUR|DPS|DZS)\b", re.I)
 MAX_URYVKU_STUPNE = 6
 MAX_PRIPRAV = 25
+MAX_SEKUND = 25 * 60      # rozpočet času za běh; zbytek příště. Dřív zaseklý zdroj zrušil celý běh i s hotovou prací
 # méně znaků (bez mezer) v celém PDF = sken bez textové vrstvy; text pak doplní OCR z Hlídače státu
 # (`pipeline/zdroje/hlidac_statu.py`)
 MIN_ZNAKU = 100
@@ -171,7 +173,8 @@ def uryvky(strany: list[str], klic: re.Pattern = RE_KLIC) -> list[dict]:
 
 def stahni(koren: Path = KOREN, ziskej=ziskej_url, extrahuj=extrahuj_pdftotext, dnes: date | None = None,
            max_smluv: int = MAX_SMLUV, max_dodatku: int = MAX_DODATKU,
-           max_priprav: int = MAX_PRIPRAV) -> tuple[int, list[str]]:
+           max_priprav: int = MAX_PRIPRAV, max_sekund: float = MAX_SEKUND) -> tuple[int, list[str]]:
+    konec = time.monotonic() + max_sekund
     projekty_cesta = koren / "data" / "projekty.json"
     if not projekty_cesta.exists():
         return 0, []
@@ -191,6 +194,9 @@ def stahni(koren: Path = KOREN, ziskej=ziskej_url, extrahuj=extrahuj_pdftotext, 
     for zid, url in fronta:
         if zid in videno:
             continue
+        if time.monotonic() > konec:
+            print("Čas vyčerpán, zbylé přílohy příště", file=sys.stderr)
+            break
         videno.add(zid)
         je_dod = zid in dodatky
         je_prip = zid in pripravy

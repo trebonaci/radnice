@@ -514,3 +514,22 @@ def test_stupen_pripravy_citace_a_nevime():
     # citace ze skenu bez čísla strany (OCR Hlídače státu, 16. 12. 2026) nesmí ukázat „str. null“
     assert '"sken převedený na text Hlídačem státu"' in html
     assert '${t.strana?"strana "+t.strana:"text naskenované smlouvy na Hlídači státu"}' in html
+
+
+def test_ilustracni_obrazky_akci():
+    """#396: každý obrázek má akci, popis pro nevidomé, obě velikosti do 250 kB a na kartě štítek, že jde o AI ilustraci."""
+    import json
+    slozka = build.SABLONA.parent / "obr" / "akce"
+    popisy = json.loads((slozka / "popisy.json").read_text(encoding="utf-8"))
+    akce = {p["id"] for p in json.loads((build.KOREN / "data" / "projekty.json").read_text(encoding="utf-8"))}
+    assert popisy and set(popisy) <= akce
+    ocekavane = {f"{i}-{s}.webp" for i in popisy for s in (640, 1280)}
+    assert {f.name for f in slozka.glob("*.webp")} == ocekavane
+    for f in slozka.glob("*.webp"):
+        assert f.stat().st_size <= 250_000, f.name
+    for i, x in popisy.items():
+        assert x["popis"].endswith("."), i
+        assert set(x.get("faze", [])) <= {"pripravuje_se", "soutezi_se", "probiha", "dokonceno"}, i
+    assert len({x["popis"] for x in popisy.values()}) == len(popisy)   # žádný popis zkopírovaný od jiné akce
+    html = build.sestav()
+    assert "Ilustrační obrázek (AI)" in html and popisy["auto-vz-970"]["popis"] in html

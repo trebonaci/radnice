@@ -1,0 +1,64 @@
+name: Komentáře k dodatkům
+
+# Krátké AI komentáře k dodatkům smluv. Dřív byly součástí denního běhu a kvůli nim čekala na kontrolu celá aktualizace
+# dat; teď jdou vlastním PR s posudkem kontrolora a data na nich nezávisí. Spouští Sloučení po sloučení běhu.
+
+on:
+  schedule:
+    - cron: "37 18 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: komentare
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  komentare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Čeká už takový PR?
+        id: ceka
+        run: |
+          n=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("claude/komentare-"))] | length')
+          echo "pocet=$n" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v5
+        if: steps.ceka.outputs.pocet == '0'
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        if: steps.ceka.outputs.pocet == '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Komentáře, sestavení, PR
+        if: steps.ceka.outputs.pocet == '0'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          pip install -q -r requirements.txt
+          npm install -g --silent @anthropic-ai/claude-code
+          python -m pipeline.komentare_dodatku
+          if [ -z "$(git status --porcelain -- anotace)" ]; then echo "Žádné nové dodatky"; exit 0; fi
+          python -m pipeline.sestav
+          python -m pytest -q
+          vetev="claude/komentare-$(date -u +%F)-$GITHUB_RUN_NUMBER"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -b "$vetev"
+          git add anotace data
+          git commit -q -m "Komentáře k dodatkům $(date -u +%F)"
+          git push -q -u origin "$vetev"
+          url=$(gh pr create --base main --head "$vetev" --title "Komentáře k dodatkům $(date -u +%F)" --body "$(printf '%s\n' \
+            '## Co se změnilo' '' 'Nové krátké komentáře k dodatkům smluv v anotace/dodatky.yaml (návrh AI). Citace, čísla a jména ověřil kód.' '' \
+            '## Jak ověřit' '' 'Komentář odpovídá citaci ze smlouvy a netvrdí nic navíc.' '' '## Zdroje dat' '' 'Registr smluv, odkaz je u každého komentáře.')")
+          gh pr edit "$url" --add-label ke-kontrole
+          gh workflow run ci.yml --ref "$vetev"
