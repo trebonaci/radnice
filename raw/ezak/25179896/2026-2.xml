@@ -5490,6 +5490,18 @@ Předmětem plnění je dále poskytnutí internetové aplikace s přístupem za
      <zavedeni_dns>0</zavedeni_dns>
      <dokumenty>
       <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8826.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-17T08:49:11+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8827.html</url>
+       <typ_dokumentu>jiný dokument</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-17T08:49:50+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
        <url>https://zakazky.mesto-trebon.cz/document_download_8760.html</url>
        <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
        <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
@@ -5653,6 +5665,108 @@ Předmětem plnění je dále poskytnutí internetové aplikace s přístupem za
       </dokument>
      </dokumenty>
      <datum_uverejneni>2026-12-04T09:17:31+01:00</datum_uverejneni>
+     <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
+    </zadavaci_postup_casti>
+   </cast_zakazky>
+  </casti_vz>
+ </zakazka>
+ <zakazka>
+  <id_objektu>VZ-973</id_objektu>
+  <nazev_vz>Oprava klimatizace - kuchyně LDA</nazev_vz>
+  <druh_vz>stavební práce</druh_vz>
+  <rezim_vz>Veřejné zakázky malého rozsahu</rezim_vz>
+  <predmet_vz>Oprava klimatizace - kuchyně LDA</predmet_vz>
+  <hlavni_cpv>42512000</hlavni_cpv>
+  <delena_na_casti>0</delena_na_casti>
+  <zadavaci_postupy>
+   <zadavaci_postup>
+    <id_objektu>ZP-973</id_objektu>
+   </zadavaci_postup>
+  </zadavaci_postupy>
+  <casti_vz>
+   <cast_zakazky>
+    <id_objektu>973</id_objektu>
+    <id_zadavaciho_postupu_vz>ZP-973</id_zadavaciho_postupu_vz>
+    <nazev_casti_vz>Oprava klimatizace - kuchyně LDA</nazev_casti_vz>
+    <druh_casti_vz>stavební práce</druh_casti_vz>
+    <rezim_casti_vz>Veřejné zakázky malého rozsahu</rezim_casti_vz>
+    <predmet_casti_vz>Oprava klimatizace - kuchyně LDA</predmet_casti_vz>
+    <hlavni_cpv_casti_vz>42512000</hlavni_cpv_casti_vz>
+    <zadavaci_postup_casti>
+     <id_objektu>ZP-973</id_objektu>
+     <lhuty_zadavaciho_postupu>
+      <lhuta>
+       <druh_lhuty>lhůta podání nabídky</druh_lhuty>
+       <datum_konce_lhuty>2027-01-12T10:00:00+01:00</datum_konce_lhuty>
+      </lhuta>
+     </lhuty_zadavaciho_postupu>
+     <stav_zadavaciho_postupu>zahájen</stav_zadavaciho_postupu>
+     <druh_zadavaciho_postupu>otevřená výzva</druh_zadavaciho_postupu>
+     <ramcova_dohoda>0</ramcova_dohoda>
+     <zavedeni_dns>0</zavedeni_dns>
+     <dokumenty>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8829.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8830.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8831.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8832.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8833.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8834.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8835.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8836.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8837.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+      <dokument>
+       <url>https://zakazky.mesto-trebon.cz/document_download_8838.html</url>
+       <typ_dokumentu>zadávací dokumentace</typ_dokumentu>
+       <jiny_dokument_nazev>neuvedeno</jiny_dokument_nazev>
+       <cas_vlozeni_na_profil>2026-12-22T12:53:34+01:00</cas_vlozeni_na_profil>
+      </dokument>
+     </dokumenty>
+     <datum_uverejneni>2026-12-22T12:53:34+01:00</datum_uverejneni>
      <zjisten_stret_zajmu>0</zjisten_stret_zajmu>
     </zadavaci_postup_casti>
    </cast_zakazky>

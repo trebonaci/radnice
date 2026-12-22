@@ -21,6 +21,10 @@ on:
         description: Konečný posudek rozhodčího
         type: boolean
         default: false
+      kontrola:
+        description: Neposuzovat, jen opravit PR, kterému neprošla Kontrola
+        type: boolean
+        default: false
 
 concurrency:
   group: posudek-${{ inputs.pr }}
@@ -35,6 +39,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
+      checks: read
     env:
       PR: ${{ inputs.pr }}
       SHA: ${{ inputs.sha }}
@@ -60,6 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > pr.json
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" | jq add > komentare.json
           test "$(jq -r .head.sha pr.json)" = "$SHA" || { echo "::error::PR má novější commit, posudek by byl zastaralý"; exit 1; }
           test "$(jq -r .head.repo.full_name pr.json)" = "$GITHUB_REPOSITORY" || { echo "::error::PR z cizího repozitáře"; exit 1; }
 
@@ -67,15 +74,46 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ROZHODCI: ${{ inputs.rozhodci }}
+          KONTROLA: ${{ inputs.kontrola }}
+          GH_TOKEN: ${{ inputs.kontrola && github.token || '' }}      # model token nedostane, log Kontroly čte jen kód
         run: |
-          npm install -g --silent @anthropic-ai/claude-code
+          if [ "$KONTROLA" != "true" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
           python -m pipeline.agenti posudek "$PR" pr.json pr
 
       - uses: actions/upload-artifact@v5
+        if: always()
         with:
           name: posudek
-          path: posudek.json
+          path: |
+            posudek.json
+            chyba.txt
           retention-days: 7
+          if-no-files-found: ignore
+
+  # Vyčerpané předplatné není chyba posudku: zapsat, do kdy počkat, a nepočítat to jako pokus
+  limit:
+    needs: posudek
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: posudek
+          path: vysledek
+      - run: python3 -m pipeline.agenti limit "$PR" vysledek/chyba.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
 
   zapis:
     needs: posudek
@@ -102,8 +140,13 @@ jobs:
         with:
           name: posudek
           path: vysledek
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt      # seznam zastupitelů: ostatní jména se z posudku vynechají
       - id: zapis
-        run: python3 -m pipeline.agenti zapis "$PR" "$SHA" vysledek/posudek.json
+        run: python -m pipeline.agenti zapis "$PR" "$SHA" vysledek/posudek.json
       - id: vetev
         run: echo "vetev=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.ref)" >> "$GITHUB_OUTPUT"
       - name: Bez závažných nálezů → Sloučení
@@ -145,6 +188,7 @@ jobs:
           name: posudek
           path: ${{ runner.temp }}/posudek
       - name: Oprava nálezů P0/P1
+        id: claude
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -161,12 +205,14 @@ jobs:
             --max-turns 60
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python:*),Bash(python3:*),Bash(pytest:*),Bash(cd:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(grep:*),Bash(wc:*),Bash(diff:*),Bash(sort:*)"
       - name: Commit opravy, nebo rozhodčí
+        env:
+          KONTROLA: ${{ inputs.kontrola }}
         run: |
           git checkout -q HEAD -- .github AGENTS.md ZADANI.md CLAUDE.md SECURITY.md 2>/dev/null || true
           git clean -fdq .github
           if [ -z "$(git status --porcelain)" ]; then
-            echo "Agent žádný nález neuznal → rozhodne rozhodčí"
-            gh workflow run posudek.yml --ref main --repo "$GITHUB_REPOSITORY" -f pr="$PR" -f sha="$SHA" -f rozhodci=true
+            echo "Agent žádný nález neuznal → rozhodne rozhodčí (červenou Kontrolu zkusí znovu Sloučení)"
+            if [ "$KONTROLA" != "true" ]; then gh workflow run posudek.yml --ref main --repo "$GITHUB_REPOSITORY" -f pr="$PR" -f sha="$SHA" -f rozhodci=true; fi
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -176,6 +222,14 @@ jobs:
           gh auth setup-git
           git push origin "HEAD:refs/heads/$VETEV"
           gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$VETEV"      # po zelené CI spustí Sloučení nový posudek
+      - name: Vyčerpané předplatné?
+        id: limit
+        if: failure() && steps.claude.outputs.execution_file != ''
+        env:
+          ZAZNAM: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          python -m pipeline.agenti limit "$PR" "$ZAZNAM" | tee /tmp/limit
+          grep -q "limit do None" /tmp/limit || echo "ano=ano" >> "$GITHUB_OUTPUT"
       - name: Oprava selhala → rozhodčí
-        if: failure()
+        if: failure() && !inputs.kontrola && steps.limit.outputs.ano != 'ano'
         run: gh workflow run posudek.yml --ref main --repo "$GITHUB_REPOSITORY" -f pr="$PR" -f sha="$SHA" -f rozhodci=true
