@@ -13,27 +13,32 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
-        "id": "rs-37709985",
-        "text": "Úprava projektové dokumentace parkovacího domu v Třeboni.",
-        "datum": "2026-04-24",
+        "id": "rs-23690461",
+        "text": "Parkovací dům Třeboň - zpracování PD",
+        "datum": "2023-03-08",
         "ico": "00247618",
-        "url": "https://smlouvy.gov.cz/smlouva/37709985",
+        "url": "https://smlouvy.gov.cz/smlouva/23690461",
         "cena": {
-          "s_dph": 239662.28,
-          "bez_dph": 198068.0,
+          "s_dph": 1179750.0,
+          "bez_dph": 975000.0,
           "citace": [
-            "\"hodnotaVcetneDph\": \"239662.28\"",
-            "\"hodnotaBezDph\": \"198068\""
+            "\"hodnotaVcetneDph\": \"1179750\"",
+            "\"hodnotaBezDph\": \"975000\""
           ]
         },
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/29368021/SOD%20Parkovac%C3%AD%20d%C5%AFm%20-%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -55,7 +60,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       },
       {
@@ -560,6 +565,28 @@
     "doklady": [
       {
         "typ": "smlouva",
+        "id": "rs-21109231",
+        "text": "Projektová dokumentace ve stupni studie dopravního řešení lokality Ořechová, Daskabát a přilehlých ulic v Třeboni",
+        "datum": "2022-07-20",
+        "ico": "00247618",
+        "url": "https://smlouvy.gov.cz/smlouva/21109231",
+        "cena": {
+          "s_dph": 115676.0,
+          "bez_dph": 95600.0,
+          "citace": [
+            "\"hodnotaVcetneDph\": \"115676\"",
+            "\"hodnotaBezDph\": \"95600\""
+          ]
+        },
+        "zaplaceno": null,
+        "dodatek": false,
+        "zapocteno": true,
+        "nezapocteno": null,
+        "stupen": "studie",
+        "jistota": "nase_propojeni"
+      },
+      {
+        "typ": "smlouva",
         "id": "rs-40061089",
         "text": "Provedení čištění a monitoringu kamerovým průzkumem kanalizační sítě v ulici Ořechová a části ulice Souběžná v rámci předprojektové přípravy stavebních úprav místních komunikací",
         "datum": "2026-10-23",
@@ -606,9 +633,9 @@
     "cena_pripravy": {
       "druh": "smluvni",
       "smlouvy": {
-        "s_dph": 864188.0,
+        "s_dph": 979864.0,
         "bez_dph": null,
-        "pocet": 2
+        "pocet": 3
       },
       "dodatky": {
         "s_dph": null,
@@ -624,7 +651,7 @@
       "bez_ceny": 0,
       "jistota": "nase_propojeni"
     },
-    "prvni_doklad": "2026-10-23",
+    "prvni_doklad": "2022-07-20",
     "odhad": null,
     "zdroj": null,
     "stavby": [],
@@ -814,11 +841,13 @@
           ]
         },
         "zaplaceno": {
-          "s_dph": 108658.0,
-          "bez_dph": 89800.0,
+          "s_dph": 1306921.0,
+          "bez_dph": 1080100.0,
           "citace": [
             "<cena_za_rok_s_dph>108658.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_bez_dph>89800.00</cena_za_rok_bez_dph>"
+            "<cena_za_rok_s_dph>1198263.00</cena_za_rok_s_dph>",
+            "<cena_za_rok_bez_dph>89800.00</cena_za_rok_bez_dph>",
+            "<cena_za_rok_bez_dph>990300.00</cena_za_rok_bez_dph>"
           ]
         },
         "dodatek": false,
@@ -888,7 +917,7 @@
         "pocet": 2
       },
       "zaplaceno": {
-        "s_dph": 108658.0,
+        "s_dph": 1306921.0,
         "bez_dph": null,
         "pocet": 1,
         "druh": "zaplaceno"
@@ -2637,8 +2666,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_povoleni",
+      "nazev": "projekt pro povolení stavby zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-39002054",
@@ -2656,7 +2685,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "uvy neumožňuje, a bere na vědomí informaci, že objednatel bude usilovat o změnu územního rozhodnutí tak, aby byla tato varianta výstavby v budoucnosti umožněna, a že takový postup není překážkou v plnění této smlouvy.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/47066326/Smlouva%20o%20d%C3%ADlo.pdf",
+        "strana": 3
+      }
     },
     "doklady": [
       {
@@ -2702,7 +2736,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_povoleni",
         "jistota": "nase_propojeni"
       }
     ],
