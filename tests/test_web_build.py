@@ -530,5 +530,6 @@ def test_ilustracni_obrazky_akci():
     for i, x in popisy.items():
         assert x["popis"].endswith("."), i
         assert set(x.get("faze", [])) <= {"pripravuje_se", "soutezi_se", "probiha", "dokonceno"}, i
+    assert len({x["popis"] for x in popisy.values()}) == len(popisy)   # žádný popis zkopírovaný od jiné akce
     html = build.sestav()
     assert "Ilustrační obrázek (AI)" in html and popisy["auto-vz-970"]["popis"] in html

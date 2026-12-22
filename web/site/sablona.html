@@ -916,11 +916,11 @@ function rozpadNakladu(p){
    +`</div><ul class="kv2-leg">`+seg.map(s=>`<li><span class="dot" style="background:${SKUP_BARVA[s.skupina]||"var(--border-mid)"}"></span><b>${esc(s.nazev)}</b> ${p1(s.pct)} % · ${kc(s.castka)}</li>`).join("")+`</ul></div>`;
 }
 // Přednost má skutečné foto (p.foto), pak ilustrační obrázek akce (#396) a nakonec abstraktní pruh podle okruhu.
-// Obrázek staveniště má u popisu `faze` a po dokončení akce se přestane ukazovat.
+// Obrázek staveniště má u popisu `faze`: ukáže se až po uzavření smlouvy a po dokončení akce zmizí.
 function ilustraceOkruhu(p){
   if(p.foto)return `<figure class="kv2-ilu kv2-foto" style="background-image:url('${esc(p.foto)}')"><figcaption>${svg("stav")}foto</figcaption></figure>`;
   const i=ILU[p.id];
-  if(i&&(!i.faze||i.faze.includes(p.faze))){const u=`/obr/akce/${encodeURIComponent(p.id)}`;
+  if(i&&(!i.faze||(i.faze.includes(p.faze)&&stavTerminu(p)!=="uzavira"))){const u=`/obr/akce/${encodeURIComponent(p.id)}`;
     return `<figure class="kv2-ilu kv2-obr"><img src="${u}-1280.webp" srcset="${u}-640.webp 640w, ${u}-1280.webp 1280w" sizes="(max-width:600px) 100vw, 1120px" width="1280" height="853" alt="${esc(i.popis)}"><figcaption>Ilustrační obrázek (AI)</figcaption></figure>`;}
   return `<div class="kv2-ilu"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`
    +`<rect width="400" height="112" fill="var(--ok-tint)"/><circle cx="330" cy="8" r="78" fill="var(--ok)" opacity=".15"/>`
