@@ -143,6 +143,15 @@ def anonymizuj_urednici(text: str, osoby: dict) -> str:
 RE_TITULY = re.compile(r"^(?:(?:Ing|Mgr|Bc|MUDr|MVDr|PaedDr|JUDr|PhDr|RNDr|doc|prof)\.\s*)+")
 
 
+def nejvyssi_pritomnost(meta: dict) -> int:
+    """Nejvyšší počet přítomných během jednání: počet na začátku + příchody - odchody."""
+    stav = nejvyssi = meta["pritomno"]
+    for z in sorted(meta.get("pritomnost_zmeny", []), key=lambda x: x.get("cas") or ""):
+        stav += 1 if z.get("udalost") == "prichod" else -1 if z.get("udalost") == "odchod" else 0
+        nejvyssi = max(nejvyssi, stav)
+    return nejvyssi
+
+
 def je_zastupitel(jmeno_s_titulem: str, osoby: dict, obdobi: str | None = None) -> bool:
     """Přesná shoda po celých slovech: jméno (bez titulů) musí začínat některým
     povoleným tvarem jména zastupitele. Regex může zachytit i slovo z dalšího řádku
@@ -308,9 +317,10 @@ def zpracuj_jednani(jednani_id: str, manifest: dict, chyby: list[str], osoby: di
         usneseni_out[-1]["_dotace"] = dot
 
     hlasovani_out = []
+    max_pritomno = nejvyssi_pritomnost(meta)
     for h in rozlozeno["hlasovani"]:
         soucet = h["pro"] + h["proti"] + h["zdrzel"]
-        if soucet > meta["pritomno"]:
+        if soucet > max_pritomno:
             chyby.append(f"{jednani_id}: hlasování {h['zdroj_radek']} má víc hlasů ({soucet}) než přítomných")
         zaznam = {k: v for k, v in h.items() if k != "zdroj_radek"} | {"hlasu_celkem": soucet}
         if zaznam.get("predmet"):
