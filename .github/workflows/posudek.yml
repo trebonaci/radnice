@@ -21,6 +21,10 @@ on:
         description: Konečný posudek rozhodčího
         type: boolean
         default: false
+      kontrola:
+        description: Neposuzovat, jen opravit PR, kterému neprošla Kontrola
+        type: boolean
+        default: false
 
 concurrency:
   group: posudek-${{ inputs.pr }}
@@ -35,6 +39,8 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      actions: read
+      checks: read
     env:
       PR: ${{ inputs.pr }}
       SHA: ${{ inputs.sha }}
@@ -67,8 +73,10 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ROZHODCI: ${{ inputs.rozhodci }}
+          KONTROLA: ${{ inputs.kontrola }}
+          GH_TOKEN: ${{ inputs.kontrola && github.token || '' }}      # model token nedostane, log Kontroly čte jen kód
         run: |
-          npm install -g --silent @anthropic-ai/claude-code
+          if [ "$KONTROLA" != "true" ]; then npm install -g --silent @anthropic-ai/claude-code; fi
           python -m pipeline.agenti posudek "$PR" pr.json pr
 
       - uses: actions/upload-artifact@v5
@@ -161,12 +169,14 @@ jobs:
             --max-turns 60
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python:*),Bash(python3:*),Bash(pytest:*),Bash(cd:*),Bash(ls:*),Bash(cat:*),Bash(head:*),Bash(tail:*),Bash(grep:*),Bash(wc:*),Bash(diff:*),Bash(sort:*)"
       - name: Commit opravy, nebo rozhodčí
+        env:
+          KONTROLA: ${{ inputs.kontrola }}
         run: |
           git checkout -q HEAD -- .github AGENTS.md ZADANI.md CLAUDE.md SECURITY.md 2>/dev/null || true
           git clean -fdq .github
           if [ -z "$(git status --porcelain)" ]; then
-            echo "Agent žádný nález neuznal → rozhodne rozhodčí"
-            gh workflow run posudek.yml --ref main --repo "$GITHUB_REPOSITORY" -f pr="$PR" -f sha="$SHA" -f rozhodci=true
+            echo "Agent žádný nález neuznal → rozhodne rozhodčí (červenou Kontrolu zkusí znovu Sloučení)"
+            if [ "$KONTROLA" != "true" ]; then gh workflow run posudek.yml --ref main --repo "$GITHUB_REPOSITORY" -f pr="$PR" -f sha="$SHA" -f rozhodci=true; fi
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -177,5 +187,5 @@ jobs:
           git push origin "HEAD:refs/heads/$VETEV"
           gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$VETEV"      # po zelené CI spustí Sloučení nový posudek
       - name: Oprava selhala → rozhodčí
-        if: failure()
+        if: failure() && !inputs.kontrola
         run: gh workflow run posudek.yml --ref main --repo "$GITHUB_REPOSITORY" -f pr="$PR" -f sha="$SHA" -f rozhodci=true
