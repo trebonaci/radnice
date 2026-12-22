@@ -13,6 +13,32 @@ jednani:
   dokument_id: zapis-zm-2026-03-09
 
 usneseni:
+  zm-2026-j27-u21:
+    tema: Záměr prodeje tří městských bytů v Husově ulici
+    kategorie: [majetek_prevod]
+    shrnuti: Kupující tří bytů v domě č. p. 127 v Husově ulici nezaplatil včas kupní ceny. Zastupitelstvo souhlasilo s odstoupením města od kupních smluv, pokud peníze nepřijdou nejpozději do 13. 3. 2026, a schválilo zveřejnění záměru prodeje těchto bytů znovu, s nejnižšími nabídkovými cenami 3 830 000, 4 705 000 a 4 820 000 Kč.
+    citace: "souhlasí s odstoupením od kupních smluv mezi městem Třeboň a"
+    castky:
+      - hodnota: 3830000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "minimální nabídková cena je 3.830.000,- Kč"
+        poznamka: Nejnižší nabídková cena bytu 127/1; zda je s DPH, zdroj neuvádí.
+      - hodnota: 4705000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "minimální nabídková cena je 4.705.000,- Kč"
+        poznamka: Nejnižší nabídková cena bytu 127/5; zda je s DPH, zdroj neuvádí.
+      - hodnota: 4820000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "minimální nabídková cena je 4.820.000,- Kč"
+        poznamka: Nejnižší nabídková cena bytu 127/6; zda je s DPH, zdroj neuvádí.
+    poznamka: Jde o záměr prodeje a souhlas s odstoupením, které nastane jen když kupní ceny nebudou zaplaceny do 13. 3. 2026. Nejde o hotový prodej ani o hotové odstoupení.
+
   zm-2026-j27-u22:
     tema: Záměr dohody o převodu nemovitostí se Stavebním bytovým družstvem
     kategorie: [majetek_prevod]
@@ -82,6 +108,25 @@ usneseni:
         cast: true
         citace: "části pozemku p. č. 3185 o výměře cca 13 m2 v k. ú. Břilice"
     poznamka: Jde o záměr prodeje. Výměra se upřesní geometrickým plánem.
+
+  zm-2026-j27-u27:
+    tema: Prodej pozemku p. č. 1072/2 ve Staré Hlíně
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo kupní smlouvu na prodej pozemku o výměře 33 m2 ve Staré Hlíně včetně zeleně za 500 Kč/m2.
+    citace: "pozemek p. č. 1072/2 o výměře 33 m2 k. ú. Stará Hlína, včetně zeleně, za cenu 500,00 Kč/m2."
+    castky:
+      - hodnota: 500
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 500,00 Kč/m2"
+        poznamka: Cena za m2 v kupní smlouvě; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Stará Hlína
+        cislo: "1072/2"
+        citace: "pozemek p. č. 1072/2 o výměře 33 m2 k. ú. Stará Hlína"
+    anonymizace: ["bytem: Stará Hlína 97, Třeboň"]
+    poznamka: Jde o schválení kupní smlouvy. Náklady na vklad do katastru a geometrický plán hradí kupující.
 
   zm-2026-j27-u28:
     tema: Záměr bezúplatného převodu pozemků a mostu u lesní cesty Hrádečková hráz
