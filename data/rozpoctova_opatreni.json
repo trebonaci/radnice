@@ -1313,6 +1313,132 @@
     "poznamka": null
   },
   {
+    "id": "rm-2026-j4-u113-p1",
+    "rok": 2026,
+    "cislo_ro": 66,
+    "usneseni_id": "rm-2026-j4-u113",
+    "usneseni_cislo": "RM 113/2026-4",
+    "jednani_id": "rm-2026-12-16",
+    "organ": "rada",
+    "vysledek_hlasovani": "prijato",
+    "strana": "prijmy",
+    "smer": "navyseni",
+    "polozka": "2111",
+    "nazev": "Poskytnuté služby a výrobky (vstupné naše)",
+    "paragraf": "3392",
+    "orj": "900",
+    "org": "0",
+    "uz": "0",
+    "zmena": 450000.0,
+    "castka": {
+      "hodnota": 450000.0,
+      "mena": "CZK",
+      "jednotka": "Kč",
+      "s_dph": null,
+      "druh": "rozpoctove_opatreni",
+      "citace": "-navýšení příjmové položky 2111 „Poskytnuté služby a výrobky (vstupné naše)“, § 3392, ORJ 900, ORG 0, UZ 0 o částku 450.000,00 Kč"
+    },
+    "rozpocet": {
+      "schvaleny": 1900000.0,
+      "pred_ro": 1900000.0,
+      "po_ro": 2350000.0,
+      "fond": null,
+      "citace": "0            0            900    3392       2111     1 900 000   1 900 000    + 450 000    2 350 000"
+    },
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-16",
+      "strany": [
+        6
+      ],
+      "text": "-navýšení příjmové položky 2111 „Poskytnuté služby a výrobky (vstupné naše)“, § 3392, ORJ 900, ORG 0, UZ 0 o částku 450.000,00 Kč"
+    },
+    "poznamka": null
+  },
+  {
+    "id": "rm-2026-j4-u125-p1",
+    "rok": 2026,
+    "cislo_ro": 69,
+    "usneseni_id": "rm-2026-j4-u125",
+    "usneseni_cislo": "RM 125/2026-4",
+    "jednani_id": "rm-2026-12-16",
+    "organ": "rada",
+    "vysledek_hlasovani": "prijato",
+    "strana": "vydaje",
+    "smer": "z",
+    "polozka": "5499",
+    "nazev": "Náhrady nákladů při práci na dálku",
+    "paragraf": "6171",
+    "orj": "770",
+    "org": "9770000000",
+    "uz": "0",
+    "zmena": -3753.0,
+    "castka": {
+      "hodnota": 3753.0,
+      "mena": "CZK",
+      "jednotka": "Kč",
+      "s_dph": null,
+      "druh": "rozpoctove_opatreni",
+      "citace": "-z položky 5499 „Náhrady nákladů při práci na dálku“, § 6171, ORJ 770, ORG 9770000000, UZ 0 v částce Kč 3.753,00"
+    },
+    "rozpocet": {
+      "schvaleny": 15000.0,
+      "pred_ro": 15000.0,
+      "po_ro": 11247.0,
+      "fond": null,
+      "citace": "69.            0       9770000000        770    6171       5499        15 000     15 000        - 3 753     11 247"
+    },
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-16",
+      "strany": [
+        12
+      ],
+      "text": "-z položky 5499 „Náhrady nákladů při práci na dálku“, § 6171, ORJ 770, ORG 9770000000, UZ 0 v částce Kč 3.753,00"
+    },
+    "poznamka": null
+  },
+  {
+    "id": "rm-2026-j4-u125-p2",
+    "rok": 2026,
+    "cislo_ro": 69,
+    "usneseni_id": "rm-2026-j4-u125",
+    "usneseni_cislo": "RM 125/2026-4",
+    "jednani_id": "rm-2026-12-16",
+    "organ": "rada",
+    "vysledek_hlasovani": "prijato",
+    "strana": "vydaje",
+    "smer": "do",
+    "polozka": "5011",
+    "nazev": "Náhrady mezd při DPN",
+    "paragraf": "6171",
+    "orj": "770",
+    "org": "9770000201",
+    "uz": "0",
+    "zmena": 3753.0,
+    "castka": {
+      "hodnota": 3753.0,
+      "mena": "CZK",
+      "jednotka": "Kč",
+      "s_dph": null,
+      "druh": "rozpoctove_opatreni",
+      "citace": "-do položky 5011 „Náhrady mezd při DPN“, § 6171, ORJ 770, ORG 9770000201, UZ 0 v částce Kč 3.753,00"
+    },
+    "rozpocet": {
+      "schvaleny": 400000.0,
+      "pred_ro": 400000.0,
+      "po_ro": 403753.0,
+      "fond": null,
+      "citace": "0       9770000201        770    6171       5011       400 000    400 000       + 3 753     403 753"
+    },
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-16",
+      "strany": [
+        12
+      ],
+      "text": "-do položky 5011 „Náhrady mezd při DPN“, § 6171, ORJ 770, ORG 9770000201, UZ 0 v částce Kč 3.753,00"
+    },
+    "poznamka": null
+  },
+  {
     "id": "zm-2026-j31-u77-p1",
     "rok": 2026,
     "cislo_ro": 48,
