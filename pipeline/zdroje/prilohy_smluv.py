@@ -42,8 +42,8 @@ RE_PRILOHA = re.compile(r'href="([^"]*/smlouva/soubor/\d+/[^"]+)"', re.I)
 RE_KLIC = re.compile(r"term[ií]n\w*\s+(dokon[čc]en|p[řr]ed[aá]n|pln[ěe]n|proveden)|dokon[čc]it\s+(d[ií]lo|stavbu)|datum\s+dokon[čc]en|dokon[čc]en[ií]\s+(d[ií]la|stavby)|"
                      r"p[řr]edat\s+(d[ií]lo|stavbu)|doba\s+(pln[ěe]n|proveden)|lh[ůu]t\w*\s+(?:pro\s+)?(pln[ěe]n|dokon[čc]en)", re.I)
 OKOLI = 600
-# verze 2: delší úryvek (dodatky: „ruší se věta … a nahrazuje se zněním …“); záznamy starší verze se stáhnou znovu
-VERZE_URYVKU = 2
+# verze 3: ořez jmen s tituly (i za jménem a s iniciálou); verze 2: delší úryvek (dodatky: „ruší se věta … a nahrazuje se zněním …“); záznamy starší verze se stáhnou znovu
+VERZE_URYVKU = 3
 # předmět změny v dodatku: kde dodatek říká, co mění a proč
 RE_KLIC_DODATKU = re.compile(
     r"p[řr]edm[ěe]t\w*\s+(?:tohoto\s+)?dodatk|t[ií]mto\s+dodatk|dodatk\w*\s+(?:se\s+)?(?:m[ěe]n[ií]|upravuj|dopl[ňn]uj|ru[šs][ií])|"
@@ -64,7 +64,13 @@ RE_OSOBNI = re.compile(
     r"kontakt\w*|zastoup\w+|jedn[aá]\w*\s+jm[ée]nem|jm[ée]nem|bytem|bydli\w+|trval\w+\s+pobyt\w*|"
     r"s[ií]dlo\w*|adres\w+|e-?mail\w*|\btel(?:efon\w*)?\b\.?|\bmobil\w*|podpis\w*|za\s+(?:objednatele|zhotovitele|prod[aá]vaj[ií]c[ií]ho)|"
     r"I[ČC]O?\b|DI[ČC]\b|[\w.+-]+@[\w-]+\.\w+|\+?\d{3}\s?\d{3}\s?\d{3}\b|\b\d{3}\s?\d{2}\s+[A-ZČŘŠŽÝÁÍÉ]\w+|"
-    r"datum\s+narozen\w*|r\.\s?[čc]\.|nar\.", re.I)
+    r"datum\s+narozen\w*|r\.\s?[čc]\.|nar\.|"
+    # titul + jméno: velké písmeno příjmení vyžadujeme i při re.I, jinak by se ořezával běžný text („doc. v příloze“)
+    r"\b(?:Ing|Mgr|Bc|MUDr|JUDr|RNDr|PhDr|PaedDr|MVDr|ThDr|doc|prof|arch|Dr)(?:\.\s*|\s+)(?:(?:Ing|Mgr|Bc|arch)(?:\.\s*|\s+))*"
+    r"(?-i:(?:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.\s*)*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)|"
+    # titul za jménem: řez začíná před jménem („Karel Vzorový, Ph.D.“)
+    r"(?-i:(?:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.\s*|[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+\s+)?[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+),?\s*(?:Ph\.?\s?D\b\.?|CSc\b\.?|DiS\b\.?|MBA\b)|"
+    r"\bPh\.?\s?D\b\.?|\bCSc\b\.?|\bDiS\b\.?|\bMBA\b", re.I)
 
 
 def smlouvy_ke_stazeni(projekty: list[dict]) -> list[tuple[str, str]]:
@@ -143,11 +149,13 @@ def _bez_osobnich(t: str, m: re.Match) -> tuple[int, int]:
     Je-li značka osobních údajů v okolí před klíčem, úryvek začíná až klíčem; je-li za ním, končí před ní.
     """
     od, do = max(0, m.start() - 80), min(len(t), m.end() + OKOLI)
-    pred = [x for x in RE_OSOBNI.finditer(t, od, m.start())]
+    # značka může začínat před oknem (titul před jménem na hraně), proto hledáme s přesahem
+    pred = [x for x in RE_OSOBNI.finditer(t, max(0, od - 60), m.start()) if x.end() > od]
     if pred:
         od = m.start()
-    po = RE_OSOBNI.search(t, m.end(), do)
-    if po:
+    # značka může začínat těsně před koncem okna (jméno s titulem za ním), proto hledáme s přesahem
+    po = RE_OSOBNI.search(t, m.end(), min(len(t), do + 60))
+    if po and po.start() < do:
         do = po.start()
     return od, max(do, m.end())
 
