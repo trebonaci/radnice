@@ -1,0 +1,27 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Historické jednání (staré volební období): anotována jen usnesení relevantní k investicím a rozpočtu investic.
+# Žádné usnesení tohoto jednání se investic netýká; anotovány jsou jen procedurální a personální body.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+jednani:
+  organ: zastupitelstvo
+  cislo: 29
+  druh: mimoradne
+  datum: "2026-06-01"
+  obdobi: "2022-2026"
+  pritomno: 25
+  clenu: 25
+  citace: "Přítomni: dle prezenční listiny přítomno 25 členů ZM."
+  dokument_id: zapis-zm-2026-06-01
+
+usneseni:
+  zm-2026-j29-u49:
+    tema: Program jednání, návrhová komise a ověřovatelé zápisu
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo schválilo program 29. jednání, návrhovou komisi a ověřovatele zápisu.
+    citace: "a) program jednání."
+
+  zm-2026-j29-u50:
+    tema: Výběrové řízení na ředitele ZŠ Sokolská
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo vzalo na vědomí průběh a výsledek výběrového řízení na ředitele Základní školy Sokolská.
+    citace: "průběh a výsledek výběrového řízení na ředitele Základní školy Sokolská."
