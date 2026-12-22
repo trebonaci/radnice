@@ -1,4 +1,14 @@
 # Komentáře k dodatkům (pipeline/komentare_dodatku.py) – AI návrh s doslovnou citací ověřenou kódem.
+rs-30583216:
+  komentar: Dodatek k opravě hráze rybníka Veský (3. etapa) mění cenu díla kvůli vícepracím a méněpracím, tedy pracím navíc a neprovedeným.
+  citace: dohodly na změně ceny díla specifikované v čl. 6. odst. 6.1. – Cena za dílo, a to dle specifikace uvedené ve Změnovém listu č. 1
+  url: https://smlouvy.gov.cz/smlouva/soubor/37404884/Dodatek%20%C4%8D.%201%20ke%20SOD%20na%20opravu%203.%20et.%20hr%C3%A1ze%20rybn%C3%ADka%20Vesk%C3%BD_anonymizovan%C3%BD.pdf#page=2
+  otisk: 596ebbf8054acc2d
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-31161940:
   komentar: Dodatek prodlužuje termín dokončení stavby do 20.05.2025, protože je potřeba předělat celou střechu, a doplňuje vícepráce a méněpráce.
   citace: dochází ke změně termínu dokončení díla z důvodu zjištění nutnosti rekonstrukce celého střešního pláště
@@ -9,6 +19,16 @@ rs-31161940:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-31324028:
+  komentar: Kvůli nepředvídaným vícepracím a méněpracím při stavebních úpravách pro technologii Jordánovy kašny se mění rozsah díla i cena.
+  citace: V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla.
+  url: https://smlouvy.gov.cz/smlouva/soubor/38264672/Dodatek%20%C4%8D.%201%20-%20anonymizovan%C3%A1.pdf#page=1
+  otisk: 208c74ca467a5d97
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-31935344:
   komentar: 'Dodatek mění předmět díla: kvůli nepředvídaným vícepracím a méněpracím se přidává například měřicí pilíř, opěrná stěna a změna fasády.'
   citace: V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla.
@@ -29,6 +49,46 @@ rs-32677168:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-32937788:
+  komentar: Úpravy pro technologii Jordánovy kašny se rozšiřují o nepředvídané práce, proto se mění i termín dokončení, do 30.05.2025.
+  citace: V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla.
+  url: https://smlouvy.gov.cz/smlouva/soubor/40120232/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20technologick%C3%A1%20%C5%A1achta.pdf#page=2
+  otisk: b028e817379e9b30
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-33042828:
+  komentar: 'Kvůli přístavbě občerstvení a dalších místností, pozastaveným pracím na opláštění a vícepracím se mění rozsah, cena a termín: do 15.08.2025.'
+  citace: dochází ke změně termínu dokončení díla z důvodu navýšení rozsahu díla o výstavbu provozu občerstvení v 1.NP
+  url: https://smlouvy.gov.cz/smlouva/soubor/40241344/Dodatek%20%C4%8D.%204%20ke%20SOD.pdf#page=1
+  otisk: 1f63f26c25064043
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-33096484:
+  komentar: Mění se cena díla kvůli vícepracím, které byly nutné k dokončení chodníku v Lázeňské ulici.
+  citace: na základě provedení požadovaných víceprací nutných k dokončení díla podle Změnového listu č. 1
+  url: https://smlouvy.gov.cz/smlouva/soubor/40303548/dod%201%20s%20pril%20RS.pdf#page=1
+  otisk: f44401251b9904dc
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-33194404:
+  komentar: Dodatek se týká víceprací a méněprací při rekonstrukci hřiště v Komenského sadech, vícepráce zahrnují například zemní práce.
+  citace: 'Stavba: 1249 TŘEBOŇ - Rekonstrukce hřiště v Komenského sadech Objekt: 01 - Vícepráce'
+  url: https://smlouvy.gov.cz/smlouva/soubor/40419492/P%C5%99%C3%ADlohy%20Zm%C4%9Bnov%C3%A9ho%20listu%20%C4%8D.%201.pdf#page=3
+  otisk: e609e363706c18d7
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-34511277:
   komentar: 'Dodatek upravuje stavbu haly: odpočet a přípočet nebezpečného odpadu z terasy, elektromechanické zámky, přístavba stravovacího objektu a odpočet nerealizovaných položek.'
   citace: Při realizaci bouracích prací byl odhalen nebezpečný obklad
@@ -49,6 +109,16 @@ rs-34664981:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-34915761:
+  komentar: U opravy fasády se upřesňuje rozsah skutečně opravených omítek a příplatky za lešení a sítě a řeší se i zábrany proti jiřičkám.
+  citace: narovnání výměr skutečně provedených oprav omítek, příplatků za použití lešení a ochranných sítí, dodávku a montáž zábran proti jiřičkám
+  url: https://smlouvy.gov.cz/smlouva/soubor/42407245/Dodatek%20%C4%8D.%203%20registr%20smluv.pdf#page=2
+  otisk: 37aa1e540f5b60fe
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-35109705:
   komentar: 'Dodatek zahrnuje změny na stavbě haly: přístavbu občerstvení, jiný typ kování oken a dveří a doplnění vodovodních rozvodů do infrasauny a přezouvárny.'
   citace: Doplnění rozvodů ZTI do infrasauny a přezouvárny
@@ -89,6 +159,36 @@ rs-35693925:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-35835341:
+  komentar: Z údržby dětských hřišť a laviček se vyjímá sečení travnatých ploch hřišť, které bude nadále součástí smlouvy o údržbě veřejné zeleně.
+  citace: z rozsahu činností vyjímá sečení travnatých ploch hřišť, které nadále bude součástí Smlouvy o údržbě veřejné zeleně
+  url: https://smlouvy.gov.cz/smlouva/soubor/43469221/TS%20DH%20Dodatek%2028%202026%20RS.pdf#page=1
+  otisk: 0799290317777a6c
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-35835393:
+  komentar: Do údržby veřejné zeleně se nově přidává sečení travnatých ploch hřišť a mění se ustanovení o ceně.
+  citace: se do rozsahu činnosti přidává sečení travnatých ploch hřišť
+  url: https://smlouvy.gov.cz/smlouva/soubor/43469281/dodatek%20zele%C5%88%20%C4%8D.%2032an.pdf#page=1
+  otisk: 427bc343ac1157a5
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-35839173:
+  komentar: Posouvá se termín dokončení stavebních úprav ulice Valy, protože v místě stavby probíhá archeologický průzkum.
+  citace: dochází ke změně termínu dokončení díla z důvodu prováděného archeologického průzkumu v místě stavby
+  url: https://smlouvy.gov.cz/smlouva/soubor/43473605/Dodatek%20%C4%8D.%201%20ke%20SOD.pdf#page=1
+  otisk: 2a8fe04644492120
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-35857689:
   komentar: 'Dodatek upravuje stavbu sportovní haly: odpočítává se nerealizovaná položka a přidává se přesun teplotního čidla ke kotlům a montáž žlabovek pod terasou.'
   citace: 'Výměna s přesun teplotního čidla ke kotlům Stavba: Stavební úpravy a revitalizace haly v Třeboni'
@@ -99,6 +199,36 @@ rs-35857689:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-35885609:
+  komentar: Dodatek nově stanovuje cenu za veřejné osvětlení pro období od 01.12.2025 do 30.11.2026.
+  citace: Cena za realizaci sjednaného plnění pro období od 01.12.2025 do 30.11.2026 je stanovena dohodou mezi smluvními stranami
+  url: https://smlouvy.gov.cz/smlouva/soubor/43471489/TS%20VO%20Dodatek%2023%202026%20RS.pdf#page=1
+  otisk: 21f2b420897301e0
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-35932885:
+  komentar: Mění se konstrukční vrstvy komunikace a opravy asfaltu v křižovatce; kvůli většímu rozsahu prací se termín prodlužuje o 8 kalendářních dnů.
+  citace: prodloužení termínu dokončení díla o 8 kalendářních dnů, z důvodu zvětšení rozsahu prací dle Změnového listu č. 1
+  url: https://smlouvy.gov.cz/smlouva/soubor/43582665/Dodatek%201%20s%20pril%20RS.pdf#page=2
+  otisk: 6becef056ca4e69d
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-36026805:
+  komentar: 'Snižuje se rozsah prací: kvůli klimatickým podmínkám se neprovede živičný spojovací postřik a zalití rostlin a odpadnou i některé vedlejší náklady stavby.'
+  citace: Méněpráce – z klimatických důvodů neprováděný živičný spojovací postřik a zalití rostlin
+  url: https://smlouvy.gov.cz/smlouva/soubor/43690313/Dodatek%202%20s%20pril%20RS.pdf#page=3
+  otisk: 3b1ac048b022eb55
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-36029297:
   komentar: Dodatek doplňuje do stavby ulice Nádražní další práce, například obrubníky u vjezdů, dopravní značku u parkování a úpravy vpustí, a některé neprovedené položky odečítá.
   citace: Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 6-17
@@ -109,6 +239,34 @@ rs-36029297:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-36172641:
+  komentar: 'Úprava ulice Valy: ubyly plochy Národního památkového ústavu a část prací, kvůli archeologickému nálezu se měnila kanalizace a kácel se strom.'
+  citace: Méněpráce – změna trasy kanalizace z důvodu archeologicky cenného nálezu
+  url: https://smlouvy.gov.cz/smlouva/soubor/43856701/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20kryc%C3%AD%20anonymizovan%C3%BD.pdf#page=1
+  otisk: 90a6f36d80fffccd
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-36612953:
+  komentar: 'Úprava ulice Valy: místo zpevněné plochy z valounů je záhon na růže a neprovádí se ani měření osvětlení a výmalba.'
+  citace: místo zpevněné plochy z valounů je záhon na růže
+  url: https://smlouvy.gov.cz/smlouva/soubor/44349121/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%202%20-%20kryc%C3%AD%20list%20anonymizovan%C3%BD.pdf#page=1
+  otisk: 7bfa5112a891b787
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-37037193:
+  komentar: ''
+  otisk: d31916048085d343
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-37282997:
   komentar: Dodatek rozšiřuje stavbu o odvoz nevhodné zeminy na skládku, protože podle posudku se vytěžená zemina nehodí do zásypů; termín dokončení se nemění.
   citace: Změnový list č. 1, který řeší odvoz nevhodné zeminy k zásypům na skládku.
@@ -119,6 +277,16 @@ rs-37282997:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-37435037:
+  komentar: Kvůli dodatečným a upraveným pracím se mění rozsah díla i cena a doba plnění se prodlužuje o 14 kalendářních dnů, do 23. 05. 2026.
+  citace: Doba plnění se prodlužuje přiměřeně povaze prováděným změnám, tj. o 14 kalendářních dnů.
+  url: https://smlouvy.gov.cz/smlouva/soubor/45277901/Dodatek%20%C4%8D.%201%20podepsan%C3%BD_anonym.pdf#page=2
+  otisk: 255c12f3fd2299dc
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-37638541:
   komentar: 'Dodatek upravuje stavbu ubytování u sportovní haly: mění typ stropů, řeší demolici a doplňky při výkopech a odpočítává neprovedené položky.'
   citace: Změnový list č. 4, který řeší odpočet neprováděných položek z výkazu výměr.
@@ -129,6 +297,16 @@ rs-37638541:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-37848145:
+  komentar: U veřejného osvětlení v Táboritské ulici se mění cena díla kvůli méněpracím a vícepracím nutným k jeho dokončení.
+  citace: na základě provedení méněprací a víceprací nutných k dokončení díla
+  url: https://smlouvy.gov.cz/smlouva/soubor/45746453/VO%20Taboritska%20dod%201%20s%20pril%20RS.pdf#page=1
+  otisk: ad6e821e5e9a4c5b
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-38006909:
   komentar: Dodatek mění cenu stavby chodníků u Husovy kaple kvůli vícepracím a méněpracím nutným k dokončení díla.
   citace: změně ceny díla, na základě provedení víceprací a méněprací nutných k dokončení díla
@@ -149,6 +327,16 @@ rs-38120049:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-38180737:
+  komentar: 'Dodatek se týká méněprací na stavbě Svět pohybu: některé práce a dodávky v místě stavby se neprovedou.'
+  citace: Méněpráce – neprováděné práce a dodávky v místě stavby
+  url: https://smlouvy.gov.cz/smlouva/soubor/46126397/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20an.pdf#page=1
+  otisk: abf495642da64369
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-38182725:
   komentar: Dodatek rozšiřuje stavbu o dodatečné práce podle změnového listu, který řeší skutečnou vzdálenost přemístění výkopku na meziskládku.
   citace: Změnový list č. 1, který řeší skutečnou vzdálenost vodorovného přemístění výkopku nebo sypaniny na meziskládku
@@ -169,6 +357,14 @@ rs-38183173:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-38336872:
+  komentar: ''
+  otisk: 7795e97b1b1b33c0
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-38399846:
   komentar: 'Dodatek upravuje stavbu hřiště: přidává práce na podklad pro trampolíny a herní prvek a ruší část původně plánovaných prací a dodávek.'
   citace: odstranění asfaltu v místě trampolín a herního prvku HP2
@@ -219,6 +415,16 @@ rs-39177962:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-39302391:
+  komentar: Započítávají se skutečně provedené práce na vodovodu, splaškové kanalizaci a komunikaci a odečítají se neprováděné položky veřejného osvětlení.
+  citace: dopočet skutečně provedených prací na vodovodu a splaškové kanalizaci. Změnový list č. 11, který řeší odpočet neprováděných položek veřejného osvětlení.
+  url: https://smlouvy.gov.cz/smlouva/soubor/47403651/Dodatek%20%C4%8D.%203%20-%20registr%20smluv.pdf#page=2
+  otisk: 9069f31768d0572f
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-39302679:
   komentar: Dodatek rozšiřuje stavbu o dodatečné práce a dodávky, například novou podlahu, změny dveřního a přístupového systému, rozvaděče a širší příjezdovou cestu.
   citace: Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech
@@ -275,6 +481,66 @@ rs-39681309:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-39711481:
+  komentar: Kvůli nepředvídaným vícepracím, například na odhalené kanalizaci a veřejném osvětlení, se termín dokončení prodlužuje o 7 kalendářních dnů.
+  citace: změna (prodloužení) termínu dokončení díla o 7 kalendářních dnů tedy do 30.10.2026
+  url: https://smlouvy.gov.cz/smlouva/soubor/47867377/Dodatek%20%C4%8D.1_anonymizovan%C3%BD.pdf#page=2
+  otisk: 7ff1cb251cbf6ae7
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-39724805:
+  komentar: Termín technického dozoru při přístavbě dvou tělocvičen sportovní haly se prodlužuje o 15 dnů kvůli delším stavebním pracím a mění se i odměna.
+  citace: prodloužení termínu plnění o 15 dnů z důvodu prodloužení termínu provádění stavebních prací
+  url: https://smlouvy.gov.cz/smlouva/soubor/47882989/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=1
+  otisk: b76d3d9503d6aebe
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-39725413:
+  komentar: Prodlužuje se o 35 dnů technický dozor na nástavbě a přístavbě ubytování sportovní haly, protože se protáhly stavební práce; mění se i odměna.
+  citace: prodloužení termínu plnění o 35 dnů z důvodu prodloužení termínu provádění stavebních prací
+  url: https://smlouvy.gov.cz/smlouva/soubor/47883717/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1
+  otisk: 4b847fc3da984349
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-39725837:
+  komentar: Prodlužuje se o 15 dnů práce koordinátora bezpečnosti na přístavbě dvou tělocvičen, protože se prodlužují stavební práce; mění se i odměna.
+  citace: prodloužení termínu plnění o 15 dnů z důvodu prodloužení termínu provádění stavebních prací
+  url: https://smlouvy.gov.cz/smlouva/soubor/47884205/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1
+  otisk: 61883c38484b8552
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-39748681:
+  komentar: Dodatek prodlužuje o 35 dnů práci koordinátora bezpečnosti na nástavbě a přístavbě ubytování sportovní haly, protože se prodloužily stavební práce.
+  citace: prodloužení termínu plnění o 35 dnů z důvodu prodloužení termínu provádění stavebních prací
+  url: https://smlouvy.gov.cz/smlouva/soubor/47910993/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1
+  otisk: e44772d36e882038
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-39843365:
+  komentar: 'Na multifunkčním hřišti v Branné se mění rozsah prací: některé odpadají a jiné přibývají, například delší vodovodní přípojka.'
+  citace: Vícepráce Jednot. cena Č Zkrácený popis M.j. Množství Celkem (Kč) 172 623,80 1 Dělší trasa vodovodní přípojky
+  url: https://smlouvy.gov.cz/smlouva/soubor/48020577/Polo%C5%BEkov%C3%BD%20rozpo%C4%8Det%20pro%20Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201.pdf#page=1
+  otisk: 4666ecac90ee91ff
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-39894521:
   komentar: Dodatek rozšiřuje práce na úpravě ulice Sídliště o dodatečné práce a dodávky a zároveň odpočítává práce, které se neprovádějí.
   citace: Změnový list č. 13, který řeší dopočet dodatečně objednaných prací a odpočet neprováděných prací.
@@ -285,6 +551,16 @@ rs-39894521:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-39899189:
+  komentar: Dodatek doobjednává úpravy vybavení, například jiný typ židle a desku ke kuchyňské lince, a mění termín instalace, protože se prodloužily stavební práce.
+  citace: Změnu termínu instalace zboží v místě plnění z důvodu prodloužení termínu na dokončení stavebních prací zhotoviteli stavby.
+  url: https://smlouvy.gov.cz/smlouva/soubor/47885661/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=1
+  otisk: 128d9565a5624831
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-40101957:
   komentar: 'Dodatek přidává do stavby ubytování u sportovní haly dodatečné práce: úpravu svítidel a rozvodů, výměnu poškozených kanalizačních šachet a venkovní úpravy kolem budovy.'
   citace: Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 15 a 17-20
@@ -305,6 +581,26 @@ rs-40109301:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-40115661:
+  komentar: Úpravou Budějovické ulice se mění cena díla kvůli vícepracím a méněpracím podle změnového listu č. 2.
+  citace: na základě kterého se cena díla zvyšuje
+  url: https://smlouvy.gov.cz/smlouva/soubor/48332441/Dodatek%202%20Budejovicka%20RS.pdf#page=1
+  otisk: 855c15452111e4e9
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-40117365:
+  komentar: Upravuje se vybavení interiéru ubytování u sportovní haly a zvyšují se náklady na stěhování nábytku, protože nešlo přijet k hlavnímu vchodu.
+  citace: Zvýšené náklady při stěhování nábytku do objektu ubytování z důvodu neumožnění příjezdu k hlavnímu vchodu do ubytování.
+  url: https://smlouvy.gov.cz/smlouva/soubor/48334325/Dodatek%20%C4%8D.%202%20registr%20smluv.pdf#page=3
+  otisk: 806eb3689262f137
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-40117897:
   komentar: Dodatek rozšiřuje rozsah stavby o nový mostek přes Zlatou stoku pro pěší a cyklisty a mění s tím termíny dokončení díla.
   citace: Vícepráce – instalace nového mostku přes společnou stezku pro
@@ -315,6 +611,14 @@ rs-40117897:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-40117957:
+  komentar: ''
+  otisk: f7185dc6d16cf6f4
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
 rs-40163777:
   komentar: Dodatek rozšiřuje stavbu o dodatečné práce a dodávky, například konstrukce pro boxovací pytle v tělocvičně.
   citace: Předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č. 20, 21 a 23-42
@@ -335,3 +639,53 @@ rs-40413413:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-40461341:
+  komentar: Mění se cena stavebních úprav ulice Souběžné kvůli vícepracím a méněpracím schváleným ve změnových listech č. 3 a 4.
+  citace: Vícepráce a méněpráce dle Změnových listů č. 3 a 4
+  url: https://smlouvy.gov.cz/smlouva/soubor/48724469/Dodatek%20%C4%8D.2_anonymizovan%C3%BD.pdf#page=2
+  otisk: 68920ddfba41f600
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-40513214:
+  komentar: Mění se cena za čištění města a údržbu komunikací na období od 01.12.2026 do 30.11.2027.
+  citace: Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027
+  url: https://smlouvy.gov.cz/smlouva/soubor/48784146/Dodatek%2030%20komun%20RS.pdf#page=2
+  otisk: 890151b0cac180a7
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-40514758:
+  komentar: Dodatek nově stanovuje cenu za dodávku veřejného osvětlení pro období od 01.12.2026 do 30.11.2027.
+  citace: Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027 je stanovena dohodou mezi smluvními stranami
+  url: https://smlouvy.gov.cz/smlouva/soubor/48785954/Dodatek%2025%20VO%20RS.pdf#page=1
+  otisk: 38c424995e83dd37
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-40679930:
+  komentar: 'Mění se rozsah prací na propustku: nevhodnou zeminu nahradí vhodná, upřesňuje se provedené množství betonů a odečítají se neprováděné položky.'
+  citace: Změnový list č. 1, který řeší uložení nevhodné zeminy k zásypům na skládce a návoz vhodné zeminy do násypů do místa stavby.
+  url: https://smlouvy.gov.cz/smlouva/soubor/48971378/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2
+  otisk: 79b4d9f64b6c4423
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
+rs-40717010:
+  komentar: 'Mění se cena: některé zemní, silniční a povrchové práce se neprovedou, přibude zaměření stavby, dopravní značení a bourání patek po sloupech osvětlení.'
+  citace: na základě méněprací neprováděných prací a potřeby provedení víceprací nutných k dokončení díla
+  url: https://smlouvy.gov.cz/smlouva/soubor/49016022/Dodatek%20%C4%8D.3%20ke%20SOD%20-%20kolon%C3%A1da%20Bertiny%20l%C3%A1zn%C4%9B_anonymizovan%C3%BD.pdf#page=2
+  otisk: 428a2fd99d2fe685
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-22'
