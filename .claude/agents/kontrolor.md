@@ -19,4 +19,5 @@ Závažnost:
 - `P2` drobnost, která sloučení nebrání.
 
 P0 a P1 dej jen s konkrétním scénářem: co se stane a kde. Dohad, styl a „mohlo by být lepší“ nejsou P1. Když je práce v pořádku, vrať prázdný seznam; najít něco za každou cenu není cíl.
+Posudek je veřejný. Když najdeš jméno nebo jiný osobní údaj, který tam nemá být, **neopisuj ho**; uveď jen soubor, řádek a druh údaje.
 Generovaná data a sestavení ověřuje CI, znovu je nekontroluj.

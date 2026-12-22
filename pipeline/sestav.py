@@ -313,7 +313,8 @@ def zpracuj_jednani(jednani_id: str, manifest: dict, chyby: list[str], osoby: di
     hlasovani_out = []
     for h in rozlozeno["hlasovani"]:
         soucet = h["pro"] + h["proti"] + h["zdrzel"]
-        if soucet > meta["pritomno"]:
+        nejvic = max([meta["pritomno"]] + [z["pocet"] for z in meta.get("pritomnost_zmeny", []) if z.get("pocet")])
+        if soucet > nejvic:
             chyby.append(f"{jednani_id}: hlasování {h['zdroj_radek']} má víc hlasů ({soucet}) než přítomných")
         zaznam = {k: v for k, v in h.items() if k != "zdroj_radek"} | {"hlasu_celkem": soucet}
         if zaznam.get("predmet"):

@@ -46,7 +46,18 @@ jobs:
             const CHRANENE = [/^\.github\//, /^AGENTS\.md$/, /^ZADANI\.md$/, /^CLAUDE\.md$/, /^SECURITY\.md$/];
             const STAV = /codex-review-state:v1 (\{.*?\}) -->/s;
             const prs = await github.paginate(github.rest.pulls.list, {owner, repo, state: 'open', per_page: 100});
-            for (const pr of prs) {
+            // aktuální vrchol základní větve (pr.base.sha je zastaralé): nový commit v ní = důvod zkusit to znovu
+            const vrcholy = {};
+            // Předplatné je jedno: platí limit zapsaný u kteréhokoli issue i PR.
+            const RE_LIMIT = /^<!-- ai-limit:(\S+) -->/;
+            const posledni = (await github.rest.issues.listCommentsForRepo({owner, repo, sort: 'created', direction: 'desc', per_page: 100})).data;
+            const limitDo = Math.max(0, ...posledni.filter(k => k.user?.login === 'github-actions[bot]')
+              .map(k => (k.body || '').match(RE_LIMIT)).filter(Boolean).map(m => Date.parse(m[1])));
+            const zaklad = ref => vrcholy[ref] || 'neznamy';
+            for (const pr of prs) try {
+              if (!vrcholy[pr.base.ref]) {
+                vrcholy[pr.base.ref] = (await github.rest.repos.getBranch({owner, repo, branch: pr.base.ref})).data.commit.sha.slice(0, 7);
+              }
               const stitky = pr.labels.map(l => l.name);
               const kdo = `PR #${pr.number}`;
               if (!pr.head.ref.startsWith('claude/') || pr.head.repo.full_name !== `${owner}/${repo}`
@@ -69,7 +80,7 @@ jobs:
               // PR v konfliktu s main se sám nesloučí nikdy (#338 tak stál 13 dní) → jednou za commit zkusit dorovnání
               const detail = (await github.rest.pulls.get({owner, repo, pull_number: pr.number})).data;
               if (detail.mergeable === false) {
-                const znacka = `<!-- dorovnani:${sha}:${pr.base.sha.slice(0, 7)} -->`;
+                const znacka = `<!-- dorovnani:${sha}:${zaklad(pr.base.ref)} -->`;
                 const uz = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr.number, per_page: 100});
                 if (!uz.some(k => k.user?.login === 'github-actions[bot]' && (k.body || '').startsWith(znacka))) {
                   await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
@@ -89,7 +100,35 @@ jobs:
               }
               if (behy.some(b => b.status !== 'completed')) { core.info(`${kdo}: CI běží`); continue; }
               if (!behy.some(b => b.conclusion === 'success') || behy.some(b => b.conclusion === 'failure')) {
-                core.info(`${kdo}: CI není zelená`); continue;
+                // Červená CI: nejdřív dorovnat s main (opravu mohl přinést jiný úkol), potom dvakrát zadat opravu, pak člověk.
+                const ceka = [...(pr.body || '').matchAll(/^\W*Čeká na:(.+)$/gmi)].flatMap(m => [...m[1].matchAll(/#(\d+)/g)].map(x => Number(x[1])));
+                let blokuje = null;
+                for (const n of ceka) {
+                  if ((await github.rest.issues.get({owner, repo, issue_number: n})).data.state === 'open') blokuje = n;
+                }
+                if (blokuje) { core.info(`${kdo}: CI není zelená, čeká na #${blokuje}`); continue; }
+                const kom = (await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr.number, per_page: 100}))
+                  .filter(k => k.user?.login === 'github-actions[bot]');
+                const odLimitu = kom.map(k => RE_LIMIT.test(k.body || '')).lastIndexOf(true);
+                const kroky = kom.filter((k, i) => i > odLimitu)
+                  .map(k => (k.body || '').match(/^<!-- cervena-ci:(\S+) -->/)).filter(Boolean).map(m => Date.parse(m[1]));
+                if (kroky.length && Date.now() - Math.max(...kroky) < 90 * 60 * 1000) { core.info(`${kdo}: CI není zelená, oprava běží`); continue; }
+                const znackaCi = `<!-- cervena-ci:${new Date().toISOString()} -->\n`;
+                const napis = body => github.rest.issues.createComment({owner, repo, issue_number: pr.number, body: znackaCi + body});
+                if (!kroky.length) {
+                  await napis('Kontrola neprošla. Zkouším dorovnat větev s main a sestavit data znovu.');
+                  await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'dorovnani.yml', ref: 'main', inputs: {pr: String(pr.number)}});
+                } else if (Date.now() < limitDo) {
+                  core.info(`${kdo}: CI není zelená, předplatné vyčerpané, oprava počká`);
+                } else if (kroky.length < 3) {
+                  await napis('Kontrola stále neprošla, zadávám opravu.');
+                  await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'posudek.yml', ref: 'main',
+                    inputs: {pr: String(pr.number), sha, kontrola: 'true'}});
+                } else {
+                  await github.rest.issues.addLabels({owner, repo, issue_number: pr.number, labels: ['potrebuje-cloveka']});
+                  await napis('Kontrola neprošla ani po dorovnání a dvou opravách. Předávám Ondřejovi.');
+                }
+                continue;
               }
               // 2a. PR z denního běhu (claude/beh-*) obsahují jen data vygenerovaná kódem – nemusí čekat na Codex
               //     review (rozhodnutí Ondřeje 21. 11. 2026, #166; Codex u nich sám nezačne). Kontroly běžící opravy
@@ -112,13 +151,17 @@ jobs:
               const reviewBezi = stav?.status === 'running' && stav.commit_sha === sha;
               // Posudek agenta „kontrolor“ na tento commit (posudek.yml, 22. 12. 2026). Codex je druhý pohled navíc:
               // když review dokončí, platí jeho výsledek; když mlčí, nic na něj nečeká.
-              const odBota = komentare.filter(k => k.user?.login === 'github-actions[bot]');
+              const vsichniBota = komentare.filter(k => k.user?.login === 'github-actions[bot]');
+              // Vyčerpané předplatné Claude: do obnovení se posudek nezadává a dřívější žádosti se nepočítají jako pokusy.
+              const poLimitu = vsichniBota.map(k => RE_LIMIT.test(k.body || '')).lastIndexOf(true);
+              const odBota = vsichniBota.filter((k, i) => i > poLimitu || !/^<!-- (posudek|rozhodci)-zadost:/.test(k.body || ''));
               let posudek = null;
               for (const k of odBota) {
                 const m = (k.body || '').match(/^<!-- posudek:v1 (\{.*?\}) -->/);
                 if (m) { try { const p = JSON.parse(m[1]); if (p.sha === sha) posudek = {...p, kdy: Date.parse(k.created_at)}; } catch (e) {} }
               }
               if (posudek && posudek.p01 > 0) {
+                if (Date.now() < limitDo) { core.info(`${kdo}: předplatné vyčerpané, čeká se`); continue; }
                 // Oprava nebo rozhodčí má na tento commit 2 hodiny; když se nic nestalo (pád, limit), zadat rozhodčího znovu.
                 const rozhodci = odBota.map(k => (k.body || '').match(/^<!-- rozhodci-zadost:([0-9a-f]{40}):(\S+) -->/))
                   .filter(m => m && m[1] === sha).map(m => Date.parse(m[2]));
@@ -138,6 +181,7 @@ jobs:
                 continue;
               }
               if (bezReview && !posudek && !(jeBeh && !reviewBezi)) {
+                if (Date.now() < limitDo) { core.info(`${kdo}: předplatné vyčerpané, posudek počká`); continue; }
                 const zadosti = odBota.map(k => (k.body || '').match(/^<!-- posudek-zadost:([0-9a-f]{40}):(\S+) -->/))
                   .filter(m => m && m[1] === sha).map(m => Date.parse(m[2]));
                 const stariCommitu = Date.now() - Date.parse(commitBehu.commit.committer.date);
@@ -216,6 +260,17 @@ jobs:
                 if (jeBeh) await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'komentare.yml', ref: 'main'})
                   .catch(e => core.warning(`komentare.yml: ${e.message}`));
               } catch (e) {
-                core.warning(`${kdo}: sloučení selhalo: ${e.message}`);
+                const duvod = String(e.message).replace(/\s+/g, ' ').slice(0, 300);
+                core.warning(`${kdo}: sloučení selhalo: ${duvod}`);
+                // Dřív jen zápis v logu: PR vypadal hotový a stál. Teď dorovnání (nový commit) a po druhém selhání člověk.
+                const selhani = komentare.filter(k => k.user?.login === 'github-actions[bot]' && (k.body || '').startsWith('<!-- slouceni-selhalo:'));
+                if (selhani.some(k => Date.now() - Date.parse(k.created_at) < 60 * 60 * 1000)) continue;      // dorovnání ještě běží
+                const dal = selhani.length < 2;
+                await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
+                  body: `<!-- slouceni-selhalo:${sha} -->\nGitHub sloučení odmítl: ${duvod}. ${dal ? 'Zkouším dorovnat větev s main.' : 'Předávám Ondřejovi.'}`});
+                if (dal) await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'dorovnani.yml', ref: 'main', inputs: {pr: String(pr.number)}});
+                else await github.rest.issues.addLabels({owner, repo, issue_number: pr.number, labels: ['potrebuje-cloveka']});
               }
+            } catch (e) {
+              core.warning(`PR #${pr.number}: ${e.message}`);      // chyba u jednoho PR (výpadek API) nesmí zastavit ostatní
             }
