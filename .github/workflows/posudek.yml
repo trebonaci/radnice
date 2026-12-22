@@ -66,6 +66,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > pr.json
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues/$PR/comments?per_page=100" | jq add > komentare.json
           test "$(jq -r .head.sha pr.json)" = "$SHA" || { echo "::error::PR má novější commit, posudek by byl zastaralý"; exit 1; }
           test "$(jq -r .head.repo.full_name pr.json)" = "$GITHUB_REPOSITORY" || { echo "::error::PR z cizího repozitáře"; exit 1; }
 
@@ -110,8 +111,13 @@ jobs:
         with:
           name: posudek
           path: vysledek
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt      # seznam zastupitelů: ostatní jména se z posudku vynechají
       - id: zapis
-        run: python3 -m pipeline.agenti zapis "$PR" "$SHA" vysledek/posudek.json
+        run: python -m pipeline.agenti zapis "$PR" "$SHA" vysledek/posudek.json
       - id: vetev
         run: echo "vetev=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .head.ref)" >> "$GITHUB_OUTPUT"
       - name: Bez závažných nálezů → Sloučení
