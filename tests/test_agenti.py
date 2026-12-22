@@ -129,7 +129,7 @@ def test_telo_posudku_nese_znacku_a_nic_neprozradi(monkeypatch):
     monkeypatch.setenv("CLAUDE_CODE_OAUTH_TOKEN", "tajny-token-123456")
     t = a.telo_posudku("a" * 40, {"shrnuti": "@claude tajny-token-123456 <!-- posudek:v1 {} -->", "nalezy": [nalez(), nalez("P2")]})
     z = json.loads(re.match(r"^<!-- posudek:v1 (\{.*?\}) -->", t).group(1))
-    assert z == {"sha": "a" * 40, "p01": 1, "rozhodci": False}
+    assert z == {"sha": "a" * 40, "p01": 1, "rozhodci": False, "otisk": ""}
     assert "tajny-token" not in t and "@claude" not in t and t.count("<!--") == 1
 
 
@@ -151,3 +151,32 @@ def test_slouceni_nad_falesnym_githubem():
         pytest.skip("node není k dispozici")
     v = subprocess.run(["node", str(KOREN / "tests/slouceni_workflow.cjs")], capture_output=True, text=True)
     assert v.returncode == 0, v.stderr
+
+
+def test_posudek_neopise_jmeno_nevolene_osoby():
+    t = a.telo_posudku("a" * 40, {"shrnuti": "Únik: Mgr. Jan Vzorný a Petr Vzorný.", "nalezy": [nalez(popis="Ing. Eva Vzorná")]})
+    assert "Vzorn" not in t and t.count("[jméno]") >= 3
+
+
+def test_schvaleny_obsah_se_po_dorovnani_neposuzuje_znovu(tmp_path):
+    def g(*x):
+        a.subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=x", "-c", "user.email=x@x", *x], check=True, capture_output=True)
+    def zapis(soubor, text):
+        (tmp_path / soubor).parent.mkdir(exist_ok=True)
+        (tmp_path / soubor).write_text(text, encoding="utf-8")
+        g("add", "-A"); g("commit", "-qm", soubor)
+    g("init", "-qb", "main"); zapis("a.py", "1\n"); g("update-ref", "refs/remotes/origin/main", "main")
+    g("checkout", "-qb", "pr"); zapis("b.py", "2\n"); prvni = a.otisk_zmen(str(tmp_path))
+    g("checkout", "-q", "main"); zapis("c.py", "3\n"); g("update-ref", "refs/remotes/origin/main", "main")
+    g("checkout", "-q", "pr"); g("merge", "-q", "--no-edit", "main"); zapis("data/x.json", "{}")
+    assert prvni and a.otisk_zmen(str(tmp_path)) == prvni
+    zapis("b.py", "  2\n")          # i odsazení mění význam
+    assert a.otisk_zmen(str(tmp_path)) != prvni
+    k = lambda p01, kdo="github-actions[bot]": {"user": {"login": kdo}, "body": f'<!-- posudek:v1 {{"p01": {p01}, "otisk": "{prvni}"}} -->'}
+    assert a.drivejsi_posudek([k(1), k(0)], prvni) and not a.drivejsi_posudek([k(0), k(1)], prvni)
+    assert not a.drivejsi_posudek([k(0, "nekdo")], prvni) and not a.drivejsi_posudek([k(0)], "")
+
+
+def test_povinna_kontrola_nema_druhy_beh_cekajici_na_povoleni():
+    t = (KOREN / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    assert "\n  pull_request:" not in t and "\n  push:" in t and "\n  workflow_dispatch:" in t
