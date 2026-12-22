@@ -11,6 +11,12 @@ KOREN = Path(__file__).resolve().parent.parent
 TEXTY = KOREN / "raw" / "texty"
 
 
+def test_nejvyssi_pritomnost_pocita_prichody():
+    meta = {"pritomno": 6, "pritomnost_zmeny": [{"cas": "15:16", "udalost": "prichod"}]}
+    assert sestav.nejvyssi_pritomnost(meta) == 7
+    assert sestav.nejvyssi_pritomnost({"pritomno": 6}) == 6
+
+
 @pytest.mark.parametrize("text,ocekavano", [
     ("v částce Kč 223.850,00.", 223850.0),
     ("v celkové hodnotě 25.000 Kč", 25000.0),

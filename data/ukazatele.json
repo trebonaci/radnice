@@ -16,8 +16,8 @@
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2026-06-01",
-      "do": "2026-12-02"
+      "od": "2022-10-04",
+      "do": "2026-11-18"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
     "vypocet": "pipeline/ukazatele.py:jednani",
@@ -41,62 +41,57 @@
       {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
-        "hodnota": 55
+        "hodnota": 44
       },
       {
         "klic": "majetek_najem",
         "nazev": "Nájmy a pronájmy",
-        "hodnota": 45
+        "hodnota": 42
       },
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 32
-      },
-      {
-        "klic": "lazne_spolecnosti",
-        "nazev": "Lázně a městské firmy",
-        "hodnota": 30
-      },
-      {
-        "klic": "personalni",
-        "nazev": "Personální věci",
-        "hodnota": 30
+        "hodnota": 33
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 27
-      },
-      {
-        "klic": "rozpocet",
-        "nazev": "Rozpočet",
-        "hodnota": 21
-      },
-      {
-        "klic": "prispevkove_organizace",
-        "nazev": "Městské organizace",
-        "hodnota": 19
+        "hodnota": 26
       },
       {
         "klic": "kultura",
         "nazev": "Kultura",
-        "hodnota": 18
+        "hodnota": 21
       },
       {
-        "klic": "skolstvi",
-        "nazev": "Školy",
-        "hodnota": 16
+        "klic": "rozpocet",
+        "nazev": "Rozpočet",
+        "hodnota": 20
       },
       {
-        "klic": "sport",
-        "nazev": "Sport",
-        "hodnota": 16
+        "klic": "lazne_spolecnosti",
+        "nazev": "Lázně a městské firmy",
+        "hodnota": 19
       },
       {
         "klic": "verejne_zakazky",
         "nazev": "Zakázky",
+        "hodnota": 17
+      },
+      {
+        "klic": "sport",
+        "nazev": "Sport",
         "hodnota": 15
+      },
+      {
+        "klic": "prispevkove_organizace",
+        "nazev": "Městské organizace",
+        "hodnota": 13
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Doprava",
+        "hodnota": 12
       },
       {
         "klic": "dotace_dary",
@@ -104,8 +99,18 @@
         "hodnota": 12
       },
       {
-        "klic": "doprava",
-        "nazev": "Doprava",
+        "klic": "skolstvi",
+        "nazev": "Školy",
+        "hodnota": 12
+      },
+      {
+        "klic": "personalni",
+        "nazev": "Personální věci",
+        "hodnota": 11
+      },
+      {
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
         "hodnota": 11
       },
       {
@@ -119,11 +124,6 @@
         "hodnota": 8
       },
       {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
-        "hodnota": 8
-      },
-      {
         "klic": "bezpecnost",
         "nazev": "bezpecnost",
         "hodnota": 1
@@ -131,8 +131,8 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-06-01",
-      "do": "2026-12-02"
+      "od": "2022-10-04",
+      "do": "2026-11-18"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
     "vypocet": "pipeline/ukazatele.py:usneseni_oblasti",
@@ -148,8 +148,8 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 232,
-    "neprijato": 2,
+    "celkem": 199,
+    "neprijato": 1,
     "kategorie_ai": true
   },
   {
@@ -159,38 +159,38 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 26
+        "hodnota": 28
       },
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 13
+        "hodnota": 12
       },
       {
         "klic": "skoly",
         "nazev": "Školy a školky",
-        "hodnota": 18
+        "hodnota": 14
       },
       {
         "klic": "sport_kultura",
         "nazev": "Sport, kultura a spolky",
-        "hodnota": 35
+        "hodnota": 36
       },
       {
         "klic": "spolecnosti",
         "nazev": "Městské společnosti",
-        "hodnota": 28
+        "hodnota": 15
       },
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 112
+        "hodnota": 94
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-06-01",
-      "do": "2026-12-02"
+      "od": "2022-10-04",
+      "do": "2026-11-18"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
     "vypocet": "pipeline/ukazatele.py:usneseni_okruhy",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 232,
+    "celkem": 199,
     "kategorie_ai": true
   },
   {
