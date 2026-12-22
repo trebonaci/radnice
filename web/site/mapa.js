@@ -143,16 +143,28 @@ function gisCard(entry) {
     ).join('') + '<a class="gis-detail" href="' + esc(href) + '">' + (type === "investice" ? "Detail a doklady" : "Příprava a doklady") + ' →</a>';
 }
 
-function gisNearPoint(L, map, layer, point) {
-  if (layer.getLatLng) return map.latLngToLayerPoint(layer.getLatLng()).distanceTo(point) <= 16;
-  if (layer.getLayers) return layer.getLayers().some(child => gisNearPoint(L,map,child,point));
+// Je vrstva (bod nebo čára) na stejném místě jako kliknutá? Body se porovnávají jen s body a jen na
+// stejné adrese (≤ GIS_BOD_M metrů, nezávisle na přiblížení), čáry jen s čárami (≤ GIS_CARA px od kliknutí).
+// Dřív okruh v pixelech: v oddálené mapě se pak k domu s pečovatelskou službou přidala i škola o 100 m dál
+// (Ondřej 16. 12. 2026). Značky, které se jen vizuálně překrývají, rozliší prohlížeč – klik dostane ta horní.
+const GIS_BOD_M = 5, GIS_CARA = 4;
+function gisNearPoint(L, map, layer, point, druh, latlng) {
+  if (layer.getLatLng) return druh === "bod" && map.distance(layer.getLatLng(),latlng) <= GIS_BOD_M;
+  if (layer.getLayers) return layer.getLayers().some(child => gisNearPoint(L,map,child,point,druh,latlng));
+  if (druh !== "cara") return false;
   function nearLine(line) {
     if (Array.isArray(line[0])) return line.some(nearLine);
     return line.some((vertex,i) => i > 0 && L.LineUtil.pointToSegmentDistance(
       point, map.latLngToLayerPoint(line[i-1]), map.latLngToLayerPoint(vertex),
-    ) <= 8);
+    ) <= GIS_CARA);
   }
   return layer.getLatLngs ? nearLine(layer.getLatLngs()) : false;
+}
+
+// ?kreslit[=<id>] v adrese zapne kreslení trasy; null = vypnuto
+function gisKreslit() {
+  const q = new URLSearchParams(location.search);
+  return q.has("kreslit") ? q.get("kreslit") || "" : null;
 }
 
 function openGis(el) {
@@ -209,22 +221,84 @@ function openGis(el) {
   }
 
   function choose(event, entry) {
+    // v režimu kreslení klik přidává bod trasy; klik na čáru dojde i do mapy, klik na značku ne (Leaflet ho
+    // nepropouští), proto se bod ze značky přidá tady (nález Codexu v #379)
+    if (drawing) { if (event.layer?.getLatLng && event.latlng) drawing.pridej(event.latlng); return; }
     if (!event.latlng) return select(entry,false);
-    const point = map.latLngToLayerPoint(event.latlng);
+    // Kliknutá značka: seznam jen pro body na stejné adrese (porovnává se poloha značky, ne kliknutí).
+    // Kliknutá čára: seznam jen pro čáry přímo pod kurzorem. Body nad čárou mají přednost (leží nahoře).
+    const bod = Boolean(event.layer?.getLatLng);
+    const latlng = bod ? event.layer.getLatLng() : event.latlng;
+    const point = map.latLngToLayerPoint(latlng);
     const nearby = filtered.filter(p => p.id === entry.id ||
-      (shapes.has(p.id) && gisNearPoint(L,map,shapes.get(p.id),point)));
+      (shapes.has(p.id) && gisNearPoint(L,map,shapes.get(p.id),point,bod ? "bod" : "cara",latlng)));
     if (nearby.length === 1) return select(entry,false);
     overlap.innerHTML = '<h2>Akce na tomto místě</h2><ul>' + nearby.map(gisRow).join("") + '</ul>';
     showPanel(overlap);
   }
 
+  // Kreslení přibližné trasy (Ondřej 16. 12. 2026): adresa mapy s ?kreslit=<id akce> ukáže pod mapou
+  // nástroj; klikání do mapy přidává body čáry a text pro `misto: - trasa:` v data/projekty/<id>.yaml
+  // nebo v položce data/zasobnik.yaml se dá zkopírovat a poslat. Web sám nic neukládá.
+  let drawing = null;
+  function startDrawing() {
+    const id = gisKreslit();
+    // id v adrese je id akce (p.p.id); položky mapy mají id ve tvaru „<typ>/<id>“ (nález Codexu v #379)
+    const entry = projects.find(p => p.p.id === id || p.id === id);
+    const box = document.createElement("div");
+    box.className = "gis-kresleni";
+    box.innerHTML = '<h2>Zakreslit přibližnou trasu</h2><p class="pozn">' +
+      (entry ? 'Akce: <b>' + esc(entry.p.nazev) + '</b>. ' : 'Do adresy doplňte id akce, např. <code>?kreslit=stezka-jatecni-nadrazni</code>. ') +
+      'Klikáním do mapy přidávejte body trasy po sobě. Pak text zkopírujte a pošlete.</p>' +
+      '<div class="gis-tools"><button type="button" data-kr="zpet">Zpět o bod</button>' +
+      '<button type="button" data-kr="smazat">Smazat trasu</button><button type="button" data-kr="kopirovat">Kopírovat text</button></div>' +
+      '<textarea readonly rows="8" aria-label="Text trasy pro data"></textarea>';
+    frame.append(box);
+    const text = box.querySelector("textarea");
+    const body = [];
+    const line = L.polyline([],{color:"#c00000",weight:4,dashArray:"6 5",interactive:false}).addTo(map);
+    const vrcholy = L.layerGroup().addTo(map);
+    function update() {
+      line.setLatLngs(body);
+      vrcholy.clearLayers();
+      body.forEach(b => L.circleMarker(b,{radius:4,color:"#c00000",weight:2,fillOpacity:1,interactive:false}).addTo(vrcholy));
+      text.value = (id ? "# " + id + (entry ? " – " + entry.p.nazev : "") + "\n" : "") +
+        "misto:\n  - trasa:\n" + body.map(b => "      - [" + b[0].toFixed(6) + ", " + b[1].toFixed(6) + "]").join("\n") +
+        "\n    popis: přibližná trasa zakreslená ručně\n";
+    }
+    const pridej = latlng => { body.push([latlng.lat,latlng.lng]); update(); };
+    drawing = {pridej};
+    map.doubleClickZoom.disable();
+    map.on("click", e => pridej(e.latlng));
+    box.onclick = e => {
+      const b = e.target.closest("[data-kr]");
+      if (!b) return;
+      if (b.dataset.kr === "zpet") body.pop();
+      if (b.dataset.kr === "smazat") body.length = 0;
+      if (b.dataset.kr === "kopirovat") { text.select(); navigator.clipboard?.writeText(text.value); }
+      update();
+    };
+    if (entry) {
+      gisFilters.selected = entry.id;
+      const shape = shapes.get(entry.id);
+      if (shape?.getBounds().isValid()) map.fitBounds(shape.getBounds(),{padding:[35,35],maxZoom:17,animate:false});
+    }
+    update();
+  }
+
   function emphasize() {
+    // Je-li něco vybráno, kontejner dostane třídu; CSS pak ostatní značky a čáry potlačí (sešedí),
+    // vybraná vynikne (obrys + zvětšení). Bez výběru se nepotlačuje nic.
+    canvas.classList.toggle("gis-has-selection", Boolean(gisFilters.selected));
     for (const [id,shape] of shapes) {
       const current = id === gisFilters.selected;
       shape.setStyle({weight:current ? 9 : 6});
       shape.eachLayer(function mark(layer) {
-        const pin = layer.getElement?.()?.querySelector(".gis-pin");
-        pin?.classList.toggle("selected",current);
+        const element = layer.getElement?.();
+        if (element) {
+          if (element.tagName?.toLowerCase() === "path") element.classList.toggle("gis-sel",current);
+          element.querySelector?.(".gis-pin")?.classList.toggle("selected",current);
+        }
         layer.eachLayer?.(mark);
       });
     }
@@ -263,7 +337,8 @@ function openGis(el) {
     try {
       L = await loadLeaflet();
       if (disposed || gisFilters.view !== "map") return;
-      map = L.map(canvas,{scrollWheelZoom:false, attributionControl:false,zoomControl:false});
+      // kolečko myši přibližuje (Ondřej 16. 12. 2026)
+      map = L.map(canvas,{scrollWheelZoom:true, attributionControl:false,zoomControl:false});
       L.control.zoom({zoomInTitle:'Přiblížit',zoomOutTitle:'Oddálit'}).addTo(map);
       L.control.attribution({prefix:false}).addTo(map);
       // podklad: OpenStreetMap (rozhodnutí Ondřeje 23. 11. 2026 – ČÚZK ZTM byla špatně čitelná), mírně odbarvený
@@ -286,6 +361,7 @@ function openGis(el) {
       if (gisFilters.q || gisFilters.state || FO.okruh) fit();
       else map.setView([49.004,14.772],14,{animate:false});
       emphasize();
+      if (gisKreslit() !== null) { startDrawing(); emphasize(); }
       message.textContent = "";
       reset.disabled = false;
     } catch {

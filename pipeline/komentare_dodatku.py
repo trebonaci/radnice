@@ -25,6 +25,7 @@ from pathlib import Path
 import yaml
 
 from pipeline.ai import AIChyba, Brana, StropVyčerpán, overit_citace
+from pipeline.zdroje.prilohy_smluv import odkaz_uryvku
 
 KOREN = Path(__file__).resolve().parents[1]
 MAX_ZNAKU = 180     # tvrdá hranice; AI míří na CIL_ZNAKU (7. 12.: při 160 neprošla třetina dodatků)
@@ -83,7 +84,7 @@ def uryvky_zaznamu(zaznam: dict) -> list[dict]:
     out = []
     for s in zaznam.get("soubory") or []:
         for u in s.get("uryvky_dodatku") or []:
-            out.append({"strana": u["strana"], "text": u["text"], "url": f"{s['url']}#page={u['strana']}"})
+            out.append({"strana": u["strana"], "text": u["text"], "url": odkaz_uryvku(s, u["strana"])})
     return out
 
 
@@ -156,7 +157,7 @@ def dopln(koren: Path = KOREN, brana: Brana | None = None, max_za_beh: int = MAX
         if nove >= max_za_beh:
             break
         prompt = PROMPT.format(max=MAX_ZNAKU, cil=CIL_ZNAKU, predmet=predmety.get(zid, "neuveden"),
-                               uryvky="\n\n".join(f"[strana {u['strana']}] {u['text']}" for u in ur))
+                               uryvky="\n\n".join(f"[strana {u['strana'] or 'neuvedena (text ze skenu)'}] {u['text']}" for u in ur))
         try:
             v = brana.zeptej_se("anotace", prompt, SCHEMA)
         except StropVyčerpán:

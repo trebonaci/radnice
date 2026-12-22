@@ -170,3 +170,51 @@ def test_vicedilna_zakazka_s_jedinou_smlouvou_v_registru():
     z = zasobnik.zapocti(dokl)
     assert [d["zapocteno"] for d in z] == [False, True, True]
     assert zasobnik.cena_pripravy(z)["smlouvy"]["s_dph"] == 300.0
+
+
+def test_stupen_z_textu_smlouvy():
+    """15. 12. 2026 (Stará Hlína): název říká jen „projektová dokumentace“, text smlouvy DVPS i DZS/DPS."""
+    u = [{"url": "https://smlouvy.gov.cz/smlouva/soubor/1/SOD.pdf", "strana": 3,
+          "text": "Celková délka úprav je cca 710 m. Zpracování PD ve stupni pro vydání povolení stavby (dále „DVPS“). "
+                  "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“). Zpracování ZOV, DIO."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u)
+    assert st == "projekt_provadeci" and cit["strana"] == 3
+    assert cit["text"] == "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“)."
+    assert cit["text"] in u[0]["text"]   # doslovná citace
+    u2 = [{"url": "x", "strana": 1, "text": "Projekt ve stupni pro vydání povolení stavby (DVPS)."}]
+    assert zasobnik.stupen_ze_smlouvy(u2)[0] == "projekt_povoleni"
+    assert zasobnik.stupen_ze_smlouvy([{"url": "x", "strana": 1, "text": "Rekonstrukce DPS 1 (dům)."}]) is None
+    d = {"id": "rs-1", "text": "Zpracování projektové dokumentace"}
+    assert zasobnik._stupen_dokladu(d, {"rs-1": u})[0] == "projekt_provadeci"
+    assert zasobnik._stupen_dokladu(d, {}) == ("projekt", None)
+
+
+def test_stupen_z_textu_vylouceni_a_dps_dum():
+    """Nálezy Codexu v #364: vylučující věta se nepočítá, „DPS IA“ neposune citaci jinam."""
+    u = [{"url": "x", "strana": 1, "text": "Předmětem je dokumentace pro povolení stavby. "
+                                            "Dokumentace pro provedení stavby není předmětem této smlouvy."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u)
+    assert st == "projekt_povoleni" and cit["text"] == "Předmětem je dokumentace pro povolení stavby."
+    u2 = [{"url": "x", "strana": 1, "text": "DPS IA a DPS IC. Zpracování DSP. Cena činí 100 Kč. Termín je rok 2027."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u2)
+    assert st == "projekt_povoleni" and cit["text"] == "Zpracování DSP."
+
+
+def test_citace_bez_odrazky_z_pdf():
+    u = [{"url": "x", "strana": 1, "text": "Délka 710 m. \uf02d Zpracování PD ve stupni DZS/DPS. Další."}]
+    st, cit = zasobnik.stupen_ze_smlouvy(u)
+    assert st == "projekt_provadeci" and cit["text"] == "Zpracování PD ve stupni DZS/DPS." and cit["text"] in u[0]["text"]
+
+
+def test_vyluka_jen_ve_vlastni_klauzuli():
+    """Úklid #326 (nález Codexu v #365): výluka jiné služby v téže větě stupeň neruší."""
+    u = [{"url": "x", "strana": 1, "text": "Zhotovitel zpracuje dokumentaci pro provedení stavby, která nezahrnuje autorský dozor."}]
+    assert zasobnik.stupen_ze_smlouvy(u)[0] == "projekt_provadeci"
+    u = [{"url": "x", "strana": 1, "text": "Kromě dokumentace pro povolení stavby zhotovitel zpracuje také dokumentaci pro provedení stavby."}]
+    assert zasobnik.stupen_ze_smlouvy(u)[0] == "projekt_provadeci"
+    u = [{"url": "x", "strana": 1, "text": "Předmětem je dokumentace pro povolení stavby. "
+                                           "Dokumentace pro provedení stavby není předmětem této smlouvy."}]
+    assert zasobnik.stupen_ze_smlouvy(u)[0] == "projekt_povoleni"
+    u = [{"url": "x", "strana": 1, "text": "Smlouva nezahrnuje dokumentaci pro povolení stavby, "
+                                           "dokumentaci pro provedení stavby ani autorský dozor."}]
+    assert zasobnik.stupen_ze_smlouvy(u) is None

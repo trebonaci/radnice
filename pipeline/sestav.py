@@ -26,12 +26,15 @@ from pipeline import smlouvy as modul_smlouvy
 from pipeline.jmena import zakryj_jmena
 from pipeline import dotace as modul_dotace
 from pipeline import projekty as modul_projekty
+from pipeline import sprm_aktivity as modul_sprm_aktivity
+from pipeline import napady_vazby as modul_napady_vazby
 from pipeline import zasobnik as modul_zasobnik
 from pipeline import harmonogram as modul_harmonogram
 from pipeline import terminy as modul_terminy
 from pipeline import relevance as modul_relevance
 from pipeline import duvody_dodatku as modul_duvody
 from pipeline import komentare_dodatku as modul_komentare
+from pipeline import ukoncene_smlouvy as modul_ukoncene_smlouvy
 from pipeline import ukonceni as modul_ukonceni
 from pipeline import ukazatele as modul_ukazatele
 from pipeline import mapa as modul_mapa
@@ -411,6 +414,8 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     chyby += (chyby_z + modul_rozpocet_zmeny.zkontroluj(rozpocet_zmeny, koren)
               + modul_rozpocet_zmeny.porovnej_s_usnesenimi(rozpocet_zmeny, rozpoctova_opatreni))
     modul_rozpocet_zmeny.doplnit_rozpocet(rozpocet, rozpocet_zmeny)
+    # smlouvy, od kterých město odstoupilo: registr to neukazuje, doklad je v zápisu
+    chyby += modul_ukoncene_smlouvy.dopln(koren, smlouvy, manifest)
     vystup = {"jednani": jednani, "usneseni": usneseni, "hlasovani": hlasovani, "zakazky": zakazky,
               "smlouvy": smlouvy, "rozpoctova_opatreni": rozpoctova_opatreni, "rozpocet": rozpocet,
               "rozpocet_zmeny": rozpocet_zmeny,
@@ -421,6 +426,9 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     # pracovní zásobník projektů a náměty ze Strategického plánu (#172)
     vystup["zasobnik"], chyby_z2 = modul_zasobnik.sestav(koren, vystup, vystup["projekty"])
     chyby += chyby_z2
+    # rozpracování aktivit Strategického plánu: stav a napojení (#331)
+    vystup["sprm_aktivity"], chyby_sa = modul_sprm_aktivity.sestav(koren, vystup, modul_projekty.nacti_sprm(koren)[0])
+    chyby += chyby_sa
     # mapa investic (#180): ulice liniově, budovy bodově (RÚIAN), náměty SPRM bodově
     vystup["mapa"], chyby_m, _upozorneni_m = modul_mapa.sestav(
         koren, vystup["projekty"], vystup["zasobnik"], modul_zasobnik.nacti(koren), modul_projekty.nacti_sprm(koren)[0])
@@ -430,6 +438,8 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     # měkké aktivity: karty míst a služeb + proud „Co se mění“ (#183); místa jsou body na mapě
     vystup["mista"], vystup["zmeny"], chyby_mi = modul_mista.sestav(koren, vystup, vystup["projekty"], vystup["zasobnik"])
     chyby += chyby_mi
+    # vazby nápadů občanů na projekty pro trebonaci.cz (#353)
+    vystup["napady_vazby"] = modul_napady_vazby.sestav(vystup["zasobnik"], vystup.get("projekty"))
     # přehled dění na radnici pro web (#187): změny, investice a příprava, nejnovější nahoře
     vystup["prehled"] = modul_prehled.sestav(vystup["zmeny"], vystup["projekty"], vystup["zasobnik"])
     vystup["mapa"] += [{"id": m["id"], "typ": "misto", "nazev": m["nazev"], "faze": None, "oblast": m["oblast"],
@@ -532,7 +542,7 @@ def main() -> int:
         (data / f"{nazev}.json").write_text(serializuj(obsah), encoding="utf-8")
     print(f"jednání {len(vystup['jednani'])}, usnesení {len(vystup['usneseni'])}, hlasování {len(vystup['hlasovani'])}, "
           f"zakázky {len(vystup['zakazky'])}, smlouvy {len(vystup['smlouvy'])}, "
-          f"položky RO {len(vystup['rozpoctova_opatreni'])}, rozpočet {len(vystup['rozpocet'])}, změny rozpočtu {len(vystup['rozpocet_zmeny'])}, projekty {len(vystup['projekty'])}, zásobník {len(vystup['zasobnik'])}, ukazatele {len(vystup['ukazatele'])}, mapa {sum(1 for m in vystup['mapa'] if m['geometrie'])}/{len(vystup['mapa'])}, místa {len(vystup['mista'])}, změny {len(vystup['zmeny'])}, přehled {len(vystup['prehled'])}, okruhy {len(vystup['okruhy'])}, zprávy {len(vystup['zpravy'])}, dotace {len(vystup['dotace'])}")
+          f"položky RO {len(vystup['rozpoctova_opatreni'])}, rozpočet {len(vystup['rozpocet'])}, změny rozpočtu {len(vystup['rozpocet_zmeny'])}, projekty {len(vystup['projekty'])}, zásobník {len(vystup['zasobnik'])}, aktivity SPRM {len(vystup['sprm_aktivity'])}, ukazatele {len(vystup['ukazatele'])}, mapa {sum(1 for m in vystup['mapa'] if m['geometrie'])}/{len(vystup['mapa'])}, místa {len(vystup['mista'])}, změny {len(vystup['zmeny'])}, přehled {len(vystup['prehled'])}, okruhy {len(vystup['okruhy'])}, zprávy {len(vystup['zpravy'])}, dotace {len(vystup['dotace'])}")
     for c in chyby:
         print("CHYBA:", c, file=sys.stderr)
     return 1 if chyby else 0

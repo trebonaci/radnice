@@ -42,10 +42,10 @@ KOREN = Path(__file__).resolve().parent.parent
 ZAMEK_STARY = 2 * 3600     # zámek starší než 2 hodiny považujeme za zbylý po pádu
 POKLES = 0.5               # výstup pod touto částí dosavadního počtu = podezřelý pokles
 # ručně spravované soubory mimo podadresáře, které sestavení čte (#153: zásobník projektů)
-RUCNI_SOUBORY = ("data/zasobnik.yaml", "data/mista.yaml", "data/aktivity.yaml")
+RUCNI_SOUBORY = ("data/zasobnik.yaml", "data/mista.yaml", "data/aktivity.yaml", "data/sprm_aktivity.yaml")
 # zásobník se legitimně zmenšuje (položka se stane kartou, kandidát se zařadí)
-BEZ_KONTROLY_POKLESU = {"zasobnik", "ukazatele", "mapa", "harmonogram", "prehled", "terminy", "zpravy"}
-VYSTUPY = ("jednani", "usneseni", "hlasovani", "zakazky", "smlouvy", "rozpoctova_opatreni", "rozpocet", "rozpocet_zmeny", "projekty", "investice", "dotace", "zasobnik", "ukazatele", "mapa", "mista", "zmeny", "harmonogram", "prehled", "terminy", "zpravy")
+BEZ_KONTROLY_POKLESU = {"zasobnik", "napady_vazby", "sprm_aktivity", "ukazatele", "mapa", "harmonogram", "prehled", "terminy", "zpravy"}
+VYSTUPY = ("jednani", "usneseni", "hlasovani", "zakazky", "smlouvy", "rozpoctova_opatreni", "rozpocet", "rozpocet_zmeny", "projekty", "investice", "dotace", "zasobnik", "napady_vazby", "sprm_aktivity", "ukazatele", "mapa", "mista", "zmeny", "harmonogram", "prehled", "terminy", "zpravy")
 
 
 class ZamekObsazen(Exception):
@@ -296,8 +296,10 @@ def _beh(koren: Path, zdroje: list[Zdroj], dnes: date, ted: datetime) -> int:
         try:
             stazeno = zdroj.stahni(manifest, dnes)
         except ChybaZdroje as e:
+            # výpadek webu města nesmí zahodit data z ostatních zdrojů (20. 12. 2026): zápisy zůstanou, jak jsou
             zaznam["zdroje"].append({"nazev": zdroj.nazev, "stav": "nedostupny"})
-            return zastav([f"{zdroj.nazev}: zdroj nedostupný: {e}"])
+            zaznam["upozorneni"].append(f"{zdroj.nazev}: zdroj nedostupný, zůstávají poslední správná data: {e}")
+            continue
         chyby = zdroj.zkontroluj(stazeno, manifest)
         zaznam["zdroje"].append({"nazev": zdroj.nazev, "stav": "chyba" if chyby else "ok",
                                  "odkazu": stazeno.odkazu, "stazeno": len(stazeno.dokumenty)})
@@ -309,7 +311,7 @@ def _beh(koren: Path, zdroje: list[Zdroj], dnes: date, ted: datetime) -> int:
     # 2. staging: změny a sestavení nad kopií, ostrá data se zatím nedotknou
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        for podadresar in ("raw/texty", "raw/ezak", "raw/smlouvy", "raw/rozpocet", "raw/sprm", "raw/ruian", "anotace", "config", "data/projekty"):
+        for podadresar in ("raw/texty", "raw/ezak", "raw/smlouvy", "raw/rozpocet", "raw/sprm", "raw/napady", "raw/ruian", "anotace", "config", "data/projekty"):
             if (koren / podadresar).exists():
                 shutil.copytree(koren / podadresar, stage / podadresar)
         for soubor in RUCNI_SOUBORY:

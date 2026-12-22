@@ -1,0 +1,71 @@
+name: Dorovnání
+
+# PR v konfliktu s main. Soubory data/*.json se generují a raw/ jsou stažené zdroje, takže u obojího platí verze z main
+# a data se sestaví znovu.
+# Konflikt jinde předá Sloučení člověku až po tomto pokusu.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        required: true
+        type: number
+
+concurrency:
+  group: dorovnani-${{ inputs.pr }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  dorovnani:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ inputs.pr }}
+    steps:
+      - name: Větev PR
+        id: pr
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" > pr.json
+          jq -e --arg r "$GITHUB_REPOSITORY" '.state == "open" and .head.repo.full_name == $r and (.head.ref | startswith("claude/"))' pr.json
+          echo "vetev=$(jq -r .head.ref pr.json)" >> "$GITHUB_OUTPUT"
+          echo "zaklad=$(jq -r .base.ref pr.json)" >> "$GITHUB_OUTPUT"      # navazující PR může mířit do jiné větve než main
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.pr.outputs.vetev }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - name: Sloučit základní větev a znovu sestavit data
+        env:
+          VETEV: ${{ steps.pr.outputs.vetev }}
+          ZAKLAD: ${{ steps.pr.outputs.zaklad }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          predat() {
+            gh pr edit "$PR" --add-label potrebuje-cloveka
+            gh pr comment "$PR" --body "$1"
+            exit 0
+          }
+          if ! git merge --no-edit -q "origin/$ZAKLAD"; then
+            jine=$(git diff --name-only --diff-filter=U | grep -vE '^(data/[^/]+\.json|raw/.+)$' || true)
+            [ -z "$jine" ] || predat "PR je v konfliktu s větví $ZAKLAD v souborech, které nejde vygenerovat: $(echo "$jine" | tr '\n' ' ')"
+            git diff --name-only --diff-filter=U | xargs git checkout --theirs --
+            git add -A
+            git commit -q --no-edit
+          fi
+          python -m pipeline.sestav || predat "Po sloučení s větví $ZAKLAD neprošlo sestavení dat."
+          git add -A data
+          git diff --cached --quiet || git commit -q -m "Sestavit data po sloučení $ZAKLAD"
+          git push origin "HEAD:refs/heads/$VETEV"
+          gh workflow run ci.yml --ref "$VETEV"

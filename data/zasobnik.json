@@ -74,11 +74,13 @@
           ]
         },
         "zaplaceno": {
-          "s_dph": 110715.0,
-          "bez_dph": 91500.0,
+          "s_dph": 775005.0,
+          "bez_dph": 640500.0,
           "citace": [
             "<cena_za_rok_s_dph>110715.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_bez_dph>91500.00</cena_za_rok_bez_dph>"
+            "<cena_za_rok_s_dph>664290.00</cena_za_rok_s_dph>",
+            "<cena_za_rok_bez_dph>91500.00</cena_za_rok_bez_dph>",
+            "<cena_za_rok_bez_dph>549000.00</cena_za_rok_bez_dph>"
           ]
         },
         "dodatek": false,
@@ -126,7 +128,7 @@
         "pocet": 0
       },
       "zaplaceno": {
-        "s_dph": 110715.0,
+        "s_dph": 775005.0,
         "bez_dph": null,
         "pocet": 1,
         "druh": "zaplaceno"
@@ -140,6 +142,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -230,6 +233,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -320,6 +324,18 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [
+      {
+        "id": 686,
+        "nazev": "Tudy by měla vést cyklostezka",
+        "stav": "nahlaseno",
+        "stav_nazev": "Nahlášeno městu",
+        "podpora": 5,
+        "diskuse": 0,
+        "url": "https://trebonaci.cz/nase-priority/#napad-686",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -501,6 +517,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -627,6 +644,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -717,6 +735,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -883,6 +902,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -973,6 +993,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1063,6 +1084,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1175,6 +1197,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1265,6 +1288,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1355,6 +1379,18 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [
+      {
+        "id": 790,
+        "nazev": "Přechod",
+        "stav": "bez_stavu",
+        "stav_nazev": "Bez stavu",
+        "podpora": 4,
+        "diskuse": 1,
+        "url": "https://trebonaci.cz/nase-priority/#napad-790",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1459,6 +1495,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1575,6 +1612,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1677,6 +1715,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1803,6 +1842,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1907,6 +1947,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1997,6 +2038,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -2087,6 +2129,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -2177,6 +2220,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -2267,6 +2311,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -2357,6 +2402,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
@@ -2447,6 +2493,18 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [
+      {
+        "id": 1007,
+        "nazev": "Obchod",
+        "stav": "bez_stavu",
+        "stav_nazev": "Bez stavu",
+        "podpora": 0,
+        "diskuse": 0,
+        "url": "https://trebonaci.cz/nase-priority/#napad-1007",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "okruh": "rozvoj_sprava",
     "okruh_podle": "téma"
   },
@@ -2561,6 +2619,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "bydleni_pece",
     "okruh_podle": "téma"
   },
@@ -2674,6 +2733,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "spolecnosti",
     "okruh_podle": "téma"
   },
@@ -2787,6 +2847,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "spolecnosti",
     "okruh_podle": "téma"
   },
@@ -2953,6 +3014,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "spolecnosti",
     "okruh_podle": "téma"
   },
@@ -3041,6 +3103,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "spolecnosti",
     "okruh_podle": "téma"
   },
@@ -3143,6 +3206,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "spolecnosti",
     "okruh_podle": "téma"
   },
@@ -3231,6 +3295,7 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
+    "napady": [],
     "okruh": "spolecnosti",
     "okruh_podle": "téma"
   },
@@ -3389,6 +3454,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -3676,6 +3742,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -3816,6 +3883,7 @@
         "zdroj": "https://trebonaci.cz/wp-json/trebonaci/v1/projekty"
       }
     ],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -3914,6 +3982,7 @@
     ],
     "faze": "realizovano",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -4046,6 +4115,7 @@
     ],
     "faze": "realizovano",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -4142,6 +4212,7 @@
     ],
     "faze": "realizovano",
     "sprm": [],
+    "napady": [],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },

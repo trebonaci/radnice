@@ -333,8 +333,8 @@ def test_pripominky_24_11_filtr_menu_a_rozbalovani_stavu():
     html = build.sestav()
     # filtr: render si pamatuje posun a při stejné stránce ho vrací (žádný skok na začátek)
     assert "yPosun=window.scrollY" in html and "function posun2(pred,nyni)" in html
-    # nahoru se jde jen při přechodu na jinou stránku (posun2) a na kartu akce
-    assert html.count("window.scrollTo(0,0)") == 2
+    # nahoru se jde jen při přechodu na jinou stránku (posun2), na kartu akce a na kartu projektu v zásobníku (#348)
+    assert html.count("window.scrollTo(0,0)") == 3
     # menu je samostatný prvek za hlavičkou, aby lepkavost platila pro celou stránku
     assert '</header>\n<nav id="menu"' in html
     assert "nav#menu.skryte{transform:translateY(-100%)}" in html
@@ -471,3 +471,65 @@ def test_dodatky_neuplna_cena_a_termin_s_cenou(tmp_path):
     f.write_text(js, encoding="utf-8")
     out = json.loads(subprocess.run(["node", str(f)], capture_output=True, text=True, check=True).stdout)
     assert out == [["a", True, False], ["b", False, True]]
+
+
+def test_karta_projektu_v_zasobniku():
+    """#348: připravovaný projekt má vlastní kartu na /priprava-<id>, seznam na ni odkazuje a šablona částky nesčítá."""
+    html = build.sestav()
+    assert "function kartaPripravy(x)" in html
+    assert 'if(h.startsWith("priprava-")){const x=zVse().find(' in html
+    assert 'href="/priprava-${esc(x.id)}"' in html
+    karta = html[html.index("function kartaPripravy(x)"):html.index("function zasobnik(){")]
+    assert "sm.s_dph+" not in karta and "sm.bez_dph+" not in karta
+
+
+def test_karta_pripravy_napady_a_presmerovani():
+    """#350: blok nápadů na kartě, odznak v seznamu a přesměrování na kartu investice."""
+    html = build.sestav()
+    assert 'class="kp-napady"' in html and 'class="zn-napad"' in html
+    assert "projekt přešel do investic (#350)" in html
+
+
+def test_karta_realizovaneho_projektu():
+    """#350: realizovaný projekt ze zásobníku má kartu (odkazují na něj nápady), jen ho nevypisuje seznam."""
+    html = build.sestav()
+    assert 'const zVse=()=>Z.filter(x=>x.typ==="polozka");' in html
+    assert 'const x=zVse().find(y=>"priprava-"+y.id===h)' in html
+    assert "stavba má ukončené plnění" in html and 'const hotovo=x.faze==="realizovano",krok=hotovo?4:1;' in html
+    assert '(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění")' in html   # doklad o dokončení (Codex #355)
+
+
+def test_napady_na_karte_investice():
+    """#350: blok nápadů občanů sdílí karta přípravy i karta investice."""
+    html = build.sestav()
+    assert "function blokNapadu(napady)" in html
+    assert "${blokNapadu(p.napady)}" in html and "${blokNapadu(x.napady)}" in html
+
+
+def test_stupen_pripravy_citace_a_nevime():
+    """Stupeň z textu smlouvy má citaci; u obecného „projektu“ karta nepíše „zatím ne“, ale „nevíme“."""
+    html = build.sestav()
+    assert 'const obecnyProjekt=x.pripravenost.stupen==="projekt";' in html
+    assert 'Podle textu smlouvy (${x.pripravenost.citace.strana?"str. "+x.pripravenost.citace.strana:' in html
+    # citace ze skenu bez čísla strany (OCR Hlídače státu, 16. 12. 2026) nesmí ukázat „str. null“
+    assert '"sken převedený na text Hlídačem státu"' in html
+    assert '${t.strana?"strana "+t.strana:"text naskenované smlouvy na Hlídači státu"}' in html
+
+
+def test_ilustracni_obrazky_akci():
+    """#396: každý obrázek má akci, popis pro nevidomé, obě velikosti do 250 kB a na kartě štítek, že jde o AI ilustraci."""
+    import json
+    slozka = build.SABLONA.parent / "obr" / "akce"
+    popisy = json.loads((slozka / "popisy.json").read_text(encoding="utf-8"))
+    akce = {p["id"] for p in json.loads((build.KOREN / "data" / "projekty.json").read_text(encoding="utf-8"))}
+    assert popisy and set(popisy) <= akce
+    ocekavane = {f"{i}-{s}.webp" for i in popisy for s in (640, 1280)}
+    assert {f.name for f in slozka.glob("*.webp")} == ocekavane
+    for f in slozka.glob("*.webp"):
+        assert f.stat().st_size <= 250_000, f.name
+    for i, x in popisy.items():
+        assert x["popis"].endswith("."), i
+        assert set(x.get("faze", [])) <= {"pripravuje_se", "soutezi_se", "probiha", "dokonceno"}, i
+    assert len({x["popis"] for x in popisy.values()}) == len(popisy)   # žádný popis zkopírovaný od jiné akce
+    html = build.sestav()
+    assert "Ilustrační obrázek (AI)" in html and popisy["auto-vz-970"]["popis"] in html

@@ -1,5 +1,239 @@
 [
   {
+    "id": "rs-40717010",
+    "id_smlouvy": "38306402",
+    "id_verze": "40717010",
+    "subjekt_ico": "00247618",
+    "subjekt_nazev": "Město Třeboň",
+    "strany": [
+      {
+        "nazev": "fyzická osoba",
+        "ico": null,
+        "fyzicka_osoba": true,
+        "prijemce": true,
+        "jmeno_podnikatele": "Jiří Jokl"
+      }
+    ],
+    "predmet": "Dodatek č. 3 ke smlouvě o dílo: Revitalizace kolonády Bertiných lázní",
+    "datum_uzavreni": "2026-12-08",
+    "datum_zverejneni": "2026-12-09",
+    "cislo_smlouvy": "750/9616/26/3",
+    "castky": [
+      {
+        "hodnota": -145868.04,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": true,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaVcetneDph\": \"-145868.04\"",
+        "poznamka": "2026-12.json; záznam idVerze 40717010"
+      }
+    ],
+    "cena_neuvedena": false,
+    "navazuje_na": "36388372",
+    "evidencni_cislo_zakazky": null,
+    "url": "https://smlouvy.gov.cz/smlouva/40717010",
+    "zdroj": "2026-12.json"
+  },
+  {
+    "id": "rs-40716814",
+    "id_smlouvy": "38306210",
+    "id_verze": "40716814",
+    "subjekt_ico": "00247618",
+    "subjekt_nazev": "Město Třeboň",
+    "strany": [
+      {
+        "nazev": "Renostav Třeboň s.r.o.",
+        "ico": "11774258",
+        "fyzicka_osoba": false,
+        "prijemce": true,
+        "jmeno_podnikatele": null
+      }
+    ],
+    "predmet": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "datum_uzavreni": "2026-12-07",
+    "datum_zverejneni": "2026-12-09",
+    "cislo_smlouvy": "750/9919/26",
+    "castky": [
+      {
+        "hodnota": 1616463.58,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": false,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaBezDph\": \"1616463.58\"",
+        "poznamka": "2026-12.json; záznam idVerze 40716814"
+      },
+      {
+        "hodnota": 1810439.21,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": true,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaVcetneDph\": \"1810439.21\"",
+        "poznamka": "2026-12.json; záznam idVerze 40716814"
+      }
+    ],
+    "cena_neuvedena": false,
+    "navazuje_na": null,
+    "evidencni_cislo_zakazky": null,
+    "url": "https://smlouvy.gov.cz/smlouva/40716814",
+    "zdroj": "2026-12.json"
+  },
+  {
+    "id": "rs-40700050",
+    "id_smlouvy": "38290238",
+    "id_verze": "40700050",
+    "subjekt_ico": "28136853",
+    "subjekt_nazev": "Městská Vodohospodářská s.r.o.",
+    "strany": [
+      {
+        "nazev": "JIPAMA s.r.o.",
+        "ico": "25159224",
+        "fyzicka_osoba": false,
+        "prijemce": false,
+        "jmeno_podnikatele": null
+      }
+    ],
+    "predmet": "Obnova zemního hydrantu včetně šoupěte Svobody 1015",
+    "datum_uzavreni": "2026-07-15",
+    "datum_zverejneni": "2026-12-09",
+    "cislo_smlouvy": null,
+    "castky": [
+      {
+        "hodnota": 134635.5,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": false,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaBezDph\": \"134635.5\"",
+        "poznamka": "2026-12.json; záznam idVerze 40700050"
+      },
+      {
+        "hodnota": 162908.0,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": true,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaVcetneDph\": \"162908\"",
+        "poznamka": "2026-12.json; záznam idVerze 40700050"
+      }
+    ],
+    "cena_neuvedena": false,
+    "navazuje_na": null,
+    "evidencni_cislo_zakazky": null,
+    "url": "https://smlouvy.gov.cz/smlouva/40700050",
+    "zdroj": "2026-12.json"
+  },
+  {
+    "id": "rs-40699966",
+    "id_smlouvy": "38290158",
+    "id_verze": "40699966",
+    "subjekt_ico": "28136853",
+    "subjekt_nazev": "Městská Vodohospodářská s.r.o.",
+    "strany": [
+      {
+        "nazev": "JIPAMA s.r.o.",
+        "ico": "25159224",
+        "fyzicka_osoba": false,
+        "prijemce": false,
+        "jmeno_podnikatele": null
+      }
+    ],
+    "predmet": "Obnova kanalizační šachty Svobody 1015",
+    "datum_uzavreni": "2026-07-15",
+    "datum_zverejneni": "2026-12-09",
+    "cislo_smlouvy": null,
+    "castky": [
+      {
+        "hodnota": 166649.0,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": false,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaBezDph\": \"166649\"",
+        "poznamka": "2026-12.json; záznam idVerze 40699966"
+      },
+      {
+        "hodnota": 201645.0,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": true,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaVcetneDph\": \"201645\"",
+        "poznamka": "2026-12.json; záznam idVerze 40699966"
+      }
+    ],
+    "cena_neuvedena": false,
+    "navazuje_na": null,
+    "evidencni_cislo_zakazky": null,
+    "url": "https://smlouvy.gov.cz/smlouva/40699966",
+    "zdroj": "2026-12.json"
+  },
+  {
+    "id": "rs-40698978",
+    "id_smlouvy": "38289218",
+    "id_verze": "40698978",
+    "subjekt_ico": "28136853",
+    "subjekt_nazev": "Městská Vodohospodářská s.r.o.",
+    "strany": [
+      {
+        "nazev": "K - BUILDING CB, a.s.",
+        "ico": "26105594",
+        "fyzicka_osoba": false,
+        "prijemce": false,
+        "jmeno_podnikatele": null
+      }
+    ],
+    "predmet": "Obnova odlehčovací komory",
+    "datum_uzavreni": "2026-10-21",
+    "datum_zverejneni": "2026-12-09",
+    "cislo_smlouvy": null,
+    "castky": [
+      {
+        "hodnota": 345825.0,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": false,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaBezDph\": \"345825\"",
+        "poznamka": "2026-12.json; záznam idVerze 40698978"
+      },
+      {
+        "hodnota": 418448.25,
+        "mena": "CZK",
+        "jednotka": "Kč",
+        "s_dph": true,
+        "druh": "smluvni",
+        "obdobi": null,
+        "k_datu": null,
+        "citace": "\"hodnotaVcetneDph\": \"418448.25\"",
+        "poznamka": "2026-12.json; záznam idVerze 40698978"
+      }
+    ],
+    "cena_neuvedena": false,
+    "navazuje_na": null,
+    "evidencni_cislo_zakazky": null,
+    "url": "https://smlouvy.gov.cz/smlouva/40698978",
+    "zdroj": "2026-12.json"
+  },
+  {
     "id": "rs-40679930",
     "id_smlouvy": "38270970",
     "id_verze": "40679930",
@@ -18396,7 +18630,21 @@
     "navazuje_na": null,
     "evidencni_cislo_zakazky": null,
     "url": "https://smlouvy.gov.cz/smlouva/37769705",
-    "zdroj": "2026-04.json"
+    "zdroj": "2026-04.json",
+    "ukonceni": {
+      "stitek": "Odstoupeno od smlouvy",
+      "text": "Prodej se neuskutečnil. Zastupitelstvo 20. 4. 2026 schválilo odstoupení od kupní smlouvy z 15. 1. 2026, protože kupující nezaplatil kupní cenu 11 130 000 Kč. Zároveň schválilo nový záměr prodeje.",
+      "datum": "2026-04-20",
+      "usneseni": "ZM 37/2026-28",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id14610/Z-28-26-04-20-A.pdf#page=4",
+      "citace": [
+        "odstoupení od kupní smlouvy mezi městem Třeboň",
+        "z důvodu, že kupní cena ve výši 11.130.000,00 Kč vyplývající z kupní smlouvy uzavřené dne 15.01.2026",
+        "zveřejnění záměru prodeje pozemku p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2"
+      ],
+      "jistota": "dolozeno",
+      "text_ai": true
+    }
   },
   {
     "id": "rs-37765261",

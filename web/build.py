@@ -115,6 +115,7 @@ def sestav(nahled: bool = False) -> str:
         "__USNESENI__": _vloz(usneseni_pro_web(_json("usneseni"), _json("jednani"))),
         "__INVESTICE__": _vloz((investice or [None])[-1]),
         "__KPI__": _vloz(kpi_investic(_json("projekty") or [], (investice or [None])[-1])),
+        "__ILUSTRACE__": _vloz(json.loads((SABLONA.parent / "obr" / "akce" / "popisy.json").read_text(encoding="utf-8"))),
         "__STITEK__": stitek,
         "__DATUM__": datum,
     }
@@ -151,7 +152,7 @@ def main() -> None:
     # načítané napříč doménami (CORS níže), aktualizuje je denní běh pipeline automaticky.
     data_cil = cil / "data"
     data_cil.mkdir(exist_ok=True)
-    for nazev in ("prehled", "ukazatele", "beh"):
+    for nazev in ("prehled", "ukazatele", "beh", "napady_vazby"):   # napady_vazby: detail nápadu na trebonaci.cz (#353)
         zdroj = KOREN / "data" / f"{nazev}.json"
         if zdroj.exists():
             shutil.copyfile(zdroj, data_cil / f"{nazev}.json")

@@ -61,7 +61,7 @@ class Web:
 
 @pytest.fixture
 def koren(tmp_path):
-    for d in ("raw/texty", "anotace", "config", "data"):
+    for d in ("raw/texty", "raw/napady", "anotace", "config", "data"):   # raw/napady: vazby nápadů v zasobnik.yaml (#350)
         shutil.copytree(KOREN / d, tmp_path / d)
     shutil.copy(KOREN / "raw" / "manifest.json", tmp_path / "raw" / "manifest.json")
     jen_pilot(tmp_path)
@@ -192,11 +192,11 @@ def test_zmeneny_text_rozbije_citace_beh_se_zastavi_a_data_zustanou(koren):
 def test_vypadek_zdroje_zachova_posledni_data(koren):
     web = Web()
     web.vypadek = True
-    pred = zaloha_dat(koren)
-    assert spust(koren, web) == 1
-    assert zaloha_dat(koren) == pred
+    manifest = json.loads(cti(koren, "raw/manifest.json"))
+    assert spust(koren, web) == 0          # výpadek webu města nesmí zahodit data z ostatních zdrojů
+    assert json.loads(cti(koren, "raw/manifest.json")) == manifest
     b = json.loads(cti(koren, "data/beh.json"))
-    assert b["stav"] == "zastaveno" and "nedostupný" in b["chyby"][0]
+    assert b["stav"] == "ok" and b["zdroje"][0]["stav"] == "nedostupny" and "nedostupný" in b["upozorneni"][-1]
 
 
 def test_prazdna_stranka_zastavi_beh(koren):

@@ -784,6 +784,8 @@ def sestav(koren: Path, data: dict) -> tuple[list[dict], list[str]]:
         if aktivity and int(pr["sprm_id"]) not in aktivity:
             chyby.append(f"sprm_pravidla: aktivita {pr['sprm_id']} v evidenci SPRM není")
     yaml_podle_id = {}
+    from pipeline import zasobnik as modul_zasobnik   # až tady: zasobnik importuje projekty
+    napady = modul_zasobnik.nacti_napady(koren)
     for p in nacti_projekty(koren):
         for pole in ("id", "nazev", "vazby"):
             if not p.get(pole):
@@ -808,12 +810,17 @@ def sestav(koren: Path, data: dict) -> tuple[list[dict], list[str]]:
         for i in p.get("sprm") or []:
             if aktivity and int(i) not in aktivity:
                 chyby.append(f"projekt {p['id']}: aktivita SPRM {i} v evidenci není")
+        chyby_n = modul_zasobnik.chyby_napadu(f"projekt {p['id']}", p.get("napady"), napady)
+        chyby += chyby_n
         yaml_podle_id[p["id"]] = p
         vysledek.append(sestav_projekt(p, data))
+        if p.get("napady") and not chyby_n:   # chybná vazba se jen nahlásí (úklid #326), nespadne na int()   # nápady občanů, ze kterých investice vzešla (#350) – ruční vazba
+            vysledek[-1]["napady"] = modul_zasobnik.napady_polozky(p, napady)
     if not chyby:
         auto = automaticke_projekty(data, vysledek)
         yaml_podle_id.update({p["id"]: p for p in auto})
         vysledek += [sestav_projekt(p, data) for p in auto]
+        chyby += napady_automatickych(koren, vysledek, napady)
     for k in vysledek:
         k["sprm"] = prirad_sprm(k, yaml_podle_id.get(k["id"], {}), aktivity, pravidla)
     return vysledek, chyby
@@ -837,6 +844,23 @@ def _vzor_nazvu(nazev: str) -> str:
     jadro = re.sub(r"\s*v Třeboni$", "", jadro)
     casti = [re.escape(x) for x in re.split(r"\s*[–-]\s*", jadro)]
     return r"\s*[–-]\s*".join(x.replace(r"\ ", r"\s+") for x in casti)
+
+
+def napady_automatickych(koren: Path, karty: list[dict], napady: dict[int, dict] | None) -> list[str]:
+    """Doplní `napady` automatickým kartám podle config/napady_investic.yaml (nemají vlastní YAML). Vrací chyby."""
+    from pipeline import zasobnik as modul_zasobnik
+    cesta = koren / "config" / "napady_investic.yaml"
+    vazby = (yaml.safe_load(cesta.read_text(encoding="utf-8")) or {}) if cesta.exists() else {}
+    podle_id = {k["id"]: k for k in karty if k.get("automaticka")}
+    chyby = []
+    for pid, ids in vazby.items():
+        if pid not in podle_id:
+            continue   # výpadek zdroje nesmí shodit běh; zaniklou kartu ohlásí test_vazby_automatickych_karet_plati
+        chyby_n = modul_zasobnik.chyby_napadu(f"napady_investic {pid}", ids, napady)
+        chyby += chyby_n
+        if not chyby_n:
+            podle_id[pid]["napady"] = modul_zasobnik.napady_polozky({"napady": ids}, napady)
+    return chyby
 
 
 def automaticke_projekty(data: dict, rucni: list[dict]) -> list[dict]:
