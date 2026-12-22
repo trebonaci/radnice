@@ -8,10 +8,21 @@ jednani:
   druh: mimoradne
   datum: "2026-06-01"
   obdobi: "2022-2026"
-  pritomno: 25
+  pritomno: 24
   clenu: 25
-  citace: "Přítomni: dle prezenční listiny přítomno 25 členů ZM."
+  citace: "Podle prezenční listiny byla v úvodu přítomna nadpoloviční většina volených členů 24."
   dokument_id: zapis-zm-2026-06-01
+  pritomnost_zmeny:
+    - cas: "18:02"
+      udalost: prichod
+      osoba: MVDr. Jiří Skála
+      pocet: 25
+      citace: "18:02 hodin příchod MVDr. Jiří Skála (počet přítomných 25)"
+    - cas: "19:12"
+      udalost: odchod
+      osoba: MVDr. Jiří Skála
+      pocet: 24
+      citace: "19:12 hodin odchod MVDr. Jiří Skála (počet přítomných 24)"
 
 usneseni:
   zm-2026-j29-u49:

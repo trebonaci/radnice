@@ -2155,9 +2155,10 @@
     "proti": 10,
     "zdrzel": 0,
     "jmenovite": null,
-    "usneseni_id": "zm-2026-j29-u50",
-    "typ": "volba_kandidata",
-    "predmet": "Výsledek hlasování: (počet přítomných 25)",
+    "usneseni_id": null,
+    "typ": "postup",
+    "predmet": "Hlasování o návrhu Zdeňka Mráze ukončit diskusi zastupitelů",
+    "vysledek": "prijato",
     "hlasu_celkem": 25
   },
   {
@@ -2168,10 +2169,24 @@
     "proti": 12,
     "zdrzel": 0,
     "jmenovite": null,
-    "usneseni_id": "zm-2026-j29-u50",
-    "typ": "volba_kandidata",
-    "predmet": "Výsledek hlasování: (počet přítomných 24)",
+    "usneseni_id": null,
+    "typ": "postup",
+    "predmet": null,
+    "vysledek": "neprijato",
     "hlasu_celkem": 24
+  },
+  {
+    "jednani_id": "zm-2026-06-01",
+    "bod": 2,
+    "strana": 2,
+    "pro": 14,
+    "proti": 9,
+    "zdrzel": 0,
+    "jmenovite": null,
+    "usneseni_id": "zm-2026-j29-u50",
+    "cast": null,
+    "typ": "usneseni",
+    "hlasu_celkem": 23
   },
   {
     "jednani_id": "zm-2026-09-21",

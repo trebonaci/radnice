@@ -1362,9 +1362,22 @@
     "cislo": 29,
     "datum": "2026-06-01",
     "obdobi": "2022-2026",
-    "pritomno_na_zacatku": 25,
+    "pritomno_na_zacatku": 24,
     "clenu": 25,
-    "pritomnost_zmeny": [],
+    "pritomnost_zmeny": [
+      {
+        "cas": "18:02",
+        "udalost": "prichod",
+        "osoba": "MVDr. Jiří Skála",
+        "pocet": 25
+      },
+      {
+        "cas": "19:12",
+        "udalost": "odchod",
+        "osoba": "MVDr. Jiří Skála",
+        "pocet": 24
+      }
+    ],
     "dokument": {
       "dokument_id": "zapis-zm-2026-06-01",
       "url": "https://www.mesto-trebon.cz/uploads/news/id14734/Z-29-26-06-01.pdf",
@@ -1390,8 +1403,7 @@
       }
     ],
     "upozorneni_parseru": [
-      "ZM 49/2026-29: v zápisu chybí výsledek hlasování",
-      "ZM 50/2026-29: bez souhrnného hlasování; navázána hlasování o jednotlivých kandidátech (2)"
+      "ZM 49/2026-29: v zápisu chybí výsledek hlasování"
     ]
   },
   {
