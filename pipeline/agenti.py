@@ -293,6 +293,9 @@ def cervena_ci(repo: str, sha: str) -> dict:
     log = gh(["api", f"repos/{repo}/actions/jobs/{spadly[0]['id']}/logs"])
     radky = [re.sub(r"^\S+Z ", "", x) for x in log.splitlines()]
     dulezite = [x for x in radky if re.search(r"CHYBA|^E  |FAILED|##\[error\]", x)][-25:]
+    # repozitář je veřejný: řádek s odhaleným osobním údajem se nikdy neopisuje (obsahuje jméno), jen se oznámí jeho výskyt
+    dulezite = ["osobní údaj ve výstupu (podrobnosti v logu kontroly)" if "osobní údaj" in x else x for x in dulezite]
+    dulezite = list(dict.fromkeys(dulezite))
     return {"shrnuti": "Automatická kontrola neprošla.", "rozhodci": False, "model": "kontrola",
             "nalezy": [{"zavaznost": "P1", "soubor": "", "radek": None, "navrh": "",
                         "popis": "Výpis kontroly: " + (" / ".join(dulezite) or "viz log")[:1400]}]}
