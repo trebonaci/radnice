@@ -535,8 +535,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-40277401",
@@ -555,7 +555,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“).",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/48515313/Smlouva%20o%20d%C3%ADlo%20-%20O%C5%99echov%C3%A1_anonymizovan%C3%A1.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -599,7 +604,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -662,8 +667,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-37372101",
@@ -682,7 +687,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/45203281/SOD%20PD%20Jir%C3%A1skova%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -704,7 +714,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -814,11 +824,13 @@
           ]
         },
         "zaplaceno": {
-          "s_dph": 108658.0,
-          "bez_dph": 89800.0,
+          "s_dph": 1306921.0,
+          "bez_dph": 1080100.0,
           "citace": [
             "<cena_za_rok_s_dph>108658.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_bez_dph>89800.00</cena_za_rok_bez_dph>"
+            "<cena_za_rok_s_dph>1198263.00</cena_za_rok_s_dph>",
+            "<cena_za_rok_bez_dph>89800.00</cena_za_rok_bez_dph>",
+            "<cena_za_rok_bez_dph>990300.00</cena_za_rok_bez_dph>"
           ]
         },
         "dodatek": false,
@@ -888,7 +900,7 @@
         "pocet": 2
       },
       "zaplaceno": {
-        "s_dph": 108658.0,
+        "s_dph": 1306921.0,
         "bez_dph": null,
         "pocet": 1,
         "druh": "zaplaceno"
@@ -920,8 +932,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-39611077",
@@ -940,7 +952,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/47753557/SOD%20PD%20Dvorecka%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -962,7 +979,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -1011,8 +1028,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-34457265",
@@ -1031,7 +1048,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/41874529/SOD%20PD%20most%20V%C3%ADtek%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -1053,7 +1075,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -1215,8 +1237,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-33011944",
@@ -1235,7 +1257,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/40205084/SOD%20PD%20u%20670%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -1257,7 +1284,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -1733,8 +1760,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-38983178",
@@ -1753,7 +1780,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“).",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/47045078/SoD%20-%20registr%20smluv.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -1797,7 +1829,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -2147,8 +2179,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt_povoleni",
-      "nazev": "projekt pro povolení stavby zadán",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-31982392",
@@ -2167,7 +2199,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Kč * včetně DPH bez DPH Stavební úpravy fotbalových kabin v Břilicích - sever - DSP-DZS, IS, výkaz výměr, rozpočet.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/39018728/Objedn%C3%A1vka.pdf",
+        "strana": 1
+      }
     },
     "doklady": [
       {
@@ -2189,7 +2226,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt_povoleni",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],
@@ -2637,8 +2674,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_povoleni",
+      "nazev": "projekt pro povolení stavby zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-39002054",
@@ -2656,7 +2693,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "uvy neumožňuje, a bere na vědomí informaci, že objednatel bude usilovat o změnu územního rozhodnutí tak, aby byla tato varianta výstavby v budoucnosti umožněna, a že takový postup není překážkou v plnění této smlouvy.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/47066326/Smlouva%20o%20d%C3%ADlo.pdf",
+        "strana": 3
+      }
     },
     "doklady": [
       {
@@ -2702,7 +2744,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_povoleni",
         "jistota": "nase_propojeni"
       }
     ],
@@ -2751,8 +2793,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_povoleni",
+      "nazev": "projekt pro povolení stavby zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-40408421",
@@ -2770,7 +2812,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "závazných a jiných stanovisek dotčených účastníků a orgánů správního řízení pro povolení stavby/povolení záměru.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/48665053/SOD_Zhotoveni%20PD_presun%20ordinaci%20na%201.%20NP.pdf",
+        "strana": 11
+      }
     },
     "doklady": [
       {
@@ -2816,7 +2863,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_povoleni",
         "jistota": "nase_propojeni"
       }
     ],

@@ -5,7 +5,7 @@
     "typ": "Investice",
     "oblast": "voda_odpady",
     "oblast_nazev": "Voda a odpady",
-    "stav": "realizuje_se",
+    "stav": "dokonceno",
     "stav_jistota": "nase_propojeni",
     "titulek": "Větší propustek v Břilicích",
     "shrnuti": "Zkapacitnění propustku v Břilicích.",
@@ -22,8 +22,8 @@
     "dalsi_krok": null,
     "karta_id": "propustek-brilice",
     "text_ai": false,
-    "stav_nazev": "Realizuje se",
-    "stav_popis": "Smlouva je uzavřená, práce probíhají.",
+    "stav_nazev": "Dokončeno",
+    "stav_popis": "Stavba je předaná nebo zaplacená.",
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -33,7 +33,7 @@
     "typ": "Investice",
     "oblast": "kultura",
     "oblast_nazev": "Kultura a památky",
-    "stav": "realizuje_se",
+    "stav": "dokonceno",
     "stav_jistota": "nase_propojeni",
     "titulek": "Revitalizace kolonády Bertiných lázní",
     "shrnuti": "",
@@ -50,9 +50,37 @@
     "dalsi_krok": null,
     "karta_id": "auto-vz-961",
     "text_ai": false,
+    "stav_nazev": "Dokončeno",
+    "stav_popis": "Stavba je předaná nebo zaplacená.",
+    "okruh": "sport_kultura",
+    "okruh_podle": "téma"
+  },
+  {
+    "id": "investice-auto-vz-972",
+    "druh": "investice",
+    "typ": "Investice",
+    "oblast": "bydleni",
+    "oblast_nazev": "Bydlení",
+    "stav": "realizuje_se",
+    "stav_jistota": "nase_propojeni",
+    "titulek": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "",
+    "posledni_udalost": "smlouva o dílo",
+    "datum": "2026-12-07",
+    "zdroj": {
+      "nazev": "Registr smluv: smlouva o dílo, 7. 12. 2026",
+      "url": "https://smlouvy.gov.cz/smlouva/40716814",
+      "druh": "Registr smluv",
+      "pdf": false,
+      "strana": null,
+      "datum": "2026-12-07"
+    },
+    "dalsi_krok": null,
+    "karta_id": "auto-vz-972",
+    "text_ai": false,
     "stav_nazev": "Realizuje se",
     "stav_popis": "Smlouva je uzavřená, práce probíhají.",
-    "okruh": "sport_kultura",
+    "okruh": "bydleni_pece",
     "okruh_podle": "téma"
   },
   {
@@ -277,7 +305,7 @@
     "oblast_nazev": "Lázně",
     "stav": "planuje_se",
     "titulek": "Přesun ordinací do přízemí objektů D a E Lázeňského domu Aurora",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána (zadavatel Slatinné lázně Třeboň s.r.o.).",
+    "shrnuti": "Připravuje se: projekt pro povolení stavby zadán (zadavatel Slatinné lázně Třeboň s.r.o.).",
     "datum": "2026-11-18",
     "zdroj": {
       "nazev": "Registr smluv: Smlouva o dílo - Zhotov.PD, příkaz.činnosti a výkon AD pro přesun ordinací na 1. NP objektů D až E LDA, 18. 11. 2026",
@@ -327,7 +355,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Ulice Ořechová",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-11-09",
     "zdroj": {
       "nazev": "Registr smluv: Zpracování PD Stavebních úprav MK v ul. Ořechová v Třeboni, 9. 11. 2026",
@@ -966,7 +994,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Dvorecká ulice v Břilicích",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-09-21",
     "zdroj": {
       "nazev": "Registr smluv: Stavební úpravy MK v ulici Dvorecké v Břilicích (zpracování PD), 21. 9. 2026",
@@ -1225,7 +1253,7 @@
     "oblast_nazev": "Lázně",
     "stav": "planuje_se",
     "titulek": "Modernizace objektu B Lázeňského domu Aurora",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána (zadavatel Slatinné lázně Třeboň s.r.o.).",
+    "shrnuti": "Připravuje se: projekt pro povolení stavby zadán (zadavatel Slatinné lázně Třeboň s.r.o.).",
     "datum": "2026-08-04",
     "zdroj": {
       "nazev": "Registr smluv: Smlouva o dílo - Zhotovení PD, příkazní činnosti a výkon AD pro Modernizaci objektu B LDA, 4. 8. 2026",
@@ -1250,7 +1278,7 @@
     "oblast_nazev": "Voda a odpady",
     "stav": "planuje_se",
     "titulek": "Páteřní dešťová kanalizace Nový Dvůr – Jablonského",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-08-03",
     "zdroj": {
       "nazev": "Registr smluv: Zpracování drojektové dokumentace - Páteřní dešťová kanalizace v úseku Nový Dvůr - Jablonského, Třeboň, 3. 8. 2026",
@@ -1568,7 +1596,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Jiráskova ulice – navazující stavební úpravy",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2026-03-30",
     "zdroj": {
       "nazev": "Registr smluv: Stavební úpravy MK v Jiráskově ul. v Třeboni (zpracování PD), 30. 3. 2026",
@@ -1917,7 +1945,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Most přes rybník Vítek ve Staré Hlíně",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2025-08-15",
     "zdroj": {
       "nazev": "Registr smluv: Most přes rybník Vítek v k. ú. Stará Hlína (zpracování PD)., 15. 8. 2025",
@@ -2051,7 +2079,7 @@
     "oblast_nazev": "Doprava a ulice",
     "stav": "planuje_se",
     "titulek": "Účelová komunikace k domům Táboritská 670 a 1049",
-    "shrnuti": "Připravuje se: projektová dokumentace zadána.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2025-04-23",
     "zdroj": {
       "nazev": "Registr smluv: Účelová komunikace k domu Táboritská 670 a 1049 v Třeboni - zpracování PD, 23. 4. 2025",
@@ -2179,7 +2207,7 @@
     "oblast_nazev": "Sport",
     "stav": "planuje_se",
     "titulek": "Fotbalové kabiny v Břilicích",
-    "shrnuti": "Připravuje se: projekt pro povolení stavby zadán.",
+    "shrnuti": "Připravuje se: prováděcí projekt zadán.",
     "datum": "2025-01-31",
     "zdroj": {
       "nazev": "Registr smluv: Stavební úpravy fotbalových kabin v Břilicích - sever - DSP-DZS, IS,výkaz výměr, rozpočet., 31. 1. 2025",

@@ -1,5 +1,39 @@
 [
   {
+    "id": "zprava-ezak-VZ-973-vyhlaseni-2026-12-22",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-22",
+    "okruh": "spolecnosti",
+    "titulek": "Výběrové řízení vyhlášeno: Oprava klimatizace - kuchyně LDA",
+    "shrnuti": "Zadavatel Slatinné lázně Třeboň s.r.o. vyhlásil výběrové řízení „Oprava klimatizace - kuchyně LDA“ (řízení: Veřejné zakázky malého rozsahu).",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Oprava klimatizace - kuchyně LDA",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_973.html"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-ezak-VZ-972-vyhlaseni-2026-12-15",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-15",
+    "okruh": "bydleni_pece",
+    "titulek": "Výběrové řízení vyhlášeno: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "Zadavatel Město Třeboň vyhlásil výběrové řízení „Stavební opravy bytu č. 1 Dukelská 148, Třeboň“ (řízení: Veřejné zakázky malého rozsahu).",
+    "castka": null,
+    "projekt_id": "auto-vz-972",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
     "id": "zprava-ezak-VZ-971-vyhlaseni-2026-12-10",
     "druh": "vyberove_rizeni",
     "datum": "2026-12-10",
@@ -88,14 +122,45 @@
       "druh": "smluvni",
       "s_dph": true
     },
-    "projekt_id": null,
+    "projekt_id": "auto-vz-972",
     "zdroje": [
       {
         "nazev": "Registr smluv: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
         "url": "https://smlouvy.gov.cz/smlouva/40716814"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-972:2026-12-07",
+      "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+      "pocet": 2
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-972-vyber-2026-12-07",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-07",
+    "okruh": "bydleni_pece",
+    "titulek": "Vybrán dodavatel: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "Ve výběrovém řízení „Stavební opravy bytu č. 1 Dukelská 148, Třeboň“ byla uzavřena smlouva s dodavatelem Renostav Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 1810439.21,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": "auto-vz-972",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-972:2026-12-07",
+      "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+      "pocet": 2
+    }
   },
   {
     "id": "zprava-ezak-VZ-969-vyhlaseni-2026-12-04",
@@ -225,6 +290,23 @@
       {
         "nazev": "Registr smluv: Dodatek č. 2 ke Smlouvě o dílo - Stavební úpravy budovy G",
         "url": "https://smlouvy.gov.cz/smlouva/40571490"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-966-ukonceni-2026-11-27",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-11-27",
+    "okruh": "doprava_prostor",
+    "titulek": "Plnění ukončeno: Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "fve-cov-brilice",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_966.html"
       }
     ],
     "jistota": "naše propojení"
@@ -2106,6 +2188,13 @@
       "id": "sportovni-hala-ubytovani:2026-10-27",
       "nazev": "Ubytování ve sportovní hale (nástavba a přístavba)",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Doplňují se úpravy vybavení interiéru ubytování, mimo jiné kvůli dražšímu stěhování, protože nešlo přijet k hlavnímu vchodu.",
+      "citace": "Zvýšené náklady při stěhování nábytku do objektu ubytování z důvodu neumožnění příjezdu k hlavnímu vchodu do ubytování.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48334325/Dodatek%20%C4%8D.%202%20registr%20smluv.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -2131,7 +2220,14 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15164/Z-113-26-10-21-A.pdf#page=9"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Na stavbě v Budějovické ulici se mění cena díla kvůli vícepracím a méněpracím schváleným ve Změnovém listu č. 2.",
+      "citace": "podle specifikace víceprací a méněprací ve schváleném Změnovém listu č. 2",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48332441/Dodatek%202%20Budejovicka%20RS.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40109301",
@@ -3242,7 +3338,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/39843365"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "U hřiště v Branné se mění rozsah prací: přibývá například delší vodovodní přípojka a ubývá třeba rozebrání starého plotu.",
+      "citace": "Dělší trasa vodovodní přípojky",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48020577/Polo%C5%BEkov%C3%BD%20rozpo%C4%8Det%20pro%20Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-39840721",
@@ -3654,7 +3757,14 @@
       }
     ],
     "jistota": "naše propojení",
-    "jmeno_podnikatele": "Ing. Pavel Houška"
+    "jmeno_podnikatele": "Ing. Pavel Houška",
+    "komentar": {
+      "text": "Prodlužuje se o 35 dnů práce koordinátora bezpečnosti na přístavbě a nástavbě sportovní haly, protože stavba potrvá déle; mění se i odměna.",
+      "citace": "prodloužení termínu plnění o 35 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47910993/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-914-ukonceni-2026-10-01",
@@ -3697,6 +3807,13 @@
       "id": "sportovni-hala-ubytovani:2026-09-30",
       "nazev": "Ubytování ve sportovní hale (nástavba a přístavba)",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Upravuje se vybavení ubytování (např. typ židle, pult recepce, skříně) a odkládá instalace, protože se prodloužily stavební práce.",
+      "citace": "Změnu termínu instalace zboží v místě plnění z důvodu prodloužení termínu na dokončení stavebních prací zhotoviteli stavby.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47885661/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -3722,7 +3839,14 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15072/Z-111-26-09-23-A.pdf#page=6"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "U stavebních úprav v Budějovické ulici se mění rozsah prací: některé přibývají a jiné ubývají, a tím se upravuje i cena.",
+      "citace": "podle specifikace víceprací a méněprací ve schváleném Změnovém listu č. 1",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47898181/Dodatek%201%20Budejovicka%20RS.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-39725837",
@@ -3749,6 +3873,13 @@
       "id": "pristavba-telocvicen:2026-09-30",
       "nazev": "Přístavba dvou tělocvičen sportovní haly",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Prodlužuje se o 15 dnů dohled nad bezpečností práce na přístavbě dvou tělocvičen, protože se prodloužily stavební práce; mění se i odměna.",
+      "citace": "prodloužení termínu plnění o 15 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47884205/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -3776,6 +3907,13 @@
       "id": "sportovni-hala-ubytovani:2026-09-30",
       "nazev": "Ubytování ve sportovní hale (nástavba a přístavba)",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Technický dozor nástavby a přístavby sportovní haly se prodlužuje o 35 dnů, protože déle potrvají stavební práce; mění se i odměna.",
+      "citace": "prodloužení termínu plnění o 35 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47883717/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -3803,7 +3941,48 @@
       "id": "pristavba-telocvicen:2026-09-30",
       "nazev": "Přístavba dvou tělocvičen sportovní haly",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Technický dozor u přístavby dvou tělocvičen sportovní haly se prodlužuje o 15 dnů kvůli delším stavebním pracím; mění se i odměna.",
+      "citace": "prodloužení termínu plnění o 15 dnů z důvodu prodloužení termínu provádění stavebních prací",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47882989/Dodatek%20%C4%8D.%201%20registr%20smluv.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
+  },
+  {
+    "id": "zprava-ezak-VZ-970-ukonceni-2026-09-30",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-09-30",
+    "okruh": "sport_kultura",
+    "titulek": "Plnění ukončeno: Multifunkční hřiště Branná",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Multifunkční hřiště Branná“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-970",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Multifunkční hřiště Branná",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_970.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-947-ukonceni-2026-09-30",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-09-30",
+    "okruh": "skoly",
+    "titulek": "Plnění ukončeno: Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "fve-zs-na-sadech",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_947.html"
+      }
+    ],
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-39711481",
@@ -5182,12 +5361,39 @@
       }
     ],
     "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-941:2026-08-31",
+      "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+      "pocet": 2
+    },
     "komentar": {
       "text": "Dodatek mění cenu stavby o vícepráce a méněpráce, které se ukázaly nutné při stavebních pracích; termín dokončení se nemění.",
       "citace": "Termín dokončení díla se nemění.",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/47433827/Dodatek%20%C4%8D.1%20ke%20SOD%20-%20kotelny%20DPS%201A%201C_anonymizovan%C3%BD.pdf#page=2",
       "komentar_ai": true,
       "jistota": "dolozeno"
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-941-ukonceni-2026-08-31",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-08-31",
+    "okruh": "bydleni_pece",
+    "titulek": "Plnění ukončeno: Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-941",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_941.html"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-941:2026-08-31",
+      "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+      "pocet": 2
     }
   },
   {
@@ -5256,6 +5462,30 @@
       {
         "nazev": "Registr smluv: Stavební úpravy části MK ul. Sídliště v Třeboni - v úseku od silnice III/15512 po čp. 1158 - dodatek č. 3",
         "url": "https://smlouvy.gov.cz/smlouva/39302391"
+      }
+    ],
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek rozšiřuje práce o skutečně provedené práce na vodovodu, kanalizaci a komunikaci a ubírá neprováděné položky veřejného osvětlení.",
+      "citace": "Změnový list č. 11, který řeší odpočet neprováděných položek veřejného osvětlení.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/47403651/Dodatek%20%C4%8D.%203%20-%20registr%20smluv.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-971-ukonceni-2026-08-24",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-08-24",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Plnění ukončeno: Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-971",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html"
       }
     ],
     "jistota": "naše propojení"
@@ -6166,7 +6396,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/38507502"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Od 1. 7. 2026 se ze smlouvy o pronájmu vyřazuje jeden kopírovací stroj Konica Minolta.",
+      "citace": "Tímto dodatkem se od 1.7.2026. vyřazuje ze smlouvy stroj Konica Minolta bizhub C360i",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/46500118/N131-17_anonym.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-38441142",
@@ -6575,7 +6812,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/38180737"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek ke stavbě Svět pohybu v Třeboni zmenšuje rozsah díla: některé práce a dodávky v místě stavby se neprovedou.",
+      "citace": "Méněpráce – neprováděné práce a dodávky v místě stavby",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/46126397/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20an.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-945-vyber-2026-05-29",
@@ -6922,7 +7166,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/38002721"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Projekt úprav místní komunikace ve Staré Hlíně se rozšiřuje o studii, která ověří řešení křižovatky.",
+      "citace": "Vypracování Ověřovací studie řešení křižovatky ve vztahu k řešení MK Stará Hlína",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/45923957/Dodatek%20%C4%8D.%202%20registr%20smluv.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-37994257",
@@ -9907,7 +10158,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35839173"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Mění se termín dokončení stavebních úprav ulice Valy, protože na místě stavby probíhá archeologický průzkum.",
+      "citace": "dochází ke změně termínu dokončení díla z důvodu prováděného archeologického průzkumu v místě stavby",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43473605/Dodatek%20%C4%8D.%201%20ke%20SOD.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35834345",
@@ -9928,7 +10186,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35834345"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Mění se cena za sjednané plnění ve smlouvě o veřejné zeleni pro období od 01.12.2024 do 30.11.2025.",
+      "citace": "dochází ke změně čl. III Smlouvy ve znění pozdějších dodatků – Cena předmětu smlouvy",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43468073/dodatek%20zele%C5%88%20%C4%8D.%2031an.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35885609",
@@ -9949,7 +10214,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35885609"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Mění se ustanovení o ceně za veřejné osvětlení: nově je stanovena pro období od 01.12.2025 do 30.11.2026.",
+      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2025 do 30.11.2026 je stanovena dohodou mezi smluvními stranami",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43471489/TS%20VO%20Dodatek%2023%202026%20RS.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35852273",
@@ -9970,7 +10242,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35852273"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Dodavatel se zavazuje zajišťovat provoz veřejných WC v Komenského sadech, areálu Aktivity park, u divadla a u hřbitova.",
+      "citace": "Dodavatel se zavazuje objednateli zajišťovat provoz veřejných WC",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43466685/dodatek%20WC%20%C4%8D.%2025%20an.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35842953",
@@ -9991,7 +10270,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35842953"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Mění se ujednání o ceně za čištění města a údržbu komunikací, nově pro období od 01.12.2025 do 30.11.2026.",
+      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2025 do 30.11.2026 je stanovena dohodou mezi smluvními stranami",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43468961/TS%20kom.%20Dodatek%2028%20RS.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35835393",
@@ -10012,7 +10298,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35835393"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Do smlouvy o údržbě veřejné zeleně se přidává sečení travnatých ploch hřišť a mění se také ujednání o ceně.",
+      "citace": "do rozsahu činnosti přidává sečení travnatých ploch hřišť",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43469281/dodatek%20zele%C5%88%20%C4%8D.%2032an.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35835341",
@@ -10033,7 +10326,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35835341"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Z údržby dětských hřišť a laviček se vyjímá sečení travnatých ploch hřišť, nově bude součástí smlouvy o údržbě veřejné zeleně.",
+      "citace": "z rozsahu činností vyjímá sečení travnatých ploch hřišť, které nadále bude součástí Smlouvy o údržbě veřejné zeleně.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43469221/TS%20DH%20Dodatek%2028%202026%20RS.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35832557",
@@ -10054,7 +10354,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35832557"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Dodatek k odpadové smlouvě nově stanovuje cenu za sjednané služby pro období od 01.12.2025 do 30.11.2026.",
+      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2025 do 30.11.2026 je stanovena dohodou mezi smluvními stranami",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43465953/dodatek%20odpady%20%C4%8D.%2027an.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35826589",
@@ -10075,7 +10382,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35826589"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "U smlouvy ke hřbitovu se nově stanovuje cena pro období od 01.12.2025 do 30.11.2026; práce v roce 2026 se účtují podle nového ceníku.",
+      "citace": "v roce 2026 podle aktualizovaného ceníku použití mechanizace",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43458397/dodatek%20h%C5%99bitov%20%C4%8D.%2028.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-906-vyhlaseni-2025-11-26",
@@ -10196,7 +10510,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35645773"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Upravuje se rozsah prací v ulicích Šustova a Polní – vícepráce a méněpráce, mimo jiné kolem likvidace azbestových trubek; cena díla roste.",
+      "citace": "Vícepráce a méněpráce dle Změnového listu č. 4",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43251489/Dodatek%20%C4%8D.6_anonymizovan%C3%BD.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35626165",
@@ -10785,7 +11106,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/35224981"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek upravuje prvky otvorů při rekonstrukci fasády staré budovy ZŠ Na Sadech, například obloukový nadsvětlík nad vstupními dveřmi.",
+      "citace": "Obloukový plný nadsvětlík 110/216 - výroba",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/42767541/ZL%20%C4%8D.2.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-35154005",
@@ -11638,10 +11966,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a rozšíření předmětu díla, změna ceny díla, změna termínu dokončení).",
-      "citace": "na konci doplňuje o nový text, který zní: c) předmětem díla je dále provedení dodatečných prací a dodávek, jak jsou uvedeny ve Změnových listech č",
+      "text": "Při opravě fasády přibyla výměna části balustrády a lišta u žlabu, některé klempířské práce odpadly a termín se posunul na 30.09.2025.",
+      "citace": "Změnový list č. 2, který řeší výměnu 1 pole balustrády",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/41977509/Dodatek%20%C4%8D.%202%20-%20registr%20smluv.pdf#page=2",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -13414,7 +13742,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/33284428"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Dodatek k projektové dokumentaci úprav místní komunikace ve Staré Hlíně doplňuje řešení prostoru před jedním z domů.",
+      "citace": "řešení prostoru před čp. 47 ve všech stupních dokumentace",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/40522336/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-33385544",
@@ -13749,7 +14084,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/33194404"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Při rekonstrukci hřiště v Komenského sadech přibyly vícepráce, například zemní, na komunikacích a zámečnické, a zároveň jsou v dodatku i méněpráce.",
+      "citace": "TŘEBOŇ - Rekonstrukce hřiště v Komenského sadech Objekt: 01 - Vícepráce",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/40419492/P%C5%99%C3%ADlohy%20Zm%C4%9Bnov%C3%A9ho%20listu%20%C4%8D.%201.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-33144060",
@@ -13853,10 +14195,10 @@
     "jistota": "naše propojení",
     "jmeno_podnikatele": "Jiří Jokl",
     "komentar": {
-      "text": "Vícepráce (a změna ceny díla).",
-      "citace": "ve změně ceny díla, na základě provedení požadovaných víceprací nutných k dokončení díla podle Změnového listu č",
+      "text": "Zvyšuje se cena díla kvůli dodatečným pracím, které byly nutné k dokončení chodníku v Lázeňské ulici.",
+      "citace": "změně ceny díla, na základě provedení požadovaných víceprací nutných k dokončení díla",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/40303548/dod%201%20s%20pril%20RS.pdf#page=1",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -13930,10 +14272,10 @@
       "pocet": 2
     },
     "komentar": {
-      "text": "Vícepráce (a méněpráce, změna termínu dokončení).",
-      "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla",
+      "text": "Posouvá se termín dokončení haly na 15.08.2025; přibývá mimo jiné občerstvení a zázemí v suterénu a mění se fasáda.",
+      "citace": "dochází ke změně termínu dokončení díla z důvodu navýšení rozsahu díla o výstavbu provozu občerstvení",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/40241344/Dodatek%20%C4%8D.%204%20ke%20SOD.pdf#page=1",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -26302,6 +26644,496 @@
       }
     ],
     "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21485379",
+    "druh": "dodatek",
+    "datum": "2022-08-29",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Dodatek č. 3 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+    "shrnuti": "Dodatek ke smlouvě z 29. 8. 2022 s dodavatelem Imperial Bau s.r.o.",
+    "castka": {
+      "hodnota": 974458.98,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 3 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+        "url": "https://smlouvy.gov.cz/smlouva/21485379"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21450015",
+    "druh": "dodatek",
+    "datum": "2022-08-25",
+    "okruh": "doprava_prostor",
+    "titulek": "Stavební úpravy MK Libušina a Tyršova v Třeboni - dodatek č. 4",
+    "shrnuti": "Dodatek ke smlouvě z 25. 8. 2022 s dodavatelem EUROVIA CS, a.s.",
+    "castka": {
+      "hodnota": 539669.16,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stavební úpravy MK Libušina a Tyršova v Třeboni - dodatek č. 4",
+        "url": "https://smlouvy.gov.cz/smlouva/21450015"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21455619",
+    "druh": "smlouva",
+    "datum": "2022-08-23",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Darovací smlouva se zřízením věcného břemene - služebnosti užívacího práva - VIII. župa sdružení obcí Vitorazských Tomáše ze Štítného se sídlem České Velenice",
+    "shrnuti": "Smlouva z 23. 8. 2022 s dodavatelem fyzická osoba.",
+    "castka": {
+      "hodnota": 2961724.0,
+      "druh": "smluvni",
+      "s_dph": false
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Darovací smlouva se zřízením věcného břemene - služebnosti užívacího práva - VIII. župa sdružení obcí Vitorazských Tomáše ze Štítného se sídlem České Velenice",
+        "url": "https://smlouvy.gov.cz/smlouva/21455619"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21432695",
+    "druh": "smlouva",
+    "datum": "2022-08-23",
+    "okruh": "doprava_prostor",
+    "titulek": "Oprava hráze rybníka Veský - 2. etapa",
+    "shrnuti": "Smlouva z 23. 8. 2022 s dodavatelem Lesostavby Třeboň a.s.",
+    "castka": {
+      "hodnota": 1183623.78,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Oprava hráze rybníka Veský - 2. etapa",
+        "url": "https://smlouvy.gov.cz/smlouva/21432695"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21307511",
+    "druh": "dodatek",
+    "datum": "2022-08-08",
+    "okruh": "doprava_prostor",
+    "titulek": "Stezka podél silnice II/154 na hrázi rybníka Svět v Třeboni - dodatek č. 1",
+    "shrnuti": "Dodatek ke smlouvě z 8. 8. 2022 s dodavatelem STRABAG a.s.",
+    "castka": {
+      "hodnota": -624576.45,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stezka podél silnice II/154 na hrázi rybníka Svět v Třeboni - dodatek č. 1",
+        "url": "https://smlouvy.gov.cz/smlouva/21307511"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21269575",
+    "druh": "dodatek",
+    "datum": "2022-08-05",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Revitalizace prostranství Na Rybníčku v Třeboni - dodatek č. 2",
+    "shrnuti": "Dodatek ke smlouvě z 5. 8. 2022 s dodavatelem EUROVIA CS, a.s.",
+    "castka": {
+      "hodnota": 1380157.2,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Revitalizace prostranství Na Rybníčku v Třeboni - dodatek č. 2",
+        "url": "https://smlouvy.gov.cz/smlouva/21269575"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21259435",
+    "druh": "dodatek",
+    "datum": "2022-08-04",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Dodatek č. 2 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+    "shrnuti": "Dodatek ke smlouvě z 4. 8. 2022 s dodavatelem Imperial Bau s.r.o.",
+    "castka": {
+      "hodnota": 1989748.2,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 2 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+        "url": "https://smlouvy.gov.cz/smlouva/21259435"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21219775",
+    "druh": "smlouva",
+    "datum": "2022-07-28",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Smlouva o smlouvě budoucí darovací spojená se smlouvou o sml. bud. o zřízení služebnosti v k. ú. Třeboň - TR3",
+    "shrnuti": "Smlouva z 28. 7. 2022 s dodavatelem Stavby Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 20000000.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Smlouva o smlouvě budoucí darovací spojená se smlouvou o sml. bud. o zřízení služebnosti v k. ú. Třeboň - TR3",
+        "url": "https://smlouvy.gov.cz/smlouva/21219775"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21219227",
+    "druh": "smlouva",
+    "datum": "2022-07-25",
+    "okruh": "rozvoj_sprava",
+    "titulek": "DP_na podporu narozených dětí z Jčk - Třeboň",
+    "shrnuti": "Smlouva z 25. 7. 2022 s dodavatelem Město Třeboň.",
+    "castka": {
+      "hodnota": 600000.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: DP_na podporu narozených dětí z Jčk - Třeboň",
+        "url": "https://smlouvy.gov.cz/smlouva/21219227"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20909015",
+    "druh": "smlouva",
+    "datum": "2022-06-30",
+    "okruh": "sport_kultura",
+    "titulek": "Stavební úpravy Městské knihovny Třeboň",
+    "shrnuti": "Smlouva z 30. 6. 2022 s dodavatelem J.K. STAVEBNÍ s.r.o.",
+    "castka": {
+      "hodnota": 1500764.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stavební úpravy Městské knihovny Třeboň",
+        "url": "https://smlouvy.gov.cz/smlouva/20909015"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20872267",
+    "druh": "dodatek",
+    "datum": "2022-06-28",
+    "okruh": "doprava_prostor",
+    "titulek": "Dodatek č. 3 k SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa)",
+    "shrnuti": "Dodatek ke smlouvě z 28. 6. 2022 s dodavatelem Metrostav DIZ s.r.o.",
+    "castka": {
+      "hodnota": 4908134.02,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 3 k SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa)",
+        "url": "https://smlouvy.gov.cz/smlouva/20872267"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20813203",
+    "druh": "dodatek",
+    "datum": "2022-06-22",
+    "okruh": "rozvoj_sprava",
+    "titulek": "MIN-servis: N131/17, BH C368: smlouva o pronájmu kopírovacího stroje, dodatek č.2",
+    "shrnuti": "Dodatek ke smlouvě z 22. 6. 2022 s dodavatelem MIN-servis, spol. s r.o.",
+    "castka": {
+      "hodnota": 594384.0,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: MIN-servis: N131/17, BH C368: smlouva o pronájmu kopírovacího stroje, dodatek č.2",
+        "url": "https://smlouvy.gov.cz/smlouva/20813203"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20786251",
+    "druh": "smlouva",
+    "datum": "2022-06-19",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů část F - průřez balneo, fyzioterapie a zdravotní sestry",
+    "shrnuti": "Smlouva z 19. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů část F - průřez balneo, fyzioterapie a zdravotní sestry",
+        "url": "https://smlouvy.gov.cz/smlouva/20786251"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-19",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 2
+    }
+  },
+  {
+    "id": "zprava-rs-20786187",
+    "druh": "smlouva",
+    "datum": "2022-06-19",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+    "shrnuti": "Smlouva z 19. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20786187"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-19",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 2
+    }
+  },
+  {
+    "id": "zprava-rs-20773095",
+    "druh": "smlouva",
+    "datum": "2022-06-17",
+    "okruh": "rozvoj_sprava",
+    "titulek": "SOD Rekonstrukce elektroinstalace dílen SOŠ a SOU v Třeboni – 3. etapa - objekt IV",
+    "shrnuti": "Smlouva z 17. 6. 2022 s dodavatelem Renostav Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 1598537.66,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: SOD Rekonstrukce elektroinstalace dílen SOŠ a SOU v Třeboni – 3. etapa - objekt IV",
+        "url": "https://smlouvy.gov.cz/smlouva/20773095"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20786063",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů pro zdravotní úsek-balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů pro zdravotní úsek-balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20786063"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20786019",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20786019"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20750611",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvú pro ZÚ - balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvú pro ZÚ - balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20750611"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20750559",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvú pro ZÚ - balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvú pro ZÚ - balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20750559"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20700291",
+    "druh": "dodatek",
+    "datum": "2022-06-14",
+    "okruh": "doprava_prostor",
+    "titulek": "Stezka a chodník v ulici Pražská Třeboň - dodatek č. 1 ke Smlouvě o dílo",
+    "shrnuti": "Dodatek ke smlouvě z 14. 6. 2022 s dodavatelem STRABAG a.s.",
+    "castka": {
+      "hodnota": -1015361.89,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stezka a chodník v ulici Pražská Třeboň - dodatek č. 1 ke Smlouvě o dílo",
+        "url": "https://smlouvy.gov.cz/smlouva/20700291"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20830019",
+    "druh": "smlouva",
+    "datum": "2022-06-13",
+    "okruh": "spolecnosti",
+    "titulek": "Smlouva o dílo",
+    "shrnuti": "Smlouva z 13. 6. 2022 s dodavatelem MEDMES, spol. s r. o.",
+    "castka": {
+      "hodnota": 5502452.72,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Smlouva o dílo",
+        "url": "https://smlouvy.gov.cz/smlouva/20830019"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20610115",
+    "druh": "smlouva",
+    "datum": "2022-06-07",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Rámcová kupní smlouva - dodávky zboží",
+    "shrnuti": "Smlouva z 7. 6. 2022 s dodavatelem FLOSMAN s.r.o.",
+    "castka": {
+      "hodnota": 2250000.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Rámcová kupní smlouva - dodávky zboží",
+        "url": "https://smlouvy.gov.cz/smlouva/20610115"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20854387",
+    "druh": "smlouva",
+    "datum": "2022-05-24",
+    "okruh": "spolecnosti",
+    "titulek": "Dodávka nového doménového, aplikačního a souborového serveru, licencí a softwarového vybavení",
+    "shrnuti": "Smlouva z 24. 5. 2022 s dodavatelem podnikající fyzická osoba.",
+    "castka": {
+      "hodnota": 694619.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodávka nového doménového, aplikačního a souborového serveru, licencí a softwarového vybavení",
+        "url": "https://smlouvy.gov.cz/smlouva/20854387"
+      }
+    ],
+    "jistota": "doloženo",
+    "jmeno_podnikatele": "Karel Vávře"
   },
   {
     "id": "zprava-ezak-VZ-533-vyber-2022-05-06",
