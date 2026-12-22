@@ -2947,7 +2947,7 @@
     "parcely": [],
     "pro_obcany": null,
     "pro_obcany_ai": null,
-    "poznamka": "Nejde o investici; zařazeno automaticky podle slova „akce“. Dotace čte pipeline/dotace.py.",
+    "poznamka": "Nejde o investici. Dotace z tohoto usnesení pipeline/dotace.py nečte (znění „dotace žadateli“ nezachytí), proto částka 120 000 Kč zůstává jen v textu shrnutí.",
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {

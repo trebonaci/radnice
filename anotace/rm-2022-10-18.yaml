@@ -89,7 +89,7 @@ usneseni:
     kategorie: [dotace_dary, kultura]
     shrnuti: Rada schválila dvě dotace na jednorázové akce a doporučila zastupitelstvu schválit dotaci 120 000 Kč na zimní abonentní koncerty.
     citace: "schvaluje a doporučuje ZM schválit poskytnutí dotace žadateli v oblasti kultury a cestovního ruchu"
-    poznamka: Nejde o investici; zařazeno automaticky podle slova „akce“. Dotace čte pipeline/dotace.py.
+    poznamka: Nejde o investici. Dotace z tohoto usnesení pipeline/dotace.py nečte (znění „dotace žadateli“ nezachytí), proto částka 120 000 Kč zůstává jen v textu shrnutí.
 
   rm-2022-j112-u603:
     tema: Převzetí projektové dokumentace polní cesty u Staré Hlíny (návrh nepřijat)
