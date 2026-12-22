@@ -26229,12 +26229,16 @@
   },
   {
     "id": "zprava-rm-2022-j109-u554",
-    "druh": "usneseni",
+    "druh": "rozpoctove_opatreni",
     "datum": "2022-09-20",
     "okruh": "doprava_prostor",
     "titulek": "Přesun peněz na likvidaci černých skládek",
-    "shrnuti": "Rada schválila rozpočtové opatření č. 76, které přesouvá 40 000 Kč z aktualizace pasportu zeleně na likvidaci černých skládek.",
-    "castka": null,
+    "shrnuti": "Rada města změnou rozpočtu ubírá 40 000 Kč u položky „Aktualizace pasportu zeleně“; přidává 40 000 Kč u položky „Likvidace černých skládek“.",
+    "castka": {
+      "hodnota": 40000.0,
+      "druh": "rozpoctove_opatreni",
+      "s_dph": null
+    },
     "projekt_id": null,
     "zdroje": [
       {
@@ -26243,16 +26247,20 @@
       }
     ],
     "jistota": "doloženo",
-    "shrnuti_ai": true
+    "shrnuti_ai": false
   },
   {
     "id": "zprava-rm-2022-j109-u553",
-    "druh": "usneseni",
+    "druh": "rozpoctove_opatreni",
     "datum": "2022-09-20",
     "okruh": "doprava_prostor",
     "titulek": "Přesun peněz z opravy komunikace na Hradečkové hrázi",
-    "shrnuti": "Rada schválila přesun 50 000 Kč z položky Oprava komunikace na Hradečkové hrázi na položku Projekty na opravy a udržovací práce – ulice.",
-    "castka": null,
+    "shrnuti": "Rada města změnou rozpočtu ubírá 50 000 Kč u položky „Oprava komunikace na Hradečkové hrázi“; přidává 50 000 Kč u položky „Projekty na opravy a udržovací práce - ulice“.",
+    "castka": {
+      "hodnota": 50000.0,
+      "druh": "rozpoctove_opatreni",
+      "s_dph": null
+    },
     "projekt_id": null,
     "zdroje": [
       {
@@ -26261,7 +26269,7 @@
       }
     ],
     "jistota": "doloženo",
-    "shrnuti_ai": true
+    "shrnuti_ai": false
   },
   {
     "id": "zprava-rm-2022-j109-u552",
@@ -26287,11 +26295,11 @@
   },
   {
     "id": "zprava-rm-2022-j109-u551",
-    "druh": "usneseni",
+    "druh": "rozpoctove_opatreni",
     "datum": "2022-09-20",
     "okruh": "rozvoj_sprava",
     "titulek": "Žádost o dotaci Jihočeského kraje „My v tom Jihočechy nenecháme II“",
-    "shrnuti": "Rada schválila žádost o dotaci z programu Jihočeského kraje a rozpočtové opatření č. 73 o 2 000 000 Kč.",
+    "shrnuti": "Rada města změnou rozpočtu navyšuje 2 000 000 Kč u položky „Daň z přidané hodnoty“; navyšuje 2 000 000 Kč u položky „Dary-program Jčk – My v tom Jihočechy nenecháme II“.",
     "castka": null,
     "projekt_id": null,
     "zdroje": [
@@ -26301,7 +26309,7 @@
       }
     ],
     "jistota": "doloženo",
-    "shrnuti_ai": true
+    "shrnuti_ai": false
   },
   {
     "id": "zprava-rm-2022-j109-u550",

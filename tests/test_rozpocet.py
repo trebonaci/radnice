@@ -41,6 +41,39 @@ def usn(text, uid="rm-2026-j113-u542", cislo="RM 542/2026-113"):
             "text": text, "citace": {"dokument_id": "zapis-rm-2026-10-21", "strany": [9]}}
 
 
+RO_75_2022 = """III. schvaluje
+provedení rozpočtového opatření č. 75, které spočívá v přesunutí finančních prostředků ve výdajové části
+rozpočtu:
+- z položky 5171 „Oprava komunikace na Hradečkové hrázi“, § 2212, ORJ 0750, ORG 9750000204, UZ 0, v
+částce 50.000,00 Kč,
+- do položky 5169 „Projekty na opravy a udržovací práce - ulice“, § 2212, ORJ 0750, ORG 9750000000, UZ
+0, v částce 50.000,00 Kč.
+IV. ukládá
+odboru provést RO."""
+
+RO_73_2022 = """II. schvaluje
+provedení rozpočtového opatření č. 73, které spočívá v:
+- navýšení příjmové položky 1211 "Daň z přidané hodnoty“, § 0, ORJ 800, ORG 0, UZ 0 o částku 2.000.000,00
+Kč,
+- navýšení výdajové položky 5492 „Dary-program Jčk“, § 4341, ORJ 770,
+ORG XXXXXXXXXX, UZ 481 o částku 2.000.000,00 Kč.
+III. ukládá
+odboru provést RO."""
+
+
+def test_zapis_2022_castka_bez_kc_pred_cislem_a_carka_za_uz():
+    zaznamy, chyby = r.polozky_ro(usn(RO_75_2022, "rm-2022-j109-u553", "RM 553/2022-109"))
+    assert chyby == []
+    assert [(z["smer"], z["polozka"], z["zmena"]) for z in zaznamy] == \
+        [("z", "5171", -50000.0), ("do", "5169", 50000.0)]
+
+
+def test_zapis_2022_anonymizovane_org():
+    zaznamy, chyby = r.polozky_ro(usn(RO_73_2022, "rm-2022-j109-u551", "RM 551/2022-109"))
+    assert chyby == []
+    assert [(z["polozka"], z["zmena"]) for z in zaznamy] == [("1211", 2000000.0), ("5492", 2000000.0)]
+
+
 def test_na_halere():
     assert r.na_halere("80.000,00") == 8_000_000
     assert r.na_halere("20 000") == 2_000_000

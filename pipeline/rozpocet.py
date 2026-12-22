@@ -23,9 +23,9 @@ N_TAB = r"\d{1,3}(?: \d{3})*(?:,\d{2})?"              # 2 600 000 / 59 245 143,4
 RE_RO = re.compile(r"rozpočtového opatření č\.\s*(\d+)")
 RE_POLOZKA = re.compile(
     r"-\s*(?P<smer>z|do|navýšení|snížení|ponížení)\s+(?:(?P<strana>příjmové|výdajové)\s+)?položky\s+"
-    r"(?P<pol>\d{4}),?\s+(?:„(?P<nazev>[^“]+)“|(?P<nazev2>[^„“§]+?)),\s*§\s*(?P<par>\d{4}),\s*"
-    r"ORJ\s+(?P<orj>\d+),\s*ORG\s+(?P<org>[0-9x]+),\s*\w*UZ\s*(?P<uz>\d*)\s+"
-    rf"(?:v\s+částce\s+Kč\s+(?P<c1>{N_TEXT})|o\s+částku\s+(?P<c2>{N_TEXT})\s+Kč)")
+    r"(?P<pol>\d{4}),?\s+(?:[„\"](?P<nazev>[^“\"]+)[“\"]|(?P<nazev2>[^„“§]+?)),\s*§\s*(?P<par>\d{1,4}),\s*"
+    r"ORJ\s+(?P<orj>\d+),\s*ORG\s+(?P<org>[0-9xX]+),\s*\w*UZ\s*(?P<uz>\d*),?\s+"
+    rf"(?:v\s+částce\s+(?:Kč\s+)?(?P<c1>{N_TEXT})(?:\s*Kč)?|o\s+částku\s+(?P<c2>{N_TEXT})\s+Kč)")
 RE_ODDIL = re.compile(r"^Rozpočtové (?P<strana>výdaje|příjmy)(?P<fond>[^(]*)\(Kč\):\s*$")
 RE_RADEK = re.compile(
     rf"^(?:\d+\.\s+)?(?P<uz>\d+)\s+(?P<org>[0-9x]+)\s+(?P<orj>\d{{3,4}})\s+(?P<par>\d{{4}})\s+(?P<pol>\d{{4}})\s+"
