@@ -20,6 +20,7 @@ from pathlib import Path
 
 KOREN = Path(__file__).resolve().parents[1]
 BOT = ("github-actions[bot]", "github-actions")
+AGENTI = (*BOT, "claude[bot]")
 OBORY = {"obor:data": "data", "obor:kod": "programator", "obor:grafika": "grafik", "obor:texty": "redaktor",
          "obor:automatika": "automatik"}
 CLOVEK = "potrebuje-cloveka"
@@ -62,6 +63,10 @@ def urci_roli(issue: dict) -> tuple[str, str]:
 
 # --- fronta --------------------------------------------------------------------------------------------------------
 
+def zavislosti(text: str) -> set[int]:
+    return {int(n) for radek in RE_CEKA.findall(text or "") for n in re.findall(r"#(\d+)", radek)}
+
+
 def naplanuj(issues: list[dict], prs: list[dict], ted: datetime, bezi: int = 0, koren: Path = KOREN,
              ) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
     """Vrací (spustit [(issue, role)], předat člověku [(issue, důvod)]). `issues` = všechna otevřená issue
@@ -74,15 +79,18 @@ def naplanuj(issues: list[dict], prs: list[dict], ted: datetime, bezi: int = 0, 
         s, telo = stitky(i), i.get("body") or ""
         if "agent:claude" not in s or CLOVEK in s or i["number"] in resi_se:
             continue
-        ceka = {int(n) for radek in RE_CEKA.findall(telo) for n in re.findall(r"#(\d+)", radek)}
+        role = urci_roli(i)[0]
+        ceka, pokusy = zavislosti(telo), []
+        for k in i.get("comments") or []:
+            if k["author"] in BOT:
+                pokusy += [cas(kdy) for r, kdy in RE_POKUS.findall(k["body"]) if r == role]
+            if k["author"] in AGENTI and zavislosti(k["body"]):
+                ceka, pokusy = zavislosti(k["body"]), []      # agent narazil na jiný úkol; to není nezdařený pokus
         if ceka & otevrena - {i["number"]}:
             continue
         zapis = RE_ZAPIS.search(telo)
         if zapis and not (koren / "raw" / "texty" / zapis.group(1)).is_dir():
             continue      # text zápisu ještě není v main; dřív se úkol spustil naprázdno a už nikdy znovu
-        role = urci_roli(i)[0]
-        pokusy = [cas(kdy) for k in i.get("comments") or [] if k["author"] in BOT
-                  for r, kdy in RE_POKUS.findall(k["body"]) if r == role]
         if pokusy and ted - max(pokusy) < POKUS_TRVA:
             continue
         if len(pokusy) >= MAX_POKUSU:
@@ -190,7 +198,8 @@ Odpověz jen JSON, nic před ním ani za ním:
 {{"shrnuti": "jedna až dvě věty", "nalezy": [{{"zavaznost": "P0|P1|P2", "soubor": "cesta od kořene repozitáře",
 "radek": 12, "popis": "co se stane a kdy", "navrh": "jak to opravit"}}]}}"""
 ROZHODCI = ("Jsi rozhodčí: autor a kontrolor se neshodli, nebo vyčerpali dvě kola oprav. Tvůj posudek je konečný. "
-            "P0 a P1 ponech jen u chyb, které jsi sám ověřil v kódu.")
+            "Rozhodni o dosavadních nálezech z komentářů; P0 a P1 ponech jen ty, které jsi sám ověřil ve zdroji. "
+            "Nově nalezenou chybu uveď jako P2, pokud nejde o únik osobních údajů nebo zjevnou nepravdu.")
 
 
 def precti_posudek(text: str) -> dict:
@@ -217,6 +226,35 @@ def bez_tajemstvi(text: str) -> str:
         if re.search(r"TOKEN|KEY|SECRET", k) and len(v) > 12:
             text = text.replace(v, "[skryto]")
     return re.sub(r"sk-ant-[\w-]+|gh[pousr]_\w+|github_pat_\w+", "[skryto]", text)
+
+
+def bez_jmen(text: str) -> str:
+    """Kontrolor při hledání úniku jméno sám opsal do veřejného komentáře (#411, #417). Zastupitelé zůstávají."""
+    from pipeline.jmena import zakryj_jmena
+    from pipeline.sestav import najdi_osobni_udaje, nacti_osoby
+    osoby = nacti_osoby(KOREN)
+    for jmeno in najdi_osobni_udaje(text, osoby):
+        text = text.replace(jmeno, "[jméno]")
+    return zakryj_jmena(text, osoby)
+
+
+def otisk_zmen(slozka: str) -> str:
+    """Otisk toho, co se posuzuje (bez generovaných dat). Po sloučení main do větve se obsah PR nemění → posudek platí dál."""
+    rozdil = subprocess.run(["git", "-C", slozka, "diff", "origin/main...HEAD", "--", ".", *SOUBORY_BEZ_POSUDKU],
+                            check=True, capture_output=True, text=True).stdout
+    v = subprocess.run(["git", "patch-id", "--verbatim"], input=rozdil, check=True, capture_output=True, text=True).stdout
+    return v.split(" ")[0] if v else ""
+
+
+def drivejsi_posudek(komentare: list[dict], otisk: str) -> bool:
+    """Prošel už stejný obsah bez závažných nálezů? Rozhoduje poslední posudek toho obsahu."""
+    vysledek = False
+    for k in komentare:
+        m = re.match(r"^<!-- posudek:v1 (\{.*?\}) -->", k.get("body") or "") if k["user"]["login"] in BOT else None
+        z = json.loads(m.group(1)) if m else {}
+        if otisk and z.get("otisk") == otisk:
+            vysledek = z.get("p01") == 0
+    return vysledek
 
 
 def role_text(role: str) -> str:
@@ -262,8 +300,10 @@ def dalsi_krok(p01: int, kol: int, rozhodci: bool) -> str:
 
 def telo_posudku(sha: str, p: dict) -> str:
     p01 = [n for n in p["nalezy"] if n["zavaznost"] != "P2"]
-    znacka = json.dumps({"sha": sha, "p01": len(p01), "rozhodci": bool(p.get("rozhodci"))})
-    radky = [f"<!-- posudek:v1 {znacka} -->", f"**Posudek {'rozhodčího' if p.get('rozhodci') else 'kontrolora'}** "
+    znacka = json.dumps({"sha": sha, "p01": len(p01), "rozhodci": bool(p.get("rozhodci")),
+                         "otisk": str(p.get("otisk") or "")})
+    druh = "oprava-ci" if p.get("model") == "kontrola" else "posudek"
+    radky = [f"<!-- {druh}:v1 {znacka} -->", f"**Posudek {'rozhodčího' if p.get('rozhodci') else 'kontrolora'}** "
              f"({sha[:7]}, {p.get('model', 'sonnet')}): {p['shrnuti']}"]
     for n in p["nalezy"]:
         misto = f"`{n['soubor']}{':' + str(n['radek']) if n['radek'] else ''}` " if n["soubor"] else ""
@@ -272,7 +312,24 @@ def telo_posudku(sha: str, p: dict) -> str:
         radky.append("Bez nálezů.")
     # zmínka @někoho v textu modelu nesmí nikoho upozornit ani spustit workflow; komentář nesmí předstírat značku
     hlava, telo = radky[0], "\n".join(radky[1:])
-    return hlava + "\n" + bez_tajemstvi(telo.replace("@", "@\u200b").replace("<!--", "&lt;!--"))
+    return hlava + "\n" + bez_jmen(bez_tajemstvi(telo.replace("@", "@\u200b").replace("<!--", "&lt;!--")))
+
+
+def cervena_ci(repo: str, sha: str) -> dict:
+    """„Posudek“ PR, kterému neprošla kontrola: jediný nález je konec logu, opravuje se stejnou cestou jako ostatní."""
+    behy = json.loads(gh(["api", f"repos/{repo}/commits/{sha}/check-runs?check_name=kontrola&per_page=20"]))["check_runs"]
+    spadly = [b for b in behy if b.get("conclusion") == "failure"]
+    if not spadly:
+        return {"shrnuti": "Kontrola už prošla.", "nalezy": [], "rozhodci": False, "model": "kontrola"}
+    log = gh(["api", f"repos/{repo}/actions/jobs/{spadly[0]['id']}/logs"])
+    radky = [re.sub(r"^\S+Z ", "", x) for x in log.splitlines()]
+    dulezite = [x for x in radky if re.search(r"CHYBA|^E  |FAILED|##\[error\]", x)][-25:]
+    # repozitář je veřejný: řádek s odhaleným osobním údajem se nikdy neopisuje (obsahuje jméno), jen se oznámí jeho výskyt
+    dulezite = ["osobní údaj ve výstupu (podrobnosti v logu kontroly)" if "osobní údaj" in x else x for x in dulezite]
+    dulezite = list(dict.fromkeys(dulezite))
+    return {"shrnuti": "Automatická kontrola neprošla.", "rozhodci": False, "model": "kontrola",
+            "nalezy": [{"zavaznost": "P1", "soubor": "", "radek": None, "navrh": "",
+                        "popis": "Výpis kontroly: " + (" / ".join(dulezite) or "viz log")[:1400]}]}
 
 
 def zapis(repo: str, cislo: int, sha: str, p: dict) -> str:
@@ -280,13 +337,15 @@ def zapis(repo: str, cislo: int, sha: str, p: dict) -> str:
                  f"repos/{repo}/issues/{cislo}/comments?per_page=100"])) for k in strana if k["user"]["login"] in BOT]
     kol = sum("<!-- oprava-kolo:" in (k["body"] or "") for k in komentare)
     krok = dalsi_krok(sum(n["zavaznost"] != "P2" for n in p["nalezy"]), kol, bool(p.get("rozhodci")))
+    if p.get("model") == "kontrola" and krok == "rozhodci":
+        krok = "clovek"                # červenou kontrolu nemůže nikdo prohlásit za zelenou
     telo = telo_posudku(sha, p)
     if krok == "opravit":
         telo += f"\n\n<!-- oprava-kolo:{kol + 1} -->\nOprava, kolo {kol + 1}/{MAX_KOL_OPRAV}."
     elif krok == "rozhodci":
         telo += "\n\nDvě kola oprav nestačila, rozhodne rozhodčí."
     elif krok == "clovek":
-        telo += "\n\nRozhodčí nález potvrdil. PR předávám Ondřejovi."
+        telo += "\n\nAutomatická oprava nestačila, PR předávám Ondřejovi."
         gh(["pr", "edit", str(cislo), "--repo", repo, "--add-label", CLOVEK])
     gh(["pr", "comment", str(cislo), "--repo", repo, "--body-file", "-"], telo)
     return krok
@@ -311,13 +370,28 @@ def main(argv: list[str] | None = None) -> int:
         return fronta(repo)
     if a[:1] == ["posudek"]:
         pr = json.loads(Path(a[2]).read_text(encoding="utf-8"))
-        p = posudek(pr, a[3], rozhodci=os.environ.get("ROZHODCI") == "true")
+        if os.environ.get("KONTROLA") == "true":
+            p = cervena_ci(repo, pr["head"]["sha"])
+        else:
+            otisk = otisk_zmen(a[3])
+            komentare = json.loads(Path("komentare.json").read_text(encoding="utf-8"))
+            if drivejsi_posudek(komentare, otisk):
+                p = {"shrnuti": "Obsah PR se od schváleného posudku nezměnil, přibyl jen vývoj z main.", "nalezy": [],
+                     "rozhodci": False, "model": "beze změny"}
+            else:
+                rozhodci = os.environ.get("ROZHODCI") == "true"
+                if rozhodci:
+                    drive = [k["body"] for k in komentare if k["user"]["login"] in BOT and "<!-- posudek:v1" in (k["body"] or "")]
+                    pr = {**pr, "body": (pr.get("body") or "")[:3000] + "\n\nDosavadní posudky:\n" + "\n\n".join(drive)[-3000:]}
+                p = posudek(pr, a[3], rozhodci=rozhodci)
+            p["otisk"] = otisk
         Path("posudek.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
         return 0
     if a[:1] == ["zapis"]:
         soubor = Path(a[3])
         p = json.loads(soubor.read_text(encoding="utf-8"))
-        p = {**precti_posudek(json.dumps(p, ensure_ascii=False)), "rozhodci": bool(p.get("rozhodci")), "model": str(p.get("model"))[:20]}
+        p = {**precti_posudek(json.dumps(p, ensure_ascii=False)), "rozhodci": bool(p.get("rozhodci")), "model": str(p.get("model"))[:20],
+             "otisk": re.sub(r"[^0-9a-f]", "", str(p.get("otisk") or ""))[:40]}
         vystup(krok=zapis(repo, int(a[1]), a[2], p))
         return 0
     print(__doc__, file=sys.stderr)

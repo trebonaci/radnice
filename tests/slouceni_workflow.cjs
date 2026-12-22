@@ -5,15 +5,15 @@ const skript = yml.split('script: |\n')[1].split('\n').map(r => r.replace(/^ {12
 const spust = new (Object.getPrototypeOf(async function () {}).constructor)('github', 'context', 'core', skript);
 const SHA = 'a'.repeat(40), BOT = 'github-actions[bot]';
 const pred = min => new Date(Date.now() - min * 60000).toISOString();
-async function beh({komentare = [], ref = 'claude/1-x', autor = 'trebonaci', soubory = ['web/a.js'], mergeable = true, ci = 'success', stitky = ['ke-kontrole'], commitPred = 60} = {}) {
+async function beh({komentare = [], ref = 'claude/1-x', autor = 'trebonaci', soubory = ['web/a.js'], mergeable = true, ci = 'success', stitky = ['ke-kontrole'], commitPred = 60, telo = 'Closes #3', otevrena = [], odmitne = false} = {}) {
   const akce = [];
-  const pr = {number: 5, labels: stitky.map(name => ({name})), head: {ref, sha: SHA, repo: {full_name: 'o/r'}}, base: {ref: 'main', sha: 'b'.repeat(40)}, user: {login: autor}, body: 'Closes #3', draft: false};
+  const pr = {number: 5, labels: stitky.map(name => ({name})), head: {ref, sha: SHA, repo: {full_name: 'o/r'}}, base: {ref: 'main', sha: 'b'.repeat(40)}, user: {login: autor}, body: telo, draft: false};
   const data = {list: [pr], listFiles: soubory.map(filename => ({filename})), listComments: komentare.map(([login, body, min = 5]) => ({user: {login}, body, created_at: pred(min)})), listReviews: [], listReviewComments: []};
   const rest = {
-    pulls: {list: 'list', listFiles: 'listFiles', listReviews: 'listReviews', listReviewComments: 'listReviewComments', get: async () => ({data: {mergeable}}), merge: async () => akce.push('merge')},
-    issues: {listComments: 'listComments', addLabels: async x => akce.push('stitek ' + x.labels), createComment: async x => akce.push('komentar ' + x.body.slice(0, 22)), update: async () => akce.push('zavrit issue')},
+    pulls: {list: 'list', listFiles: 'listFiles', listReviews: 'listReviews', listReviewComments: 'listReviewComments', get: async () => ({data: {mergeable}}), merge: async () => { if (odmitne) throw new Error('Repository rule violations found\n\nRequired'); akce.push('merge'); }},
+    issues: {listComments: 'listComments', addLabels: async x => akce.push('stitek ' + x.labels), createComment: async x => akce.push('komentar ' + x.body.slice(0, 22)), update: async () => akce.push('zavrit issue'), get: async x => ({data: {state: otevrena.includes(x.issue_number) ? 'open' : 'closed'}})},
     checks: {listForRef: async () => ({data: {check_runs: ci ? [{status: 'completed', conclusion: ci}] : []}})},
-    repos: {getCommit: async () => ({data: {author: {login: autor}, commit: {message: 'x', committer: {date: pred(commitPred)}}, files: soubory.map(filename => ({filename}))}})},
+    repos: {getBranch: async () => ({data: {commit: {sha: 'b'.repeat(40)}}}), getCommit: async () => ({data: {author: {login: autor}, commit: {message: 'x', committer: {date: pred(commitPred)}}, files: soubory.map(filename => ({filename}))}})},
     actions: {createWorkflowDispatch: async x => akce.push('spustit ' + x.workflow_id), listWorkflowRunsForRepo: async () => ({data: {workflow_runs: []}})},
   };
   const github = {rest, paginate: async co => data[co], graphql: async () => ({repository: {pullRequest: {reviewThreads: {nodes: []}}}})};
@@ -47,8 +47,19 @@ const codex = (status, sha = SHA) => ['chatgpt-codex-connector[bot]', `<!-- code
   ma(await beh({...data, soubory: ['anotace/dodatky.yaml']}), 'spustit posudek.yml');
   ma(await beh({mergeable: false}), 'spustit dorovnani.yml');
   nic(await beh({mergeable: false, komentare: [[BOT, `<!-- dorovnani:${SHA}:${'b'.repeat(7)} -->`]]}));
-  nic(await beh({ci: 'failure', komentare: [posudek(0)]}));
+  const cervena = min => [BOT, `<!-- cervena-ci:${pred(min)} -->`];
+  ma(await beh({ci: 'failure', komentare: [posudek(0)]}), 'spustit dorovnani.yml');
+  nic(await beh({ci: 'failure', komentare: [cervena(30)]}));
+  ma(await beh({ci: 'failure', komentare: [cervena(100)]}), 'spustit posudek.yml');
+  ma(await beh({ci: 'failure', komentare: [cervena(300), cervena(200), cervena(100)]}), 'stitek potrebuje-cloveka');
+  nic(await beh({ci: 'failure', telo: 'Closes #3\nČeká na: #9', otevrena: [9]}));
+  ma(await beh({ci: 'failure', telo: 'Closes #3\nČeká na: #9'}), 'spustit dorovnani.yml');
+  ma(await beh({komentare: [[BOT, `<!-- oprava-ci:v1 {"sha": "${SHA}", "p01": 0} -->`]]}), 'spustit posudek.yml');   // oprava CI není posudek
   ma(await beh({ci: null}), 'spustit ci.yml');
+  const selhalo = min => [BOT, `<!-- slouceni-selhalo:${SHA} -->`, min];
+  ma(await beh({odmitne: true, komentare: [posudek(0)]}), 'varovani', 'spustit dorovnani.yml');
+  assert.deepStrictEqual((await beh({odmitne: true, komentare: [posudek(0), selhalo(10)]})).length, 1);
+  ma(await beh({odmitne: true, komentare: [posudek(0), selhalo(200), selhalo(100)]}), 'stitek potrebuje-cloveka');
   ma(await beh({soubory: ['.github/workflows/ci.yml'], komentare: [posudek(0)]}), 'stitek potrebuje-cloveka');
   console.log('slouceni.yml: v pořádku');
 })().catch(e => { console.error(e); process.exit(1); });
