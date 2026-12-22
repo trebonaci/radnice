@@ -346,7 +346,11 @@ def cervena_ci(repo: str, sha: str) -> dict:
     spadly = [b for b in behy if b.get("conclusion") == "failure"]
     if not spadly:
         return {"shrnuti": "Kontrola už prošla.", "nalezy": [], "rozhodci": False, "model": "kontrola"}
-    log = gh(["api", f"repos/{repo}/actions/jobs/{spadly[0]['id']}/logs"])
+    try:
+        log = gh(["api", f"repos/{repo}/actions/jobs/{spadly[0]['id']}/logs"])
+    except subprocess.CalledProcessError as e:      # bez výpisu se oprava zadá taky, agent si chybu zopakuje sám
+        print(f"log kontroly se nepodařilo stáhnout: {(e.stderr or '').strip()[:300]}", file=sys.stderr)
+        log = "CHYBA: výpis kontroly není dostupný, spusť python -m pipeline.sestav a python -m pytest"
     radky = [re.sub(r"^\S+Z ", "", x) for x in log.splitlines()]
     dulezite = [x for x in radky if re.search(r"CHYBA|^E  |FAILED|##\[error\]", x)][-25:]
     # repozitář je veřejný: řádek s odhaleným osobním údajem se nikdy neopisuje (obsahuje jméno), jen se oznámí jeho výskyt
