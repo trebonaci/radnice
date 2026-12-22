@@ -107,8 +107,8 @@ def test_uryvky_odrizne_osobni_udaje_na_stejne_strane():
 
 
 def test_uryvky_odrizne_jmeno_s_titulem_v_podpisovem_bloku():
-    u = prilohy_smluv.uryvky(["Termín dokončení díla: 30. 9. 2026. Město Třeboň GARTENSTA PLUS s.r.o. Mgr. Jakub Stašek"])
-    assert u and "Stašek" not in u[0]["text"] and "Jakub" not in u[0]["text"]
+    u = prilohy_smluv.uryvky(["Termín dokončení díla: 30. 9. 2026. Město Třeboň Příklad s.r.o. Mgr. Jan Novák"])
+    assert u and "Novák" not in u[0]["text"] and "Jan" not in u[0]["text"]
 
 
 def test_datum_zacatku_lhuty_neni_termin_dokonceni():
