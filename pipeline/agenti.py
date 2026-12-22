@@ -74,7 +74,8 @@ def konec_limitu(text: str, ted: datetime) -> datetime | None:
         return ted + timedelta(hours=1)
     hodina = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
     kdy = ted.replace(hour=hodina, minute=int(m.group(2) or 0), second=0, microsecond=0) + timedelta(minutes=5)
-    return kdy if kdy > ted else kdy + timedelta(days=1)
+    # hlášku může jiný job číst až po obnovení: krátce uplynulý čas je minulost, ne zítřek
+    return kdy if ted - kdy < timedelta(hours=3) else kdy + timedelta(days=1)
 
 
 def zavislosti(text: str) -> set[int]:
@@ -82,15 +83,13 @@ def zavislosti(text: str) -> set[int]:
 
 
 def naplanuj(issues: list[dict], prs: list[dict], ted: datetime, bezi: int = 0, koren: Path = KOREN,
-             ) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
+             limity: list[datetime] = ()) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
     """Vrací (spustit [(issue, role)], předat člověku [(issue, důvod)]). `issues` = všechna otevřená issue
     s `comments` u těch, která mají `agent:claude`."""
     otevrena = {i["number"] for i in issues}
     resi_se = {int(n) for p in prs for n in RE_ZAVIRA.findall(p.get("body") or "")}
     spustit, predat = [], []
-    limit = max((cas(t) for i in issues for k in i.get("comments") or [] if k["author"] in BOT
-                 for t in RE_LIMIT.findall(k["body"])), default=ted)
-    volno = MAX_SOUBEZNE - bezi if limit <= ted else 0      # předplatné vyčerpané → počkat, nepálit pokusy
+    volno = 0 if any(t > ted for t in limity) else MAX_SOUBEZNE - bezi      # předplatné vyčerpané → nepálit pokusy
     for i in sorted(issues, key=lambda x: x["number"]):
         s, telo = stitky(i), i.get("body") or ""
         if "agent:claude" not in s or CLOVEK in s or i["number"] in resi_se:
@@ -144,6 +143,12 @@ def zive(behy: list[dict], ted: datetime | None = None) -> list[dict]:
     return [b for b in behy if ted - cas(b["created_at"]) < timedelta(hours=3)]
 
 
+def nacti_limity(repo: str) -> list[datetime]:
+    """Předplatné je jedno: platí limit zapsaný u kteréhokoli issue i PR (100 posledních komentářů v repozitáři)."""
+    k = json.loads(gh(["api", f"repos/{repo}/issues/comments?sort=created&direction=desc&per_page=100"]))
+    return [cas(t) for x in k if x["user"]["login"] in BOT for t in RE_LIMIT.findall(x["body"] or "")]
+
+
 def nacti_github(repo: str) -> tuple[list[dict], list[dict], list[dict], int]:
     def api(cesta: str) -> list:
         return [x for strana in json.loads(gh(["api", "--paginate", "--slurp", f"repos/{repo}/{cesta}"])) for x in strana]
@@ -167,7 +172,7 @@ def nacti_github(repo: str) -> tuple[list[dict], list[dict], list[dict], int]:
 def fronta(repo: str, ted: datetime | None = None) -> int:
     ted = ted or datetime.now(timezone.utc)
     issues, prs, behy, bezi = nacti_github(repo)
-    spustit, predat = naplanuj(issues, prs, ted, bezi)
+    spustit, predat = naplanuj(issues, prs, ted, bezi, limity=nacti_limity(repo))
     print(f"běží {bezi}, spustit {len(spustit)}, předat člověku {len(predat)}")
     chyb = 0
     for cislo, role in spustit:

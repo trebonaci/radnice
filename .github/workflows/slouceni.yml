@@ -48,7 +48,11 @@ jobs:
             const prs = await github.paginate(github.rest.pulls.list, {owner, repo, state: 'open', per_page: 100});
             // aktuální vrchol základní větve (pr.base.sha je zastaralé): nový commit v ní = důvod zkusit to znovu
             const vrcholy = {};
-            let limitDo = 0;      // společné pro všechna PR: předplatné je jedno
+            // Předplatné je jedno: platí limit zapsaný u kteréhokoli issue i PR.
+            const RE_LIMIT = /^<!-- ai-limit:(\S+) -->/;
+            const posledni = (await github.rest.issues.listCommentsForRepo({owner, repo, sort: 'created', direction: 'desc', per_page: 100})).data;
+            const limitDo = Math.max(0, ...posledni.filter(k => k.user?.login === 'github-actions[bot]')
+              .map(k => (k.body || '').match(RE_LIMIT)).filter(Boolean).map(m => Date.parse(m[1])));
             const zaklad = ref => vrcholy[ref] || 'neznamy';
             for (const pr of prs) try {
               if (!vrcholy[pr.base.ref]) {
@@ -103,8 +107,10 @@ jobs:
                   if ((await github.rest.issues.get({owner, repo, issue_number: n})).data.state === 'open') blokuje = n;
                 }
                 if (blokuje) { core.info(`${kdo}: CI není zelená, čeká na #${blokuje}`); continue; }
-                const kroky = (await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr.number, per_page: 100}))
-                  .filter(k => k.user?.login === 'github-actions[bot]')
+                const kom = (await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr.number, per_page: 100}))
+                  .filter(k => k.user?.login === 'github-actions[bot]');
+                const odLimitu = kom.map(k => RE_LIMIT.test(k.body || '')).lastIndexOf(true);
+                const kroky = kom.filter((k, i) => i > odLimitu)
                   .map(k => (k.body || '').match(/^<!-- cervena-ci:(\S+) -->/)).filter(Boolean).map(m => Date.parse(m[1]));
                 if (kroky.length && Date.now() - Math.max(...kroky) < 90 * 60 * 1000) { core.info(`${kdo}: CI není zelená, oprava běží`); continue; }
                 const znackaCi = `<!-- cervena-ci:${new Date().toISOString()} -->\n`;
@@ -112,6 +118,8 @@ jobs:
                 if (!kroky.length) {
                   await napis('Kontrola neprošla. Zkouším dorovnat větev s main a sestavit data znovu.');
                   await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'dorovnani.yml', ref: 'main', inputs: {pr: String(pr.number)}});
+                } else if (Date.now() < limitDo) {
+                  core.info(`${kdo}: CI není zelená, předplatné vyčerpané, oprava počká`);
                 } else if (kroky.length < 3) {
                   await napis('Kontrola stále neprošla, zadávám opravu.');
                   await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'posudek.yml', ref: 'main',
@@ -145,10 +153,8 @@ jobs:
               // když review dokončí, platí jeho výsledek; když mlčí, nic na něj nečeká.
               const vsichniBota = komentare.filter(k => k.user?.login === 'github-actions[bot]');
               // Vyčerpané předplatné Claude: do obnovení se posudek nezadává a dřívější žádosti se nepočítají jako pokusy.
-              const limity = vsichniBota.map((k, i) => [i, (k.body || '').match(/^<!-- ai-limit:(\S+) -->/)]).filter(x => x[1]);
-              const posledniLimit = limity.at(-1);
-              for (const l of limity) limitDo = Math.max(limitDo, Date.parse(l[1][1]));
-              const odBota = vsichniBota.filter((k, i) => !posledniLimit || i > posledniLimit[0] || !/^<!-- (posudek|rozhodci)-zadost:/.test(k.body || ''));
+              const poLimitu = vsichniBota.map(k => RE_LIMIT.test(k.body || '')).lastIndexOf(true);
+              const odBota = vsichniBota.filter((k, i) => i > poLimitu || !/^<!-- (posudek|rozhodci)-zadost:/.test(k.body || ''));
               let posudek = null;
               for (const k of odBota) {
                 const m = (k.body || '').match(/^<!-- posudek:v1 (\{.*?\}) -->/);
