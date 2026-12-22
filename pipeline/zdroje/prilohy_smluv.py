@@ -66,11 +66,11 @@ RE_OSOBNI = re.compile(
     r"I[ČC]O?\b|DI[ČC]\b|[\w.+-]+@[\w-]+\.\w+|\+?\d{3}\s?\d{3}\s?\d{3}\b|\b\d{3}\s?\d{2}\s+[A-ZČŘŠŽÝÁÍÉ]\w+|"
     r"datum\s+narozen\w*|r\.\s?[čc]\.|nar\.|"
     # titul + jméno: velké písmeno příjmení vyžadujeme i při re.I, jinak by se ořezával běžný text („doc. v příloze“)
-    r"\b(?:Ing|Mgr|Bc|MUDr|JUDr|RNDr|PhDr|PaedDr|MVDr|ThDr|doc|prof|arch|Dr)\.(?:\s*(?:Ing|Mgr|Bc|arch)\.)*\s*"
+    r"\b(?:Ing|Mgr|Bc|MUDr|JUDr|RNDr|PhDr|PaedDr|MVDr|ThDr|doc|prof|arch|Dr)(?:\.\s*|\s+)(?:(?:Ing|Mgr|Bc|arch)(?:\.\s*|\s+))*"
     r"(?-i:(?:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.\s*)*[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)|"
     # titul za jménem: řez začíná před jménem („Karel Vzorový, Ph.D.“)
-    r"(?-i:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+\s+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+),?\s*(?:Ph\.?\s?D\.|CSc\.|DiS\.|MBA\b)|"
-    r"\bPh\.?\s?D\.|\bCSc\.|\bDiS\.|\bMBA\b", re.I)
+    r"(?-i:(?:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\.\s*|[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+\s+)?[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+),?\s*(?:Ph\.?\s?D\b\.?|CSc\b\.?|DiS\b\.?|MBA\b)|"
+    r"\bPh\.?\s?D\b\.?|\bCSc\b\.?|\bDiS\b\.?|\bMBA\b", re.I)
 
 
 def smlouvy_ke_stazeni(projekty: list[dict]) -> list[tuple[str, str]]:
@@ -153,8 +153,9 @@ def _bez_osobnich(t: str, m: re.Match) -> tuple[int, int]:
     pred = [x for x in RE_OSOBNI.finditer(t, max(0, od - 60), m.start()) if x.end() > od]
     if pred:
         od = m.start()
-    po = RE_OSOBNI.search(t, m.end(), do)
-    if po:
+    # značka může začínat těsně před koncem okna (jméno s titulem za ním), proto hledáme s přesahem
+    po = RE_OSOBNI.search(t, m.end(), min(len(t), do + 60))
+    if po and po.start() < do:
         do = po.start()
     return od, max(do, m.end())
 

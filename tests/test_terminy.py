@@ -124,6 +124,19 @@ def test_uryvky_odrizne_titul_za_jmenem_inicialu_a_hranu_okna():
     assert "Vzorov" not in u[0]["text"] and "30. 9. 2026" in u[0]["text"]
 
 
+def test_uryvky_odrizne_titul_bez_tecky_inicialu_a_konec_okna():
+    u = prilohy_smluv.uryvky(["Termín dokončení díla: 30. 9. 2026. Vyřizuje RNDr Karel Vzorový Ph.D a další."])
+    assert "Vzorov" not in u[0]["text"] and "30. 9. 2026" in u[0]["text"]
+    u = prilohy_smluv.uryvky(["Termín dokončení díla: 30. 9. 2026. Dozor: J. Vzorový, Ph.D."])
+    assert "Vzorov" not in u[0]["text"]
+    u = prilohy_smluv.uryvky(["Termín dokončení díla: 30. 9. 2026. Dozor: Vzorový, CSc."])
+    assert "Vzorov" not in u[0]["text"]
+    # jméno s titulem za ním přesně na konci okna
+    zacatek = "Termín dokončení díla: 30. 9. 2026."
+    u = prilohy_smluv.uryvky([zacatek + " " + "x" * (prilohy_smluv.OKOLI - len(zacatek) + 40) + " Karel Vzorový, Ph.D."])
+    assert "Vzorov" not in u[0]["text"]
+
+
 def test_datum_zacatku_lhuty_neni_termin_dokonceni():
     t = terminy.z_uryvku("Termín dokončení díla: do 120 dnů od předání staveniště dne 1. 4. 2026.")
     assert t["druh"] == "lhuta" and t["datum"] is None
