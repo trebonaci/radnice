@@ -296,8 +296,10 @@ def _beh(koren: Path, zdroje: list[Zdroj], dnes: date, ted: datetime) -> int:
         try:
             stazeno = zdroj.stahni(manifest, dnes)
         except ChybaZdroje as e:
+            # výpadek webu města nesmí zahodit data z ostatních zdrojů (20. 12. 2026): zápisy zůstanou, jak jsou
             zaznam["zdroje"].append({"nazev": zdroj.nazev, "stav": "nedostupny"})
-            return zastav([f"{zdroj.nazev}: zdroj nedostupný: {e}"])
+            zaznam["upozorneni"].append(f"{zdroj.nazev}: zdroj nedostupný, zůstávají poslední správná data: {e}")
+            continue
         chyby = zdroj.zkontroluj(stazeno, manifest)
         zaznam["zdroje"].append({"nazev": zdroj.nazev, "stav": "chyba" if chyby else "ok",
                                  "odkazu": stazeno.odkazu, "stazeno": len(stazeno.dokumenty)})

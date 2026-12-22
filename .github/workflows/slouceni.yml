@@ -3,7 +3,7 @@ name: Sloučení
 # Automatické sloučení PR agentů (rozhodnutí Ondřeje 20. 11. 2026, #106): Ondřej dává jen pokyny a nápady,
 # slučují agenti. Sloučí se PR z větve claude/* se štítkem ke-kontrole, když
 #   1. kontrola CI (job „kontrola“) na posledním commitu PR je zelená,
-#   2. Codex dokončil review právě tohoto commitu,
+#   2. právě tento commit posoudil kontrolor (posudek.yml) nebo dokončil review Codex; čisté běhy dat posudek nepotřebují,
 #   3. nejsou nevyřešené nálezy P0/P1 (P2 nesloučení nebrání – AGENTS.md),
 #   4. PR nemění pravidla ani oprávnění (.github/, AGENTS.md, ZADANI.md, CLAUDE.md, SECURITY.md) –
 #      takový PR dostane štítek potrebuje-cloveka a čeká na Ondřeje,
@@ -16,7 +16,7 @@ on:
   pull_request_review:
     types: [submitted]
   workflow_run:
-    workflows: ["Kontrola", "Claude fixes Codex review findings"]
+    workflows: ["Kontrola", "Claude fixes Codex review findings"]   # po posudku se spouští přímo z posudek.yml
     types: [completed]
   schedule:
     - cron: "23 * * * *"
@@ -66,6 +66,20 @@ jobs:
                 core.info(`${kdo}: chráněné soubory → potrebuje-cloveka`);
                 continue;
               }
+              // PR v konfliktu s main se sám nesloučí nikdy (#338 tak stál 13 dní) → jednou za commit zkusit dorovnání
+              const detail = (await github.rest.pulls.get({owner, repo, pull_number: pr.number})).data;
+              if (detail.mergeable === false) {
+                const znacka = `<!-- dorovnani:${sha}:${pr.base.sha.slice(0, 7)} -->`;
+                const uz = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr.number, per_page: 100});
+                if (!uz.some(k => k.user?.login === 'github-actions[bot]' && (k.body || '').startsWith(znacka))) {
+                  await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
+                    body: `${znacka}\nPR je v konfliktu s main, zkouším dorovnat data novým sestavením.`});
+                  await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'dorovnani.yml', ref: 'main',
+                    inputs: {pr: String(pr.number)}});
+                }
+                core.info(`${kdo}: konflikt s main → dorovnání`);
+                continue;
+              }
               // 1. CI na posledním commitu; když tam žádná není (push přes GITHUB_TOKEN), spustit ji
               const behy = (await github.rest.checks.listForRef({owner, repo, ref: sha, check_name: 'kontrola'})).data.check_runs;
               if (!behy.length) {
@@ -96,42 +110,32 @@ jobs:
               }
               const bezReview = !stav || stav.status !== 'completed' || stav.commit_sha !== sha;
               const reviewBezi = stav?.status === 'running' && stav.commit_sha === sha;
-              if (bezReview && !(jeBeh && !reviewBezi)) {
-                const reviewRunning = stav?.status === 'running' && stav.commit_sha === sha;
-                // Codex se sám nespustí u PR od bota ani u commitu z automatické opravy → požádat, když poslední
-                // žádost je starší než poslední commit PR (#111)
-                const commit = (await github.rest.repos.getCommit({owner, repo, ref: sha})).data;
-                const kdyCommit = commit.commit.committer.date;
-                // Pilot (#123, upřesnění Codexu #125): Codex odmítá „@codex review“ od bota → review spustit převodem PR
-                // na draft a zpět na „ready for review“. Jen u PR z denního běhu (claude/beh-*) a u commitu z automatické
-                // opravy po Codex review („Address Codex review findings“); draft PR se sem nedostane (přeskočen výše).
-                // Evidence podle PR a SHA značkou v komentáři – stejný commit se nespouští opakovaně. Úspěch = Codex
-                // review s commit_sha tohoto SHA (jakýkoli stav), ne změna stavu PR; bez něj do 3 h → potrebuje-cloveka.
-                const requestPrefix = `<!-- codex-review-requested:${sha}:`;
-                const requestComment = komentare.find(k =>
-                  k.user?.login === 'github-actions[bot]' && (k.body || '').includes(requestPrefix)
-                );
-                // Starší běhy mohly vytvořit marker codex-trigger; zachováme jejich timeout.
-                const legacyMarker = `<!-- codex-trigger:pr${pr.number}:${sha} -->`;
-                const legacyTrigger = komentare.find(k => (k.body || '').includes(legacyMarker));
-                const pozadano = komentare.some(k => (k.body || '').includes('@codex review') && k.created_at >= kdyCommit
-                                                && !k.user.login.endsWith('[bot]'));
-                if (!reviewRunning && !pozadano && !requestComment && !legacyTrigger) {
-                  const marker = `<!-- codex-review-requested:${sha}:${new Date().toISOString()} -->`;
-                  await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
-                    body: `${marker}\nCodex review requested for commit ${sha.slice(0, 7)}.`});
-                  const id = (await github.graphql(`query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){id}}}`,
-                    {o: owner, r: repo, n: pr.number})).repository.pullRequest.id;
-                  await github.graphql(`mutation($id:ID!){convertPullRequestToDraft(input:{pullRequestId:$id}){clientMutationId}}`, {id});
-                  await github.graphql(`mutation($id:ID!){markPullRequestReadyForReview(input:{pullRequestId:$id}){clientMutationId}}`, {id});
-                } else if (legacyTrigger && !requestComment && !reviewRunning
-                           && Date.now() - Date.parse(legacyTrigger.created_at) > 3 * 3600 * 1000
-                           && !stitky.includes('potrebuje-cloveka')) {
+              // Posudek agenta „kontrolor“ na tento commit (posudek.yml, 22. 12. 2026). Codex je druhý pohled navíc:
+              // když review dokončí, platí jeho výsledek; když mlčí, nic na něj nečeká.
+              const odBota = komentare.filter(k => k.user?.login === 'github-actions[bot]');
+              let posudek = null;
+              for (const k of odBota) {
+                const m = (k.body || '').match(/^<!-- posudek:v1 (\{.*?\}) -->/);
+                if (m) { try { const p = JSON.parse(m[1]); if (p.sha === sha) posudek = p; } catch (e) {} }
+              }
+              if (posudek && posudek.p01 > 0) { core.info(`${kdo}: posudek má ${posudek.p01} závažných nálezů, čeká na opravu`); continue; }
+              if (bezReview && !posudek && !(jeBeh && !reviewBezi)) {
+                const zadosti = odBota.map(k => (k.body || '').match(/^<!-- posudek-zadost:([0-9a-f]{40}):(\S+) -->/))
+                  .filter(m => m && m[1] === sha).map(m => Date.parse(m[2]));
+                const stariCommitu = Date.now() - Date.parse(commitBehu.commit.committer.date);
+                if (reviewBezi && stariCommitu < 30 * 60 * 1000) { core.info(`${kdo}: běží Codex review`); continue; }
+                if (zadosti.length && Date.now() - Math.max(...zadosti) < 75 * 60 * 1000) { core.info(`${kdo}: běží posudek`); continue; }
+                if (zadosti.length >= 3) {
                   await github.rest.issues.addLabels({owner, repo, issue_number: pr.number, labels: ['potrebuje-cloveka']});
                   await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
-                    body: `Starší žádost o Codex review commitu ${sha.slice(0, 7)} se do 3 hodin nedokončila. Ondřeji, prosím zkontroluj automatickou kontrolu.`});
+                    body: `Posudek commitu ${sha.slice(0, 7)} se nepodařil ani na třetí pokus, viz běhy workflow Posudek. Předávám Ondřejovi.`});
+                  continue;
                 }
-                core.info(`${kdo}: čeká na Codex review commitu ${sha.slice(0, 7)}`);
+                await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
+                  body: `<!-- posudek-zadost:${sha}:${new Date().toISOString()} -->\nPosudek commitu ${sha.slice(0, 7)} zadán kontrolorovi.`});
+                await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'posudek.yml', ref: 'main',
+                  inputs: {pr: String(pr.number), sha}});
+                core.info(`${kdo}: zadán posudek ${sha.slice(0, 7)}`);
                 continue;
               }
               // automatická oprava nálezů Codexu ještě běží → počkat na její výsledek
@@ -170,9 +174,7 @@ jobs:
               try {
                 await github.rest.pulls.merge({owner, repo, pull_number: pr.number, sha, merge_method: 'squash'});
                 await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
-                  body: bezReview
-                    ? `Automaticky sloučeno (${sha.slice(0, 7)}): PR z denního běhu, CI zelená, bez nevyřešených nálezů P0/P1 (bez Codex review, #166). Sloučení ≠ zveřejnění.`
-                    : `Automaticky sloučeno (${sha.slice(0, 7)}): CI zelená, Codex review dokončeno, bez nevyřešených nálezů P0/P1. Sloučení ≠ zveřejnění.`});
+                  body: `Automaticky sloučeno (${sha.slice(0, 7)}): CI zelená, ${posudek ? 'posudek kontrolora' : bezReview ? 'data z denního běhu (#166)' : 'Codex review dokončeno'}, bez nevyřešených nálezů P0/P1. Sloučení ≠ zveřejnění.`});
                 core.info(`${kdo}: sloučeno`);
                 const cil = pr.base.ref;
                 // „Closes #N“ v popisu PR: issue se při sloučení přes API nezavřou samy (#175) – zavřít výslovně.
@@ -192,6 +194,9 @@ jobs:
                 } catch (e) {
                   core.warning(`${kdo}: spuštění ${cil === 'main' ? 'web.yml' : 'ci.yml'} na ${cil} selhalo: ${e.message}`);
                 }
+                // nová data v main → doplnit komentáře k dodatkům (vlastní PR)
+                if (jeBeh) await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'komentare.yml', ref: 'main'})
+                  .catch(e => core.warning(`komentare.yml: ${e.message}`));
               } catch (e) {
                 core.warning(`${kdo}: sloučení selhalo: ${e.message}`);
               }
