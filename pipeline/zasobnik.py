@@ -53,7 +53,8 @@ RE_PRIPRAVA = re.compile(
 RE_DPS_DUM = re.compile(r"\bDPS\s*(?:[0-9]|I\b|II\b|III\b|IA\b|IC\b)")
 RE_NE_PRIPRAVA = re.compile(r"havarijní|lázeňských procedur|rehabilitační pobyt|kybernetick", re.I)
 KANDIDATI_OD = "2023-01-01"
-NAPAD_URL = "https://trebonaci.cz/podnety/#napad-{id}"
+# Mapa podnětů je dnes na /nase-priority/ (/podnety/ na ostrém webu vrací 404). Nový web z této adresy vede přímo na nápad.
+NAPAD_URL = "https://trebonaci.cz/nase-priority/#napad-{id}"
 OBLASTI = {"doprava", "voda_odpady", "sport", "skolstvi", "socialni", "bydleni", "kultura", "lazne", "zelen", "jine"}
 
 
