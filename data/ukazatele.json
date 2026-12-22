@@ -11,12 +11,12 @@
       {
         "klic": "zastupitelstvo",
         "nazev": "Zastupitelstvo",
-        "hodnota": 2
+        "hodnota": 3
       }
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2026-06-01",
       "do": "2026-11-18"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
@@ -41,7 +41,7 @@
       {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
-        "hodnota": 42
+        "hodnota": 44
       },
       {
         "klic": "majetek_najem",
@@ -131,7 +131,7 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2026-06-01",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
@@ -148,7 +148,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 183,
+    "celkem": 185,
     "neprijato": 1,
     "kategorie_ai": true
   },
@@ -169,7 +169,7 @@
       {
         "klic": "skoly",
         "nazev": "Školy a školky",
-        "hodnota": 13
+        "hodnota": 14
       },
       {
         "klic": "sport_kultura",
@@ -184,12 +184,12 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 89
+        "hodnota": 90
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2026-06-01",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 183,
+    "celkem": 185,
     "kategorie_ai": true
   },
   {
