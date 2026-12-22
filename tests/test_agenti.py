@@ -71,11 +71,12 @@ def test_agent_zapise_na_co_ceka():
 
 
 def test_cervena_kontrola_jde_k_oprave_ale_neplati_jako_posudek(monkeypatch):
-    log = "2026-12-22T13:00:00.1Z CHYBA: RO č. 73 bez položek\n2026-12-22T13:00:00.2Z nic"
+    log = "2026-12-22T13:00:00.1Z CHYBA: RO č. 73 bez položek\n2026-12-22T13:00:00.1Z CHYBA: jednani: osobní údaj ve výstupu: 'Ing. Jana Vzorová'\n2026-12-22T13:00:00.2Z nic"
     monkeypatch.setattr(a, "gh", lambda x, vstup=None: log if x[-1].endswith("/logs")
                         else json.dumps({"check_runs": [{"id": 1, "conclusion": "failure"}]}))
     p = a.cervena_ci("o/r", "a" * 40)
-    assert "RO č. 73" in p["nalezy"][0]["popis"] and "nic" not in p["nalezy"][0]["popis"]
+    assert "RO č. 73" in p["nalezy"][0]["popis"] and " nic" not in p["nalezy"][0]["popis"]
+    assert "Vzorová" not in p["nalezy"][0]["popis"] and "osobní údaj ve výstupu" in p["nalezy"][0]["popis"]
     assert a.telo_posudku("a" * 40, p).startswith("<!-- oprava-ci:v1 ")
 
 
