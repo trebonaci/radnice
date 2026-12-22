@@ -272,3 +272,13 @@ def test_pro_obcany_odkaz():
     assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "http://x.cz", "text": "X"}))   # bez https
     assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "https://x.cz"}))               # bez textu
     assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "https://x.cz", "text": "x" * 101}))  # dlouhý text
+
+
+def test_stejne_prijmeni_zastupitele_a_urednika():
+    osoby = {"zastupitele": [{"jmeno": "Jan Vzor", "obdobi": ["2022-2026"], "tvary": ["Jan Vzor", "Jana Vzora"]}],
+             "urednici": [{"funkce": "člen výboru", "varianty": ["Ing. Petr Vzor"]}]}
+    assert najdi_osobni_udaje("příchod MVDr. Jan Vzor", osoby, "2022-2026") == []
+    assert "Vzor" in najdi_osobni_udaje("příchod Jan Vzor", osoby, "2026-2030")      # v jiném období soukromá osoba
+    assert "Vzor" in najdi_osobni_udaje("člen výboru Petr Vzor", osoby, "2022-2026")
+    assert "Vzor" in najdi_osobni_udaje("Jan Vzor a Petr Vzor", osoby, "2022-2026")
+    assert "Vzor" in najdi_osobni_udaje("pan Vzor", osoby, "2022-2026")

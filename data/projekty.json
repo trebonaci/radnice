@@ -470,10 +470,25 @@
             },
             "usneseni_id": "rm-2026-j113-u527",
             "ro_id": "rm-2026-j113-u527-p1"
+          },
+          {
+            "datum": "2026-12-14",
+            "cislo_ro": 63,
+            "organ": "zastupitelstvo",
+            "zmena": -6000000.0,
+            "rozpocet": {
+              "schvaleny": 14000000.0,
+              "pred_ro": 6085000.0,
+              "po_ro": 85000.0,
+              "fond": null,
+              "citace": "0      6227000000   750    3612       6121     14 000 000      6 085 000     - 6 000 000         85 000"
+            },
+            "usneseni_id": "zm-2026-j2-u27",
+            "ro_id": "zm-2026-j2-u27-p9"
           }
         ],
         "schvaleny": 14000000.0,
-        "po_poslednim_ro": 6085000.0
+        "po_poslednim_ro": 85000.0
       }
     ],
     "schvaleny_rozpocet": [
@@ -515,8 +530,8 @@
     "casti": [],
     "souhrn": {
       "rozpocet": {
-        "celkem": 6085000.0,
-        "investicni": 6085000.0,
+        "celkem": 85000.0,
+        "investicni": 85000.0,
         "neinvesticni": 0.0,
         "druh": "rozpocet_upraveny",
         "s_dph": null,
@@ -611,6 +626,26 @@
         "overeni": "overeno_kodem",
         "vysledek_hlasovani": "prijato",
         "jistota": "nase_propojeni"
+      },
+      {
+        "id": "zm-2026-j2-u27",
+        "cislo": "ZM 27/2026-2",
+        "datum": "2026-12-14",
+        "tema": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+        "tema_ai": true,
+        "shrnuti": "Zastupitelstvo schválilo rozpočtové opatření č. 63, které snižuje výdaje u řady akcí (nejvíc o 19 800 000 Kč u novostavby bytového domu v Lázeňské ulici) a navyšuje položky krátkodobých operací řízení likvidity.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-zm-2026-12-14",
+          "strany": [
+            7,
+            8
+          ],
+          "text": "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu v příjmové a výdajové části rozpočtu a v části financování takto:"
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "dolozeno"
       }
     ],
     "posledni_dodatek": {},
@@ -640,20 +675,33 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8",
         "zdroj_id": "rm-2026-j3-u71",
         "jistota": "nase_propojeni"
+      },
+      {
+        "datum": "2026-12-14",
+        "typ": "rozpocet",
+        "text": "Rozpočtové opatření č. 63",
+        "kategorie": "rozpočet",
+        "kratce": "snížení (opatření č. 63)",
+        "zmena": -6000000.0,
+        "polozka": "Snížení energetické náročnosti DPS 3",
+        "zdroj_id": "zm-2026-j2-u27-p9",
+        "jistota": "dolozeno",
+        "usneseni_cislo": "ZM 27/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15338/Z-02-26-12-14-A.pdf#page=7"
       }
     ],
     "posledni_udalost": {
-      "datum": "2026-12-02",
-      "typ": "usneseni",
-      "text": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
-      "kategorie": "rada",
-      "kratce": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
-      "text_ai": true,
-      "overeni": "overeno_kodem",
-      "usneseni_cislo": "RM 71/2026-3",
-      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8",
-      "zdroj_id": "rm-2026-j3-u71",
-      "jistota": "nase_propojeni"
+      "datum": "2026-12-14",
+      "typ": "rozpocet",
+      "text": "Rozpočtové opatření č. 63",
+      "kategorie": "rozpočet",
+      "kratce": "snížení (opatření č. 63)",
+      "zmena": -6000000.0,
+      "polozka": "Snížení energetické náročnosti DPS 3",
+      "zdroj_id": "zm-2026-j2-u27-p9",
+      "jistota": "dolozeno",
+      "usneseni_cislo": "ZM 27/2026-2",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15338/Z-02-26-12-14-A.pdf#page=7"
     },
     "sprm": [
       {
@@ -6396,10 +6444,25 @@
             },
             "usneseni_id": "rm-2026-j113-u542",
             "ro_id": "rm-2026-j113-u542-p1"
+          },
+          {
+            "datum": "2026-12-14",
+            "cislo_ro": 63,
+            "organ": "zastupitelstvo",
+            "zmena": -2800000.0,
+            "rozpocet": {
+              "schvaleny": 70000000.0,
+              "pred_ro": 58992143.49,
+              "po_ro": 56192143.49,
+              "fond": null,
+              "citace": "0      6230000000   750    3412       6121     70 000 000   58 992 143,49    - 2 800 000   56 192 143,49"
+            },
+            "usneseni_id": "zm-2026-j2-u27",
+            "ro_id": "zm-2026-j2-u27-p7"
           }
         ],
         "schvaleny": 70000000.0,
-        "po_poslednim_ro": 58992143.49
+        "po_poslednim_ro": 56192143.49
       },
       {
         "org": "9750000000",
@@ -6850,8 +6913,8 @@
     ],
     "souhrn": {
       "rozpocet": {
-        "celkem": 59579143.49,
-        "investicni": 58992143.49,
+        "celkem": 56779143.49,
+        "investicni": 56192143.49,
         "neinvesticni": 587000.0,
         "druh": "rozpocet_upraveny",
         "s_dph": null,
@@ -7662,6 +7725,26 @@
         "overeni": "overeno_kodem",
         "vysledek_hlasovani": "prijato",
         "jistota": "nase_propojeni"
+      },
+      {
+        "id": "zm-2026-j2-u27",
+        "cislo": "ZM 27/2026-2",
+        "datum": "2026-12-14",
+        "tema": "Rozpočtové opatření č. 63 – aktivní krátkodobé operace řízení likvidity",
+        "tema_ai": true,
+        "shrnuti": "Zastupitelstvo schválilo rozpočtové opatření č. 63, které snižuje výdaje u řady akcí (nejvíc o 19 800 000 Kč u novostavby bytového domu v Lázeňské ulici) a navyšuje položky krátkodobých operací řízení likvidity.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-zm-2026-12-14",
+          "strany": [
+            7,
+            8
+          ],
+          "text": "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu v příjmové a výdajové části rozpočtu a v části financování takto:"
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "dolozeno"
       }
     ],
     "posledni_dodatek": {
@@ -7923,18 +8006,33 @@
         "zdroj_id": "rs-40163777",
         "jistota": "nase_propojeni",
         "url": "https://smlouvy.gov.cz/smlouva/40163777"
+      },
+      {
+        "datum": "2026-12-14",
+        "typ": "rozpocet",
+        "text": "Rozpočtové opatření č. 63",
+        "kategorie": "rozpočet",
+        "kratce": "snížení (opatření č. 63)",
+        "zmena": -2800000.0,
+        "polozka": "Přístavba tělocvičen",
+        "zdroj_id": "zm-2026-j2-u27-p7",
+        "jistota": "dolozeno",
+        "usneseni_cislo": "ZM 27/2026-2",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15338/Z-02-26-12-14-A.pdf#page=7"
       }
     ],
     "posledni_udalost": {
-      "datum": "2026-11-02",
-      "typ": "dodatek",
-      "kategorie": "smlouva",
-      "kratce": "dodatek 5 (smlouva o dílo)",
-      "text": "Přístavba dvou tělocvičen sportovní haly Třeboň - dodatek č. 5",
-      "role": "stavba",
-      "zdroj_id": "rs-40163777",
-      "jistota": "nase_propojeni",
-      "url": "https://smlouvy.gov.cz/smlouva/40163777"
+      "datum": "2026-12-14",
+      "typ": "rozpocet",
+      "text": "Rozpočtové opatření č. 63",
+      "kategorie": "rozpočet",
+      "kratce": "snížení (opatření č. 63)",
+      "zmena": -2800000.0,
+      "polozka": "Přístavba tělocvičen",
+      "zdroj_id": "zm-2026-j2-u27-p7",
+      "jistota": "dolozeno",
+      "usneseni_cislo": "ZM 27/2026-2",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15338/Z-02-26-12-14-A.pdf#page=7"
     },
     "sprm": [
       {
