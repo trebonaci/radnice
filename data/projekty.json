@@ -591,6 +591,26 @@
         "overeni": "overeno_kodem",
         "vysledek_hlasovani": "prijato",
         "jistota": "dolozeno"
+      },
+      {
+        "id": "rm-2026-j3-u71",
+        "cislo": "RM 71/2026-3",
+        "datum": "2026-12-02",
+        "tema": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+        "tema_ai": true,
+        "shrnuti": "Rada doporučila zastupitelstvu schválit rozpočtové opatření č. 63: snížení řady investičních výdajových položek a rezerv a navýšení příjmové položky úroků a položek aktivních krátkodobých operací řízení likvidity.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            8,
+            9
+          ],
+          "text": "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu"
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "nase_propojeni"
       }
     ],
     "posledni_dodatek": {},
@@ -607,20 +627,33 @@
         "jistota": "dolozeno",
         "usneseni_cislo": "RM 527/2026-113",
         "url": "https://www.mesto-trebon.cz/uploads/news/id15164/Z-113-26-10-21-A.pdf#page=8"
+      },
+      {
+        "datum": "2026-12-02",
+        "typ": "usneseni",
+        "text": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+        "kategorie": "rada",
+        "kratce": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+        "text_ai": true,
+        "overeni": "overeno_kodem",
+        "usneseni_cislo": "RM 71/2026-3",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8",
+        "zdroj_id": "rm-2026-j3-u71",
+        "jistota": "nase_propojeni"
       }
     ],
     "posledni_udalost": {
-      "datum": "2026-10-21",
-      "typ": "rozpocet",
-      "text": "Rozpočtové opatření č. 56",
-      "kategorie": "rozpočet",
-      "kratce": "snížení (opatření č. 56)",
-      "zmena": -1165000.0,
-      "polozka": "Snížení energetické náročnosti DPS 3",
-      "zdroj_id": "rm-2026-j113-u527-p1",
-      "jistota": "dolozeno",
-      "usneseni_cislo": "RM 527/2026-113",
-      "url": "https://www.mesto-trebon.cz/uploads/news/id15164/Z-113-26-10-21-A.pdf#page=8"
+      "datum": "2026-12-02",
+      "typ": "usneseni",
+      "text": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+      "kategorie": "rada",
+      "kratce": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+      "text_ai": true,
+      "overeni": "overeno_kodem",
+      "usneseni_cislo": "RM 71/2026-3",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8",
+      "zdroj_id": "rm-2026-j3-u71",
+      "jistota": "nase_propojeni"
     },
     "sprm": [
       {
@@ -7518,7 +7551,34 @@
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
-    "rozpocet": [],
+    "rozpocet": [
+      {
+        "org": "219000000",
+        "nazev": "Propustky Břilice",
+        "polozka": "6121",
+        "kapitalova": true,
+        "jistota": "nase_propojeni",
+        "zmeny": [
+          {
+            "datum": "2026-12-02",
+            "cislo_ro": 65,
+            "organ": "rada",
+            "zmena": 160000.0,
+            "rozpocet": {
+              "schvaleny": 1500000.0,
+              "pred_ro": 2350000.0,
+              "po_ro": 2510000.0,
+              "fond": null,
+              "citace": "0       219000000      750        2321          6121      1 500 000       2 350 000    + 160 000      2 510 000"
+            },
+            "usneseni_id": "rm-2026-j3-u73",
+            "ro_id": "rm-2026-j3-u73-p3"
+          }
+        ],
+        "schvaleny": 1500000.0,
+        "po_poslednim_ro": 2510000.0
+      }
+    ],
     "schvaleny_rozpocet": [
       {
         "id": "rozpocet-2026-6-750-23-05",
@@ -7606,13 +7666,13 @@
     ],
     "souhrn": {
       "rozpocet": {
-        "celkem": null,
-        "investicni": null,
-        "neinvesticni": null,
+        "celkem": 2510000.0,
+        "investicni": 2510000.0,
+        "neinvesticni": 0.0,
         "druh": "rozpocet_upraveny",
         "s_dph": null,
-        "polozek": 0,
-        "jistota": "nevime"
+        "polozek": 1,
+        "jistota": "nase_propojeni"
       },
       "smluvni_bez_dph": {
         "celkem": 1791666.0,
@@ -7793,7 +7853,27 @@
         "jistota": "nase_propojeni"
       }
     ],
-    "usneseni": [],
+    "usneseni": [
+      {
+        "id": "rm-2026-j3-u73",
+        "cislo": "RM 73/2026-3",
+        "datum": "2026-12-02",
+        "tema": "Rozpočtové opatření č. 65 – propustky Břilice",
+        "tema_ai": true,
+        "shrnuti": "Rada schválila rozpočtové opatření č. 65, přesun peněz z kanalizačních akcí v ulici Sídliště a na projekt páteře dešťové kanalizace na akci Propustky Břilice.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-rm-2026-12-03",
+          "strany": [
+            10
+          ],
+          "text": "provedení rozpočtového opatření č. 65, které spočívá v přesunutí"
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "posledni_dodatek": {
       "stavba": 1
     },
@@ -7825,6 +7905,19 @@
         "zdroj_id": "rs-39062598",
         "jistota": "nase_propojeni",
         "url": "https://smlouvy.gov.cz/smlouva/39062598"
+      },
+      {
+        "datum": "2026-12-02",
+        "typ": "rozpocet",
+        "text": "Rozpočtové opatření č. 65",
+        "kategorie": "rozpočet",
+        "kratce": "navýšení (opatření č. 65)",
+        "zmena": 160000.0,
+        "polozka": "Propustky Břilice",
+        "zdroj_id": "rm-2026-j3-u73-p3",
+        "jistota": "nase_propojeni",
+        "usneseni_cislo": "RM 73/2026-3",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=10"
       },
       {
         "datum": "2026-12-08",
