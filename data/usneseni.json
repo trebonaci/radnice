@@ -21054,6 +21054,822 @@
     "okruh": "bydleni_pece"
   },
   {
+    "id": "zm-2026-j28-u34",
+    "cislo": "ZM 34/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 4,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzveřejnění záměru prodeje pozemku p. č. 299/4 (zahrada) o výměře 1343 m2 k. ú. Majdalena, formou obálkové\nmetody, když minimální nabídková cena je 900,00 Kč/m2, a za podmínky, že kupní smlouva bude ze strany\nkupujícího podepsána do 30 dnů ode dne schválení prodeje zastupitelstvem města. Kupní cena bude\nuhrazena kupujícím do 30 dnů od podpisu kupní smlouvy na účet města.\nII. schvaluje\nzveřejnění záměru prodeje pozemku p. č. 298/10 (zahrada) o výměře 216 m2 k. ú. Majdalena, formou obálkové\nmetody, když minimální nabídková cena je 900,00 Kč/m2, a za podmínky, že kupní smlouva bude ze strany\nkupujícího podepsána do 30 dnů ode dne schválení prodeje zastupitelstvem města. Kupní cena bude\nuhrazena kupujícím do 30 dnů od podpisu kupní smlouvy na účet města.\nIII. schvaluje\nzveřejnění záměru prodeje pozemku p. č. KN 299/3 (zahrada) o výměře 1376 m2 k. ú. Majdalena, formou\nobálkové metody, když minimální nabídková cena je 900,00 Kč/m2, a za podmínky, že kupní smlouva bude\nze strany kupujícího podepsána do 30 dnů ode dne schválení prodeje zastupitelstvem města. Kupní cena\nbude uhrazena kupujícím do 30 dnů od podpisu kupní smlouvy na účet města.\nIV. ukládá\nodboru finančnímu a majetkovému zveřejnit záměr prodeje na úřední desce.",
+    "text_anonymizovan": false,
+    "tema": "Záměr prodeje tří pozemků v Majdaleně obálkovou metodou",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo zveřejnění záměru prodeje tří pozemků (zahrad) v Majdaleně obálkovou metodou s minimální nabídkovou cenou 900 Kč/m2.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        2,
+        3
+      ],
+      "text": "zveřejnění záměru prodeje pozemku p. č. 299/4 (zahrada) o výměře 1343 m2 k. ú. Majdalena"
+    },
+    "castky": [
+      {
+        "hodnota": 900.0,
+        "jednotka": "Kč/m2",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "minimální nabídková cena je 900,00 Kč/m2",
+        "poznamka": "Minimální nabídková cena v obálkové metodě u všech tří pozemků; zda je s DPH, zdroj neuvádí.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Majdalena",
+        "cislo": "299/4",
+        "citace": "pozemku p. č. 299/4 (zahrada) o výměře 1343 m2 k. ú. Majdalena"
+      },
+      {
+        "ku": "Majdalena",
+        "cislo": "298/10",
+        "citace": "pozemku p. č. 298/10 (zahrada) o výměře 216 m2 k. ú. Majdalena"
+      },
+      {
+        "ku": "Majdalena",
+        "cislo": "299/3",
+        "citace": "pozemku p. č. KN 299/3 (zahrada) o výměře 1376 m2 k. ú. Majdalena"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Jde o záměr prodeje (zveřejnění na úřední desce), ne o schválený prodej.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "zm-2026-j28-u35",
+    "cislo": "ZM 35/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 5,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzveřejnění záměru prodeje pozemku p. č. 521/28 o výměře 164 m2 v k. ú. Břilice formou obálkové soutěže,\nkdyž minimální nabídková cena je 1.000,00 Kč/m2 + DPH dále navýšená o hodnotu vzrostlé zeleně zjištěnou\nodborným odhadem ve výši 34.295,00 Kč vč. DPH. Kupní smlouva bude ze strany kupujícího podepsána do\n30 dnů ode dne schválení prodeje zastupitelstvem města. Kupní cena bude uhrazena kupujícím do 30 dnů od\npodpisu kupní smlouvy na účet města. Náklady spojené s vkladem práva do katastru nemovitostí hradí\nkupující. Sepsání kupní smlouvy zajistí právní odbor MěÚ Třeboň.\nII. ukládá\nodboru finančnímu a majetkovému zveřejnit záměr na úřední desce.",
+    "text_anonymizovan": false,
+    "tema": "Záměr prodeje pozemku p. č. 521/28 v Břilicích",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo zveřejnění záměru prodeje pozemku o výměře 164 m2 obálkovou soutěží s minimální nabídkovou cenou 1 000 Kč/m2 plus DPH.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        3
+      ],
+      "text": "zveřejnění záměru prodeje pozemku p. č. 521/28 o výměře 164 m2 v k. ú. Břilice formou obálkové soutěže"
+    },
+    "castky": [
+      {
+        "hodnota": 1000.0,
+        "jednotka": "Kč/m2",
+        "druh": "jine",
+        "s_dph": false,
+        "citace": "minimální nabídková cena je 1.000,00 Kč/m2 + DPH",
+        "poznamka": "Minimální nabídková cena v obálkové soutěži; DPH se k ceně přičítá.",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 34295.0,
+        "jednotka": "Kč",
+        "druh": "odhad",
+        "s_dph": true,
+        "citace": "odborným odhadem ve výši 34.295,00 Kč vč. DPH",
+        "poznamka": "Hodnota vzrostlé zeleně zjištěná odborným odhadem, o kterou se cena navyšuje.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Břilice",
+        "cislo": "521/28",
+        "citace": "pozemku p. č. 521/28 o výměře 164 m2 v k. ú. Břilice"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Jde o záměr prodeje, ne o schválený prodej.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "zm-2026-j28-u36",
+    "cislo": "ZM 36/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 6,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzveřejnění záměru směny pozemků v poměru 1 : 4 bez doplatku, a to pozemku p. č. 4400 o výměře 15 m2 a\npodílu o velikosti 1/2 k pozemku p. č. 3994 o celkové výměře 14 m2 vše v k. ú. Třeboň ve vlastnictví\nXXXXXXXXXXXXXXXXXXX (bytem XXXXXXXXXXXXXXXXX) za část pozemku p. č. 513/7 o výměře 88 m2\nv k. ú. Břilice ve vlastnictví města Třeboně a zároveň směny části pozemku p. č. 513/7 o výměře 88 m2\nv k. ú. Břilice ve vlastnictví města Třeboně za pozemek p. č. 4400 o výměře 15 m2 a podílu o velikosti 1/2\nk pozemku p. č. 3994 o celkové výměře 14 m2 vše v k. ú. Třeboň ve vlastnictví XXXXXXXXXXXXXXXXXXX\n(bytem XXXXXXXXXXXXXXXXX). Náklady spojené s vyhotovením geometrického plánu a s podáním návrhu\nna vklad do KN bude hradit město Třeboň.\nII. ukládá\nodboru finančnímu a majetkovému zveřejnit záměr směny na úřední desce MěÚ Třeboň.",
+    "text_anonymizovan": false,
+    "tema": "Záměr směny pozemků v Třeboni za část pozemku v Břilicích",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo zveřejnění záměru směny dvou malých pozemků v Třeboni za část městského pozemku p. č. 513/7 v Břilicích (88 m2) bez doplatku.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        3
+      ],
+      "text": "zveřejnění záměru směny pozemků v poměru 1 : 4 bez doplatku"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "4400",
+        "citace": "pozemku p. č. 4400 o výměře 15 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "3994",
+        "cast": true,
+        "citace": "podílu o velikosti 1/2 k pozemku p. č. 3994 o celkové výměře 14 m2"
+      },
+      {
+        "ku": "Břilice",
+        "cislo": "513/7",
+        "cast": true,
+        "citace": "za část pozemku p. č. 513/7 o výměře 88 m2 v k. ú. Břilice"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Jde o záměr směny, ne o schválenou směnu. Druhá strana směny je fyzická osoba, ve zdroji je anonymizována.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "zm-2026-j28-u37",
+    "cislo": "ZM 37/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 7,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      }
+    ],
+    "text": "I. bere na vědomí\nže kupující XXXXXXXXXXXXXXXX (bytem xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) je v prodlení\ns úhradou kupní ceny ve výši 11.130.000,00 Kč vyplývající z kupní smlouvy uzavřené dne 15.01.2026 za\npozemek p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2 v k. ú. Třeboň vč. budovy č. p. 114/I,\nul. Krčínova, Třeboň, když kupní cena měla být uhrazena do 17.03.2026.",
+    "text_anonymizovan": false,
+    "tema": "Pozemek p. č. 36 s budovou v Krčínově ulici – prodlení kupujícího s úhradou kupní ceny",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo vzalo na vědomí, že kupující dosud neuhradil kupní cenu 11 130 000 Kč za pozemek s budovou v Krčínově ulici.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        4
+      ],
+      "text": "je v prodlení s úhradou kupní ceny ve výši 11.130.000,00 Kč"
+    },
+    "castky": [
+      {
+        "hodnota": 11130000.0,
+        "jednotka": "Kč",
+        "druh": "smluvni",
+        "s_dph": null,
+        "citace": "kupní ceny ve výši 11.130.000,00 Kč vyplývající z kupní smlouvy uzavřené dne 15.01.2026",
+        "poznamka": "Kupní cena z kupní smlouvy z 15. 1. 2026, která nebyla uhrazena; zda je s DPH, zdroj neuvádí.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "36",
+        "citace": "pozemek p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2 v k. ú. Třeboň"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Zdroj hlasoval po výrocích; kód zatím čte jako usnesení jen výrok I (bere na vědomí). Další výroky téhož usnesení (odstoupení od smlouvy, nový záměr prodeje za 11 130 000 Kč s kaucí 50 000 Kč) jsou v zápisu na straně 4. Kupující je fyzická osoba, ve zdroji je anonymizována.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "zm-2026-j28-u38",
+    "cislo": "ZM 38/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 8,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření Darovací smlouvy mezi městem Třeboň (jako dárce) a státním podnikem Lesy České republiky s. p.\n(IČO: 421 96 451, se sídlem: Přemyslova 1106/19, Nový Hradec Králové, 501 68 Hradec Králové, jako\nobdarovaný), kdy předmětem daru jsou pozemky p. č. 4554 o výměře 5 988 m2, p. č. 4555 o výměře\n4 946 m2, p. č. 4556 o výměře 3 160 m2, p. č. 2154/12 o výměře 1 390 m2, p. č. 4511 o výměře 5 633 m2\nvč. příslušenství (cesty) a most přes Podřezanskou stoku (pozemek p. č. 4339), vše v obci a k. ú. Třeboň.\nDůvodem darování je sjednocení vlastnictví lesní cesty „Hrádečková hráz“ a její celoplošná oprava. Sepsání\ndarovací smlouvy zajistí právní odbor MěÚ Třeboň. Náklady spojené s podáním návrhu na vklad práva do KN\nbude hradit obdarovaný.\nII. ukládá\nodboru finančnímu a majetkovému předložit darovací smlouvu starostovi města k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Dar pozemků a mostu přes Podřezanskou stoku státnímu podniku Lesy ČR",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo darování pěti pozemků s cestou a mostu přes Podřezanskou stoku státnímu podniku Lesy České republiky, aby měla lesní cesta „Hrádečková hráz“ jednoho vlastníka a mohla být celá opravena.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        4
+      ],
+      "text": "Důvodem darování je sjednocení vlastnictví lesní cesty „Hrádečková hráz“ a její celoplošná oprava."
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "4554",
+        "citace": "p. č. 4554 o výměře 5 988 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "4555",
+        "citace": "p. č. 4555 o výměře 4 946 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "4556",
+        "citace": "p. č. 4556 o výměře 3 160 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "2154/12",
+        "citace": "p. č. 2154/12 o výměře 1 390 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "4511",
+        "citace": "p. č. 4511 o výměře 5 633 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "4339",
+        "citace": "most přes Podřezanskou stoku (pozemek p. č. 4339)"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Opravu lesní cesty zmíněnou v usnesení by podle zdroje provedl obdarovaný, město ji neschvaluje ani nehradí. Hodnota daru ve zdroji není uvedena.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "zm-2026-j28-u39",
+    "cislo": "ZM 39/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 9,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření Dohody o narovnání a o převodu nemovitých věcí mezi městem Třeboň a Stavebním bytovým\ndružstvem Města Třeboň 2000 (IČO: 26019663, se sídlem Palackého nám. 46, Třeboň II, 379 01 Třeboň, dále\njen \"Družstvo\"), dále jen \"Dohoda\", jejímž předmětem je zejména:\n- převod spoluvlastnických podílů města do výlučného vlastnictví Družstva, a to:\no spoluvlastnického podílu ve výši ideální 717/1987 na nemovité věci – budově č.p. 1135/II,\nbytový dům, nacházející se na pozemku parc. č. 1910/46 v k.ú. Třeboň,\no spoluvlastnického podílu ve výši ideální 430/1448 na nemovité věci – budově č.p. 11/II, bytový\ndům, nacházející se na pozemku parc. č. 762/4 v k.ú. Třeboň,\no spoluvlastnického podílu ve výši ideální 736/2400 na nemovité věci – budově č.p. 566/II,\nbytový dům, nacházející se na pozemku parc. č. 1178/4, v k.ú. Třeboň,\n- převod vlastnictví města Třeboň k pozemkům:\no parc. č. 1910/60 – zastavěná plocha a nádvoří o výměře 610 m2, na němž je postaven bytový\ndům U Francouzů č.p. 1185/II,\no parc. č. 1910/66 – zastavěná plocha a nádvoří o výměře 610 m2, na němž je postaven bytový\ndům U Francouzů č.p. 1186/II,\no parc. č. 1910/71 – zastavěná plocha a nádvoří o výměře 683 m2, na němž je postaven bytový\ndům U Francouzů č.p. 1189/II a\no parc. č. 1910/44 – zastavěná plocha a nádvoří o výměře 683 m2, na němž je postaven bytový\ndům Okružní č.p. 1194/II, to vše v k.ú. Třeboň,\ndo vlastnictví Družstva,\n- převod vlastnictví Družstva k pozemku parc. č. 1178/3 – manipulační plocha o výměře 724 m2\nv k.ú. Třeboň do vlastnictví města,\n- převod nebytových prostorů (obchod, kancelář, garáž, trafostanice) nacházejících se v bytovém domě\nv ul. Jiráskova č.p. 11/II umístěném na pozemku parc. č. 762/4 v k.ú. Třeboň do vlastnictví města,\n- převod obchodního nebytového prostoru (obchod, sklad, chodba a WC) nacházejícího se v bytovém\ndomě č.p. 566/II umístěném na pozemku parc. č. 1178/4 v k.ú. Třeboň do vlastnictví města,\n- stanovení podmínek vyčlenění jednotlivých jednotek v domech ve vlastnictví Družstva,\n- ukončení členství města v družstvu (vystoupením) a změna stanov družstva tak, aby tyto umožnily\nrealizaci Dohody,\nto vše při splnění podmínek v Dohodě stanovených a úhradě celkové finanční náhrady ve výši 16.864.172 Kč,\nkterá zahrnuje kupní cenu za předmět převodu a vypořádací podíl vztahující se k ukončení členství města\nv Družstvu, Družstvem městu.\nII. ukládá\nodboru finančnímu a majetkovému předložit dohodu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Dohoda o narovnání a převodu nemovitých věcí se Stavebním bytovým družstvem Města Třeboň 2000",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo dohodu o vzájemném převodu spoluvlastnických podílů, pozemků a nebytových prostor mezi městem a bytovým družstvem; družstvo městu zaplatí 16 864 172 Kč a město z družstva vystoupí.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        5
+      ],
+      "text": "uzavření Dohody o narovnání a o převodu nemovitých věcí mezi městem Třeboň a Stavebním bytovým družstvem Města Třeboň 2000"
+    },
+    "castky": [
+      {
+        "hodnota": 16864172.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "celkové finanční náhrady ve výši 16.864.172 Kč",
+        "poznamka": "Celková finanční náhrada, kterou družstvo hradí městu; zahrnuje kupní cenu a vypořádací podíl za ukončení členství. Zda je s DPH, zdroj neuvádí.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "1910/60",
+        "citace": "parc. č. 1910/60 – zastavěná plocha a nádvoří o výměře 610 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "1910/66",
+        "citace": "parc. č. 1910/66 – zastavěná plocha a nádvoří o výměře 610 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "1910/71",
+        "citace": "parc. č. 1910/71 – zastavěná plocha a nádvoří o výměře 683 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "1910/44",
+        "citace": "parc. č. 1910/44 – zastavěná plocha a nádvoří o výměře 683 m2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "1178/3",
+        "citace": "pozemku parc. č. 1178/3 – manipulační plocha o výměře 724 m2"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Převod je podmíněn splněním podmínek samotné dohody. Jeden člen zastupitelstva nehlasoval pro členství v družstvu.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "zm-2026-j28-u42",
+    "cislo": "ZM 42/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 12,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nposkytnutí dotací žadatelům v oblasti kultury a cestovního ruchu takto:\nŽadatel                          Účel                               Dotace 2026 (v Kč)\nSpolek Třeboňská nocturna             Akce Třeboňská nocturna 2026              280.000,00\nOkolo Třeboně z.s.                    Akce Okolo Třeboně 2026                   135.000,00\nII. schvaluje\nuzavření veřejnoprávních smluv mezi městem Třeboň a žadateli o dotace, kteří jsou uvedeni v bodě I.\nPředmětem smluv bude poskytnutí dotace na jednorázovou akci.\nIII. ukládá\nodboru finančnímu a majetkovému zajistit plnění usnesení a předložit veřejnoprávní smlouvy k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Dotace na kulturní akce – Třeboňská nocturna a Okolo Třeboně",
+    "tema_ai": true,
+    "kategorie": [
+      "dotace_dary",
+      "kultura"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo dotace na dvě jednorázové kulturní akce a smlouvy o jejich poskytnutí; návrh navýšit dotaci spolku Okolo Třeboně nebyl schválen.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "txt-kultura",
+        "duvod": "Text usnesení zmiňuje kulturu.",
+        "citace": {
+          "dokument_id": "zapis-zm-2026-04-20",
+          "strany": [
+            7
+          ],
+          "text": "kultury"
+        },
+        "stitek_ai": false,
+        "faze": null
+      },
+      {
+        "stitek": "komunity_spolky",
+        "skupina": "mekka",
+        "zdroj": "txt-komunity-spolky",
+        "duvod": "Text usnesení zmiňuje spolek nebo komunitní či společenské aktivity.",
+        "citace": {
+          "dokument_id": "zapis-zm-2026-04-20",
+          "strany": [
+            7
+          ],
+          "text": "Spolek"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        7
+      ],
+      "text": "Předmětem smluv bude poskytnutí dotace na jednorázovou akci."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Částky dotací čte z tabulky v usnesení kód (pipeline/dotace.py). Protinávrh na vyšší dotaci spolku Okolo Třeboně (161 000 Kč místo 135 000 Kč) nebyl schválen (10 pro, 12 proti, 3 se zdrželi); schválená dotace je 135 000 Kč.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "kategorie kultura",
+        "název (kultura)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie dotace_dary"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "zm-2026-j28-u45",
+    "cislo": "ZM 45/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 15,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření veřejnoprávní smlouvy mezi městem Třeboň a žadatelem Ekocentrum Vydra, Český nadační fond\npro vydru, IČ 60818557, se sídlem Jateční 311, Třeboň. Předmětem smlouvy bude poskytnutí finančního\ninvestičního příspěvku na dofinancování projektu „Přesun Domu přírody Třeboňska“ ve výši 2.000.000,00 Kč.\nII. ukládá\nodboru finančnímu a majetkovému zajistit plnění usnesení a smlouvu předložit k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Investiční příspěvek 2 000 000 Kč na přesun Domu přírody Třeboňska",
+    "tema_ai": true,
+    "kategorie": [
+      "investice",
+      "dotace_dary"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo smlouvu o investičním příspěvku 2 000 000 Kč Ekocentru Vydra na dofinancování projektu „Přesun Domu přírody Třeboňska“.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "kat-investice",
+        "duvod": "Usnesení je zařazeno do kategorie Stavby, rekonstrukce, opravy, projektová dokumentace.",
+        "citace": {
+          "dokument_id": "zapis-zm-2026-04-20",
+          "strany": [
+            8
+          ],
+          "text": "poskytnutí finančního investičního příspěvku na dofinancování projektu „Přesun Domu přírody Třeboňska“ ve výši 2.000.000,00 Kč"
+        },
+        "stitek_ai": true,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        8
+      ],
+      "text": "poskytnutí finančního investičního příspěvku na dofinancování projektu „Přesun Domu přírody Třeboňska“ ve výši 2.000.000,00 Kč"
+    },
+    "castky": [
+      {
+        "hodnota": 2000000.0,
+        "jednotka": "Kč",
+        "druh": "dotace_priznana",
+        "s_dph": null,
+        "citace": "ve výši 2.000.000,00 Kč",
+        "poznamka": "Příspěvek města na dofinancování projektu; celkové náklady projektu zdroj neuvádí.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Schválena je smlouva o příspěvku. Zda byl příspěvek vyplacen a stav projektu zdroj neuvádí.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie investice",
+        "kategorie dotace_dary"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "zm-2026-j28-u48",
+    "cislo": "ZM 48/2026-28",
+    "jednani_id": "zm-2026-04-20",
+    "bod": 18,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nprodej bytové jednotky č. 127/1 o velikosti 2+1 (85,4 m2) v domě č.p. 127, ul. Husova, Třeboň, včetně\nspoluvlastnického podílu o velikosti 854/6894 na společných částech budovy a na pozemku p. č. KN 500\nk. ú. Třeboň, paní XXXXXXXXXXXXXXXX za cenu 4.080.000,00 Kč a za podmínky, že kupní smlouva bude\nze strany kupujícího podepsána do 30 dnů ode dne schválení prodeje zastupitelstvem města. Kupní cena\nbude uhrazena kupujícím do 60 dnů od podpisu kupní smlouvy na účet města. Kupující hradí veškeré náklady\nspojené s vkladem do katastru nemovitostí. Sepsání kupní smlouvy zajistí právní odbor MěÚ Třeboň.\nII. schvaluje\nprodej bytové jednotky č. 127/5 o velikosti 3+1 (114,0 m2) v domě č.p. 127, ul. Husova, Třeboň, včetně\nspoluvlastnického podílu o velikosti 1140/6894 na společných částech budovy a na pozemku p. č. KN 500\nk. ú. Třeboň, paní xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, za cenu 5.350.000,00 Kč a za podmínky, že kupní\nsmlouva bude ze strany kupujícího podepsána do 30 dnů ode dne schválení prodeje zastupitelstvem města.\nKupní cena bude uhrazena kupujícím do 60 dnů od podpisu kupní smlouvy na účet města. Kupující hradí\nveškeré náklady spojené s vkladem do katastru nemovitostí. Sepsání kupní smlouvy zajistí právní odbor MěÚ\nTřeboň.\nIII. schvaluje\nprodej bytové jednotky č. 127/6 o velikosti 3+1 (111,6 m2) v domě č.p. 127, ul. Husova, Třeboň, včetně\nspoluvlastnického podílu o velikosti 1116/6894 na společných částech budovy a na pozemku p. č. KN 500\nk. ú. Třeboň, panu xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx, za cenu 5.655.000,00 Kč a za podmínky, že kupní\nsmlouva bude ze strany kupujícího podepsána do 30 dnů ode dne schválení prodeje zastupitelstvem města.\nKupní cena bude uhrazena kupujícím do 60 dnů od podpisu kupní smlouvy na účet města. Kupující hradí\nveškeré náklady spojené s vkladem do katastru nemovitostí. Sepsání kupní smlouvy zajistí právní odbor MěÚ\nTřeboň.\nIV. ukládá\nodboru finančnímu a majetkovému předložit starostovi města smlouvy k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Prodej tří bytových jednotek v domě č. p. 127 v Husově ulici",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Zastupitelstvo schválilo prodej tří bytových jednotek v domě č. p. 127 v Husově ulici za 4 080 000 Kč, 5 350 000 Kč a 5 655 000 Kč.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-zm-2026-04-20",
+      "strany": [
+        9
+      ],
+      "text": "prodej bytové jednotky č. 127/1 o velikosti 2+1 (85,4 m2) v domě č.p. 127, ul. Husova, Třeboň"
+    },
+    "castky": [
+      {
+        "hodnota": 4080000.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "za cenu 4.080.000,00 Kč",
+        "poznamka": "Prodejní cena jednotky č. 127/1; zda je s DPH, zdroj neuvádí.",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 5350000.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "za cenu 5.350.000,00 Kč",
+        "poznamka": "Prodejní cena jednotky č. 127/5; zda je s DPH, zdroj neuvádí.",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 5655000.0,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "za cenu 5.655.000,00 Kč",
+        "poznamka": "Prodejní cena jednotky č. 127/6; zda je s DPH, zdroj neuvádí.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "500",
+        "citace": "pozemku p. č. KN 500 k. ú. Třeboň"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Kupující jsou fyzické osoby, ve zdroji jsou anonymizovány.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "bydleni_pece",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "bydleni_pece": [
+        "název (byty)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "bydleni_pece"
+  },
+  {
     "id": "zm-2026-j29-u49",
     "cislo": "ZM 49/2026-29",
     "jednani_id": "zm-2026-06-01",

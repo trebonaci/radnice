@@ -1,0 +1,212 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# Historické jednání (staré volební období): anotována jsou jen usnesení relevantní k investicím a majetku (#298).
+jednani:
+  organ: zastupitelstvo
+  cislo: 28
+  druh: radne
+  datum: "2026-04-20"
+  obdobi: "2022-2026"
+  pritomno: 25
+  clenu: 25
+  citace: "Přítomni: dle prezenční listiny přítomno 25 členů ZM."
+  dokument_id: zapis-zm-2026-04-20
+
+body:
+  20:
+    anonymizace:
+      - "Dana Ranglová"
+
+usneseni:
+  zm-2026-j28-u34:
+    tema: Záměr prodeje tří pozemků v Majdaleně obálkovou metodou
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje tří pozemků (zahrad) v Majdaleně obálkovou metodou s minimální nabídkovou cenou 900 Kč/m2.
+    citace: "zveřejnění záměru prodeje pozemku p. č. 299/4 (zahrada) o výměře 1343 m2 k. ú. Majdalena"
+    castky:
+      - hodnota: 900.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "minimální nabídková cena je 900,00 Kč/m2"
+        poznamka: Minimální nabídková cena v obálkové metodě u všech tří pozemků; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Majdalena
+        cislo: "299/4"
+        citace: "pozemku p. č. 299/4 (zahrada) o výměře 1343 m2 k. ú. Majdalena"
+      - ku: Majdalena
+        cislo: "298/10"
+        citace: "pozemku p. č. 298/10 (zahrada) o výměře 216 m2 k. ú. Majdalena"
+      - ku: Majdalena
+        cislo: "299/3"
+        citace: "pozemku p. č. KN 299/3 (zahrada) o výměře 1376 m2 k. ú. Majdalena"
+    poznamka: Jde o záměr prodeje (zveřejnění na úřední desce), ne o schválený prodej.
+
+  zm-2026-j28-u35:
+    tema: Záměr prodeje pozemku p. č. 521/28 v Břilicích
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje pozemku o výměře 164 m2 obálkovou soutěží s minimální nabídkovou cenou 1 000 Kč/m2 plus DPH.
+    citace: "zveřejnění záměru prodeje pozemku p. č. 521/28 o výměře 164 m2 v k. ú. Břilice formou obálkové soutěže"
+    castky:
+      - hodnota: 1000.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: false
+        citace: "minimální nabídková cena je 1.000,00 Kč/m2 + DPH"
+        poznamka: Minimální nabídková cena v obálkové soutěži; DPH se k ceně přičítá.
+      - hodnota: 34295.00
+        jednotka: Kč
+        druh: odhad
+        s_dph: true
+        citace: "odborným odhadem ve výši 34.295,00 Kč vč. DPH"
+        poznamka: Hodnota vzrostlé zeleně zjištěná odborným odhadem, o kterou se cena navyšuje.
+    parcely:
+      - ku: Břilice
+        cislo: "521/28"
+        citace: "pozemku p. č. 521/28 o výměře 164 m2 v k. ú. Břilice"
+    poznamka: Jde o záměr prodeje, ne o schválený prodej.
+
+  zm-2026-j28-u36:
+    tema: Záměr směny pozemků v Třeboni za část pozemku v Břilicích
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru směny dvou malých pozemků v Třeboni za část městského pozemku p. č. 513/7 v Břilicích (88 m2) bez doplatku.
+    citace: "zveřejnění záměru směny pozemků v poměru 1 : 4 bez doplatku"
+    parcely:
+      - ku: Třeboň
+        cislo: "4400"
+        citace: "pozemku p. č. 4400 o výměře 15 m2"
+      - ku: Třeboň
+        cislo: "3994"
+        cast: true
+        citace: "podílu o velikosti 1/2 k pozemku p. č. 3994 o celkové výměře 14 m2"
+      - ku: Břilice
+        cislo: "513/7"
+        cast: true
+        citace: "za část pozemku p. č. 513/7 o výměře 88 m2 v k. ú. Břilice"
+    poznamka: Jde o záměr směny, ne o schválenou směnu. Druhá strana směny je fyzická osoba, ve zdroji je anonymizována.
+
+  zm-2026-j28-u37:
+    tema: Pozemek p. č. 36 s budovou v Krčínově ulici – prodlení kupujícího s úhradou kupní ceny
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo vzalo na vědomí, že kupující dosud neuhradil kupní cenu 11 130 000 Kč za pozemek s budovou v Krčínově ulici.
+    citace: "je v prodlení s úhradou kupní ceny ve výši 11.130.000,00 Kč"
+    castky:
+      - hodnota: 11130000.00
+        jednotka: Kč
+        druh: smluvni
+        s_dph: null
+        citace: "kupní ceny ve výši 11.130.000,00 Kč vyplývající z kupní smlouvy uzavřené dne 15.01.2026"
+        poznamka: Kupní cena z kupní smlouvy z 15. 1. 2026, která nebyla uhrazena; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "36"
+        citace: "pozemek p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2 v k. ú. Třeboň"
+    poznamka: "Zdroj hlasoval po výrocích; kód zatím čte jako usnesení jen výrok I (bere na vědomí). Další výroky téhož usnesení (odstoupení od smlouvy, nový záměr prodeje za 11 130 000 Kč s kaucí 50 000 Kč) jsou v zápisu na straně 4. Kupující je fyzická osoba, ve zdroji je anonymizována."
+
+  zm-2026-j28-u38:
+    tema: Dar pozemků a mostu přes Podřezanskou stoku státnímu podniku Lesy ČR
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo darování pěti pozemků s cestou a mostu přes Podřezanskou stoku státnímu podniku Lesy České republiky, aby měla lesní cesta „Hrádečková hráz“ jednoho vlastníka a mohla být celá opravena.
+    citace: "Důvodem darování je sjednocení vlastnictví lesní cesty „Hrádečková hráz“ a její celoplošná oprava."
+    parcely:
+      - ku: Třeboň
+        cislo: "4554"
+        citace: "p. č. 4554 o výměře 5 988 m2"
+      - ku: Třeboň
+        cislo: "4555"
+        citace: "p. č. 4555 o výměře 4 946 m2"
+      - ku: Třeboň
+        cislo: "4556"
+        citace: "p. č. 4556 o výměře 3 160 m2"
+      - ku: Třeboň
+        cislo: "2154/12"
+        citace: "p. č. 2154/12 o výměře 1 390 m2"
+      - ku: Třeboň
+        cislo: "4511"
+        citace: "p. č. 4511 o výměře 5 633 m2"
+      - ku: Třeboň
+        cislo: "4339"
+        citace: "most přes Podřezanskou stoku (pozemek p. č. 4339)"
+    poznamka: Opravu lesní cesty zmíněnou v usnesení by podle zdroje provedl obdarovaný, město ji neschvaluje ani nehradí. Hodnota daru ve zdroji není uvedena.
+
+  zm-2026-j28-u39:
+    tema: Dohoda o narovnání a převodu nemovitých věcí se Stavebním bytovým družstvem Města Třeboň 2000
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo dohodu o vzájemném převodu spoluvlastnických podílů, pozemků a nebytových prostor mezi městem a bytovým družstvem; družstvo městu zaplatí 16 864 172 Kč a město z družstva vystoupí.
+    citace: "uzavření Dohody o narovnání a o převodu nemovitých věcí mezi městem Třeboň a Stavebním bytovým družstvem Města Třeboň 2000"
+    castky:
+      - hodnota: 16864172.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "celkové finanční náhrady ve výši 16.864.172 Kč"
+        poznamka: Celková finanční náhrada, kterou družstvo hradí městu; zahrnuje kupní cenu a vypořádací podíl za ukončení členství. Zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "1910/60"
+        citace: "parc. č. 1910/60 – zastavěná plocha a nádvoří o výměře 610 m2"
+      - ku: Třeboň
+        cislo: "1910/66"
+        citace: "parc. č. 1910/66 – zastavěná plocha a nádvoří o výměře 610 m2"
+      - ku: Třeboň
+        cislo: "1910/71"
+        citace: "parc. č. 1910/71 – zastavěná plocha a nádvoří o výměře 683 m2"
+      - ku: Třeboň
+        cislo: "1910/44"
+        citace: "parc. č. 1910/44 – zastavěná plocha a nádvoří o výměře 683 m2"
+      - ku: Třeboň
+        cislo: "1178/3"
+        citace: "pozemku parc. č. 1178/3 – manipulační plocha o výměře 724 m2"
+    poznamka: Převod je podmíněn splněním podmínek samotné dohody. Jeden člen zastupitelstva nehlasoval pro členství v družstvu.
+
+  zm-2026-j28-u42:
+    tema: Dotace na kulturní akce – Třeboňská nocturna a Okolo Třeboně
+    kategorie: [dotace_dary, kultura]
+    shrnuti: Zastupitelstvo schválilo dotace na dvě jednorázové kulturní akce a smlouvy o jejich poskytnutí; návrh navýšit dotaci spolku Okolo Třeboně nebyl schválen.
+    citace: "Předmětem smluv bude poskytnutí dotace na jednorázovou akci."
+    poznamka: Částky dotací čte z tabulky v usnesení kód (pipeline/dotace.py). Protinávrh na vyšší dotaci spolku Okolo Třeboně (161 000 Kč místo 135 000 Kč) nebyl schválen (10 pro, 12 proti, 3 se zdrželi); schválená dotace je 135 000 Kč.
+
+  zm-2026-j28-u45:
+    tema: Investiční příspěvek 2 000 000 Kč na přesun Domu přírody Třeboňska
+    kategorie: [investice, dotace_dary]
+    shrnuti: Zastupitelstvo schválilo smlouvu o investičním příspěvku 2 000 000 Kč Ekocentru Vydra na dofinancování projektu „Přesun Domu přírody Třeboňska“.
+    citace: "poskytnutí finančního investičního příspěvku na dofinancování projektu „Přesun Domu přírody Třeboňska“ ve výši 2.000.000,00 Kč"
+    castky:
+      - hodnota: 2000000.00
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        citace: "ve výši 2.000.000,00 Kč"
+        poznamka: Příspěvek města na dofinancování projektu; celkové náklady projektu zdroj neuvádí.
+    poznamka: Schválena je smlouva o příspěvku. Zda byl příspěvek vyplacen a stav projektu zdroj neuvádí.
+
+  zm-2026-j28-u48:
+    tema: Prodej tří bytových jednotek v domě č. p. 127 v Husově ulici
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo prodej tří bytových jednotek v domě č. p. 127 v Husově ulici za 4 080 000 Kč, 5 350 000 Kč a 5 655 000 Kč.
+    citace: "prodej bytové jednotky č. 127/1 o velikosti 2+1 (85,4 m2) v domě č.p. 127, ul. Husova, Třeboň"
+    castky:
+      - hodnota: 4080000.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "za cenu 4.080.000,00 Kč"
+        poznamka: Prodejní cena jednotky č. 127/1; zda je s DPH, zdroj neuvádí.
+      - hodnota: 5350000.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "za cenu 5.350.000,00 Kč"
+        poznamka: Prodejní cena jednotky č. 127/5; zda je s DPH, zdroj neuvádí.
+      - hodnota: 5655000.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "za cenu 5.655.000,00 Kč"
+        poznamka: Prodejní cena jednotky č. 127/6; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "500"
+        citace: "pozemku p. č. KN 500 k. ú. Třeboň"
+    poznamka: Kupující jsou fyzické osoby, ve zdroji jsou anonymizovány.
