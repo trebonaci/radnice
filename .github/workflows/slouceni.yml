@@ -19,7 +19,7 @@ on:
     workflows: ["Kontrola", "Claude fixes Codex review findings"]   # po posudku se spouští přímo z posudek.yml
     types: [completed]
   schedule:
-    - cron: "23 * * * *"
+    - cron: "3,23,43 * * * *"      # GitHub většinu plánovaných běhů vynechá; hlavní pohon je řetěz událostí níže
   workflow_dispatch:
 
 concurrency:
@@ -48,6 +48,7 @@ jobs:
             const prs = await github.paginate(github.rest.pulls.list, {owner, repo, state: 'open', per_page: 100});
             // aktuální vrchol základní větve (pr.base.sha je zastaralé): nový commit v ní = důvod zkusit to znovu
             const vrcholy = {};
+            let slouceno = 0;
             // Předplatné je jedno: platí limit zapsaný u kteréhokoli issue i PR.
             const RE_LIMIT = /^<!-- ai-limit:(\S+) -->/;
             const posledni = (await github.rest.issues.listCommentsForRepo({owner, repo, sort: 'created', direction: 'desc', per_page: 100})).data;
@@ -78,7 +79,12 @@ jobs:
                 continue;
               }
               // PR v konfliktu s main se sám nesloučí nikdy (#338 tak stál 13 dní) → jednou za commit zkusit dorovnání
-              const detail = (await github.rest.pulls.get({owner, repo, pull_number: pr.number})).data;
+              let detail = (await github.rest.pulls.get({owner, repo, pull_number: pr.number})).data;
+              // po změně main GitHub konflikt teprve počítá (null) → počkat, jinak se konflikt přehlédne a PR stojí (#417)
+              for (let i = 0; i < 6 && detail.mergeable === null; i++) {
+                await new Promise(hotovo => setTimeout(hotovo, 5000));
+                detail = (await github.rest.pulls.get({owner, repo, pull_number: pr.number})).data;
+              }
               if (detail.mergeable === false) {
                 const znacka = `<!-- dorovnani:${sha}:${zaklad(pr.base.ref)} -->`;
                 const uz = await github.paginate(github.rest.issues.listComments, {owner, repo, issue_number: pr.number, per_page: 100});
@@ -238,6 +244,7 @@ jobs:
                 await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
                   body: `Automaticky sloučeno (${sha.slice(0, 7)}): CI zelená, ${posudek ? 'posudek kontrolora' : bezReview ? 'data z denního běhu (#166)' : 'Codex review dokončeno'}, bez nevyřešených nálezů P0/P1. Sloučení ≠ zveřejnění.`});
                 core.info(`${kdo}: sloučeno`);
+                slouceno++;
                 const cil = pr.base.ref;
                 // „Closes #N“ v popisu PR: issue se při sloučení přes API nezavřou samy (#175) – zavřít výslovně.
                 // Jen při sloučení do main: u navazujícího PR do cizí větve práce v main ještě není (review #218).
@@ -273,4 +280,11 @@ jobs:
               }
             } catch (e) {
               core.warning(`PR #${pr.number}: ${e.message}`);      // chyba u jednoho PR (výpadek API) nesmí zastavit ostatní
+            }
+            // Sloučení posune main: ostatní PR mohou být nově v konfliktu a ve frontě se uvolní místo → hned další kolo.
+            // Kolo bez sloučení už nic nespouští, takže se řetěz sám zastaví. Plánovaný běh zároveň pohne frontou.
+            const dalsi = [...(slouceno ? ['slouceni.yml'] : []), ...(slouceno || context.eventName === 'schedule' ? ['fronta.yml'] : [])];
+            for (const workflow_id of dalsi) {
+              await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id, ref: 'main'})
+                .catch(e => core.warning(`${workflow_id}: ${e.message}`));
             }
