@@ -324,7 +324,18 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
-    "napady": [],
+    "napady": [
+      {
+        "id": 686,
+        "nazev": "Tudy by měla vést cyklostezka",
+        "stav": "nahlaseno",
+        "stav_nazev": "Nahlášeno městu",
+        "podpora": 5,
+        "diskuse": 0,
+        "url": "https://trebonaci.cz/podnety/#napad-686",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -1368,7 +1379,18 @@
     "stavby": [],
     "faze": "zasobnik",
     "sprm": [],
-    "napady": [],
+    "napady": [
+      {
+        "id": 790,
+        "nazev": "Přechod",
+        "stav": "bez_stavu",
+        "stav_nazev": "Bez stavu",
+        "podpora": 4,
+        "diskuse": 1,
+        "url": "https://trebonaci.cz/podnety/#napad-790",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
