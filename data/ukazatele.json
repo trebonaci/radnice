@@ -6,7 +6,7 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 10
+        "hodnota": 11
       },
       {
         "klic": "zastupitelstvo",
@@ -39,29 +39,34 @@
     "nazev": "Usnesení podle oblastí",
     "hodnota": [
       {
+        "klic": "majetek_najem",
+        "nazev": "Nájmy a pronájmy",
+        "hodnota": 55
+      },
+      {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
         "hodnota": 55
       },
       {
-        "klic": "majetek_najem",
-        "nazev": "Nájmy a pronájmy",
-        "hodnota": 51
-      },
-      {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 40
+        "hodnota": 51
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 40
+        "hodnota": 42
+      },
+      {
+        "klic": "rozpocet",
+        "nazev": "Rozpočet",
+        "hodnota": 35
       },
       {
         "klic": "lazne_spolecnosti",
         "nazev": "Lázně a městské firmy",
-        "hodnota": 32
+        "hodnota": 33
       },
       {
         "klic": "personalni",
@@ -69,13 +74,13 @@
         "hodnota": 30
       },
       {
-        "klic": "rozpocet",
-        "nazev": "Rozpočet",
-        "hodnota": 30
-      },
-      {
         "klic": "kultura",
         "nazev": "Kultura",
+        "hodnota": 24
+      },
+      {
+        "klic": "verejne_zakazky",
+        "nazev": "Zakázky",
         "hodnota": 22
       },
       {
@@ -84,14 +89,14 @@
         "hodnota": 19
       },
       {
-        "klic": "verejne_zakazky",
-        "nazev": "Zakázky",
-        "hodnota": 18
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
+        "hodnota": 19
       },
       {
         "klic": "dotace_dary",
         "nazev": "Dotace a dary",
-        "hodnota": 16
+        "hodnota": 18
       },
       {
         "klic": "skolstvi",
@@ -104,11 +109,6 @@
         "hodnota": 16
       },
       {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
-        "hodnota": 16
-      },
-      {
         "klic": "doprava",
         "nazev": "Doprava",
         "hodnota": 13
@@ -116,7 +116,7 @@
       {
         "klic": "socialni",
         "nazev": "Sociální služby",
-        "hodnota": 12
+        "hodnota": 13
       },
       {
         "klic": "ostatni",
@@ -148,8 +148,8 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 267,
-    "neprijato": 3,
+    "celkem": 283,
+    "neprijato": 4,
     "kategorie_ai": true
   },
   {
@@ -159,12 +159,12 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 36
+        "hodnota": 40
       },
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 17
+        "hodnota": 18
       },
       {
         "klic": "skoly",
@@ -174,7 +174,7 @@
       {
         "klic": "sport_kultura",
         "nazev": "Sport, kultura a spolky",
-        "hodnota": 39
+        "hodnota": 42
       },
       {
         "klic": "spolecnosti",
@@ -184,7 +184,7 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 129
+        "hodnota": 137
       }
     ],
     "jednotka": "usnesení",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 267,
+    "celkem": 283,
     "kategorie_ai": true
   },
   {
@@ -420,8 +420,8 @@
       {
         "klic": "sociálních služeb a zdravotnictví",
         "nazev": "Sociální služby a zdravotnictví",
-        "pocet": 5,
-        "hodnota": 70000.0
+        "pocet": 7,
+        "hodnota": 90000.0
       },
       {
         "klic": "ostatních zájmových činností",
@@ -432,7 +432,7 @@
     ],
     "jednotka": "Kč",
     "obdobi": {
-      "od": "2026-10-30",
+      "od": "2022-10-18",
       "do": "2026-11-18"
     },
     "definice": "Součet dotací přiznaných v usneseních, podle oblasti programu.",
@@ -451,7 +451,7 @@
     "srovnatelnost": "Přiznaná částka, ne vyplacená. DPH se u dotací neuplatňuje.",
     "druh": "dotace_priznana",
     "s_dph": null,
-    "celkem_pocet": 34
+    "celkem_pocet": 36
   },
   {
     "id": "investice-rozpocet",

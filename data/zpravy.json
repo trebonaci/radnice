@@ -27608,8 +27608,12 @@
     "datum": "2022-10-18",
     "okruh": "sport_kultura",
     "titulek": "Rozpočtové opatření č. 85 – oprava střechy klubovny v Přesece",
-    "shrnuti": "Rada schválila rozpočtové opatření č. 85, které přesouvá 200 000 Kč na opravu havarijního stavu střechy klubovny v Přesece.",
-    "castka": null,
+    "shrnuti": "Rada města změnou rozpočtu ubírá 200 000 Kč u položky „Nebytové prostory“; přidává 200 000 Kč u položky „Opravy, údržba, havárie, živelné pohromy Třeboň a místní části“.",
+    "castka": {
+      "hodnota": 200000.0,
+      "druh": "rozpoctove_opatreni",
+      "s_dph": null
+    },
     "projekt_id": null,
     "zdroje": [
       {
@@ -27618,7 +27622,7 @@
       }
     ],
     "jistota": "doloženo",
-    "shrnuti_ai": true
+    "shrnuti_ai": false
   },
   {
     "id": "zprava-rm-2022-j112-u610",
