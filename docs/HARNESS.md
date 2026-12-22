@@ -51,7 +51,7 @@ issue (agent:claude + obor)          denní běh dat
 | Posudek nedoběhne | Sloučení ho po 75 minutách zadá znovu, třikrát |
 | Agent a kontrolor se neshodnou | rozhodčí, teprve po něm člověk |
 | Oprava nebo rozhodčí spadne | Sloučení po 2 hodinách zadá rozhodčího znovu, dvakrát, pak člověk |
-| PR je v konfliktu s `main` | `dorovnani.yml` data sestaví znovu; jiný konflikt předá člověku |
+| PR je v konfliktu s `main` | `dorovnani.yml` vezme stažené zdroje z `main` a data sestaví znovu; jiný konflikt předá člověku |
 | Zdroj dat nejde stáhnout | má vlastní časový limit, zůstanou poslední data, vznikne issue „Zdroj nedostupný“ |
 | Denní běh selže nebo se nespustí | náhradní pokus odpoledne, Fronta ho opakuje po 30 hodinách bez úspěchu |
 | Data stojí přes 72 hodin | issue „Data se neaktualizují“, po nápravě se zavře samo |

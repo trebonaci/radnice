@@ -1,6 +1,7 @@
 name: Dorovnání
 
-# PR v konfliktu s main. Soubory data/*.json se generují, takže se konflikt v nich nevyřeší ručně, ale novým sestavením.
+# PR v konfliktu s main. Soubory data/*.json se generují a raw/ jsou stažené zdroje, takže u obojího platí verze z main
+# a data se sestaví znovu.
 # Konflikt jinde předá Sloučení člověku až po tomto pokusu.
 
 on:
@@ -57,7 +58,7 @@ jobs:
             exit 0
           }
           if ! git merge --no-edit -q "origin/$ZAKLAD"; then
-            jine=$(git diff --name-only --diff-filter=U | grep -vE '^data/[^/]+\.json$' || true)
+            jine=$(git diff --name-only --diff-filter=U | grep -vE '^(data/[^/]+\.json|raw/.+)$' || true)
             [ -z "$jine" ] || predat "PR je v konfliktu s větví $ZAKLAD v souborech, které nejde vygenerovat: $(echo "$jine" | tr '\n' ' ')"
             git diff --name-only --diff-filter=U | xargs git checkout --theirs --
             git add -A
