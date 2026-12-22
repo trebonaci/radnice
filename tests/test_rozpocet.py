@@ -204,3 +204,62 @@ def test_zapis_2022_na_polozku_a_castku_ve_vysi():
 - z položky 5171 Oprava hřbitovní zdi, § 3632, ORJ 0750, ORG 9750000000, UZ 0 částku ve výši 103.000,00 Kč,
 - do položky 5171 Obnova památek, § 3322, ORJ 0750, ORG 9750000087, UZ 0 částku ve výši 103.000,00 Kč."""))
     assert [x["zmena"] for x in b] == [-103000.0, 103000.0]
+
+
+# RM 16. 12. 2026 (zápis ze 4. jednání), usnesení RM 114/2026-4 a 115/2026-4, text doslova ze zdroje.
+RO_67 = """III. schvaluje
+provedení rozpočtového opatření č. 67, které spočívá v přesunutí finančních prostředků ve výdajové části
+rozpočtu:
+- z položky 5169 „Údržba a opravy komunikací“, § 2212, ORJ 750, ORG 9750004012, UZ 0, v částce
+363.000,00 Kč,
+- do položky 5169 „Údržba dětských hřišť, mobiliář“, § 3421, ORJ 750, ORG 9750004021, UZ 0, v částce
+170.000,00 Kč,
+- do položky 5169 „Údržba veřejného osvětlení“, § 3631, ORJ 750, ORG 9750000324, UZ 0, v částce
+193.000,00 Kč.
+Rozpočet od
+Schválený    Rozpočet po    Rozpočt.
+Čís.   RM    ÚZ       ORG         ORJ   Paragraf   Položka                                           počátku roku
+rozpočet    schválení RO   opatření
+po RO
+Rozpočtové výdaje (Kč):
+67           0    9750004012      750    2212       5169      2.000.000      2.000.000   - 363.000      1.637.000
+0    9750004021      750    3421       5169      2.800.000      2.800.000   + 170.000      2.970.000
+0    9750000324      750    3631       5169      2.102.000      2.102.000   + 193.000      2.295.000
+IV. ukládá
+b) odboru finančnímu a majetkovému evidovat rozpočtové opatření v IS GINIS."""
+
+RO_68 = """III. schvaluje
+provedení rozpočtového opatření č. 68, které spočívá v přesunutí finančních prostředků ve výdajové části
+rozpočtu takto:
+-z položky 5901 „Rezervy běžných výdajů“, § 6409, ORJ 800, ORG 9800000000, NZUZ 0 v částce 7.500 Kč,
+-do položky 5212 „Koncert Česká mše vánoční - dar", § 3319, ORJ 800, ORG 9800003150, NZUZ 0 v částce
+7.500 Kč.
+N                                                             Rozpočet
+Rozpočet
+R   Z                                                 Schválený      po       Rozpočtové
+Čís.               ORG          ORJ     Paragraf   Položka                                          od počátku
+M   Ú                                                  rozpočet   schválení    opatření
+roku po RO
+Z                                                                RO
+68.        0    9800000000      800      6409       5901     7 680 000   1 825 164       - 7 500    1 817 664
+0    9800003150      800      3319       5212             0           0       +7 500         7 500
+IV. ukládá
+odboru finančnímu a majetkovému zajistit plnění usnesení."""
+
+
+def test_zapis_2026_12_uz_s_carkou_a_tabulka_s_teckami():
+    zaznamy, chyby = r.polozky_ro({"id": "rm-2026-j4-u114", "cislo": "RM 114/2026-4",
+                                   "jednani_id": "rm-2026-12-16", "text": RO_67})
+    assert chyby == []
+    assert [z["zmena"] for z in zaznamy] == [-363000.0, 170000.0, 193000.0]
+    assert all(z["strana"] == "vydaje" and z["rozpocet"] for z in zaznamy)
+    assert [z["rozpocet"]["po_ro"] for z in zaznamy] == [1637000.0, 2970000.0, 2295000.0]
+
+
+def test_zapis_2026_12_nzuz_a_castka_bez_halere():
+    zaznamy, chyby = r.polozky_ro({"id": "rm-2026-j4-u115", "cislo": "RM 115/2026-4",
+                                   "jednani_id": "rm-2026-12-16", "text": RO_68})
+    assert chyby == []
+    assert [z["zmena"] for z in zaznamy] == [-7500.0, 7500.0]
+    assert [z["uz"] for z in zaznamy] == ["0", "0"]
+    assert all(z["rozpocet"] for z in zaznamy)

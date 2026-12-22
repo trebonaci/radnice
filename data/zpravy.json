@@ -17,46 +17,465 @@
     "jistota": "doloženo"
   },
   {
-    "id": "zprava-rs-40861387",
-    "druh": "dodatek",
-    "datum": "2026-12-17",
+    "id": "zprava-zmena-rm-2026-j4-u115",
+    "druh": "zmena",
+    "datum": "2026-12-16",
     "okruh": "sport_kultura",
-    "titulek": "TS smlouva - údržba dětských hřišť a laviček - dodatek č. 29",
-    "shrnuti": "Dodatek ke smlouvě z 17. 12. 2026 s dodavatelem Technické služby Třeboň, s.r.o.",
-    "castka": {
-      "hodnota": 28013070.4,
-      "druh": "dodatek",
-      "s_dph": true
-    },
+    "titulek": "Koncert České mše vánoční",
+    "shrnuti": "Město přispěje 7 500 Kč na slavnostní koncert České mše vánoční Jakuba Jana Ryby v Třeboni.",
+    "castka": null,
     "projekt_id": null,
+    "plati_od": null,
     "zdroje": [
       {
-        "nazev": "Registr smluv: TS smlouva - údržba dětských hřišť a laviček - dodatek č. 29",
-        "url": "https://smlouvy.gov.cz/smlouva/40861387"
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 115/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=7"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "shrnuti_ai": true
   },
   {
-    "id": "zprava-rs-40837886",
-    "druh": "smlouva",
-    "datum": "2026-12-17",
+    "id": "zprava-zmena-rm-2026-j4-u110",
+    "druh": "zmena",
+    "datum": "2026-12-16",
+    "okruh": "bydleni_pece",
+    "titulek": "DPS, Svatopluka Čecha 20/II",
+    "shrnuti": "Město chce pronajmout byt 1+0 v domě s pečovatelskou službou v ulici Svatopluka Čecha seniorům a invalidním důchodcům, kteří bydlí v Třeboni nebo tam mají rodinu; nájemné je 2 578 Kč a vybavení 299 Kč měsíčně.",
+    "castka": null,
+    "projekt_id": null,
+    "plati_od": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 110/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=5"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-zmena-rm-2026-j4-u108",
+    "druh": "zmena",
+    "datum": "2026-12-16",
+    "okruh": "bydleni_pece",
+    "titulek": "Nájemní byty města",
+    "shrnuti": "Nájemné v městských bytech se má od 1. 6. 2027 zvýšit; nájemcům město pošle návrh s novou výší.",
+    "castka": null,
+    "projekt_id": null,
+    "plati_od": "2027-06-01",
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 108/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=5"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u126",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
     "okruh": "skoly",
-    "titulek": "Smlouvu o zajištění dodávek obědů pro žáky Základní škola Třeboň, Sokolská 296",
-    "shrnuti": "Smlouva z 17. 12. 2026 s dodavatelem Základní škola Třeboň, Sokolská 296.",
+    "titulek": "Podnět odborů k hospodaření Základní školy Sokolská",
+    "shrnuti": "Rada vzala na vědomí podnět odborové organizace k vedení Základní školy Sokolská a uložila ho dál prověřovat. O případných opatřeních rozhodne až po výsledcích kontrol, mimo jiné České školní inspekce.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 126/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=13"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u125",
+    "druh": "rozpoctove_opatreni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Rozpočtové opatření č. 69 – náhrady mezd při nemoci",
+    "shrnuti": "Rada města změnou rozpočtu ubírá 3 753 Kč u položky „Náhrady nákladů při práci na dálku“; přidává 3 753 Kč u položky „Náhrady mezd při DPN“.",
     "castka": {
-      "hodnota": 2778370.0,
-      "druh": "smluvni",
-      "s_dph": true
+      "hodnota": 3753.0,
+      "druh": "rozpoctove_opatreni",
+      "s_dph": null
     },
     "projekt_id": null,
     "zdroje": [
       {
-        "nazev": "Registr smluv: Smlouvu o zajištění dodávek obědů pro žáky Základní škola Třeboň, Sokolská 296",
-        "url": "https://smlouvy.gov.cz/smlouva/40837886"
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 125/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=12"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "shrnuti_ai": false
+  },
+  {
+    "id": "zprava-rm-2026-j4-u124",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "sport_kultura",
+    "titulek": "Připomínka k nájmu Muzea čokolády a marcipánu",
+    "shrnuti": "Rada vzala na vědomí připomínku a podnět k prověření využívání městských prostor nájemcem Muzeum čokolády a marcipánu a uložila nájemce vyzvat k vyjádření.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 124/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=12"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u123",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "spolecnosti",
+    "titulek": "Pravomoc jednatelů městské společnosti nakupovat",
+    "shrnuti": "Rada zrušila tři starší usnesení a stanovila, že jednatelé společnosti rozhodují o nákupech do 3 000 000 Kč bez DPH sami, o dražších po souhlasu rady.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 123/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=11"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u122",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Informace o projektu Zdravé město Třeboň",
+    "shrnuti": "Rada vzala na vědomí informace o aktivitách a fungování projektu Zdravé město Třeboň.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 122/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=11"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u121",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Zpráva a plán Zdravého města Třeboň",
+    "shrnuti": "Rada schválila Zprávu o činnosti a aktivitách Zdravého města Třeboň za rok 2026 a Plán zlepšování pro rok 2027.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 121/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=11"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u120",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Komise rady města pro volební období 2026–2030",
+    "shrnuti": "Rada zřídila komise rady města pro volební období 2026–2030 a schválila jejich složení; členy zde neuvádíme.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 120/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=9"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u119",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Změna směrnice o zadávání veřejných zakázek",
+    "shrnuti": "Rada schválila změnu č. 13 Směrnice o zadávání veřejných zakázek.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 119/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=9"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u118",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Výběrové řízení na městského architekta",
+    "shrnuti": "Rada schválila vyhlášení výběrového řízení na městského architekta a vzorovou příkazní smlouvu. Po výběru předloží útvar tajemníka radě návrh smlouvy s vybraným uchazečem.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 118/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u117",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "skoly",
+    "titulek": "Krytí případné ztráty z doplňkové činnosti školy",
+    "shrnuti": "Rada souhlasila s tím, že případná ztráta z doplňkové činnosti za rok 2026 se pokryje z výsledku hospodaření v hlavní činnosti.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 117/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u116",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "skoly",
+    "titulek": "Veřejnosprávní kontrola v Mateřské škole Sluníčko",
+    "shrnuti": "Rada vzala na vědomí výsledek veřejnosprávní kontroly v Mateřské škole Sluníčko Třeboň.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 116/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u114",
+    "druh": "rozpoctove_opatreni",
+    "datum": "2026-12-16",
+    "okruh": "sport_kultura",
+    "titulek": "Dodatky pro Technické služby – dětská hřiště a veřejné osvětlení",
+    "shrnuti": "Rada města změnou rozpočtu ubírá 363 000 Kč u položky „Údržba a opravy komunikací“; přidává 170 000 Kč u položky „Údržba dětských hřišť, mobiliář“; přidává 193 000 Kč u položky „Údržba veřejného osvětlení“.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 114/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=7"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": false
+  },
+  {
+    "id": "zprava-rm-2026-j4-u113",
+    "druh": "rozpoctove_opatreni",
+    "datum": "2026-12-16",
+    "okruh": "sport_kultura",
+    "titulek": "Rozpočtové opatření č. 66 – provoz Domu přírody Třeboňska",
+    "shrnuti": "Rada města změnou rozpočtu snižuje 450 000 Kč u položky „Dotace - Agentura pro ochranu přírody“; navyšuje 450 000 Kč u položky „Poskytnuté služby a výrobky (vstupné naše)“.",
+    "castka": {
+      "hodnota": 450000.0,
+      "druh": "rozpoctove_opatreni",
+      "s_dph": null
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 113/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=6"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": false
+  },
+  {
+    "id": "zprava-rm-2026-j4-u112",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Směrnice o řízení a kontrole veřejných financí",
+    "shrnuti": "Rada schválila Směrnici o řízení a kontrole veřejných financí a uložila seznámit s ní všechny zaměstnance.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 112/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=6"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u111",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "bydleni_pece",
+    "titulek": "Ukončení nájmu bytu v ulici Chelčického",
+    "shrnuti": "Rada schválila ukončení nájmu bytu č. 21 v ulici Chelčického dohodou k 31. 12. 2026.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 111/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=6"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u109",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "bydleni_pece",
+    "titulek": "Dodatek k nájmu bytu v ulici Husova",
+    "shrnuti": "Rada schválila dodatek k nájemní smlouvě bytu v ulici Husova, kterým se do smlouvy doplňuje manželka nájemce.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 109/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=5"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u107",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "doprava_prostor",
+    "titulek": "Prodloužení lhůty opravy rybníka Činátl",
+    "shrnuti": "Rada schválila dodatek k pachtovní smlouvě, kterým se lhůta odbahnění a opravy hráze rybníka Činátl prodlužuje z 5. 5. 2026 do 31. 12. 2029.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 107/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=4"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u106",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Souhlas s dlažbou na městském pozemku",
+    "shrnuti": "Rada souhlasila s tím, že bytové družstvo na vlastní náklady položí dlažbu na části městského pozemku p. č. 1910/15 (asi 12 m2).",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 106/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=4"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u105",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Služebnost pro plynovodní přípojku",
+    "shrnuti": "Rada schválila zřízení služebnosti pro plynovod a plynovodní přípojku v pozemcích p. č. 2484 a 2489 v Třeboni ve prospěch vlastníka sousedního pozemku. Dlážděný povrch se musí vrátit do původního stavu.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 105/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u104",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Služebnost pro kabel NN v Branné",
+    "shrnuti": "Rada schválila zřízení služebnosti pro uložení kabelu NN v pozemku p. č. 2049/52 v Branné ve prospěch distribuční společnosti.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 104/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u103",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Služebnost pro kabel NN v Třeboni",
+    "shrnuti": "Rada schválila zřízení služebnosti pro uložení kabelu NN v pozemku p. č. 2195/35 v Třeboni ve prospěch distribuční společnosti.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 103/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2026-j4-u102",
+    "druh": "usneseni",
+    "datum": "2026-12-16",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Nájem části pozemku pro staveniště Nové Cihelny",
+    "shrnuti": "Rada schválila nájem části pozemku p. č. 1087/17 (asi 530 m2) pro staveniště novostavby Nová Cihelna od 1. 1. do 29. 1. 2027 a záměr dalšího nájmu od 30. 1. do 28. 2. 2027.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 16. 12. 2026 – usnesení RM 102/2026-4",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15336/Z-4-26-12-16-A.pdf#page=2"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
   },
   {
     "id": "zprava-ezak-VZ-972-vyhlaseni-2026-12-15",
@@ -527,48 +946,6 @@
     "shrnuti_ai": true
   },
   {
-    "id": "zprava-rs-40878491",
-    "druh": "smlouva",
-    "datum": "2026-12-14",
-    "okruh": "skoly",
-    "titulek": "Smlouva o zajištění dodávek obědů pro žáky základní školy Sokolská",
-    "shrnuti": "Smlouva z 14. 12. 2026 s dodavatelem Základní škola Třeboň, Sokolská 296.",
-    "castka": {
-      "hodnota": 630864.0,
-      "druh": "smluvni",
-      "s_dph": true
-    },
-    "projekt_id": null,
-    "zdroje": [
-      {
-        "nazev": "Registr smluv: Smlouva o zajištění dodávek obědů pro žáky základní školy Sokolská",
-        "url": "https://smlouvy.gov.cz/smlouva/40878491"
-      }
-    ],
-    "jistota": "doloženo"
-  },
-  {
-    "id": "zprava-rs-40854239",
-    "druh": "smlouva",
-    "datum": "2026-12-14",
-    "okruh": "skoly",
-    "titulek": "Smlouva o zajištění dodávek obědů pro žáky základní školy",
-    "shrnuti": "Smlouva z 14. 12. 2026 s dodavatelem Základní škola Sokolská 296.",
-    "castka": {
-      "hodnota": 630864.0,
-      "druh": "smluvni",
-      "s_dph": true
-    },
-    "projekt_id": null,
-    "zdroje": [
-      {
-        "nazev": "Registr smluv: Smlouva o zajištění dodávek obědů pro žáky základní školy",
-        "url": "https://smlouvy.gov.cz/smlouva/40854239"
-      }
-    ],
-    "jistota": "doloženo"
-  },
-  {
     "id": "zprava-ezak-VZ-971-vyhlaseni-2026-12-10",
     "druh": "vyberove_rizeni",
     "datum": "2026-12-10",
@@ -622,14 +999,7 @@
       }
     ],
     "jistota": "naše propojení",
-    "jmeno_podnikatele": "Jiří Jokl",
-    "komentar": {
-      "text": "Mění se cena: některé zemní, silniční a povrchové práce se neprovedou, přibude zaměření stavby, dopravní značení a bourání patek po sloupech osvětlení.",
-      "citace": "na základě méněprací neprováděných prací a potřeby provedení víceprací nutných k dokončení díla",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/49016022/Dodatek%20%C4%8D.3%20ke%20SOD%20-%20kolon%C3%A1da%20Bertiny%20l%C3%A1zn%C4%9B_anonymizovan%C3%BD.pdf#page=2",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jmeno_podnikatele": "Jiří Jokl"
   },
   {
     "id": "zprava-rs-40679930",
@@ -650,14 +1020,7 @@
         "url": "https://smlouvy.gov.cz/smlouva/40679930"
       }
     ],
-    "jistota": "naše propojení",
-    "komentar": {
-      "text": "Mění se rozsah prací na propustku: nevhodnou zeminu nahradí vhodná, upřesňuje se provedené množství betonů a odečítají se neprováděné položky.",
-      "citace": "Změnový list č. 1, který řeší uložení nevhodné zeminy k zásypům na skládce a návoz vhodné zeminy do násypů do místa stavby.",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/48971378/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-40716814",
@@ -1715,14 +2078,7 @@
         "url": "https://smlouvy.gov.cz/smlouva/40514758"
       }
     ],
-    "jistota": "doloženo",
-    "komentar": {
-      "text": "Dodatek nově stanovuje cenu za dodávku veřejného osvětlení pro období od 01.12.2026 do 30.11.2027.",
-      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027 je stanovena dohodou mezi smluvními stranami",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/48785954/Dodatek%2025%20VO%20RS.pdf#page=1",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "doloženo"
   },
   {
     "id": "zprava-rs-40513214",
@@ -1741,34 +2097,6 @@
       {
         "nazev": "Registr smluv: TS smlouva - čištění města a údržba komunikací - dodatek č. 30",
         "url": "https://smlouvy.gov.cz/smlouva/40513214"
-      }
-    ],
-    "jistota": "doloženo",
-    "komentar": {
-      "text": "Mění se cena za čištění města a údržbu komunikací na období od 01.12.2026 do 30.11.2027.",
-      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/48784146/Dodatek%2030%20komun%20RS.pdf#page=2",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
-  },
-  {
-    "id": "zprava-rs-40811710",
-    "druh": "dodatek",
-    "datum": "2026-11-25",
-    "okruh": "rozvoj_sprava",
-    "titulek": "TS smlouva provoz WC - Dodatek č. 26",
-    "shrnuti": "Dodatek ke smlouvě z 25. 11. 2026 s dodavatelem Technické služby Třeboň, s.r.o.",
-    "castka": {
-      "hodnota": 1597000.0,
-      "druh": "dodatek",
-      "s_dph": true
-    },
-    "projekt_id": null,
-    "zdroje": [
-      {
-        "nazev": "Registr smluv: TS smlouva provoz WC - Dodatek č. 26",
-        "url": "https://smlouvy.gov.cz/smlouva/40811710"
       }
     ],
     "jistota": "doloženo"
@@ -1790,6 +2118,27 @@
       {
         "nazev": "Registr smluv: TS smlouva odpady - Dodatek č. 28",
         "url": "https://smlouvy.gov.cz/smlouva/40663138"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-40660018",
+    "druh": "dodatek",
+    "datum": "2026-11-25",
+    "okruh": "rozvoj_sprava",
+    "titulek": "TS smlouva provoz WC - Dodatek č. 26",
+    "shrnuti": "Dodatek ke smlouvě z 25. 11. 2026 s dodavatelem Technické služby Třeboň, s.r.o.",
+    "castka": {
+      "hodnota": 1597000.0,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: TS smlouva provoz WC - Dodatek č. 26",
+        "url": "https://smlouvy.gov.cz/smlouva/40660018"
       }
     ],
     "jistota": "doloženo"
@@ -1939,14 +2288,7 @@
         "url": "https://www.mesto-trebon.cz/uploads/news/id15251/Z-2-26-11-18-A.pdf#page=8"
       }
     ],
-    "jistota": "naše propojení",
-    "komentar": {
-      "text": "Mění se cena stavebních úprav ulice Souběžné kvůli vícepracím a méněpracím schváleným ve změnových listech č. 3 a 4.",
-      "citace": "Vícepráce a méněpráce dle Změnových listů č. 3 a 4",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/48724469/Dodatek%20%C4%8D.2_anonymizovan%C3%BD.pdf#page=2",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-40413413",
@@ -5408,10 +5750,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Kvůli nepředvídaným vícepracím, například na odhalené kanalizaci a veřejném osvětlení, se termín dokončení prodlužuje o 7 kalendářních dnů.",
-      "citace": "změna (prodloužení) termínu dokončení díla o 7 kalendářních dnů tedy do 30.10.2026",
+      "text": "Vícepráce (a změna ceny díla, změna termínu dokončení).",
+      "citace": "Důvodem jsou zejména nepředpokládané vícepráce, které nebylo možné před zahájením stavebních prací předvídat",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/47867377/Dodatek%20%C4%8D.1_anonymizovan%C3%BD.pdf#page=2",
-      "komentar_ai": true,
+      "komentar_ai": false,
       "jistota": "dolozeno"
     }
   },
@@ -8865,10 +9207,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "U veřejného osvětlení v Táboritské ulici se mění cena díla kvůli méněpracím a vícepracím nutným k jeho dokončení.",
-      "citace": "na základě provedení méněprací a víceprací nutných k dokončení díla",
+      "text": "Vícepráce (a méněpráce, změna ceny díla).",
+      "citace": "ve změně ceny díla, na základě provedení méněprací a víceprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/45746453/VO%20Taboritska%20dod%201%20s%20pril%20RS.pdf#page=1",
-      "komentar_ai": true,
+      "komentar_ai": false,
       "jistota": "dolozeno"
     }
   },
@@ -10717,14 +11059,7 @@
         "url": "https://smlouvy.gov.cz/smlouva/36612953"
       }
     ],
-    "jistota": "naše propojení",
-    "komentar": {
-      "text": "Úprava ulice Valy: místo zpevněné plochy z valounů je záhon na růže a neprovádí se ani měření osvětlení a výmalba.",
-      "citace": "místo zpevněné plochy z valounů je záhon na růže",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/44349121/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%202%20-%20kryc%C3%AD%20list%20anonymizovan%C3%BD.pdf#page=1",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-36589129",
@@ -11165,13 +11500,6 @@
       "id": "ulice-valy:2025-12-19",
       "nazev": "Ulice Valy – stavební úpravy",
       "pocet": 2
-    },
-    "komentar": {
-      "text": "Úprava ulice Valy: ubyly plochy Národního památkového ústavu a část prací, kvůli archeologickému nálezu se měnila kanalizace. Přibylo také kácení stromu.",
-      "citace": "Méněpráce – změna trasy kanalizace z důvodu archeologicky cenného nálezu",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/43856701/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20kryc%C3%AD%20anonymizovan%C3%BD.pdf#page=1",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
     }
   },
   {
@@ -11541,14 +11869,7 @@
         "url": "https://smlouvy.gov.cz/smlouva/36026805"
       }
     ],
-    "jistota": "naše propojení",
-    "komentar": {
-      "text": "Snižuje se rozsah prací: kvůli klimatickým podmínkám se neprovede živičný spojovací postřik a zalití rostlin a odpadnou i některé vedlejší náklady stavby.",
-      "citace": "Méněpráce – z klimatických důvodů neprováděný živičný spojovací postřik a zalití rostlin",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/43690313/Dodatek%202%20s%20pril%20RS.pdf#page=3",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-37069157",
@@ -11710,10 +12031,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Mění se konstrukční vrstvy komunikace a opravy asfaltu v křižovatce; kvůli většímu rozsahu prací se termín prodlužuje o 8 kalendářních dnů.",
-      "citace": "prodloužení termínu dokončení díla o 8 kalendářních dnů, z důvodu zvětšení rozsahu prací dle Změnového listu č. 1",
+      "text": "Vícepráce (a méněpráce, změna ceny díla, změna termínu dokončení).",
+      "citace": "(příloha), takto: Cena díla dle Smlouvy o dílo ze dne 10.09.2025, bez DPH 9.321.653,80 Kč Vícepráce a méněpráce dle Změnového listu č",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/43582665/Dodatek%201%20s%20pril%20RS.pdf#page=2",
-      "komentar_ai": true,
+      "komentar_ai": false,
       "jistota": "dolozeno"
     }
   },
@@ -13033,14 +13354,7 @@
         "url": "https://smlouvy.gov.cz/smlouva/34915761"
       }
     ],
-    "jistota": "naše propojení",
-    "komentar": {
-      "text": "U opravy fasády se upřesňuje rozsah skutečně opravených omítek a příplatky za lešení a sítě a řeší se i zábrany proti jiřičkám.",
-      "citace": "narovnání výměr skutečně provedených oprav omítek, příplatků za použití lešení a ochranných sítí, dodávku a montáž zábran proti jiřičkám",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/42407245/Dodatek%20%C4%8D.%203%20registr%20smluv.pdf#page=2",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-34875489",
@@ -16086,10 +16400,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Úpravy pro technologii Jordánovy kašny se rozšiřují o nepředvídané práce, proto se mění i termín dokončení, do 30.05.2025.",
-      "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla.",
+      "text": "Vícepráce (a změna termínu dokončení).",
+      "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/40120232/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20technologick%C3%A1%20%C5%A1achta.pdf#page=2",
-      "komentar_ai": true,
+      "komentar_ai": false,
       "jistota": "dolozeno"
     }
   },
@@ -17908,14 +18222,7 @@
         "url": "https://smlouvy.gov.cz/smlouva/31324028"
       }
     ],
-    "jistota": "naše propojení",
-    "komentar": {
-      "text": "Kvůli nepředvídaným vícepracím a méněpracím při stavebních úpravách pro technologii Jordánovy kašny se mění rozsah díla i cena.",
-      "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla.",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/38264672/Dodatek%20%C4%8D.%201%20-%20anonymizovan%C3%A1.pdf#page=1",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-rs-31262584",
@@ -18980,14 +19287,7 @@
         "url": "https://smlouvy.gov.cz/smlouva/30583216"
       }
     ],
-    "jistota": "naše propojení",
-    "komentar": {
-      "text": "Dodatek k opravě hráze rybníka Veský (3. etapa) mění cenu díla kvůli vícepracím a méněpracím, tedy pracím navíc a neprovedeným.",
-      "citace": "dohodly na změně ceny díla specifikované v čl. 6. odst. 6.1. – Cena za dílo, a to dle specifikace uvedené ve Změnovém listu č. 1",
-      "url": "https://smlouvy.gov.cz/smlouva/soubor/37404884/Dodatek%20%C4%8D.%201%20ke%20SOD%20na%20opravu%203.%20et.%20hr%C3%A1ze%20rybn%C3%ADka%20Vesk%C3%BD_anonymizovan%C3%BD.pdf#page=2",
-      "komentar_ai": true,
-      "jistota": "dolozeno"
-    }
+    "jistota": "naše propojení"
   },
   {
     "id": "zprava-ezak-VZ-783-cast9-vyber-2024-10-16",
