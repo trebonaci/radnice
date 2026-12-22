@@ -140,3 +140,9 @@ def test_presun_musi_byt_vyrovnany_a_citace_doslova():
 
 def test_usneseni_bez_ro():
     assert r.polozky_ro(usn("I. schvaluje\nprogram jednání.")) == ([], [])
+
+
+def test_doporuceni_zastupitelstvu_neni_zmena_rozpoctu():
+    text = ("I. schvaluje a doporučuje ZM schválit\nrozpočtové opatření č. 63, které spočívá takto:\n"
+            "-navýšení příjmové položky 2141 „Úroky“, § 6310, ORJ 800, ORG 0, UZ 0 o částku 2.000.000,00 Kč,")
+    assert r.polozky_ro(usn(text)) == ([], [])

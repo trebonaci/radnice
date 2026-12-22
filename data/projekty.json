@@ -470,25 +470,10 @@
             },
             "usneseni_id": "rm-2026-j113-u527",
             "ro_id": "rm-2026-j113-u527-p1"
-          },
-          {
-            "datum": "2026-12-02",
-            "cislo_ro": 63,
-            "organ": "rada",
-            "zmena": -6000000.0,
-            "rozpocet": {
-              "schvaleny": 14000000.0,
-              "pred_ro": 6085000.0,
-              "po_ro": 85000.0,
-              "fond": null,
-              "citace": "0     6227000000       750   3612       6121     14 000 000         6 085 000         - 6 000 000          85 000"
-            },
-            "usneseni_id": "rm-2026-j3-u71",
-            "ro_id": "rm-2026-j3-u71-p9"
           }
         ],
         "schvaleny": 14000000.0,
-        "po_poslednim_ro": 85000.0
+        "po_poslednim_ro": 6085000.0
       }
     ],
     "schvaleny_rozpocet": [
@@ -530,8 +515,8 @@
     "casti": [],
     "souhrn": {
       "rozpocet": {
-        "celkem": 85000.0,
-        "investicni": 85000.0,
+        "celkem": 6085000.0,
+        "investicni": 6085000.0,
         "neinvesticni": 0.0,
         "druh": "rozpocet_upraveny",
         "s_dph": null,
@@ -625,7 +610,7 @@
         },
         "overeni": "overeno_kodem",
         "vysledek_hlasovani": "prijato",
-        "jistota": "dolozeno"
+        "jistota": "nase_propojeni"
       }
     ],
     "posledni_dodatek": {},
@@ -645,30 +630,30 @@
       },
       {
         "datum": "2026-12-02",
-        "typ": "rozpocet",
-        "text": "Rozpočtové opatření č. 63",
-        "kategorie": "rozpočet",
-        "kratce": "snížení (opatření č. 63)",
-        "zmena": -6000000.0,
-        "polozka": "Snížení energetické náročnosti DPS 3",
-        "zdroj_id": "rm-2026-j3-u71-p9",
-        "jistota": "dolozeno",
+        "typ": "usneseni",
+        "text": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+        "kategorie": "rada",
+        "kratce": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+        "text_ai": true,
+        "overeni": "overeno_kodem",
         "usneseni_cislo": "RM 71/2026-3",
-        "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8"
+        "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8",
+        "zdroj_id": "rm-2026-j3-u71",
+        "jistota": "nase_propojeni"
       }
     ],
     "posledni_udalost": {
       "datum": "2026-12-02",
-      "typ": "rozpocet",
-      "text": "Rozpočtové opatření č. 63",
-      "kategorie": "rozpočet",
-      "kratce": "snížení (opatření č. 63)",
-      "zmena": -6000000.0,
-      "polozka": "Snížení energetické náročnosti DPS 3",
-      "zdroj_id": "rm-2026-j3-u71-p9",
-      "jistota": "dolozeno",
+      "typ": "usneseni",
+      "text": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+      "kategorie": "rada",
+      "kratce": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
+      "text_ai": true,
+      "overeni": "overeno_kodem",
       "usneseni_cislo": "RM 71/2026-3",
-      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8"
+      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8",
+      "zdroj_id": "rm-2026-j3-u71",
+      "jistota": "nase_propojeni"
     },
     "sprm": [
       {
@@ -5991,15 +5976,6 @@
             },
             "usneseni_id": "rm-2026-j113-u542",
             "ro_id": "rm-2026-j113-u542-p1"
-          },
-          {
-            "datum": "2026-12-02",
-            "cislo_ro": 63,
-            "organ": "rada",
-            "zmena": -2800000.0,
-            "rozpocet": null,
-            "usneseni_id": "rm-2026-j3-u71",
-            "ro_id": "rm-2026-j3-u71-p7"
           }
         ],
         "schvaleny": 70000000.0,
@@ -7252,26 +7228,6 @@
         "overeni": "overeno_kodem",
         "vysledek_hlasovani": "prijato",
         "jistota": "nase_propojeni"
-      },
-      {
-        "id": "rm-2026-j3-u71",
-        "cislo": "RM 71/2026-3",
-        "datum": "2026-12-02",
-        "tema": "Rozpočtové opatření č. 63 – krátkodobé operace řízení likvidity",
-        "tema_ai": true,
-        "shrnuti": "Rada doporučila zastupitelstvu schválit rozpočtové opatření č. 63: snížení řady investičních výdajových položek a rezerv a navýšení příjmové položky úroků a položek aktivních krátkodobých operací řízení likvidity.",
-        "shrnuti_ai": true,
-        "citace": {
-          "dokument_id": "zapis-rm-2026-12-03",
-          "strany": [
-            8,
-            9
-          ],
-          "text": "rozpočtové opatření č. 63, které spočívá v úpravách rozpočtu"
-        },
-        "overeni": "overeno_kodem",
-        "vysledek_hlasovani": "prijato",
-        "jistota": "dolozeno"
       }
     ],
     "posledni_dodatek": {
@@ -7533,33 +7489,18 @@
         "zdroj_id": "rs-40163777",
         "jistota": "nase_propojeni",
         "url": "https://smlouvy.gov.cz/smlouva/40163777"
-      },
-      {
-        "datum": "2026-12-02",
-        "typ": "rozpocet",
-        "text": "Rozpočtové opatření č. 63",
-        "kategorie": "rozpočet",
-        "kratce": "snížení (opatření č. 63)",
-        "zmena": -2800000.0,
-        "polozka": "Přístavba tělocvičen",
-        "zdroj_id": "rm-2026-j3-u71-p7",
-        "jistota": "dolozeno",
-        "usneseni_cislo": "RM 71/2026-3",
-        "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8"
       }
     ],
     "posledni_udalost": {
-      "datum": "2026-12-02",
-      "typ": "rozpocet",
-      "text": "Rozpočtové opatření č. 63",
-      "kategorie": "rozpočet",
-      "kratce": "snížení (opatření č. 63)",
-      "zmena": -2800000.0,
-      "polozka": "Přístavba tělocvičen",
-      "zdroj_id": "rm-2026-j3-u71-p7",
-      "jistota": "dolozeno",
-      "usneseni_cislo": "RM 71/2026-3",
-      "url": "https://www.mesto-trebon.cz/uploads/news/id15289/Z-3-26-12-03-A.pdf#page=8"
+      "datum": "2026-11-02",
+      "typ": "dodatek",
+      "kategorie": "smlouva",
+      "kratce": "dodatek 5 (smlouva o dílo)",
+      "text": "Přístavba dvou tělocvičen sportovní haly Třeboň - dodatek č. 5",
+      "role": "stavba",
+      "zdroj_id": "rs-40163777",
+      "jistota": "nase_propojeni",
+      "url": "https://smlouvy.gov.cz/smlouva/40163777"
     },
     "sprm": [
       {

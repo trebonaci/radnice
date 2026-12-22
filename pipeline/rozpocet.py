@@ -77,6 +77,9 @@ def polozky_ro(u: dict) -> tuple[list[dict], list[str]]:
     m_ro = RE_RO.search(text)
     if not m_ro:
         return [], []
+    # Rada opatření jen doporučuje zastupitelstvu: změnu provede až ZM, ne rada.
+    if re.search(r"doporučuje\s+(?:ZM|zastupitelstvu)", " ".join(text[:m_ro.start()].split())[-80:]):
+        return [], []
     chyby: list[str] = []
     souvisly = " ".join(text.split())
     cast = souvisly[m_ro.start():]
