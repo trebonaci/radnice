@@ -541,6 +541,8 @@ __GISCSS__
 .kv2-foto{margin:-6px 0 14px;background-size:cover;background-position:center}
 .kv2-ilu-cap,.kv2-foto figcaption{position:absolute;left:12px;bottom:10px;display:inline-flex;align-items:center;gap:6px;font:700 11px/1 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--ok-ink);background:rgba(255,255,255,.85);border-radius:99px;padding:5px 10px}
 .kv2-foto figcaption{color:#fff;background:rgba(0,0,0,.5)}
+.kv2-obr{height:auto}.kv2-obr img{display:block;width:100%;height:auto;aspect-ratio:3/1;max-height:260px;object-fit:cover}
+.kv2-obr figcaption{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.9);color:var(--ink);font:600 12.5px/1.2 var(--font)}
 .kv2-postup{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 2px;font-size:14px}
 .kv2-postup span{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
 .kv2-postup .ok{color:var(--green-dark)}.kv2-postup .warn{color:var(--error)}
@@ -595,7 +597,7 @@ __GISCSS__
 .kv2-leg{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:4px 18px;margin:11px 0 0;padding:0;font-size:13.5px;color:var(--mute)}
 .kv2-leg b{color:var(--ink);font-weight:600}
 .kv2-leg .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-@media(max-width:600px){.kv2-ilu,.kv2-foto{height:74px}}
+@media(max-width:600px){.kv2-ilu,.kv2-foto{height:74px}.kv2-obr{height:auto}.kv2-obr img{aspect-ratio:2/1}}
 /* Projekty – přestavba 7. 12. 2026 (výraznější časová osa) */
 .pj{--pj-pri:#cde9f7;--pj-pri-b:#7cc0e3;--pj-sou:#f2a93b;--pj-sta:var(--primary);--pj-hot:#3f8f3a;--pj-dlo:#7c5cc4;--pj-red:#d63b2f}
 .pj-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0 14px}
@@ -678,6 +680,7 @@ const GIS=__MAPA__;
 const INV=__INVESTICE__;
 const KPI=__KPI__;
 const Z=__ZASOBNIK__;
+const ILU=__ILUSTRACE__;   // ilustrační obrázky akcí (#396): web/site/obr/akce/popisy.json
 const M=__MISTA__;
 const ZM=__ZMENY__;
 const OK=__OKRUHY__;
@@ -912,9 +915,13 @@ function rozpadNakladu(p){
    +seg.map(s=>`<span style="width:${s.pct.toFixed(1)}%;background:${SKUP_BARVA[s.skupina]||"var(--border-mid)"}" title="${esc(s.nazev)}: ${p1(s.pct)} %"></span>`).join("")
    +`</div><ul class="kv2-leg">`+seg.map(s=>`<li><span class="dot" style="background:${SKUP_BARVA[s.skupina]||"var(--border-mid)"}"></span><b>${esc(s.nazev)}</b> ${p1(s.pct)} % · ${kc(s.castka)}</li>`).join("")+`</ul></div>`;
 }
-// Zástupná ilustrace podle okruhu (abstraktní, ne vizualizace stavby); nahradí ji reálné foto z p.foto, až ho budeme mít.
+// Přednost má skutečné foto (p.foto), pak ilustrační obrázek akce (#396) a nakonec abstraktní pruh podle okruhu.
+// Obrázek staveniště má u popisu `faze` a po dokončení akce se přestane ukazovat.
 function ilustraceOkruhu(p){
   if(p.foto)return `<figure class="kv2-ilu kv2-foto" style="background-image:url('${esc(p.foto)}')"><figcaption>${svg("stav")}foto</figcaption></figure>`;
+  const i=ILU[p.id];
+  if(i&&(!i.faze||i.faze.includes(p.faze))){const u=`/obr/akce/${encodeURIComponent(p.id)}`;
+    return `<figure class="kv2-ilu kv2-obr"><img src="${u}-1280.webp" srcset="${u}-640.webp 640w, ${u}-1280.webp 1280w" sizes="(max-width:600px) 100vw, 1120px" width="1280" height="853" alt="${esc(i.popis)}"><figcaption>Ilustrační obrázek (AI)</figcaption></figure>`;}
   return `<div class="kv2-ilu"><svg viewBox="0 0 400 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`
    +`<rect width="400" height="112" fill="var(--ok-tint)"/><circle cx="330" cy="8" r="78" fill="var(--ok)" opacity=".15"/>`
    +`<circle cx="372" cy="104" r="52" fill="var(--ok-tma)" opacity=".22"/><path d="M0 92 Q100 68 210 88 T400 82 V112 H0 Z" fill="var(--ok)" opacity=".10"/></svg>`

@@ -115,6 +115,7 @@ def sestav(nahled: bool = False) -> str:
         "__USNESENI__": _vloz(usneseni_pro_web(_json("usneseni"), _json("jednani"))),
         "__INVESTICE__": _vloz((investice or [None])[-1]),
         "__KPI__": _vloz(kpi_investic(_json("projekty") or [], (investice or [None])[-1])),
+        "__ILUSTRACE__": _vloz(json.loads((SABLONA.parent / "obr" / "akce" / "popisy.json").read_text(encoding="utf-8"))),
         "__STITEK__": stitek,
         "__DATUM__": datum,
     }
