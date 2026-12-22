@@ -64,7 +64,11 @@ RE_OSOBNI = re.compile(
     r"kontakt\w*|zastoup\w+|jedn[aá]\w*\s+jm[ée]nem|jm[ée]nem|bytem|bydli\w+|trval\w+\s+pobyt\w*|"
     r"s[ií]dlo\w*|adres\w+|e-?mail\w*|\btel(?:efon\w*)?\b\.?|\bmobil\w*|podpis\w*|za\s+(?:objednatele|zhotovitele|prod[aá]vaj[ií]c[ií]ho)|"
     r"I[ČC]O?\b|DI[ČC]\b|[\w.+-]+@[\w-]+\.\w+|\+?\d{3}\s?\d{3}\s?\d{3}\b|\b\d{3}\s?\d{2}\s+[A-ZČŘŠŽÝÁÍÉ]\w+|"
-    r"datum\s+narozen\w*|r\.\s?[čc]\.|nar\.", re.I)
+    r"datum\s+narozen\w*|r\.\s?[čc]\.|nar\.|"
+    # titul + jméno: velké písmeno příjmení vyžadujeme i při re.I, jinak by se ořezával běžný text („doc. v příloze“)
+    r"\b(?:Ing|Mgr|Bc|MUDr|JUDr|RNDr|PhDr|PaedDr|MVDr|ThDr|doc|prof|arch|Dr)\.(?:\s*(?:Ing|Mgr|Bc|arch)\.)*\s*"
+    r"(?-i:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+)|"
+    r"\bPh\.?\s?D\.|\bCSc\.|\bDiS\.|\bMBA\b", re.I)
 
 
 def smlouvy_ke_stazeni(projekty: list[dict]) -> list[tuple[str, str]]:
