@@ -113,6 +113,13 @@ jobs:
         run: |
           jq -r '.[] | select(.type == "result") | .permission_denials[]? | "zamítnuto: \(.tool_name) \(.tool_input.command // (.tool_input | tostring))"' "$ZAZNAM" || true
 
+      - name: Vyčerpané předplatné? (zapíše, do kdy fronta počká; nepočítá se jako pokus)
+        if: failure() && steps.claude.outputs.execution_file != '' && env.CISLO != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ZAZNAM: ${{ steps.claude.outputs.execution_file }}
+        run: python -m pipeline.agenti limit "$CISLO" "$ZAZNAM"
+
       - name: Záznam běhu Clauda
         if: always() && steps.claude.outputs.execution_file != ''
         uses: actions/upload-artifact@v5
