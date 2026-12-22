@@ -1,0 +1,248 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# 111. jednání RM, historické (staré volební období): anotována jen usnesení relevantní k investicím
+# a rozpočtu investic (pipeline/relevance.py). Zdroj: issue #295.
+jednani:
+  organ: rada
+  druh: radne
+  cislo: 111
+  datum: "2022-10-04"
+  obdobi: "2018-2022"
+  pritomno: 6
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 6 členů rady města."
+  dokument_id: zapis-rm-2022-10-04
+  pritomnost_zmeny:
+    - cas: null
+      udalost: prichod
+      osoba: člen rady města
+      citace: "Během jednání rady města se počet přítomných členů rady zvýšil na 7."
+
+usneseni:
+  rm-2022-j111-u559:
+    tema: Záměr prodeje pozemku v Majdaleně obci Majdalena
+    kategorie: [majetek_prevod]
+    shrnuti: Rada schválila zveřejnění záměru prodat obci Majdalena pozemek p. č. 388 o výměře 351 m2 v Majdaleně za 349 040 Kč bez DPH a doporučila to zastupitelstvu.
+    citace: "zveřejnění záměru prodeje pozemku p.č. 388 (zahrada) o výměře 351 m2, v k.ú. Majdalena"
+    castky:
+      - hodnota: 349040
+        jednotka: Kč
+        druh: jine
+        s_dph: false
+        citace: "cenu 349 040,- Kč + DPH dle platných právních předpisů obci Majdalena"
+        poznamka: Kupní cena z navrhovaného prodeje; je to záměr, ne uzavřená smlouva.
+    parcely:
+      - ku: Majdalena
+        cislo: "388"
+        citace: "pozemku p.č. 388 (zahrada) o výměře 351 m2, v k.ú. Majdalena"
+
+  rm-2022-j111-u561:
+    tema: Služebnost pro vodovodní přípojku při rekonstrukci ulice Komenského
+    kategorie: [majetek_prevod, voda_odpady]
+    shrnuti: Rada schválila zřízení služebnosti na městském pozemku v Třeboni pro vodovodní přípojku. Přípojka se má provést během rekonstrukce ulice Komenského.
+    citace: "d) realizace vodovodní přípojky bude provedena během rekonstrukce ulice Komenského,"
+    castky:
+      - hodnota: 10000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "Pokuta za porušení závazku je stanovena ve výši 10.000,- Kč."
+        poznamka: Smluvní pokuta za porušení podmínek, ne cena služebnosti.
+    parcely:
+      - ku: Třeboň
+        cislo: "1915/39"
+        citace: "na pozemku p. č. KN 1915/39"
+
+  rm-2022-j111-u570:
+    tema: Dotace Ministerstva kultury na obnovu památek a rozpočtové opatření č. 78
+    kategorie: [rozpocet, dotace_dary, kultura]
+    shrnuti: Rada schválila přijetí dotace 400 000 Kč od Ministerstva kultury na obnovu kulturních památek v Třeboni a rozpočtové opatření č. 78, které ji zapojuje do rozpočtu.
+    citace: "přijetí transferu (dotace) od Ministerstva kultury ČR ve výši 400.000,00 Kč"
+    castky:
+      - hodnota: 400000
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        citace: "přijetí transferu (dotace) od Ministerstva kultury ČR ve výši 400.000,00 Kč"
+        poznamka: Dotace pro město z Programu regenerace městských památkových rezervací a zón na rok 2022.
+
+  rm-2022-j111-u571:
+    tema: Rozpočtové opatření č. 79 – obnova kulturních památek
+    kategorie: [rozpocet, kultura]
+    shrnuti: Rada schválila rozpočtové opatření č. 79, které přesouvá peníze mezi položkami na obnovu kulturních památek.
+    citace: "rozpočtové opatření č. 79, které spočívá v přesunutí finančních prostředků na obnovu kulturních památek"
+    castky:
+      - hodnota: 99000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "UZ 0 v částce 99.000,00 Kč"
+        poznamka: Částka ponížená na položce 5493; stejnou částku tvoří přesuny 67 000 Kč a 32 000 Kč na dvě jiné položky.
+
+  rm-2022-j111-u572:
+    tema: Oprava jižní fasády staré radnice – rozpočtové opatření č. 80
+    kategorie: [investice, rozpocet, kultura]
+    shrnuti: Rada schválila rozpočtové opatření č. 80, kterým město navyšuje vlastní podíl na opravu jižní fasády staré radnice. Opravu zčásti hradí Program regenerace památkových zón.
+    citace: "rozpočtové opatření č. 80 na navýšení vlastního podílu města na opravu jižní fasády staré radnice"
+    castky:
+      - hodnota: 103000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "částku ve výši 103.000,00 Kč"
+        poznamka: Přesun z položky Oprava hřbitovní zdi na položku Obnova nemovitých kulturních památek.
+
+  rm-2022-j111-u574:
+    tema: Stavební úpravy Městské knihovny Třeboň – dodatek č. 1
+    kategorie: [investice, kultura]
+    shrnuti: Rada schválila dodatek č. 1 ke smlouvě o dílo na stavební úpravy Městské knihovny. Změnový list zvyšuje cenu díla o 68 091,46 Kč bez DPH.
+    citace: "uzavření dodatku č. 1 ke smlouvě o dílo č. 750/7012/22 ze dne 30.06.2022 na zhotovení stavby „Stavební"
+    castky:
+      - hodnota: 68091.46
+        jednotka: Kč
+        druh: dodatek
+        s_dph: false
+        citace: "68.091,46 Kč bez DPH"
+        poznamka: Zvýšení ceny díla podle změnového listu č. 1.
+      - hodnota: 82390.67
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "82.390,67 Kč vč. DPH"
+        poznamka: Stejné zvýšení ceny díla jako výše, s DPH.
+
+  rm-2022-j111-u578:
+    tema: Nákup kolového nakladače – nové výběrové řízení společnosti Městská Vodohospodářská
+    kategorie: [verejne_zakazky, lazne_spolecnosti]
+    shrnuti: Rada města jako valná hromada společnosti Městská Vodohospodářská vzala na vědomí zrušení zadávacího řízení na nový kolový nakladač a schválila nové výběrové řízení s upravenými požadavky.
+    citace: "opětovné vyhlášení výběrového řízení na nákup nového kolového kloubového nakladače do majetku"
+    anonymizace:
+      - "Ing. Miroslavu Kajanovi"
+    poznamka: Nákup je ve společnosti města, ne přímo ve městě. Výsledek nového řízení zápis neuvádí.
+
+  rm-2022-j111-u579:
+    tema: Projektová dokumentace chodníku Pod Kopečkem a Na Kopečku – výběr zpracovatele
+    kategorie: [verejne_zakazky, investice, doprava]
+    shrnuti: Rada vybrala firmu Road M.A.A.T., s.r.o. jako zpracovatele projektové dokumentace chodníku v ulicích Pod Kopečkem, Na Kopečku a podél silnice I/24 a schválila s ní smlouvu o dílo.
+    citace: "nejvhodnější nabídkou je nabídka dodavatele Road M.A.A.T., s.r.o."
+    castky:
+      - hodnota: 947500
+        jednotka: Kč
+        druh: vysoutezena
+        s_dph: false
+        citace: "s cenou 947.500,00 Kč bez DPH"
+      - hodnota: 1146475
+        jednotka: Kč
+        druh: vysoutezena
+        s_dph: true
+        citace: "1.146.475,00 Kč vč. DPH"
+        poznamka: Stejná cena jako výše, s DPH.
+    poznamka: Jde o projektovou dokumentaci (2. výzva), ne o stavbu chodníku.
+
+  rm-2022-j111-u582:
+    tema: Nájemné za vodovody a kanalizace pro rok 2023
+    kategorie: [voda_odpady, lazne_spolecnosti]
+    shrnuti: Rada schválila, že společnost Městská Vodohospodářská zaplatí městu za rok 2023 nájemné za provozované vodovody a kanalizace 15 900 000 Kč bez DPH.
+    citace: "výši nájemného za provozovaný majetek pro rok 2023 ve výši 15.900.000,00 Kč bez DPH"
+    castky:
+      - hodnota: 15900000
+        jednotka: Kč
+        druh: najemne_sazba
+        s_dph: false
+        citace: "výši nájemného za provozovaný majetek pro rok 2023 ve výši 15.900.000,00 Kč bez DPH"
+        poznamka: Celkové roční nájemné na rok 2023.
+      - hodnota: 1700000
+        jednotka: Kč
+        druh: najemne_sazba
+        s_dph: false
+        citace: "nájemné pro vodovody činí 1.700.000,00 Kč bez DPH"
+        poznamka: Část celkového nájemného připadající na vodovody.
+      - hodnota: 14200000
+        jednotka: Kč
+        druh: najemne_sazba
+        s_dph: false
+        citace: "nájemné pro kanalizace činí 14.200.000,00 Kč bez DPH"
+        poznamka: Část celkového nájemného připadající na kanalizace.
+
+  rm-2022-j111-u562:
+    tema: Služebnost pro kabel NN u budoucího parkoviště
+    kategorie: [majetek_prevod]
+    shrnuti: Rada schválila zřízení služebnosti na městských pozemcích v Třeboni pro uložení a opravy kabelu nízkého napětí společnosti EG.D. Kabel má být uložen tak, aby nebránil plánované stavbě parkoviště.
+    citace: "c) kabel NN bude uložen do hloubky umožňující plánovanou stavbu parkoviště,"
+    castky:
+      - hodnota: 40000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "Pokuta za porušení závazku je stanovena ve výši 40.000,- Kč."
+        poznamka: Smluvní pokuta za porušení podmínek, ne cena služebnosti.
+    parcely:
+      - ku: Třeboň
+        cislo: "356/2"
+        citace: "pozemcích p. č. KN 356/2,"
+      - ku: Třeboň
+        cislo: "364/11"
+        citace: "p. č. KN 364/11"
+      - ku: Třeboň
+        cislo: "366/1"
+        citace: "p. č. KN 366/1"
+
+  rm-2022-j111-u563:
+    tema: Služebnost pro kabel NN a kabelový pilíř v Břilicích
+    kategorie: [majetek_prevod]
+    shrnuti: Rada schválila zřízení služebnosti na městském pozemku v Břilicích pro uložení a opravy kabelu nízkého napětí a kabelového pilíře společnosti EG.D.
+    citace: "oprav kabelu NN, kabelového pilíře."
+    castky:
+      - hodnota: 50000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "Pokuta za porušení závazku je stanovena ve výši 50.000,- Kč."
+        poznamka: Smluvní pokuta za porušení podmínek, ne cena služebnosti.
+    parcely:
+      - ku: Břilice
+        cislo: "2136/5"
+        citace: "na pozemku p. č. KN 2136/5"
+
+  rm-2022-j111-u564:
+    tema: Služebnost pro vodovodní a kanalizační přípojky v Branné
+    kategorie: [majetek_prevod, voda_odpady]
+    shrnuti: Rada schválila zřízení služebnosti na městských pozemcích v Branné pro vodovodní a kanalizační přípojky.
+    citace: "vodovodní přípojky, splaškové kanalizační přípojky,"
+    castky:
+      - hodnota: 5000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "závazku je stanovena ve výši 5.000,- Kč."
+        poznamka: Smluvní pokuta za porušení podmínek, ne cena služebnosti.
+    parcely:
+      - ku: Branná
+        cislo: "27/42"
+        citace: "p. č. KN 27/42"
+
+  rm-2022-j111-u565:
+    tema: Služebnost pro kanalizační přípojku v Třeboni
+    kategorie: [majetek_prevod, voda_odpady]
+    shrnuti: Rada schválila zřízení služebnosti na městském pozemku v Třeboni pro kanalizační přípojku k sousednímu pozemku.
+    citace: "právu uložení, vedení, údržby a oprav kanalizační přípojky."
+    parcely:
+      - ku: Třeboň
+        cislo: "1800/1"
+        citace: "p. č. KN"
+    anonymizace:
+      - "XXXXXXXXXX"
+
+  rm-2022-j111-u581:
+    tema: Rozpočtové opatření č. 81 – přesun na ostatní osobní výdaje
+    kategorie: [rozpocet]
+    shrnuti: Rada schválila rozpočtové opatření č. 81, které přesouvá 400 000 Kč z platů zaměstnanců úřadu na ostatní osobní výdaje (dohody).
+    citace: "provedení rozpočtového opatření č. 81, které spočívá v přesunutí finančních prostředků ve výdajové části"
+    castky:
+      - hodnota: 400000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "v částce Kč 400.000,00"
+    poznamka: Na investice nemá vliv; usnesení zařadilo do výběru jen slovo „výdajové části rozpočtu“.
