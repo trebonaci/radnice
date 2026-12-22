@@ -5,6 +5,22 @@ deterministicky čte `pipeline/zapisy.py`. Sestavení (`python -m pipeline.sesta
 doslova (po sjednocení mezer) v textu zápisu; co neprojde, zůstane ve stavu `navrh` nebo sestavení selže.
 Obecná pravidla: `METODIKA.md`, `AGENTS.md` (Pravidla obsahu). Vzorem jsou existující soubory v `anotace/`.
 
+## Jak psát shrnutí (závazné pravidlo: `ZADANI.md` 4.9)
+
+Pravidlo o srozumitelném znění je jen v `ZADANI.md` 4.9, tady se neopakuje. Platí pro `shrnuti` i `pro_obcany`;
+u `pro_obcany` navíc platí omezení níže (pohled občana, nejvýš 220 znaků). Příklady jsou ilustrační, ne skutečná usnesení.
+
+**Příklad 1: vzala na vědomí × schválila**
+
+- Před: „RM bere na vědomí informaci OŽP o stavu realizace dle předloženého materiálu.“
+- Po: „Rada jen vzala na vědomí zprávu o stavu stavby. Nic neschválila ani nezměnila.“
+
+**Příklad 2: schválení záměru × schválení realizace**
+
+- Před: „RM schválila záměr města v souladu s § 39 zákona o obcích, dle důvodové zprávy.“
+- Po: „Rada schválila záměr prodat pozemek. Prodej tím ještě není rozhodnutý: o něm musí rozhodnout zastupitelstvo.“
+  (Takové doplnění jen tehdy, když ho zápis nebo podklad dokládá; jinak druhou větu vynech.)
+
 ## Hlavička
 
 ```yaml
