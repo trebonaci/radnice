@@ -1,5 +1,1249 @@
 [
   {
+    "id": "rm-2022-j111-u559",
+    "cislo": "RM 559/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 3,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje a doporučuje ZM schválit\nzveřejnění záměru prodeje pozemku p.č. 388 (zahrada) o výměře 351 m2, v k.ú. Majdalena za celkovou kupní\ncenu 349 040,- Kč + DPH dle platných právních předpisů obci Majdalena. Sepsání kupní smlouvy zajistí právní\nodbor MěÚ Třeboň. K úhradě kupní ceny dojde do 30 dní ode dne uzavření kupní smlouvy. Náklady spojené\nse zápisem vkladu vlastnického práva do katastru nemovitostí hradí kupující.\nII. ukládá\nodboru finančnímu a majetkovému aktualizovat znalecký posudek a následně předložit materiál na jednání\nZM.",
+    "text_anonymizovan": false,
+    "tema": "Záměr prodeje pozemku p. č. 388 v k. ú. Majdalena obci Majdalena",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_prevod"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada doporučila zastupitelstvu schválit zveřejnění záměru prodat obci Majdalena pozemek p. č. 388 (351 m2) za 349 040 Kč + DPH; finančnímu a majetkovému odboru uložila aktualizovat znalecký posudek.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        2
+      ],
+      "text": "zveřejnění záměru prodeje pozemku p.č. 388 (zahrada) o výměře 351 m2, v k.ú. Majdalena"
+    },
+    "castky": [
+      {
+        "hodnota": 349040,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": false,
+        "citace": "za celkovou kupní cenu 349 040,- Kč + DPH",
+        "poznamka": "Kupní cena pozemku (bez DPH).",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [
+      {
+        "ku": "Majdalena",
+        "cislo": "388",
+        "cast": false,
+        "citace": "pozemku p.č. 388 (zahrada) o výměře 351 m2, v k.ú. Majdalena"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "ceka_na_zm",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_prevod"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2022-j111-u561",
+    "cislo": "RM 561/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 6,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření smlouvy o budoucí smlouvě o zřízení služebnosti na pozemku p. č. KN 1915/39\nk. ú. Třeboň, ve vlastnictví města Třeboně (povinného), které bude spočívat v právu uložení, vedení, údržby a\noprav vodovodní přípojky. Služebnost bude zřízena úplatně, za cenu dle platného ceníku pro stanovení\njednorázové úhrady za omezení vlastnického práva k nemovitostem při umístění podzemních inženýrských\nsítí do místních komunikací a pozemků veřejné zeleně, k ceně bude účtováno DPH dle platných předpisů, ve\nprospěch vlastníka pozemku p. č. KN 1915/613 v k. ú. Třeboň a každého dalšího vlastníka pozemku p. č. KN\n1915/613 v k. ú. Třeboň, a za dodržení podmínek:\na) stavba bude provedena v souladu se žádostí ze dne 13.09.2022 (METRP00D5QFM),\nc) dle vyjádření společnosti Městská Vodohospodářská s.r.o. ze dne 20.09.2022 č. j. 65.MV.2022,\nd) realizace vodovodní přípojky bude provedena během rekonstrukce ulice Komenského,\ne) realizace všech prací bude provedena společností Lesostavby Třeboň a.s., která má předané staveniště a\nje držitelem záruky za celý rozsah prací v ulici.\nPokuta za porušení závazku je stanovena ve výši 10.000,- Kč.\nII. ukládá\nodboru finančnímu a majetkovému předložit starostovi města smlouvu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost pro vodovodní přípojku na pozemku v k. ú. Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem",
+      "voda_odpady"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu vodovodní přípojky na městském pozemku p. č. 1915/39; přípojka se provede při rekonstrukci ulice Komenského.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "txt-investice",
+        "duvod": "Text usnesení zmiňuje stavbu, rekonstrukci nebo projektovou dokumentaci.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            3
+          ],
+          "text": "rekonstrukce"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        3
+      ],
+      "text": "realizace vodovodní přípojky bude provedena během rekonstrukce ulice Komenského"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "1915/39",
+        "cast": false,
+        "citace": "na pozemku p. č. KN 1915/39"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "název (voda)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2022-j111-u562",
+    "cislo": "RM 562/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 7,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření smlouvy o budoucí smlouvě o zřízení služebnosti na pozemcích p. č. KN 356/2,\np. č. KN 364/11, p. č. KN 366/1 k. ú. Třeboň, ve vlastnictví města Třeboně (povinného), které bude spočívat v\nprávu uložení, vedení, údržby a oprav kabelu NN. Služebnost bude zřízena úplatně, za cenu dle Dohody o\nnáhradách za zřízení věcných břemen na uložení technické infrastruktury (sítí) do pozemků ve vlastnictví měst\na obcí a o součinnosti při jednání s Energetickým regulačním úřadem ze dne 20.06.2022 mezi Svazem měst\na obcí Jihočeského kraje (Jirsíkova 243/2, 370 01 České Budějovice) a společností EG. D, a. s. (Lidická\n1873/36, Brno), ve prospěch společnosti EG. D, a. s., Lidická 1873/36, Brno (oprávněného) a za dodržení\npodmínek:\na) stavba bude provedena v souladu se žádostí ze dne 30.05.2022 (METRP00CH43P),\nb) před samotnou realizací stavby bude požádáno o povolení ke zvláštnímu užívání místní komunikace,\nc) kabel NN bude uložen do hloubky umožňující plánovanou stavbu parkoviště,\nd) nefunkční kabely NN budou demontovány a k demontáži a vyzvednutí z pozemku bude přizván zástupce z\nodboru rozvoje a investic,\ne) uvedení všech dotčených povrchů do původního stavu,\nPokuta za porušení závazku je stanovena ve výši 40.000,- Kč.\nII. ukládá\nodboru finančnímu a majetkovému předložit smlouvu starostovi města smlouvu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost pro kabel NN na pozemcích v k. ú. Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu kabelu nízkého napětí na městských pozemcích; kabel bude uložen tak, aby nebránil plánované stavbě parkoviště.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        3
+      ],
+      "text": "kabel NN bude uložen do hloubky umožňující plánovanou stavbu parkoviště"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "356/2",
+        "cast": false,
+        "citace": "p. č. KN 356/2"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "364/11",
+        "cast": false,
+        "citace": "p. č. KN 364/11"
+      },
+      {
+        "ku": "Třeboň",
+        "cislo": "366/1",
+        "cast": false,
+        "citace": "p. č. KN 366/1"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2022-j111-u563",
+    "cislo": "RM 563/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 8,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření smlouvy o budoucí smlouvě o zřízení služebnosti na pozemku p. č. KN 2136/5\nk. ú. Břilice, ve vlastnictví města Třeboně (povinného), které bude spočívat v právu uložení, vedení, údržby a\noprav kabelu NN, kabelového pilíře. Služebnost bude zřízena úplatně, za cenu dle Dohody o náhradách za\nzřízení věcných břemen na uložení technické infrastruktury (sítí) do pozemků ve vlastnictví měst a obcí a o\nsoučinnosti při jednání s Energetickým regulačním úřadem ze dne 20.06.2022 mezi Svazem měst a obcí\nJihočeského kraje (Jirsíkova 243/2, 370 01 České Budějovice) a společností EG. D, a. s. (Lidická 1873/36,\nBrno), ve prospěch společnosti EG. D, a. s., Lidická 1873/36, Brno (oprávněného) a za dodržení podmínek:\na)stavba bude provedena v souladu se žádostí ze dne 16.08.2022 (METRP00CGQXM),\nb)před samotnou realizací stavby bude požádáno o povolení ke zvláštnímu užívání místní komunikace,\nc)uložení kabelového vedení min. 0,8 m pod úroveň terénu,\nd)uvedení všech dotčených povrchů do původního stavu,\nPokuta za porušení závazku je stanovena ve výši 50.000,- Kč.\nII. ukládá\nodboru finančnímu a majetkovému předložit smlouvu starostovi města smlouvu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost pro kabel NN a kabelový pilíř v k. ú. Břilice",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu kabelu nízkého napětí a kabelového pilíře na městském pozemku p. č. 2136/5.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        4
+      ],
+      "text": "oprav kabelu NN, kabelového pilíře"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Břilice",
+        "cislo": "2136/5",
+        "cast": false,
+        "citace": "na pozemku p. č. KN 2136/5"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2022-j111-u564",
+    "cislo": "RM 564/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 9,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření smlouvy o budoucí smlouvě o zřízení služebnosti na pozemcích p. č. KN 27/42,\np. č. KN 27/7, p. č. KN 27/34, p. č. KN 27/35 k. ú. Branná, ve vlastnictví města Třeboně (povinného), které\nbude spočívat v právu uložení, vedení, údržby a oprav vodovodní přípojky, splaškové kanalizační přípojky,\ndešťové kanalizační přípojky. Služebnost bude zřízena úplatně, za cenu dle platného ceníku pro stanovení\njednorázové úhrady za omezení vlastnického práva k nemovitostem při umístění podzemních inženýrských\nsítí do místních komunikací a pozemků veřejné zeleně, k ceně bude účtováno DPH dle platných předpisů, ve\nprospěch vlastníka pozemku p. č. KN 27/11 v k. ú. Branná a každého dalšího vlastníka pozemku p. č. KN\n27/11 v k. ú. Branná, a za dodržení podmínek:\na) stavba bude provedena v souladu se žádostí ze dne 08.08.2022 (METRP00D6GBR),\nb) dotčené povrchy a jejich skladby konstrukčních vrstev budou uvedeny do původního stavu,\nc) dle vyjádření společnosti Městská Vodohospodářská s.r.o. ze dne 27.06.2022 č. j. 47.MV.2022,\nd) před samotnou realizací stavby bude požádáno o zvláštní užívání místní komunikace. Pokuta za porušení\nzávazku je stanovena ve výši 5.000,- Kč.\nII. ukládá\nodboru finančnímu a majetkovému předložit starostovi města smlouvu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost pro vodovodní a kanalizační přípojky v k. ú. Branná",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem",
+      "voda_odpady"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro vodovodní, splaškovou a dešťovou kanalizační přípojku na městských pozemcích v Branné.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        4
+      ],
+      "text": "vodovodní přípojky, splaškové kanalizační přípojky, dešťové kanalizační přípojky"
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Branná",
+        "cislo": "27/42",
+        "cast": false,
+        "citace": "p. č. KN 27/42"
+      },
+      {
+        "ku": "Branná",
+        "cislo": "27/7",
+        "cast": false,
+        "citace": "p. č. KN 27/7"
+      },
+      {
+        "ku": "Branná",
+        "cislo": "27/34",
+        "cast": false,
+        "citace": "p. č. KN 27/34"
+      },
+      {
+        "ku": "Branná",
+        "cislo": "27/35",
+        "cast": false,
+        "citace": "p. č. KN 27/35"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "název (voda)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2022-j111-u565",
+    "cislo": "RM 565/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 10,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nzřízení služebnosti a uzavření smlouvy o zřízení služebnosti mezi městem Třeboň (povinný) a manželi\nXXXXXXXXXX a XXXXXXXXXXXXXXXXXX (XXXXXXXXXXXXXXXXX, oprávnění) na pozemku p. č. KN\n1800/1 v k. ú. Třeboň, když rozsah služebnosti je zpřesněn dle geom. plánu č. 4146-80/2022. Služebnost bude\nspočívat v právu uložení, vedení, údržby a oprav kanalizační přípojky. Služebnost bude zřízena úplatně, za\ncenu dle platného ceníku pro stanovení jednorázové úhrady za omezení vlastnického práva k nemovitostem\npři umístění podzemních inženýrských sítí do místních komunikací a pozemků veřejné zeleně, k ceně bude\núčtováno DPH dle platných předpisů, ve prospěch vlastníka pozemku p. č. KN 1787 v k. ú. Třeboň, a každého\ndalšího vlastníka pozemku p. č. KN 1787 v k. ú. Třeboň.\nII. ukládá\nodboru finančnímu a majetkovému předložit starostovi smlouvu k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Služebnost pro kanalizační přípojku na pozemku v k. ú. Třeboň",
+    "tema_ai": true,
+    "kategorie": [
+      "majetek_najem",
+      "voda_odpady"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu kanalizační přípojky na městském pozemku p. č. 1800/1.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        5
+      ],
+      "text": "Služebnost bude spočívat v právu uložení, vedení, údržby a oprav kanalizační přípojky."
+    },
+    "castky": [],
+    "parcely": [
+      {
+        "ku": "Třeboň",
+        "cislo": "1800/1",
+        "cast": false,
+        "citace": "na pozemku p. č. KN 1800/1 v k. ú. Třeboň"
+      }
+    ],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "název (voda)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie majetek_najem"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2022-j111-u570",
+    "cislo": "RM 570/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 15,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\npřijetí transferu (dotace) od Ministerstva kultury ČR ve výši 400.000,00 Kč pro poskytování příspěvků na\nobnovu nemovitých kulturních památek a movitých kulturních památek pevně spojených se stavbami, která\njsou kulturními památkami, na území města Třeboň z Programu regenerace městských památkových\nrezervací a městských památkových zón na rok 2022.\nII. schvaluje\nprovedení rozpočtového opatření č. 78, které spočívá v přijetí transferu do příjmové části rozpočtu a současné\njeho použití ve výdajové části rozpočtu takto:\n-navýšení příjmové položky 4116 Dotace-MK-příspěvek na obnovu kulturních památek z Programu\nregenerace MPR , § 0, ORJ 0400, ORG 0, NZUZ 34054 o částku 400.000,00 Kč,\n-navýšení výdajové položky 5171 Obnova nemovitých kulturních památek-Program regenerace MPR-dotace-\nMK, § 3322, ORJ 0750, ORG 9750000087, NZUZ 34054 o částku 150.000,00 Kč,\n-navýšení výdajové položky 5493 Program regenerace MPR-dotace-MK-příspěvek.j.vlast.-FO, § 3322, ORJ\n0400, ORG 9400000000, NZUZ 34054 o částku 150.000,00 Kč,\n-navýšení výdajové položky 5213 Program regenerace MPR-dotace-MK-příspěvek j. vlast. – PO, § 3322, ORJ\n0400, ORG 9400000000, NZUZ 34054 o částku 100.000,00 Kč.\nRozpočet\nRozpočet od\nSchválený      po       Rozpočtové\nČís.   RM    NZÚZ          ORG            ORJ    Paragraf   Položka                                         počátku roku\nrozpočet   schválení    opatření\npo RO\nRO\nRozpočtové příjmy (Kč):\n78.          34054           0            0400      0        4116          0,00        0,00   +400.000,00    400.000,00\nRozpočtové výdaje (Kč):\n120.         34054     9750000087         0750    3322       5171          0,00        0,00   +150.000,00    150.000,00\n34054     9400000000         0400    3322       5493          0,00        0,00   +150.000,00    150.000,00\n34054     9400000000         0400    3322       5213          0,00        0,00   +100.000,00    100.000,00\nIII. ukládá\nodboru ÚPaSŘ a odboru rozvoje a investic a odboru finančnímu a majetkovému zajistit plnění usnesení.",
+    "text_anonymizovan": false,
+    "tema": "Dotace 400 000 Kč z Programu regenerace městských památkových rezervací a zón (RO č. 78)",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet",
+      "dotace_dary",
+      "kultura"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila přijetí dotace 400 000 Kč od Ministerstva kultury na obnovu kulturních památek v Třeboni z Programu regenerace na rok 2022 a rozpočtové opatření č. 78, které dotaci rozděluje do výdajů.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "txt-kultura",
+        "duvod": "Text usnesení zmiňuje kulturu.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            7
+          ],
+          "text": "kultury"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        7
+      ],
+      "text": "přijetí transferu (dotace) od Ministerstva kultury ČR ve výši 400.000,00 Kč"
+    },
+    "castky": [
+      {
+        "hodnota": 400000,
+        "jednotka": "Kč",
+        "druh": "jine",
+        "s_dph": null,
+        "citace": "ve výši 400.000,00 Kč",
+        "poznamka": "Přijatá dotace (transfer) od Ministerstva kultury.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "kategorie kultura",
+        "název (kultura)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie rozpocet",
+        "kategorie dotace_dary"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "rm-2022-j111-u571",
+    "cislo": "RM 571/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 16,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nrozpočtové opatření č. 79, které spočívá v přesunutí finančních prostředků na obnovu kulturních památek ve\nvýdajové části rozpočtu takto:\n-z výdajové položky 5493 Program regenerace MPR (dot.)-přísp.j.vlast., § 3322, ORJ 0400, ORG 9400000000,\nUZ 0 v částce 99.000,00 Kč,\n-na výdajovou položku 5213 Program regenerace MPR (dot.)-přísp.j.vlast., § 3322, ORJ 0400, ORG\n9400000000, UZ 0 v částce 67.000,00 Kč,\n-na výdajovou položku 5171 Obnova nemovitých kulturních památek, § 3322, ORJ 0750, ORG 9750000000,\nUZ 0 v částce 32.000,00 Kč.\nRozpočet\nRozpočet po\nÚ                                                   Schválený                   Rozpočtové   od počátku\nČís.   RM             ORG         ORJ      Paragraf    Položka                  schválení\nZ                                                    rozpočet                    opatření      roku po\nRO\nRO\nRozpočtové výdaje (Kč):\n79.          0    9400000000      0400      3322         5493      150 000         150 000    - 99 000        51 000\n0    9400000000      0400      3322         5213            0               0    + 67 000        67 000\n0    9750000000      0750      3322         5171      550 000         550 000    + 32 000       582 000\nII. ukládá\nOdboru územního plánování a stavebního řádu ve spolupráci s odborem finančním a majetkovým a odborem\nrozvoje a investic zajistit plnění usnesení.",
+    "text_anonymizovan": false,
+    "tema": "Přesun prostředků na obnovu kulturních památek (RO č. 79)",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet",
+      "kultura"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila rozpočtové opatření č. 79, které přesouvá prostředky na obnovu kulturních památek mezi výdajovými položkami; na obnovu nemovitých kulturních památek se přidává 32 000 Kč.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "txt-kultura",
+        "duvod": "Text usnesení zmiňuje kulturu.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            8
+          ],
+          "text": "kulturních"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        8
+      ],
+      "text": "rozpočtové opatření č. 79, které spočívá v přesunutí finančních prostředků na obnovu kulturních památek"
+    },
+    "castky": [
+      {
+        "hodnota": 32000,
+        "jednotka": "Kč",
+        "druh": "rozpoctove_opatreni",
+        "s_dph": null,
+        "citace": "v částce 32.000,00 Kč",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "kategorie kultura",
+        "název (kultura)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie rozpocet"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "rm-2022-j111-u572",
+    "cislo": "RM 572/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 17,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nrozpočtové opatření č. 80 na navýšení vlastního podílu města na opravu jižní fasády staré radnice, hrazené\nčástečně z Programu regenerace MPR, které spočívá v přesunutí finančních prostředků ve výdajové části\nrozpočtu takto:\n- z položky 5171 Oprava hřbitovní zdi, § 3632, ORJ 0750, ORG 9750000000, UZ 0 částku ve výši 103.000,00\nKč,\n- do položky 5171 Obnova nemovitých kulturních památek-Program regenerace MPR-vlastní podíl-město, §\n3322, ORJ 0750, ORG 9750000087, UZ 0 částku ve výši 103.000,00 Kč.\nRozpočet\nRozpočet od\nPolo   Schválený          po       Rozpočtové\nČís.   RM    ÚZ        ORG           ORJ      Paragraf                                                    počátku roku\nžka     rozpočet       schválení    opatření\npo RO\nRO\nRozpočtové výdaje (Kč):\n80.           0     9750000000      0750        3632      5171     1 000 000     1 000 000     -103 000       897 000\n0     9750000087      0750        3322      5171      450 000        450 000     +103 000       553 000\nZápis ze 111. jednání RM ze dne 04.10.2022\nII. ukládá\na) odboru rozvoje a investic zajistit plnění usnesení\nb) odboru finančnímu a majetkovému provést a zaevidovat RO v IS GINIS.",
+    "text_anonymizovan": false,
+    "tema": "Oprava jižní fasády staré radnice – vlastní podíl města (RO č. 80)",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet",
+      "investice",
+      "kultura"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila rozpočtové opatření č. 80, které z opravy hřbitovní zdi přesouvá 103 000 Kč na vlastní podíl města na opravu jižní fasády staré radnice; oprava je částečně hrazena z Programu regenerace.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "txt-kultura",
+        "duvod": "Text usnesení zmiňuje kulturu.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            8,
+            9
+          ],
+          "text": "kulturních"
+        },
+        "stitek_ai": false,
+        "faze": null
+      },
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "kat-investice",
+        "duvod": "Usnesení je zařazeno do kategorie Stavby, rekonstrukce, opravy, projektová dokumentace.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            8,
+            9
+          ],
+          "text": "rozpočtové opatření č. 80 na navýšení vlastního podílu města na opravu jižní fasády staré radnice"
+        },
+        "stitek_ai": true,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        8,
+        9
+      ],
+      "text": "rozpočtové opatření č. 80 na navýšení vlastního podílu města na opravu jižní fasády staré radnice"
+    },
+    "castky": [
+      {
+        "hodnota": 103000,
+        "jednotka": "Kč",
+        "druh": "rozpoctove_opatreni",
+        "s_dph": null,
+        "citace": "částku ve výši 103.000,00",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "kategorie kultura"
+      ],
+      "rozvoj_sprava": [
+        "kategorie rozpocet",
+        "kategorie investice"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "rm-2022-j111-u574",
+    "cislo": "RM 574/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 19,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření dodatku č. 1 ke smlouvě o dílo č. 750/7012/22 ze dne 30.06.2022 na zhotovení stavby „Stavební\núpravy Městské knihovny Třeboň“ se společností J.K. Stavební s.r.o., Novohradská 215, 379 01 Třeboň, IČ\n63911345, jehož předmětem je změnový list č. 1 v celkové ceně zvýšení díla o 68.091,46 Kč bez DPH\n(82.390,67 Kč vč. DPH).\nII. ukládá\nodboru rozvoje a investic zajistit plnění usnesení a předložit dodatek č. 1 starostovi města k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Stavební úpravy Městské knihovny Třeboň – dodatek č. 1",
+    "tema_ai": true,
+    "kategorie": [
+      "investice",
+      "kultura",
+      "verejne_zakazky"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila dodatek č. 1 ke smlouvě o dílo se společností J.K. Stavební s.r.o. Cena díla se zvyšuje o 68 091,46 Kč bez DPH (82 390,67 Kč s DPH).",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "kultura",
+        "skupina": "mekka",
+        "zdroj": "kat-kultura",
+        "duvod": "Usnesení je zařazeno do kategorie Kultura a cestovní ruch.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            9
+          ],
+          "text": "změnový list č. 1 v celkové ceně zvýšení díla o 68.091,46 Kč bez DPH"
+        },
+        "stitek_ai": true,
+        "faze": null
+      },
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "txt-investice",
+        "duvod": "Text usnesení zmiňuje stavbu, rekonstrukci nebo projektovou dokumentaci.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            9
+          ],
+          "text": "Stavební"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        9
+      ],
+      "text": "změnový list č. 1 v celkové ceně zvýšení díla o 68.091,46 Kč bez DPH"
+    },
+    "castky": [
+      {
+        "hodnota": 68091.46,
+        "jednotka": "Kč",
+        "druh": "dodatek",
+        "s_dph": false,
+        "citace": "zvýšení díla o 68.091,46 Kč bez DPH",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 82390.67,
+        "jednotka": "Kč",
+        "druh": "dodatek",
+        "s_dph": true,
+        "citace": "82.390,67 Kč vč. DPH",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "sport_kultura",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "sport_kultura": [
+        "kategorie kultura",
+        "název (kultura)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie investice",
+        "kategorie verejne_zakazky"
+      ]
+    },
+    "okruh": "sport_kultura"
+  },
+  {
+    "id": "rm-2022-j111-u578",
+    "cislo": "RM 578/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 23,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "bere_na_vedomi",
+        "sloveso": "bere na vědomí"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "Rada města, vykonávající podle § 102 odst. 2 písm. c) zák. č. 128/2000 Sb., o obcích a § 12 odst. 1 zák. č.\n90/2012 Sb., o obchodních korporacích, působnost Valné hromady společnosti Městská Vodohospodářská\ns.r.o.\nI. bere na vědomí\ninformaci o zrušení zadávacího řízení \"Nákup nového kloubového kolového nakladače s čelní lžící\".\nII. schvaluje\nopětovné vyhlášení výběrového řízení na nákup nového kolového kloubového nakladače do majetku\nspolečnosti s upravenými požadavky dle přílohy důvodové zprávy.\nZápis ze 111. jednání RM ze dne 04.10.2022\nIII. ukládá\na) jednateli společnosti [jméno neuvádíme] předložit radě města výsledek výběrového řízení,\nb) uzavřít smlouvu s vybraným dodavatelem v případě, že budou doručeny alespoň dvě hodnotitelné nabídky.\nIV. ukládá\nútvaru tajemníka zaslat vedení společnosti výpis z usnesení.",
+    "text_anonymizovan": true,
+    "tema": "Nákup kloubového kolového nakladače pro Městskou Vodohospodářskou – opakované řízení",
+    "tema_ai": true,
+    "kategorie": [
+      "lazne_spolecnosti",
+      "verejne_zakazky",
+      "voda_odpady"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada jako valná hromada Městské Vodohospodářské vzala na vědomí zrušení řízení na nákup kolového nakladače a schválila jeho opětovné vyhlášení s upravenými požadavky.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        10,
+        11
+      ],
+      "text": "opětovné vyhlášení výběrového řízení na nákup nového kolového kloubového nakladače do majetku společnosti"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ],
+      "rozvoj_sprava": [
+        "kategorie verejne_zakazky"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2022-j111-u579",
+    "cislo": "RM 579/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 24,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "jiny",
+        "sloveso": "rozhodla"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. rozhodla\njako zadavatel veřejné zakázky malého rozsahu III. kategorie na služby Projektová dokumentace „Chodník v\nulicích Pod Kopečkem, Na Kopečku a podél silnice I/24 Třeboň“ 2. výzva, na základě posouzení a hodnocení\nnabídek hodnotící komisí, že nejvhodnější nabídkou je nabídka dodavatele Road M.A.A.T., s.r.o., Převrátilská\n330/15, 390 01 Tábor, IČ 04326083 s cenou 947.500,00 Kč bez DPH (1.146.475,00 Kč vč. DPH).\nII. schvaluje\nuzavření smlouvy o dílo s dodavatelem Road M.A.A.T., s.r.o., Převrátilská 330/15, 390 01 Tábor,\nIČ 04326083, který předložil nejvhodnější nabídku.\nIII. ukládá\nodboru rozvoje a investic předložit smlouvu o dílo s vybraným uchazečem starostovi města k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Projektová dokumentace chodníku Pod Kopečkem, Na Kopečku a podél silnice I/24 – výběr dodavatele",
+    "tema_ai": true,
+    "kategorie": [
+      "investice",
+      "doprava",
+      "verejne_zakazky"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada vybrala nejvhodnější nabídku společnosti Road M.A.A.T., s.r.o. na projektovou dokumentaci chodníku v ulicích Pod Kopečkem, Na Kopečku a podél silnice I/24 za 947 500 Kč bez DPH (1 146 475 Kč s DPH) a schválila smlouvu o dílo.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "faze-planovana",
+        "duvod": "Text usnesení zmiňuje projektovou přípravu.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-10-04",
+          "strany": [
+            11
+          ],
+          "text": "Projektová dokumentace"
+        },
+        "stitek_ai": false,
+        "faze": "planovana"
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        11
+      ],
+      "text": "Projektová dokumentace „Chodník v ulicích Pod Kopečkem, Na Kopečku a podél silnice I/24 Třeboň“ 2. výzva"
+    },
+    "castky": [
+      {
+        "hodnota": 947500,
+        "jednotka": "Kč",
+        "druh": "vysoutezena",
+        "s_dph": false,
+        "citace": "s cenou 947.500,00 Kč bez DPH",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 1146475,
+        "jednotka": "Kč",
+        "druh": "vysoutezena",
+        "s_dph": true,
+        "citace": "1.146.475,00 Kč vč. DPH",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie doprava",
+        "název (doprava)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie investice",
+        "kategorie verejne_zakazky"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
+    "id": "rm-2022-j111-u581",
+    "cislo": "RM 581/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 26,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nprovedení rozpočtového opatření č. 81, které spočívá v přesunutí finančních prostředků ve výdajové části\nrozpočtu\nZápis ze 111. jednání RM ze dne 04.10.2022\n-z položky 5011 „Platy zaměstnanců v prac. poměru - úřad“, § 6171, ORJ 770, ORG 9770000000, UZ 0 v\nčástce Kč 400.000,00,\n-do položky 5021 „Ostatní osobní výdaje (dohody)“, § 6171, ORJ 770, ORG 9770000000, UZ 0 v částce Kč\n400.000,00.\nRozpočet\nRozpočet od\nSchválený       po       Rozpočtové\nČís.   RM     ÚZ          ORG         ORJ    Paragraf   Položka                                            počátku\nrozpočet    schválení    opatření\nroku po RO\nRO\nRozpočtové výdaje:\n40 473\n81.            0      9770000000       770    6171       5011     40 500 000                  -400 000    40 073 000\n0      9770000000       770    6171       5021      1 500 000   1 500 000      400 000      1 900 000\nII. ukládá\nútvaru tajemníka a odboru finančnímu a majetkovému provést a evidovat RO v IS GINIS.",
+    "text_anonymizovan": false,
+    "tema": "Přesun 400 000 Kč mezi platy a dohodami na úřadě (RO č. 81)",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila rozpočtové opatření č. 81, které přesouvá 400 000 Kč z platů zaměstnanců úřadu na ostatní osobní výdaje (dohody).",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        11,
+        12
+      ],
+      "text": "provedení rozpočtového opatření č. 81, které spočívá v přesunutí finančních prostředků"
+    },
+    "castky": [
+      {
+        "hodnota": 400000,
+        "jednotka": "Kč",
+        "druh": "rozpoctove_opatreni",
+        "s_dph": null,
+        "citace": "v částce Kč 400.000,00",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie rozpocet"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2022-j111-u582",
+    "cislo": "RM 582/2022-111",
+    "jednani_id": "rm-2022-10-04",
+    "bod": 27,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nv souladu s ustanovením článku 7.1 písm. a) a b) Smlouvy o provozování vodovodů a kanalizací pro veřejnou\npotřebu uzavřené mezi městem Třeboň (jako vlastníkem) a společností Městská Vodohospodářská s.r.o. (jako\nprovozovatelem) výši nájemného za provozovaný majetek pro rok 2023 ve výši 15.900.000,00 Kč bez DPH, z\ntoho nájemné pro vodovody činí 1.700.000,00 Kč bez DPH a nájemné pro kanalizace činí 14.200.000,00 Kč\nbez DPH.\nII. ukládá\nodboru finančnímu a majetkovému informovat o přijatém usnesení společnost Městská Vodohospodářská,\ns.r.o.",
+    "text_anonymizovan": false,
+    "tema": "Nájemné za vodovody a kanalizace na rok 2023",
+    "tema_ai": true,
+    "kategorie": [
+      "voda_odpady",
+      "lazne_spolecnosti"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila výši nájemného za provozovaný vodovodní a kanalizační majetek pro rok 2023 ve výši 15 900 000 Kč bez DPH; z toho vodovody 1 700 000 Kč a kanalizace 14 200 000 Kč.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-10-04",
+      "strany": [
+        12
+      ],
+      "text": "výši nájemného za provozovaný majetek pro rok 2023 ve výši 15.900.000,00 Kč bez DPH"
+    },
+    "castky": [
+      {
+        "hodnota": 15900000,
+        "jednotka": "Kč",
+        "druh": "najemne_sazba",
+        "s_dph": false,
+        "obdobi": "2023",
+        "citace": "15.900.000,00 Kč bez DPH",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 1700000,
+        "jednotka": "Kč",
+        "druh": "najemne_sazba",
+        "s_dph": false,
+        "obdobi": "2023",
+        "citace": "nájemné pro vodovody činí 1.700.000,00 Kč bez DPH",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 14200000,
+        "jednotka": "Kč",
+        "druh": "najemne_sazba",
+        "s_dph": false,
+        "obdobi": "2023",
+        "citace": "nájemné pro kanalizace činí 14.200.000,00 Kč bez DPH",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "spolecnosti"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "název (voda)"
+      ],
+      "spolecnosti": [
+        "kategorie lazne_spolecnosti"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
     "id": "rm-2026-j110-u452",
     "cislo": "RM 452/2026-110",
     "jednani_id": "rm-2026-09-09",
