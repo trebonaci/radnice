@@ -1,14 +1,14 @@
 # Anotace usnesení navržené AI (model A: Claude), stav: navrh.
 # Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
 # Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
-# 109. jednání RM volebního období 2022–2026, zdroj: issue #294.
+# 109. jednání RM volebního období 2018–2022, zdroj: issue #294.
 # Historické jednání: anotována jsou jen usnesení relevantní k investicím (pipeline/relevance.py).
 jednani:
   organ: rada
   druh: radne
   cislo: 109
   datum: "2022-09-20"
-  obdobi: "2022-2026"
+  obdobi: "2018-2022"
   pritomno: 7
   clenu: 7
   citace: "V úvodu jednání bylo přítomno 7 členů rady města."
@@ -110,7 +110,7 @@ usneseni:
     castky:
       - hodnota: 50000
         jednotka: Kč
-        druh: jine
+        druh: rozpoctove_opatreni
         s_dph: null
         citace: "v částce 50.000,00 Kč"
 
@@ -148,7 +148,7 @@ usneseni:
   rm-2022-j109-u550:
     tema: Dotace pro hospicovou péči
     kategorie: [dotace_dary, socialni]
-    shrnuti: Rada doporučila zastupitelstvu schválit dotaci 120 000 Kč na celoroční činnost hospicové péče a související rozpočtové opatření č. 72.
+    shrnuti: Rada doporučila zastupitelstvu schválit dotaci 120 000 Kč na celoroční činnost hospicové péče a sama schválila související rozpočtové opatření č. 72.
     citace: "poskytnutí dotace na celoroční činnost"
     castky:
       - hodnota: 120000
