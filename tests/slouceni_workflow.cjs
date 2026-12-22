@@ -11,7 +11,7 @@ async function beh({komentare = [], ref = 'claude/1-x', autor = 'trebonaci', sou
   const data = {list: [pr], listFiles: soubory.map(filename => ({filename})), listComments: komentare.map(([login, body, min = 5]) => ({user: {login}, body, created_at: pred(min)})), listReviews: [], listReviewComments: []};
   const rest = {
     pulls: {list: 'list', listFiles: 'listFiles', listReviews: 'listReviews', listReviewComments: 'listReviewComments', get: async () => ({data: {mergeable}}), merge: async () => { if (odmitne) throw new Error('Repository rule violations found\n\nRequired'); akce.push('merge'); }},
-    issues: {listComments: 'listComments', addLabels: async x => akce.push('stitek ' + x.labels), createComment: async x => akce.push('komentar ' + x.body.slice(0, 22)), update: async () => akce.push('zavrit issue'), get: async x => ({data: {state: otevrena.includes(x.issue_number) ? 'open' : 'closed'}})},
+    issues: {listComments: 'listComments', listCommentsForRepo: async () => ({data: data.listComments}), addLabels: async x => akce.push('stitek ' + x.labels), createComment: async x => akce.push('komentar ' + x.body.slice(0, 22)), update: async () => akce.push('zavrit issue'), get: async x => ({data: {state: otevrena.includes(x.issue_number) ? 'open' : 'closed'}})},
     checks: {listForRef: async () => ({data: {check_runs: ci ? [{status: 'completed', conclusion: ci}] : []}})},
     repos: {getBranch: async () => ({data: {commit: {sha: 'b'.repeat(40)}}}), getCommit: async () => ({data: {author: {login: autor}, commit: {message: 'x', committer: {date: pred(commitPred)}}, files: soubory.map(filename => ({filename}))}})},
     actions: {createWorkflowDispatch: async x => akce.push('spustit ' + x.workflow_id), listWorkflowRunsForRepo: async () => ({data: {workflow_runs: []}})},
@@ -27,6 +27,11 @@ const codex = (status, sha = SHA) => ['chatgpt-codex-connector[bot]', `<!-- code
   const ma = (x, ...co) => co.forEach(c => assert(x.some(a => a.startsWith(c)), `${c} chybí v ${JSON.stringify(x)}`));
   const nic = x => assert.deepStrictEqual(x, []);
   ma(await beh(), 'komentar <!-- posudek-zadost', 'spustit posudek.yml');
+  const cervenaPred = min => [BOT, `<!-- cervena-ci:${pred(min)} -->`];
+  const limit = min => [BOT, `<!-- ai-limit:${pred(-min)} -->`];
+  nic(await beh({komentare: [zadost(100), limit(60)]}));                        // předplatné vyčerpané → čeká
+  ma(await beh({komentare: [zadost(400), zadost(300), zadost(200), limit(-5)]}), 'spustit posudek.yml');   // pokusy před limitem se nepočítají
+  nic(await beh({komentare: [[...posudek(1), 300], limit(60)]}));
   nic(await beh({komentare: [zadost(10)]}));                                   // posudek běží
   ma(await beh({komentare: [zadost(90)]}), 'spustit posudek.yml');              // nedoběhl → znovu
   ma(await beh({komentare: [zadost(300), zadost(200), zadost(90)]}), 'stitek potrebuje-cloveka');
@@ -47,6 +52,7 @@ const codex = (status, sha = SHA) => ['chatgpt-codex-connector[bot]', `<!-- code
   ma(await beh({...data, soubory: ['anotace/dodatky.yaml']}), 'spustit posudek.yml');
   ma(await beh({mergeable: false}), 'spustit dorovnani.yml');
   nic(await beh({mergeable: false, komentare: [[BOT, `<!-- dorovnani:${SHA}:${'b'.repeat(7)} -->`]]}));
+  nic(await beh({ci: 'failure', komentare: [cervenaPred(100), limit(60), cervenaPred(100)]}));    // limit platí i pro opravy CI
   const cervena = min => [BOT, `<!-- cervena-ci:${pred(min)} -->`];
   ma(await beh({ci: 'failure', komentare: [posudek(0)]}), 'spustit dorovnani.yml');
   nic(await beh({ci: 'failure', komentare: [cervena(30)]}));

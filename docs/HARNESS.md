@@ -51,6 +51,7 @@ issue (agent:claude + obor)          denní běh dat
 | Posudek nedoběhne | Sloučení ho po 75 minutách zadá znovu, třikrát |
 | Agent a kontrolor se neshodnou | rozhodčí, teprve po něm člověk |
 | Oprava nebo rozhodčí spadne | Sloučení po 2 hodinách zadá rozhodčího znovu, dvakrát, pak člověk |
+| Vyčerpané předplatné Claude | úkoly i posudky počkají do obnovení (`ai-limit`), nepočítá se to jako pokus; **data na tom nezávisí** |
 | GitHub sloučení odmítne | důvod jde do PR, dorovnání, po třetím odmítnutí člověk |
 | PR neprojde Kontrolou | Sloučení ho dorovná s `main`, pak dvakrát zadá opravu, potom člověk |
 | Úkol blokuje jiný úkol | agent napíše `Čeká na: #číslo`, Fronta ho po zavření toho druhého spustí znovu |
