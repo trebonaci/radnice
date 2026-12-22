@@ -198,7 +198,8 @@ Odpověz jen JSON, nic před ním ani za ním:
 {{"shrnuti": "jedna až dvě věty", "nalezy": [{{"zavaznost": "P0|P1|P2", "soubor": "cesta od kořene repozitáře",
 "radek": 12, "popis": "co se stane a kdy", "navrh": "jak to opravit"}}]}}"""
 ROZHODCI = ("Jsi rozhodčí: autor a kontrolor se neshodli, nebo vyčerpali dvě kola oprav. Tvůj posudek je konečný. "
-            "Rozhodni hlavně o dosavadních nálezech; nový P0 nebo P1 přidej, jen když jsi ho sám ověřil ve zdroji.")
+            "Rozhodni o dosavadních nálezech z komentářů; P0 a P1 ponech jen ty, které jsi sám ověřil ve zdroji. "
+            "Nově nalezenou chybu uveď jako P2, pokud nejde o únik osobních údajů nebo zjevnou nepravdu.")
 
 
 def precti_posudek(text: str) -> dict:
@@ -241,7 +242,7 @@ def otisk_zmen(slozka: str) -> str:
     """Otisk toho, co se posuzuje (bez generovaných dat). Po sloučení main do větve se obsah PR nemění → posudek platí dál."""
     rozdil = subprocess.run(["git", "-C", slozka, "diff", "origin/main...HEAD", "--", ".", *SOUBORY_BEZ_POSUDKU],
                             check=True, capture_output=True, text=True).stdout
-    v = subprocess.run(["git", "patch-id", "--stable"], input=rozdil, check=True, capture_output=True, text=True).stdout
+    v = subprocess.run(["git", "patch-id", "--verbatim"], input=rozdil, check=True, capture_output=True, text=True).stdout
     return v.split(" ")[0] if v else ""
 
 
@@ -293,7 +294,7 @@ def dalsi_krok(p01: int, kol: int, rozhodci: bool) -> str:
     if not p01:
         return "sloucit"
     if rozhodci:
-        return "opravit" if kol <= MAX_KOL_OPRAV else "clovek"      # poslední oprava podle rozhodčího
+        return "clovek"
     return "opravit" if kol < MAX_KOL_OPRAV else "rozhodci"
 
 
@@ -373,11 +374,16 @@ def main(argv: list[str] | None = None) -> int:
             p = cervena_ci(repo, pr["head"]["sha"])
         else:
             otisk = otisk_zmen(a[3])
-            if drivejsi_posudek(json.loads(Path("komentare.json").read_text(encoding="utf-8")), otisk):
+            komentare = json.loads(Path("komentare.json").read_text(encoding="utf-8"))
+            if drivejsi_posudek(komentare, otisk):
                 p = {"shrnuti": "Obsah PR se od schváleného posudku nezměnil, přibyl jen vývoj z main.", "nalezy": [],
                      "rozhodci": False, "model": "beze změny"}
             else:
-                p = posudek(pr, a[3], rozhodci=os.environ.get("ROZHODCI") == "true")
+                rozhodci = os.environ.get("ROZHODCI") == "true"
+                if rozhodci:
+                    drive = [k["body"] for k in komentare if k["user"]["login"] in BOT and "<!-- posudek:v1" in (k["body"] or "")]
+                    pr = {**pr, "body": (pr.get("body") or "")[:3000] + "\n\nDosavadní posudky:\n" + "\n\n".join(drive)[-3000:]}
+                p = posudek(pr, a[3], rozhodci=rozhodci)
             p["otisk"] = otisk
         Path("posudek.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
         return 0

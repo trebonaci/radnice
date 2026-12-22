@@ -56,10 +56,10 @@ const codex = (status, sha = SHA) => ['chatgpt-codex-connector[bot]', `<!-- code
   ma(await beh({ci: 'failure', telo: 'Closes #3\nČeká na: #9'}), 'spustit dorovnani.yml');
   ma(await beh({komentare: [[BOT, `<!-- oprava-ci:v1 {"sha": "${SHA}", "p01": 0} -->`]]}), 'spustit posudek.yml');   // oprava CI není posudek
   ma(await beh({ci: null}), 'spustit ci.yml');
-  const selhalo = sha => [BOT, `<!-- slouceni-selhalo:${sha} -->`];
+  const selhalo = min => [BOT, `<!-- slouceni-selhalo:${SHA} -->`, min];
   ma(await beh({odmitne: true, komentare: [posudek(0)]}), 'varovani', 'spustit dorovnani.yml');
-  assert.deepStrictEqual((await beh({odmitne: true, komentare: [posudek(0), selhalo(SHA)]})).length, 1);
-  ma(await beh({odmitne: true, komentare: [posudek(0), selhalo('1'), selhalo('2')]}), 'stitek potrebuje-cloveka');
+  assert.deepStrictEqual((await beh({odmitne: true, komentare: [posudek(0), selhalo(10)]})).length, 1);
+  ma(await beh({odmitne: true, komentare: [posudek(0), selhalo(200), selhalo(100)]}), 'stitek potrebuje-cloveka');
   ma(await beh({soubory: ['.github/workflows/ci.yml'], komentare: [posudek(0)]}), 'stitek potrebuje-cloveka');
   console.log('slouceni.yml: v pořádku');
 })().catch(e => { console.error(e); process.exit(1); });

@@ -49,7 +49,7 @@ issue (agent:claude + obor)          denní běh dat
 |---|---|
 | Agent úkol nedokončí | Fronta ho po 2 hodinách spustí znovu, po druhém pokusu předá člověku |
 | Posudek nedoběhne | Sloučení ho po 75 minutách zadá znovu, třikrát |
-| Agent a kontrolor se neshodnou | rozhodčí, podle něj poslední oprava, teprve pak člověk |
+| Agent a kontrolor se neshodnou | rozhodčí, teprve po něm člověk |
 | Oprava nebo rozhodčí spadne | Sloučení po 2 hodinách zadá rozhodčího znovu, dvakrát, pak člověk |
 | GitHub sloučení odmítne | důvod jde do PR, dorovnání, po třetím odmítnutí člověk |
 | PR neprojde Kontrolou | Sloučení ho dorovná s `main`, pak dvakrát zadá opravu, potom člověk |

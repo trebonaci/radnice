@@ -122,8 +122,7 @@ def test_posudek_overi_tvar_a_zkusi_to_dvakrat(monkeypatch):
 def test_dalsi_krok_ma_vzdy_konec():
     assert a.dalsi_krok(0, 2, False) == "sloucit"
     assert [a.dalsi_krok(1, k, False) for k in (0, 1, 2)] == ["opravit", "opravit", "rozhodci"]
-    assert a.dalsi_krok(1, 2, True) == "opravit"      # poslední oprava podle rozhodčího
-    assert a.dalsi_krok(1, 3, True) == "clovek" and a.dalsi_krok(1, 3, False) == "rozhodci"
+    assert a.dalsi_krok(1, 0, True) == "clovek"
 
 
 def test_telo_posudku_nese_znacku_a_nic_neprozradi(monkeypatch):
@@ -171,7 +170,7 @@ def test_schvaleny_obsah_se_po_dorovnani_neposuzuje_znovu(tmp_path):
     g("checkout", "-q", "main"); zapis("c.py", "3\n"); g("update-ref", "refs/remotes/origin/main", "main")
     g("checkout", "-q", "pr"); g("merge", "-q", "--no-edit", "main"); zapis("data/x.json", "{}")
     assert prvni and a.otisk_zmen(str(tmp_path)) == prvni
-    zapis("b.py", "jinak\n")
+    zapis("b.py", "  2\n")          # i odsazení mění význam
     assert a.otisk_zmen(str(tmp_path)) != prvni
     k = lambda p01, kdo="github-actions[bot]": {"user": {"login": kdo}, "body": f'<!-- posudek:v1 {{"p01": {p01}, "otisk": "{prvni}"}} -->'}
     assert a.drivejsi_posudek([k(1), k(0)], prvni) and not a.drivejsi_posudek([k(0), k(1)], prvni)

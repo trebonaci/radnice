@@ -250,7 +250,7 @@ jobs:
                 core.warning(`${kdo}: sloučení selhalo: ${duvod}`);
                 // Dřív jen zápis v logu: PR vypadal hotový a stál. Teď dorovnání (nový commit) a po druhém selhání člověk.
                 const selhani = komentare.filter(k => k.user?.login === 'github-actions[bot]' && (k.body || '').startsWith('<!-- slouceni-selhalo:'));
-                if (selhani.some(k => k.body.includes(sha))) continue;
+                if (selhani.some(k => Date.now() - Date.parse(k.created_at) < 60 * 60 * 1000)) continue;      // dorovnání ještě běží
                 const dal = selhani.length < 2;
                 await github.rest.issues.createComment({owner, repo, issue_number: pr.number,
                   body: `<!-- slouceni-selhalo:${sha} -->\nGitHub sloučení odmítl: ${duvod}. ${dal ? 'Zkouším dorovnat větev s main.' : 'Předávám Ondřejovi.'}`});
