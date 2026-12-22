@@ -6,7 +6,7 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 7
+        "hodnota": 8
       },
       {
         "klic": "zastupitelstvo",
@@ -16,7 +16,7 @@
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2022-09-20",
       "do": "2026-11-18"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
@@ -46,17 +46,22 @@
       {
         "klic": "majetek_najem",
         "nazev": "Nájmy a pronájmy",
-        "hodnota": 37
+        "hodnota": 38
       },
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 30
+        "hodnota": 33
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 25
+        "hodnota": 30
+      },
+      {
+        "klic": "rozpocet",
+        "nazev": "Rozpočet",
+        "hodnota": 21
       },
       {
         "klic": "kultura",
@@ -69,14 +74,14 @@
         "hodnota": 17
       },
       {
-        "klic": "rozpocet",
-        "nazev": "Rozpočet",
-        "hodnota": 16
-      },
-      {
         "klic": "sport",
         "nazev": "Sport",
         "hodnota": 15
+      },
+      {
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
+        "hodnota": 14
       },
       {
         "klic": "verejne_zakazky",
@@ -89,19 +94,19 @@
         "hodnota": 13
       },
       {
+        "klic": "doprava",
+        "nazev": "Doprava",
+        "hodnota": 12
+      },
+      {
         "klic": "skolstvi",
         "nazev": "Školy",
         "hodnota": 12
       },
       {
-        "klic": "doprava",
-        "nazev": "Doprava",
-        "hodnota": 11
-      },
-      {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 11
+        "klic": "socialni",
+        "nazev": "Sociální služby",
+        "hodnota": 12
       },
       {
         "klic": "personalni",
@@ -109,19 +114,14 @@
         "hodnota": 11
       },
       {
-        "klic": "socialni",
-        "nazev": "Sociální služby",
-        "hodnota": 10
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
+        "hodnota": 9
       },
       {
         "klic": "ostatni",
         "nazev": "Ostatní",
         "hodnota": 8
-      },
-      {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
-        "hodnota": 6
       },
       {
         "klic": "bezpecnost",
@@ -131,7 +131,7 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2022-09-20",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
@@ -148,8 +148,8 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 183,
-    "neprijato": 1,
+    "celkem": 196,
+    "neprijato": 2,
     "kategorie_ai": true
   },
   {
@@ -159,12 +159,12 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 22
+        "hodnota": 26
       },
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 12
+        "hodnota": 14
       },
       {
         "klic": "skoly",
@@ -184,12 +184,12 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 89
+        "hodnota": 96
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2022-09-20",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 183,
+    "celkem": 196,
     "kategorie_ai": true
   },
   {

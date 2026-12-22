@@ -1,0 +1,187 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# 109. jednání RM volebního období 2022–2026, zdroj: issue #294.
+# Historické jednání: anotována jsou jen usnesení relevantní k investicím (pipeline/relevance.py).
+jednani:
+  organ: rada
+  druh: radne
+  cislo: 109
+  datum: "2022-09-20"
+  obdobi: "2022-2026"
+  pritomno: 7
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 7 členů rady města."
+  dokument_id: zapis-rm-2022-09-20
+
+usneseni:
+  rm-2022-j109-u536:
+    tema: Prodej částí pozemku v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Rada doporučila zastupitelstvu schválit prodej částí pozemku p. č. KN 1915/309 v Třeboni o výměře 79 m2 za 501 Kč/m2 a 727 m2 za 626 Kč/m2, obojí včetně DPH.
+    citace: "o výměře 79 m2 v k. ú. Třeboň"
+    castky:
+      - hodnota: 501
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: true
+        citace: "za cenu 501,- Kč/m2 vč. DPH"
+      - hodnota: 626
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: true
+        citace: "za cenu 626,- Kč/m2 vč. DPH"
+    parcely:
+      - ku: Třeboň
+        cislo: "1915/309"
+        cast: true
+        citace: "prodej části pozemku p. č. KN 1915/309"
+    poznamka: Kupující jsou fyzické osoby, v zápisu je město anonymizovalo. Konečné slovo má zastupitelstvo.
+
+  rm-2022-j109-u537:
+    tema: Dar vodovodního řadu a služebnost v Břilicích
+    kategorie: [voda_odpady, majetek_prevod]
+    shrnuti: Rada schválila, že město přijme darem vodovodní řad v délce 34,70 m v Břilicích, a zřízení bezúplatné služebnosti pro jeho vedení a opravy.
+    citace: "Předmětem daru bude vodovodní řad"
+    parcely:
+      - ku: Břilice
+        cislo: "456/5"
+        citace: "na pozemku p. č. KN 456/5 k. ú. Břilice"
+    poznamka: Dárce je fyzická osoba, v zápisu ji město anonymizovalo.
+
+  rm-2022-j109-u538:
+    tema: Služebnost pro kabel NN v Třeboni
+    kategorie: [majetek_prevod, investice]
+    shrnuti: Rada schválila zřízení placené služebnosti na městských pozemcích v Třeboni pro uložení a opravy kabelu NN ve prospěch společnosti EG.D. Pokuta za porušení závazku je 50 000 Kč.
+    citace: "v právu uložení, vedení, údržby a oprav kabelu NN"
+    castky:
+      - hodnota: 50000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "Pokuta za porušení závazku je stanovena ve výši 50.000,- Kč"
+
+  rm-2022-j109-u539:
+    tema: Služebnost pro plynovodní přípojku v Třeboni
+    kategorie: [majetek_prevod, investice]
+    shrnuti: Rada schválila zřízení placené služebnosti na pozemku p. č. KN 1098/1 v Třeboni pro plynovodní přípojku ve prospěch společnosti EG.D.
+    citace: "v právu umístění, vedení, údržby a oprav plynovodní přípojky"
+    parcely:
+      - ku: Třeboň
+        cislo: "1098/1"
+        citace: "na pozemku p. č. KN 1098/1 v k. ú. Třeboň"
+
+  rm-2022-j109-u540:
+    tema: Nákup vybavení a pergoly v budově čp. 114 v Branné
+    kategorie: [investice, rozpocet]
+    shrnuti: Rada schválila kupní smlouvu na vybavení a přístavbu pergoly u budovy čp. 114 v Branné za 160 000 Kč plus DPH a související rozpočtové opatření.
+    citace: "technického zhodnocení budovy v podobě přístavby pergoly"
+    castky:
+      - hodnota: 160000
+        jednotka: Kč
+        druh: smluvni
+        s_dph: false
+        citace: "Kupní cena bude činit částku 160.000,00 Kč + DPH"
+    poznamka: Prodávající je podnikající fyzická osoba; jméno a údaje o něm do výstupu nepatří.
+    anonymizace:
+      - "Františkem Klimentem"
+      - "63245787"
+      - "Branná čp. 111"
+
+  rm-2022-j109-u542:
+    tema: Dar vodovodu a kanalizace v Holičkách
+    kategorie: [voda_odpady, majetek_prevod]
+    shrnuti: Rada schválila přijetí darem vodovodních řadů a kanalizace v Holičkách u Staré Hlíny a v Třeboni, pokud vlastníci pozemků zřídí bezúplatnou služebnost.
+    citace: "Předmětem smlouvy je darování vodohospodářské infrastruktury"
+    poznamka: Dárci jsou fyzické osoby, v zápisu je město anonymizovalo.
+
+  rm-2022-j109-u553:
+    tema: Přesun peněz z opravy komunikace na Hradečkové hrázi
+    kategorie: [rozpocet, doprava]
+    shrnuti: Rada schválila přesun 50 000 Kč z položky Oprava komunikace na Hradečkové hrázi na položku Projekty na opravy a udržovací práce – ulice.
+    citace: "Oprava komunikace na Hradečkové hrázi"
+    castky:
+      - hodnota: 50000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "v částce 50.000,00 Kč"
+
+  # Usnesení níže zařadil kód mezi investiční jen podle slov (rozpočtové opatření, ORG, majetek, dotace);
+  # investici samy neřeší. Anotace jsou stručné a neutrální.
+  rm-2022-j109-u543:
+    tema: Přesun peněz na nákup věcných darů
+    kategorie: [rozpocet]
+    shrnuti: Rada schválila rozpočtové opatření č. 77, které přesouvá 30 000 Kč z rezervy běžných výdajů na nákup věcných darů.
+    citace: "schvaluje provedení rozpočtového opatření č.77"
+    castky:
+      - hodnota: 30000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "v částce Kč 30.000,00"
+
+  rm-2022-j109-u545:
+    tema: Nájem budovy čp. 114 v Branné pro Zrcadlové bludiště
+    kategorie: [majetek_najem]
+    shrnuti: Rada neschválila nájemní smlouvu na budovu čp. 114 v Branné s pergolou za účelem zřízení Zrcadlového bludiště; nájemné mělo být 96 000 Kč ročně.
+    citace: "za účelem zřízení „Zrcadlového bludiště“"
+    castky:
+      - hodnota: 96000
+        jednotka: Kč/rok
+        druh: najemne_sazba
+        s_dph: null
+        citace: "Nájemné ve výši 96.000,00 Kč/rok"
+    poznamka: Návrh nebyl přijat. Nájemce je fyzická osoba, jméno a údaje o ní do výstupu nepatří.
+    anonymizace:
+      - "akad. mal. Ivanou Valockou"
+      - "Sedlákova 705/22, Brno"
+      - "01222791"
+
+  rm-2022-j109-u550:
+    tema: Dotace pro hospicovou péči
+    kategorie: [dotace_dary, socialni]
+    shrnuti: Rada doporučila zastupitelstvu schválit dotaci 120 000 Kč na celoroční činnost hospicové péče a související rozpočtové opatření č. 72.
+    citace: "poskytnutí dotace na celoroční činnost"
+    castky:
+      - hodnota: 120000
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        citace: "Hospicová péče sv. Kleofáše, 120.000,00"
+
+  rm-2022-j109-u551:
+    tema: Žádost o dotaci Jihočeského kraje „My v tom Jihočechy nenecháme II“
+    kategorie: [dotace_dary, rozpocet]
+    shrnuti: Rada schválila žádost o dotaci z programu Jihočeského kraje a rozpočtové opatření č. 73 o 2 000 000 Kč.
+    citace: "schvaluje podání žádosti o poskytnutí dotace v rámci dotačního programu Jihočeského kraje"
+    castky:
+      - hodnota: 2000000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "o částku 2.000.000,00 Kč"
+
+  rm-2022-j109-u552:
+    tema: Dar Charitě Třeboň pro uprchlíky z Ukrajiny
+    kategorie: [dotace_dary, socialni]
+    shrnuti: Rada schválila finanční dar 20 000 Kč Charitě Třeboň na humanitární pomoc uprchlíkům z Ukrajiny.
+    citace: "schvaluje poskytnutí finančního daru ve výši 20.000,00 Kč"
+    castky:
+      - hodnota: 20000
+        jednotka: Kč
+        druh: dar_poskytnuty
+        s_dph: null
+        citace: "ve výši 20.000,00 Kč"
+
+  rm-2022-j109-u554:
+    tema: Přesun peněz na likvidaci černých skládek
+    kategorie: [rozpocet, voda_odpady]
+    shrnuti: Rada schválila rozpočtové opatření č. 76, které přesouvá 40 000 Kč z aktualizace pasportu zeleně na likvidaci černých skládek.
+    citace: "do položky 5171 „Likvidace černých skládek“"
+    castky:
+      - hodnota: 40000
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "v částce 40.000,00 Kč"
