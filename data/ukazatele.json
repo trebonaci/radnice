@@ -6,7 +6,7 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 8
+        "hodnota": 9
       },
       {
         "klic": "zastupitelstvo",
@@ -16,7 +16,7 @@
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2022-10-04",
+      "od": "2022-09-20",
       "do": "2026-11-18"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
@@ -46,27 +46,27 @@
       {
         "klic": "majetek_najem",
         "nazev": "Nájmy a pronájmy",
-        "hodnota": 42
+        "hodnota": 43
       },
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 33
+        "hodnota": 36
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 26
+        "hodnota": 31
+      },
+      {
+        "klic": "rozpocet",
+        "nazev": "Rozpočet",
+        "hodnota": 25
       },
       {
         "klic": "kultura",
         "nazev": "Kultura",
         "hodnota": 21
-      },
-      {
-        "klic": "rozpocet",
-        "nazev": "Rozpočet",
-        "hodnota": 20
       },
       {
         "klic": "lazne_spolecnosti",
@@ -79,9 +79,24 @@
         "hodnota": 17
       },
       {
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
+        "hodnota": 15
+      },
+      {
         "klic": "sport",
         "nazev": "Sport",
         "hodnota": 15
+      },
+      {
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
+        "hodnota": 14
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Doprava",
+        "hodnota": 13
       },
       {
         "klic": "prispevkove_organizace",
@@ -89,34 +104,19 @@
         "hodnota": 13
       },
       {
-        "klic": "doprava",
-        "nazev": "Doprava",
-        "hodnota": 12
-      },
-      {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 12
-      },
-      {
         "klic": "skolstvi",
         "nazev": "Školy",
+        "hodnota": 12
+      },
+      {
+        "klic": "socialni",
+        "nazev": "Sociální služby",
         "hodnota": 12
       },
       {
         "klic": "personalni",
         "nazev": "Personální věci",
         "hodnota": 11
-      },
-      {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
-        "hodnota": 11
-      },
-      {
-        "klic": "socialni",
-        "nazev": "Sociální služby",
-        "hodnota": 10
       },
       {
         "klic": "ostatni",
@@ -131,7 +131,7 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2022-10-04",
+      "od": "2022-09-20",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
@@ -148,8 +148,8 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 199,
-    "neprijato": 1,
+    "celkem": 212,
+    "neprijato": 2,
     "kategorie_ai": true
   },
   {
@@ -159,12 +159,12 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 28
+        "hodnota": 32
       },
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 12
+        "hodnota": 14
       },
       {
         "klic": "skoly",
@@ -184,12 +184,12 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 94
+        "hodnota": 101
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2022-10-04",
+      "od": "2022-09-20",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 199,
+    "celkem": 212,
     "kategorie_ai": true
   },
   {
