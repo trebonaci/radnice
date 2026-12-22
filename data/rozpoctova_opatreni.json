@@ -3424,7 +3424,13 @@
       "druh": "rozpoctove_opatreni",
       "citace": "- z položky 5169 „Údržba a opravy komunikací“, § 2212, ORJ 750, ORG 9750004012, UZ 0, v částce 363.000,00 Kč"
     },
-    "rozpocet": null,
+    "rozpocet": {
+      "schvaleny": 2000000.0,
+      "pred_ro": 2000000.0,
+      "po_ro": 1637000.0,
+      "fond": null,
+      "citace": "67           0    9750004012      750    2212       5169      2.000.000      2.000.000   - 363.000      1.637.000"
+    },
     "citace": {
       "dokument_id": "zapis-rm-2026-12-16",
       "strany": [
@@ -3432,7 +3438,7 @@
       ],
       "text": "- z položky 5169 „Údržba a opravy komunikací“, § 2212, ORJ 750, ORG 9750004012, UZ 0, v částce 363.000,00 Kč"
     },
-    "poznamka": "řádek tabulky k položce nenalezen"
+    "poznamka": null
   },
   {
     "id": "rm-2026-j4-u114-p2",
@@ -3460,7 +3466,13 @@
       "druh": "rozpoctove_opatreni",
       "citace": "- do položky 5169 „Údržba dětských hřišť, mobiliář“, § 3421, ORJ 750, ORG 9750004021, UZ 0, v částce 170.000,00 Kč"
     },
-    "rozpocet": null,
+    "rozpocet": {
+      "schvaleny": 2800000.0,
+      "pred_ro": 2800000.0,
+      "po_ro": 2970000.0,
+      "fond": null,
+      "citace": "0    9750004021      750    3421       5169      2.800.000      2.800.000   + 170.000      2.970.000"
+    },
     "citace": {
       "dokument_id": "zapis-rm-2026-12-16",
       "strany": [
@@ -3468,7 +3480,7 @@
       ],
       "text": "- do položky 5169 „Údržba dětských hřišť, mobiliář“, § 3421, ORJ 750, ORG 9750004021, UZ 0, v částce 170.000,00 Kč"
     },
-    "poznamka": "řádek tabulky k položce nenalezen"
+    "poznamka": null
   },
   {
     "id": "rm-2026-j4-u114-p3",
@@ -3496,7 +3508,13 @@
       "druh": "rozpoctove_opatreni",
       "citace": "- do položky 5169 „Údržba veřejného osvětlení“, § 3631, ORJ 750, ORG 9750000324, UZ 0, v částce 193.000,00 Kč"
     },
-    "rozpocet": null,
+    "rozpocet": {
+      "schvaleny": 2102000.0,
+      "pred_ro": 2102000.0,
+      "po_ro": 2295000.0,
+      "fond": null,
+      "citace": "0    9750000324      750    3631       5169      2.102.000      2.102.000   + 193.000      2.295.000"
+    },
     "citace": {
       "dokument_id": "zapis-rm-2026-12-16",
       "strany": [
@@ -3504,7 +3522,7 @@
       ],
       "text": "- do položky 5169 „Údržba veřejného osvětlení“, § 3631, ORJ 750, ORG 9750000324, UZ 0, v částce 193.000,00 Kč"
     },
-    "poznamka": "řádek tabulky k položce nenalezen"
+    "poznamka": null
   },
   {
     "id": "rm-2026-j4-u115-p1",
@@ -3532,7 +3550,13 @@
       "druh": "rozpoctove_opatreni",
       "citace": "-z položky 5901 „Rezervy běžných výdajů“, § 6409, ORJ 800, ORG 9800000000, NZUZ 0 v částce 7.500 Kč"
     },
-    "rozpocet": null,
+    "rozpocet": {
+      "schvaleny": 7680000.0,
+      "pred_ro": 1825164.0,
+      "po_ro": 1817664.0,
+      "fond": null,
+      "citace": "68.        0    9800000000      800      6409       5901     7 680 000   1 825 164       - 7 500    1 817 664"
+    },
     "citace": {
       "dokument_id": "zapis-rm-2026-12-16",
       "strany": [
@@ -3541,7 +3565,7 @@
       ],
       "text": "-z položky 5901 „Rezervy běžných výdajů“, § 6409, ORJ 800, ORG 9800000000, NZUZ 0 v částce 7.500 Kč"
     },
-    "poznamka": "řádek tabulky k položce nenalezen"
+    "poznamka": null
   },
   {
     "id": "rm-2026-j4-u115-p2",
@@ -3569,7 +3593,13 @@
       "druh": "rozpoctove_opatreni",
       "citace": "-do položky 5212 „Koncert Česká mše vánoční - dar\", § 3319, ORJ 800, ORG 9800003150, NZUZ 0 v částce 7.500 Kč"
     },
-    "rozpocet": null,
+    "rozpocet": {
+      "schvaleny": 0.0,
+      "pred_ro": 0.0,
+      "po_ro": 7500.0,
+      "fond": null,
+      "citace": "0    9800003150      800      3319       5212             0           0       +7 500         7 500"
+    },
     "citace": {
       "dokument_id": "zapis-rm-2026-12-16",
       "strany": [
@@ -3578,7 +3608,7 @@
       ],
       "text": "-do položky 5212 „Koncert Česká mše vánoční - dar\", § 3319, ORJ 800, ORG 9800003150, NZUZ 0 v částce 7.500 Kč"
     },
-    "poznamka": "řádek tabulky k položce nenalezen"
+    "poznamka": null
   },
   {
     "id": "rm-2026-j4-u125-p1",
