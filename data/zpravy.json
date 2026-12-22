@@ -1,5 +1,39 @@
 [
   {
+    "id": "zprava-ezak-VZ-973-vyhlaseni-2026-12-22",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-22",
+    "okruh": "spolecnosti",
+    "titulek": "Výběrové řízení vyhlášeno: Oprava klimatizace - kuchyně LDA",
+    "shrnuti": "Zadavatel Slatinné lázně Třeboň s.r.o. vyhlásil výběrové řízení „Oprava klimatizace - kuchyně LDA“ (řízení: Veřejné zakázky malého rozsahu).",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Oprava klimatizace - kuchyně LDA",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_973.html"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-ezak-VZ-972-vyhlaseni-2026-12-15",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-15",
+    "okruh": "bydleni_pece",
+    "titulek": "Výběrové řízení vyhlášeno: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "Zadavatel Město Třeboň vyhlásil výběrové řízení „Stavební opravy bytu č. 1 Dukelská 148, Třeboň“ (řízení: Veřejné zakázky malého rozsahu).",
+    "castka": null,
+    "projekt_id": "auto-vz-972",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
     "id": "zprava-ezak-VZ-971-vyhlaseni-2026-12-10",
     "druh": "vyberove_rizeni",
     "datum": "2026-12-10",
@@ -88,14 +122,45 @@
       "druh": "smluvni",
       "s_dph": true
     },
-    "projekt_id": null,
+    "projekt_id": "auto-vz-972",
     "zdroje": [
       {
         "nazev": "Registr smluv: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
         "url": "https://smlouvy.gov.cz/smlouva/40716814"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-972:2026-12-07",
+      "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+      "pocet": 2
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-972-vyber-2026-12-07",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-07",
+    "okruh": "bydleni_pece",
+    "titulek": "Vybrán dodavatel: Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+    "shrnuti": "Ve výběrovém řízení „Stavební opravy bytu č. 1 Dukelská 148, Třeboň“ byla uzavřena smlouva s dodavatelem Renostav Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 1810439.21,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": "auto-vz-972",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_972.html"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-972:2026-12-07",
+      "nazev": "Stavební opravy bytu č. 1 Dukelská 148, Třeboň",
+      "pocet": 2
+    }
   },
   {
     "id": "zprava-ezak-VZ-969-vyhlaseni-2026-12-04",
@@ -225,6 +290,23 @@
       {
         "nazev": "Registr smluv: Dodatek č. 2 ke Smlouvě o dílo - Stavební úpravy budovy G",
         "url": "https://smlouvy.gov.cz/smlouva/40571490"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-966-ukonceni-2026-11-27",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-11-27",
+    "okruh": "doprava_prostor",
+    "titulek": "Plnění ukončeno: Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "fve-cov-brilice",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Instalace FVE 58,0 kWp na střechy objektu ČOV Břilice, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_966.html"
       }
     ],
     "jistota": "naše propojení"
@@ -3806,6 +3888,40 @@
     }
   },
   {
+    "id": "zprava-ezak-VZ-970-ukonceni-2026-09-30",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-09-30",
+    "okruh": "sport_kultura",
+    "titulek": "Plnění ukončeno: Multifunkční hřiště Branná",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Multifunkční hřiště Branná“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-970",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Multifunkční hřiště Branná",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_970.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-947-ukonceni-2026-09-30",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-09-30",
+    "okruh": "skoly",
+    "titulek": "Plnění ukončeno: Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "fve-zs-na-sadech",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Instalace FVE 38,7 kWp na střeše přístavby ZŠ Na Sadech, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_947.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
     "id": "zprava-rs-39711481",
     "druh": "dodatek",
     "datum": "2026-09-29",
@@ -5182,12 +5298,39 @@
       }
     ],
     "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-941:2026-08-31",
+      "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+      "pocet": 2
+    },
     "komentar": {
       "text": "Dodatek mění cenu stavby o vícepráce a méněpráce, které se ukázaly nutné při stavebních pracích; termín dokončení se nemění.",
       "citace": "Termín dokončení díla se nemění.",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/47433827/Dodatek%20%C4%8D.1%20ke%20SOD%20-%20kotelny%20DPS%201A%201C_anonymizovan%C3%BD.pdf#page=2",
       "komentar_ai": true,
       "jistota": "dolozeno"
+    }
+  },
+  {
+    "id": "zprava-ezak-VZ-941-ukonceni-2026-08-31",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-08-31",
+    "okruh": "bydleni_pece",
+    "titulek": "Plnění ukončeno: Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-941",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_941.html"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-941:2026-08-31",
+      "nazev": "Stavební úpravy kotelen a výměna plynových kotlů v objektu DPS IA a DPS IC, Chelčického 1, Třeboň",
+      "pocet": 2
     }
   },
   {
@@ -5256,6 +5399,23 @@
       {
         "nazev": "Registr smluv: Stavební úpravy části MK ul. Sídliště v Třeboni - v úseku od silnice III/15512 po čp. 1158 - dodatek č. 3",
         "url": "https://smlouvy.gov.cz/smlouva/39302391"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-971-ukonceni-2026-08-24",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-08-24",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Plnění ukončeno: Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-971",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Stavební úpravy severní části ohradní zdi na hřbitově v Třeboni",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_971.html"
       }
     ],
     "jistota": "naše propojení"
@@ -26165,6 +26325,262 @@
     "jistota": "doloženo"
   },
   {
+    "id": "zprava-rm-2022-j111-u582",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "doprava_prostor",
+    "titulek": "Nájemné za vodovody a kanalizace na rok 2023",
+    "shrnuti": "Rada schválila výši nájemného za provozovaný vodovodní a kanalizační majetek pro rok 2023 ve výši 15 900 000 Kč bez DPH; z toho vodovody 1 700 000 Kč a kanalizace 14 200 000 Kč.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 582/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=12"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u581",
+    "druh": "rozpoctove_opatreni",
+    "datum": "2022-10-04",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Přesun 400 000 Kč mezi platy a dohodami na úřadě (RO č. 81)",
+    "shrnuti": "Rada města změnou rozpočtu ubírá 400 000 Kč u položky „Platy zaměstnanců v prac. poměru - úřad“; přidává 400 000 Kč u položky „Ostatní osobní výdaje (dohody)“.",
+    "castka": {
+      "hodnota": 400000.0,
+      "druh": "rozpoctove_opatreni",
+      "s_dph": null
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 581/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=11"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": false
+  },
+  {
+    "id": "zprava-rm-2022-j111-u579",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "doprava_prostor",
+    "titulek": "Projektová dokumentace chodníku Pod Kopečkem, Na Kopečku a podél silnice I/24 – výběr dodavatele",
+    "shrnuti": "Rada vybrala nejvhodnější nabídku společnosti Road M.A.A.T., s.r.o. na projektovou dokumentaci chodníku v ulicích Pod Kopečkem, Na Kopečku a podél silnice I/24 za 947 500 Kč bez DPH (1 146 475 Kč s DPH) a schválila smlouvu o dílo.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 579/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=11"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u578",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "doprava_prostor",
+    "titulek": "Nákup kloubového kolového nakladače pro Městskou Vodohospodářskou – opakované řízení",
+    "shrnuti": "Rada jako valná hromada Městské Vodohospodářské vzala na vědomí zrušení řízení na nákup kolového nakladače a schválila jeho opětovné vyhlášení s upravenými požadavky.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 578/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=10"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u574",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "sport_kultura",
+    "titulek": "Stavební úpravy Městské knihovny Třeboň – dodatek č. 1",
+    "shrnuti": "Rada schválila dodatek č. 1 ke smlouvě o dílo se společností J.K. Stavební s.r.o. Cena díla se zvyšuje o 68 091,46 Kč bez DPH (82 390,67 Kč s DPH).",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 574/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=9"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u572",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "sport_kultura",
+    "titulek": "Oprava jižní fasády staré radnice – vlastní podíl města (RO č. 80)",
+    "shrnuti": "Rada schválila rozpočtové opatření č. 80, které z opravy hřbitovní zdi přesouvá 103 000 Kč na vlastní podíl města na opravu jižní fasády staré radnice; oprava je částečně hrazena z Programu regenerace.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 572/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u571",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "sport_kultura",
+    "titulek": "Přesun prostředků na obnovu kulturních památek (RO č. 79)",
+    "shrnuti": "Rada schválila rozpočtové opatření č. 79, které přesouvá prostředky na obnovu kulturních památek mezi výdajovými položkami; na obnovu nemovitých kulturních památek se přidává 32 000 Kč.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 571/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=8"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u570",
+    "druh": "rozpoctove_opatreni",
+    "datum": "2022-10-04",
+    "okruh": "sport_kultura",
+    "titulek": "Dotace 400 000 Kč z Programu regenerace městských památkových rezervací a zón (RO č. 78)",
+    "shrnuti": "Rada města změnou rozpočtu navyšuje 150 000 Kč u položky „Obnova nemovitých kulturních památek-Program regenerace MPR-dotace- MK“; navyšuje 150 000 Kč u položky „Program regenerace MPR-dotace-MK-příspěvek.j.vlast.-FO“; navyšuje 100 000 Kč u položky „Program regenerace MPR-dotace-MK-příspěvek j. vlast. – PO“.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 570/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=7"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": false
+  },
+  {
+    "id": "zprava-rm-2022-j111-u565",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "doprava_prostor",
+    "titulek": "Služebnost pro kanalizační přípojku na pozemku v k. ú. Třeboň",
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu kanalizační přípojky na městském pozemku p. č. 1800/1.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 565/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=5"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u564",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "doprava_prostor",
+    "titulek": "Služebnost pro vodovodní a kanalizační přípojky v k. ú. Branná",
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro vodovodní, splaškovou a dešťovou kanalizační přípojku na městských pozemcích v Branné.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 564/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=4"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u563",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Služebnost pro kabel NN a kabelový pilíř v k. ú. Břilice",
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu kabelu nízkého napětí a kabelového pilíře na městském pozemku p. č. 2136/5.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 563/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=4"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u562",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Služebnost pro kabel NN na pozemcích v k. ú. Třeboň",
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu kabelu nízkého napětí na městských pozemcích; kabel bude uložen tak, aby nebránil plánované stavbě parkoviště.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 562/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u561",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "doprava_prostor",
+    "titulek": "Služebnost pro vodovodní přípojku na pozemku v k. ú. Třeboň",
+    "shrnuti": "Rada schválila zřízení úplatné služebnosti pro uložení a údržbu vodovodní přípojky na městském pozemku p. č. 1915/39; přípojka se provede při rekonstrukci ulice Komenského.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 561/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=3"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
+    "id": "zprava-rm-2022-j111-u559",
+    "druh": "usneseni",
+    "datum": "2022-10-04",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Záměr prodeje pozemku p. č. 388 v k. ú. Majdalena obci Majdalena",
+    "shrnuti": "Rada doporučila zastupitelstvu schválit zveřejnění záměru prodat obci Majdalena pozemek p. č. 388 (351 m2) za 349 040 Kč + DPH; finančnímu a majetkovému odboru uložila aktualizovat znalecký posudek.",
+    "castka": null,
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Zápis z jednání rady města, 4. 10. 2022 – usnesení RM 559/2022-111",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id11671/Z-111-22-10-04.pdf#page=2"
+      }
+    ],
+    "jistota": "doloženo",
+    "shrnuti_ai": true
+  },
+  {
     "id": "zprava-rs-21807361",
     "druh": "smlouva",
     "datum": "2022-09-22",
@@ -26302,6 +26718,496 @@
       }
     ],
     "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21485379",
+    "druh": "dodatek",
+    "datum": "2022-08-29",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Dodatek č. 3 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+    "shrnuti": "Dodatek ke smlouvě z 29. 8. 2022 s dodavatelem Imperial Bau s.r.o.",
+    "castka": {
+      "hodnota": 974458.98,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 3 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+        "url": "https://smlouvy.gov.cz/smlouva/21485379"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21450015",
+    "druh": "dodatek",
+    "datum": "2022-08-25",
+    "okruh": "doprava_prostor",
+    "titulek": "Stavební úpravy MK Libušina a Tyršova v Třeboni - dodatek č. 4",
+    "shrnuti": "Dodatek ke smlouvě z 25. 8. 2022 s dodavatelem EUROVIA CS, a.s.",
+    "castka": {
+      "hodnota": 539669.16,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stavební úpravy MK Libušina a Tyršova v Třeboni - dodatek č. 4",
+        "url": "https://smlouvy.gov.cz/smlouva/21450015"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21455619",
+    "druh": "smlouva",
+    "datum": "2022-08-23",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Darovací smlouva se zřízením věcného břemene - služebnosti užívacího práva - VIII. župa sdružení obcí Vitorazských Tomáše ze Štítného se sídlem České Velenice",
+    "shrnuti": "Smlouva z 23. 8. 2022 s dodavatelem fyzická osoba.",
+    "castka": {
+      "hodnota": 2961724.0,
+      "druh": "smluvni",
+      "s_dph": false
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Darovací smlouva se zřízením věcného břemene - služebnosti užívacího práva - VIII. župa sdružení obcí Vitorazských Tomáše ze Štítného se sídlem České Velenice",
+        "url": "https://smlouvy.gov.cz/smlouva/21455619"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21432695",
+    "druh": "smlouva",
+    "datum": "2022-08-23",
+    "okruh": "doprava_prostor",
+    "titulek": "Oprava hráze rybníka Veský - 2. etapa",
+    "shrnuti": "Smlouva z 23. 8. 2022 s dodavatelem Lesostavby Třeboň a.s.",
+    "castka": {
+      "hodnota": 1183623.78,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Oprava hráze rybníka Veský - 2. etapa",
+        "url": "https://smlouvy.gov.cz/smlouva/21432695"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21307511",
+    "druh": "dodatek",
+    "datum": "2022-08-08",
+    "okruh": "doprava_prostor",
+    "titulek": "Stezka podél silnice II/154 na hrázi rybníka Svět v Třeboni - dodatek č. 1",
+    "shrnuti": "Dodatek ke smlouvě z 8. 8. 2022 s dodavatelem STRABAG a.s.",
+    "castka": {
+      "hodnota": -624576.45,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stezka podél silnice II/154 na hrázi rybníka Svět v Třeboni - dodatek č. 1",
+        "url": "https://smlouvy.gov.cz/smlouva/21307511"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21269575",
+    "druh": "dodatek",
+    "datum": "2022-08-05",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Revitalizace prostranství Na Rybníčku v Třeboni - dodatek č. 2",
+    "shrnuti": "Dodatek ke smlouvě z 5. 8. 2022 s dodavatelem EUROVIA CS, a.s.",
+    "castka": {
+      "hodnota": 1380157.2,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Revitalizace prostranství Na Rybníčku v Třeboni - dodatek č. 2",
+        "url": "https://smlouvy.gov.cz/smlouva/21269575"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21259435",
+    "druh": "dodatek",
+    "datum": "2022-08-04",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Dodatek č. 2 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+    "shrnuti": "Dodatek ke smlouvě z 4. 8. 2022 s dodavatelem Imperial Bau s.r.o.",
+    "castka": {
+      "hodnota": 1989748.2,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 2 ke SOD Aktivní turistická zóna u Světa – 2. etapa – aktivity park",
+        "url": "https://smlouvy.gov.cz/smlouva/21259435"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21219775",
+    "druh": "smlouva",
+    "datum": "2022-07-28",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Smlouva o smlouvě budoucí darovací spojená se smlouvou o sml. bud. o zřízení služebnosti v k. ú. Třeboň - TR3",
+    "shrnuti": "Smlouva z 28. 7. 2022 s dodavatelem Stavby Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 20000000.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Smlouva o smlouvě budoucí darovací spojená se smlouvou o sml. bud. o zřízení služebnosti v k. ú. Třeboň - TR3",
+        "url": "https://smlouvy.gov.cz/smlouva/21219775"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-21219227",
+    "druh": "smlouva",
+    "datum": "2022-07-25",
+    "okruh": "rozvoj_sprava",
+    "titulek": "DP_na podporu narozených dětí z Jčk - Třeboň",
+    "shrnuti": "Smlouva z 25. 7. 2022 s dodavatelem Město Třeboň.",
+    "castka": {
+      "hodnota": 600000.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: DP_na podporu narozených dětí z Jčk - Třeboň",
+        "url": "https://smlouvy.gov.cz/smlouva/21219227"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20909015",
+    "druh": "smlouva",
+    "datum": "2022-06-30",
+    "okruh": "sport_kultura",
+    "titulek": "Stavební úpravy Městské knihovny Třeboň",
+    "shrnuti": "Smlouva z 30. 6. 2022 s dodavatelem J.K. STAVEBNÍ s.r.o.",
+    "castka": {
+      "hodnota": 1500764.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stavební úpravy Městské knihovny Třeboň",
+        "url": "https://smlouvy.gov.cz/smlouva/20909015"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20872267",
+    "druh": "dodatek",
+    "datum": "2022-06-28",
+    "okruh": "doprava_prostor",
+    "titulek": "Dodatek č. 3 k SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa)",
+    "shrnuti": "Dodatek ke smlouvě z 28. 6. 2022 s dodavatelem Metrostav DIZ s.r.o.",
+    "castka": {
+      "hodnota": 4908134.02,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 3 k SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa)",
+        "url": "https://smlouvy.gov.cz/smlouva/20872267"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20813203",
+    "druh": "dodatek",
+    "datum": "2022-06-22",
+    "okruh": "rozvoj_sprava",
+    "titulek": "MIN-servis: N131/17, BH C368: smlouva o pronájmu kopírovacího stroje, dodatek č.2",
+    "shrnuti": "Dodatek ke smlouvě z 22. 6. 2022 s dodavatelem MIN-servis, spol. s r.o.",
+    "castka": {
+      "hodnota": 594384.0,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: MIN-servis: N131/17, BH C368: smlouva o pronájmu kopírovacího stroje, dodatek č.2",
+        "url": "https://smlouvy.gov.cz/smlouva/20813203"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20786251",
+    "druh": "smlouva",
+    "datum": "2022-06-19",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů část F - průřez balneo, fyzioterapie a zdravotní sestry",
+    "shrnuti": "Smlouva z 19. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů část F - průřez balneo, fyzioterapie a zdravotní sestry",
+        "url": "https://smlouvy.gov.cz/smlouva/20786251"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-19",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 2
+    }
+  },
+  {
+    "id": "zprava-rs-20786187",
+    "druh": "smlouva",
+    "datum": "2022-06-19",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+    "shrnuti": "Smlouva z 19. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20786187"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-19",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 2
+    }
+  },
+  {
+    "id": "zprava-rs-20773095",
+    "druh": "smlouva",
+    "datum": "2022-06-17",
+    "okruh": "rozvoj_sprava",
+    "titulek": "SOD Rekonstrukce elektroinstalace dílen SOŠ a SOU v Třeboni – 3. etapa - objekt IV",
+    "shrnuti": "Smlouva z 17. 6. 2022 s dodavatelem Renostav Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 1598537.66,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: SOD Rekonstrukce elektroinstalace dílen SOŠ a SOU v Třeboni – 3. etapa - objekt IV",
+        "url": "https://smlouvy.gov.cz/smlouva/20773095"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20786063",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů pro zdravotní úsek-balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů pro zdravotní úsek-balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20786063"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20786019",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvů pro fyzioterapeuty a zdravotní sestry balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20786019"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20750611",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvú pro ZÚ - balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvú pro ZÚ - balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20750611"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20750559",
+    "druh": "smlouva",
+    "datum": "2022-06-15",
+    "okruh": "spolecnosti",
+    "titulek": "Objednávka pracovních oděvú pro ZÚ - balneo",
+    "shrnuti": "Smlouva z 15. 6. 2022 s dodavatelem fashion IREA s.r.o.",
+    "castka": null,
+    "projekt_id": "lazne-balneo-etapa1",
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Objednávka pracovních oděvú pro ZÚ - balneo",
+        "url": "https://smlouvy.gov.cz/smlouva/20750559"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "lazne-balneo-etapa1:2022-06-15",
+      "nazev": "Rozšíření balneo provozu v Lázeňském domě Aurora (1. etapa)",
+      "pocet": 4
+    }
+  },
+  {
+    "id": "zprava-rs-20700291",
+    "druh": "dodatek",
+    "datum": "2022-06-14",
+    "okruh": "doprava_prostor",
+    "titulek": "Stezka a chodník v ulici Pražská Třeboň - dodatek č. 1 ke Smlouvě o dílo",
+    "shrnuti": "Dodatek ke smlouvě z 14. 6. 2022 s dodavatelem STRABAG a.s.",
+    "castka": {
+      "hodnota": -1015361.89,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stezka a chodník v ulici Pražská Třeboň - dodatek č. 1 ke Smlouvě o dílo",
+        "url": "https://smlouvy.gov.cz/smlouva/20700291"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20830019",
+    "druh": "smlouva",
+    "datum": "2022-06-13",
+    "okruh": "spolecnosti",
+    "titulek": "Smlouva o dílo",
+    "shrnuti": "Smlouva z 13. 6. 2022 s dodavatelem MEDMES, spol. s r. o.",
+    "castka": {
+      "hodnota": 5502452.72,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Smlouva o dílo",
+        "url": "https://smlouvy.gov.cz/smlouva/20830019"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20610115",
+    "druh": "smlouva",
+    "datum": "2022-06-07",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Rámcová kupní smlouva - dodávky zboží",
+    "shrnuti": "Smlouva z 7. 6. 2022 s dodavatelem FLOSMAN s.r.o.",
+    "castka": {
+      "hodnota": 2250000.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Rámcová kupní smlouva - dodávky zboží",
+        "url": "https://smlouvy.gov.cz/smlouva/20610115"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-20854387",
+    "druh": "smlouva",
+    "datum": "2022-05-24",
+    "okruh": "spolecnosti",
+    "titulek": "Dodávka nového doménového, aplikačního a souborového serveru, licencí a softwarového vybavení",
+    "shrnuti": "Smlouva z 24. 5. 2022 s dodavatelem podnikající fyzická osoba.",
+    "castka": {
+      "hodnota": 694619.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodávka nového doménového, aplikačního a souborového serveru, licencí a softwarového vybavení",
+        "url": "https://smlouvy.gov.cz/smlouva/20854387"
+      }
+    ],
+    "jistota": "doloženo",
+    "jmeno_podnikatele": "Karel Vávře"
   },
   {
     "id": "zprava-ezak-VZ-533-vyber-2022-05-06",

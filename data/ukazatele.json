@@ -6,7 +6,7 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 7
+        "hodnota": 8
       },
       {
         "klic": "zastupitelstvo",
@@ -16,7 +16,7 @@
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2022-10-04",
       "do": "2026-11-18"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
@@ -39,39 +39,44 @@
     "nazev": "Usnesení podle oblastí",
     "hodnota": [
       {
+        "klic": "majetek_najem",
+        "nazev": "Nájmy a pronájmy",
+        "hodnota": 42
+      },
+      {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
         "hodnota": 42
       },
       {
-        "klic": "majetek_najem",
-        "nazev": "Nájmy a pronájmy",
-        "hodnota": 37
-      },
-      {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 30
+        "hodnota": 33
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 25
+        "hodnota": 26
       },
       {
         "klic": "kultura",
         "nazev": "Kultura",
-        "hodnota": 17
-      },
-      {
-        "klic": "lazne_spolecnosti",
-        "nazev": "Lázně a městské firmy",
-        "hodnota": 17
+        "hodnota": 21
       },
       {
         "klic": "rozpocet",
         "nazev": "Rozpočet",
-        "hodnota": 16
+        "hodnota": 20
+      },
+      {
+        "klic": "lazne_spolecnosti",
+        "nazev": "Lázně a městské firmy",
+        "hodnota": 19
+      },
+      {
+        "klic": "verejne_zakazky",
+        "nazev": "Zakázky",
+        "hodnota": 17
       },
       {
         "klic": "sport",
@@ -79,14 +84,19 @@
         "hodnota": 15
       },
       {
-        "klic": "verejne_zakazky",
-        "nazev": "Zakázky",
-        "hodnota": 14
-      },
-      {
         "klic": "prispevkove_organizace",
         "nazev": "Městské organizace",
         "hodnota": 13
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Doprava",
+        "hodnota": 12
+      },
+      {
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
+        "hodnota": 12
       },
       {
         "klic": "skolstvi",
@@ -94,18 +104,13 @@
         "hodnota": 12
       },
       {
-        "klic": "doprava",
-        "nazev": "Doprava",
-        "hodnota": 11
-      },
-      {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 11
-      },
-      {
         "klic": "personalni",
         "nazev": "Personální věci",
+        "hodnota": 11
+      },
+      {
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
         "hodnota": 11
       },
       {
@@ -119,11 +124,6 @@
         "hodnota": 8
       },
       {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
-        "hodnota": 6
-      },
-      {
         "klic": "bezpecnost",
         "nazev": "bezpecnost",
         "hodnota": 1
@@ -131,7 +131,7 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2022-10-04",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
@@ -148,7 +148,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 183,
+    "celkem": 197,
     "neprijato": 1,
     "kategorie_ai": true
   },
@@ -159,7 +159,7 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 22
+        "hodnota": 28
       },
       {
         "klic": "bydleni_pece",
@@ -174,7 +174,7 @@
       {
         "klic": "sport_kultura",
         "nazev": "Sport, kultura a spolky",
-        "hodnota": 32
+        "hodnota": 36
       },
       {
         "klic": "spolecnosti",
@@ -184,12 +184,12 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 89
+        "hodnota": 93
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2026-09-09",
+      "od": "2022-10-04",
       "do": "2026-11-18"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
@@ -206,7 +206,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 183,
+    "celkem": 197,
     "kategorie_ai": true
   },
   {
@@ -347,27 +347,27 @@
       {
         "klic": "25179896",
         "nazev": "Slatinné lázně Třeboň s.r.o.",
-        "hodnota": 114,
+        "hodnota": 115,
         "podle_let": {
           "2021": 1,
           "2022": 7,
           "2023": 15,
           "2024": 36,
           "2025": 32,
-          "2026": 23
+          "2026": 24
         },
         "podle_stavu": {
           "dokončen": 45,
           "neuvedeno": 13,
           "ukončeno plnění": 38,
-          "zahájen": 2,
+          "zahájen": 3,
           "zrušen": 16
         }
       },
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 92,
+        "hodnota": 93,
         "podle_let": {
           "2020": 1,
           "2021": 3,
@@ -375,11 +375,11 @@
           "2023": 14,
           "2024": 29,
           "2025": 25,
-          "2026": 19
+          "2026": 20
         },
         "podle_stavu": {
-          "dokončen": 19,
-          "ukončeno plnění": 71,
+          "dokončen": 18,
+          "ukončeno plnění": 73,
           "zrušen": 2
         }
       }
@@ -387,7 +387,7 @@
     "jednotka": "zakázek",
     "obdobi": {
       "od": "2020-06-19",
-      "do": "2026-12-10"
+      "do": "2026-12-22"
     },
     "definice": "Zakázky zveřejněné na profilech zadavatelů v E-ZAK, podle roku zahájení.",
     "vypocet": "pipeline/ukazatele.py:zakazky",
@@ -399,7 +399,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Strojově čitelný export mají jen město, Městská Vodohospodářská a Slatinné lázně; malé zakázky se na profilu nezveřejňují.",
-    "celkem": 206
+    "celkem": 208
   },
   {
     "id": "dotace-oblasti",
@@ -521,14 +521,14 @@
       {
         "klic": "probiha",
         "nazev": "Stavba probíhá",
-        "hodnota": 6,
-        "z_toho_odhad": 6
+        "hodnota": 5,
+        "z_toho_odhad": 5
       },
       {
         "klic": "dokonceno",
         "nazev": "Dokončeno",
-        "hodnota": 29,
-        "z_toho_odhad": 29
+        "hodnota": 31,
+        "z_toho_odhad": 31
       }
     ],
     "jednotka": "akcí",
@@ -573,7 +573,7 @@
         "bez_dph": null,
         "dodatky_s_dph": 270556.0,
         "dodatky_bez_dph": null,
-        "zaplaceno_s_dph": 2104357.0
+        "zaplaceno_s_dph": 3302620.0
       },
       {
         "klic": "25179896",
@@ -611,7 +611,7 @@
       "bez_dph": 9693500.0,
       "dodatky_s_dph": 270556.0,
       "dodatky_bez_dph": null,
-      "zaplaceno_s_dph": 2330022.0
+      "zaplaceno_s_dph": 3528285.0
     },
     "polozek": 30
   }
