@@ -1539,6 +1539,57 @@
     ]
   },
   {
+    "id": "zm-2026-06-01",
+    "organ": "zastupitelstvo",
+    "druh": "mimoradne",
+    "cislo": 29,
+    "datum": "2026-06-01",
+    "obdobi": "2022-2026",
+    "pritomno_na_zacatku": 24,
+    "clenu": 25,
+    "pritomnost_zmeny": [
+      {
+        "cas": "18:02",
+        "udalost": "prichod",
+        "osoba": "MVDr. Jiří Skála",
+        "pocet": 25
+      },
+      {
+        "cas": "19:12",
+        "udalost": "odchod",
+        "osoba": "MVDr. Jiří Skála",
+        "pocet": 24
+      }
+    ],
+    "dokument": {
+      "dokument_id": "zapis-zm-2026-06-01",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id14734/Z-29-26-06-01.pdf",
+      "stranka_zdroje": "https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/zastupitelstvo-mesta/zapisy-zastupitelstva-mesta/volebni-obdobi-2022---2026.html",
+      "vyveseno": null,
+      "sha256": "692647fb4867a37192b807c92fb95e5021ccca5df7107a017b6703f68e928f4c",
+      "pocet_stran": 3
+    },
+    "body": [
+      {
+        "cislo": 1,
+        "nazev": "Zahájení, schválení programu, volba návrhové komise a ověřovatelů zápisu",
+        "strana": 1,
+        "text": null,
+        "text_anonymizovan": false
+      },
+      {
+        "cislo": 2,
+        "nazev": "Výběrové řízení a poté jmenování nového ředitele ZŠ Sokolská Třeboň Pro: 24 Proti: 0 Zdrželi se: 0",
+        "strana": 1,
+        "text": null,
+        "text_anonymizovan": false
+      }
+    ],
+    "upozorneni_parseru": [
+      "ZM 49/2026-29: v zápisu chybí výsledek hlasování"
+    ]
+  },
+  {
     "id": "zm-2026-09-21",
     "organ": "zastupitelstvo",
     "druh": "radne",
