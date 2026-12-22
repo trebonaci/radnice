@@ -180,3 +180,15 @@ def test_schvaleny_obsah_se_po_dorovnani_neposuzuje_znovu(tmp_path):
 def test_povinna_kontrola_nema_druhy_beh_cekajici_na_povoleni():
     t = (KOREN / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert "\n  pull_request:" not in t and "\n  push:" in t and "\n  workflow_dispatch:" in t
+
+
+def test_vycerpane_predplatne_pocka_a_neni_to_pokus():
+    text = "You've hit your 5-hour limit · resets 5:20pm (UTC)"
+    assert a.konec_limitu(text, TED) == datetime(2026, 12, 22, 17, 25, tzinfo=timezone.utc)
+    assert a.konec_limitu(text.replace("5:20pm", "1am"), TED).day == 23
+    assert a.konec_limitu("jiná chyba", TED) is None
+    limit = lambda h: {"author": "github-actions[bot]", "body": f"<!-- ai-limit:{(TED + timedelta(hours=h)).isoformat()} -->"}
+    u = lambda h: [issue(1, "agent:claude", "obor:kod", comments=[pokus("programator", 9), pokus("programator", 6), limit(h)]),
+                   issue(2, "agent:claude", "obor:kod")]
+    assert a.naplanuj(u(2), [], TED) == ([], [])                    # čekají i ostatní
+    assert [n for n, _ in a.naplanuj(u(-1), [], TED)[0]] == [1, 2]

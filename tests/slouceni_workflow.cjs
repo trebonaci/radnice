@@ -27,6 +27,10 @@ const codex = (status, sha = SHA) => ['chatgpt-codex-connector[bot]', `<!-- code
   const ma = (x, ...co) => co.forEach(c => assert(x.some(a => a.startsWith(c)), `${c} chybí v ${JSON.stringify(x)}`));
   const nic = x => assert.deepStrictEqual(x, []);
   ma(await beh(), 'komentar <!-- posudek-zadost', 'spustit posudek.yml');
+  const limit = min => [BOT, `<!-- ai-limit:${pred(-min)} -->`];
+  nic(await beh({komentare: [zadost(100), limit(60)]}));                        // předplatné vyčerpané → čeká
+  ma(await beh({komentare: [zadost(400), zadost(300), zadost(200), limit(-5)]}), 'spustit posudek.yml');   // pokusy před limitem se nepočítají
+  nic(await beh({komentare: [[...posudek(1), 300], limit(60)]}));
   nic(await beh({komentare: [zadost(10)]}));                                   // posudek běží
   ma(await beh({komentare: [zadost(90)]}), 'spustit posudek.yml');              // nedoběhl → znovu
   ma(await beh({komentare: [zadost(300), zadost(200), zadost(90)]}), 'stitek potrebuje-cloveka');

@@ -6,6 +6,7 @@ Role jsou v `.claude/agents/<role>.md`, architektura v `docs/HARNESS.md`.
     python -m pipeline.agenti role ISSUE            role a model pro claude.yml (→ GITHUB_OUTPUT)
     python -m pipeline.agenti fronta                spustí čekající úkoly a pohlídá stáří dat
     python -m pipeline.agenti posudek PR pr.json SLOZKA   posudek PR rozbaleného ve SLOZKA → posudek.json
+    python -m pipeline.agenti limit CISLO SOUBOR    po vyčerpání předplatného zapíše, do kdy počkat
     python -m pipeline.agenti zapis PR SHA SOUBOR   zapíše posudek do PR a určí další krok
 """
 from __future__ import annotations
@@ -33,6 +34,7 @@ DATA_PORUCHA = timedelta(hours=72)
 PR_BEHU_STARY = timedelta(hours=12)
 NADPIS_DATA = "Data se neaktualizují"
 RE_POKUS = re.compile(r"<!-- fronta-pokus:([a-z]+):(\S+) -->")
+RE_LIMIT = re.compile(r"<!-- ai-limit:(\S+) -->")
 RE_CEKA = re.compile(r"^\W*Čeká na:(.+)$", re.M | re.I)
 RE_ZAPIS = re.compile(r"radnice-klic: novy-zapis:(\S+)")
 RE_ZAVIRA = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", re.I)
@@ -63,6 +65,18 @@ def urci_roli(issue: dict) -> tuple[str, str]:
 
 # --- fronta --------------------------------------------------------------------------------------------------------
 
+def konec_limitu(text: str, ted: datetime) -> datetime | None:
+    """„You've hit your 5-hour limit · resets 5:20pm (UTC)“ → čas obnovení; bez času hodina. None = o limit nejde."""
+    if not re.search(r"hit your .{0,30}limit|usage limit reached|rate_limit_error", text, re.I):
+        return None
+    m = re.search(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)", text, re.I)
+    if not m:
+        return ted + timedelta(hours=1)
+    hodina = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+    kdy = ted.replace(hour=hodina, minute=int(m.group(2) or 0), second=0, microsecond=0) + timedelta(minutes=5)
+    return kdy if kdy > ted else kdy + timedelta(days=1)
+
+
 def zavislosti(text: str) -> set[int]:
     return {int(n) for radek in RE_CEKA.findall(text or "") for n in re.findall(r"#(\d+)", radek)}
 
@@ -74,7 +88,9 @@ def naplanuj(issues: list[dict], prs: list[dict], ted: datetime, bezi: int = 0, 
     otevrena = {i["number"] for i in issues}
     resi_se = {int(n) for p in prs for n in RE_ZAVIRA.findall(p.get("body") or "")}
     spustit, predat = [], []
-    volno = MAX_SOUBEZNE - bezi
+    limit = max((cas(t) for i in issues for k in i.get("comments") or [] if k["author"] in BOT
+                 for t in RE_LIMIT.findall(k["body"])), default=ted)
+    volno = MAX_SOUBEZNE - bezi if limit <= ted else 0      # předplatné vyčerpané → počkat, nepálit pokusy
     for i in sorted(issues, key=lambda x: x["number"]):
         s, telo = stitky(i), i.get("body") or ""
         if "agent:claude" not in s or CLOVEK in s or i["number"] in resi_se:
@@ -86,6 +102,8 @@ def naplanuj(issues: list[dict], prs: list[dict], ted: datetime, bezi: int = 0, 
                 pokusy += [cas(kdy) for r, kdy in RE_POKUS.findall(k["body"]) if r == role]
             if k["author"] in AGENTI and zavislosti(k["body"]):
                 ceka, pokusy = zavislosti(k["body"]), []      # agent narazil na jiný úkol; to není nezdařený pokus
+            if k["author"] in BOT and RE_LIMIT.search(k["body"]):
+                pokusy = []                                   # ani vyčerpané předplatné není nezdařený pokus
         if ceka & otevrena - {i["number"]}:
             continue
         zapis = RE_ZAPIS.search(telo)
@@ -266,7 +284,9 @@ def zeptej_se(prompt: str, model: str) -> str:
                         "--allowedTools", "Read,Glob,Grep", "--disallowedTools", "Bash,Edit,Write,WebFetch,WebSearch,Task",
                         "--max-turns", "40"], input=prompt, capture_output=True, text=True, timeout=1500, cwd=KOREN)
     if p.returncode:
-        raise RuntimeError(f"claude skončil kódem {p.returncode}: {bez_tajemstvi((p.stderr or p.stdout)[-400:])}")
+        zprava = bez_tajemstvi((p.stderr or p.stdout)[-400:])
+        Path("chyba.txt").write_text(zprava, encoding="utf-8")
+        raise RuntimeError(f"claude skončil kódem {p.returncode}: {zprava}")
     return p.stdout
 
 
@@ -386,6 +406,19 @@ def main(argv: list[str] | None = None) -> int:
                 p = posudek(pr, a[3], rozhodci=rozhodci)
             p["otisk"] = otisk
         Path("posudek.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
+        return 0
+    if a[:1] == ["limit"]:
+        soubor = Path(a[2])
+        text = soubor.read_text(encoding="utf-8", errors="replace") if soubor.exists() else ""
+        # u záznamu akce jen výsledek běhu: slovo „limit“ v přečteném souboru nic neznamená
+        if soubor.suffix == ".json" and text:
+            text = " ".join(str(x.get("result") or "") for x in json.loads(text) if x.get("type") == "result")
+        ted = datetime.now(timezone.utc)
+        kdy = konec_limitu(text, ted)
+        if kdy:
+            gh(["issue", "comment", str(int(a[1])), "--repo", repo, "--body",
+                f"<!-- ai-limit:{kdy.isoformat(timespec='minutes')} -->\nPředplatné Claude je do {kdy:%H:%M} UTC vyčerpané, práce pak pokračuje sama."])
+        print("limit do", kdy)
         return 0
     if a[:1] == ["zapis"]:
         soubor = Path(a[3])

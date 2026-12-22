@@ -48,8 +48,9 @@ jobs:
             const prs = await github.paginate(github.rest.pulls.list, {owner, repo, state: 'open', per_page: 100});
             // aktuální vrchol základní větve (pr.base.sha je zastaralé): nový commit v ní = důvod zkusit to znovu
             const vrcholy = {};
+            let limitDo = 0;      // společné pro všechna PR: předplatné je jedno
             const zaklad = ref => vrcholy[ref] || 'neznamy';
-            for (const pr of prs) {
+            for (const pr of prs) try {
               if (!vrcholy[pr.base.ref]) {
                 vrcholy[pr.base.ref] = (await github.rest.repos.getBranch({owner, repo, branch: pr.base.ref})).data.commit.sha.slice(0, 7);
               }
@@ -142,13 +143,19 @@ jobs:
               const reviewBezi = stav?.status === 'running' && stav.commit_sha === sha;
               // Posudek agenta „kontrolor“ na tento commit (posudek.yml, 22. 12. 2026). Codex je druhý pohled navíc:
               // když review dokončí, platí jeho výsledek; když mlčí, nic na něj nečeká.
-              const odBota = komentare.filter(k => k.user?.login === 'github-actions[bot]');
+              const vsichniBota = komentare.filter(k => k.user?.login === 'github-actions[bot]');
+              // Vyčerpané předplatné Claude: do obnovení se posudek nezadává a dřívější žádosti se nepočítají jako pokusy.
+              const limity = vsichniBota.map((k, i) => [i, (k.body || '').match(/^<!-- ai-limit:(\S+) -->/)]).filter(x => x[1]);
+              const posledniLimit = limity.at(-1);
+              for (const l of limity) limitDo = Math.max(limitDo, Date.parse(l[1][1]));
+              const odBota = vsichniBota.filter((k, i) => !posledniLimit || i > posledniLimit[0] || !/^<!-- (posudek|rozhodci)-zadost:/.test(k.body || ''));
               let posudek = null;
               for (const k of odBota) {
                 const m = (k.body || '').match(/^<!-- posudek:v1 (\{.*?\}) -->/);
                 if (m) { try { const p = JSON.parse(m[1]); if (p.sha === sha) posudek = {...p, kdy: Date.parse(k.created_at)}; } catch (e) {} }
               }
               if (posudek && posudek.p01 > 0) {
+                if (Date.now() < limitDo) { core.info(`${kdo}: předplatné vyčerpané, čeká se`); continue; }
                 // Oprava nebo rozhodčí má na tento commit 2 hodiny; když se nic nestalo (pád, limit), zadat rozhodčího znovu.
                 const rozhodci = odBota.map(k => (k.body || '').match(/^<!-- rozhodci-zadost:([0-9a-f]{40}):(\S+) -->/))
                   .filter(m => m && m[1] === sha).map(m => Date.parse(m[2]));
@@ -168,6 +175,7 @@ jobs:
                 continue;
               }
               if (bezReview && !posudek && !(jeBeh && !reviewBezi)) {
+                if (Date.now() < limitDo) { core.info(`${kdo}: předplatné vyčerpané, posudek počká`); continue; }
                 const zadosti = odBota.map(k => (k.body || '').match(/^<!-- posudek-zadost:([0-9a-f]{40}):(\S+) -->/))
                   .filter(m => m && m[1] === sha).map(m => Date.parse(m[2]));
                 const stariCommitu = Date.now() - Date.parse(commitBehu.commit.committer.date);
@@ -257,4 +265,6 @@ jobs:
                 if (dal) await github.rest.actions.createWorkflowDispatch({owner, repo, workflow_id: 'dorovnani.yml', ref: 'main', inputs: {pr: String(pr.number)}});
                 else await github.rest.issues.addLabels({owner, repo, issue_number: pr.number, labels: ['potrebuje-cloveka']});
               }
+            } catch (e) {
+              core.warning(`PR #${pr.number}: ${e.message}`);      // chyba u jednoho PR (výpadek API) nesmí zastavit ostatní
             }
