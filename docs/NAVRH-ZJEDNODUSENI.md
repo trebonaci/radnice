@@ -18,7 +18,7 @@ Měřeno na sestavení z `main` 22. 12. 2026.
 
 - Každý ze 73 projektů je nejméně ve dvou seznamech, 31 ve třech až pěti.
 - Všech 27 změn na stránce Místa a služby jsou usnesení, která jsou zároveň v Usneseních i v Co se děje. Tentýž text je tedy na třech stránkách.
-- Z 335 usnesení je 275 zároveň v Co se děje. Navíc tam chybí jen 60, hlavně procedurálních.
+- Z 335 usnesení má 284 vlastní zprávu v Co se děje a dalších 27 tam nahrazují zprávy o změnách (celkem nejméně 311). Chybí nejvýš 24; čím jsou, zatím neověřeno.
 - Stejná kostra (šest okruhů, dvě položky, „Zobrazit další“) se opakuje na čtyřech stránkách: Co se děje, Investice, Usnesení, Místa a služby.
 - „Investice“ a „Projekty“ pro čtenáře znamenají totéž.
 - Šest položek v menu a čtyři další v patičce, každá má vlastní souhrnná čísla a filtry.
