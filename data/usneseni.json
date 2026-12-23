@@ -23290,15 +23290,34 @@
     "jednani_id": "zm-2026-04-20",
     "bod": 7,
     "vysledek_hlasovani": "prijato",
-    "vysledek_zapis": "SCHVÁLENO",
+    "vysledek_zapis": "výroky hlasovány zvlášť",
     "ukony": [
       {
         "cast": "I",
         "ukon": "bere_na_vedomi",
-        "sloveso": "bere na vědomí"
+        "sloveso": "bere na vědomí",
+        "vysledek": "prijato"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje",
+        "vysledek": "prijato"
+      },
+      {
+        "cast": "III",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje",
+        "vysledek": "prijato"
+      },
+      {
+        "cast": "IV",
+        "ukon": "uklada",
+        "sloveso": "ukládá",
+        "vysledek": "prijato"
       }
     ],
-    "text": "I. bere na vědomí\nže kupující XXXXXXXXXXXXXXXX (bytem xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) je v prodlení\ns úhradou kupní ceny ve výši 11.130.000,00 Kč vyplývající z kupní smlouvy uzavřené dne 15.01.2026 za\npozemek p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2 v k. ú. Třeboň vč. budovy č. p. 114/I,\nul. Krčínova, Třeboň, když kupní cena měla být uhrazena do 17.03.2026.",
+    "text": "I. bere na vědomí\nže kupující XXXXXXXXXXXXXXXX (bytem xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) je v prodlení\ns úhradou kupní ceny ve výši 11.130.000,00 Kč vyplývající z kupní smlouvy uzavřené dne 15.01.2026 za\npozemek p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2 v k. ú. Třeboň vč. budovy č. p. 114/I,\nul. Krčínova, Třeboň, když kupní cena měla být uhrazena do 17.03.2026.\nII. schvaluje\nodstoupení od kupní smlouvy mezi městem Třeboň a XXXXXXXXXXXXXXXX (bytem xxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx) z důvodu, že kupní cena ve výši 11.130.000,00 Kč vyplývající z kupní\nsmlouvy uzavřené dne 15.01.2026 za pozemek p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2\nvč. budovy č. p. 114/I, ul. Krčínova, Třeboň nebyla uhrazena ani po výzvě ze dne 26.03.2026 č. j. METR\n5784/2026 FiJi.\nIII. schvaluje\nzveřejnění záměru prodeje pozemku p. č. 36 (zastavěná plocha, nádvoří) o výměře 193 m2 v k. ú. Třeboň\nvč. budovy č. p. 114/I, ul. Krčínova, Třeboň formou obálkové metody, když minimální nabídková cena je\n11.130.000,00 Kč. Kupní smlouva bude ze strany kupujícího podepsána do 30 dnů od schválení prodeje\nzastupitelstvem města. Kupní cena bude uhrazena kupujícím do 60 dnů od podpisu kupní smlouvy na účet\nměsta. Výše kauce bude činit 50.000,00 Kč.\nIV. ukládá\nodboru finančnímu a majetkovému zajistit plnění usnesení.",
     "text_anonymizovan": false,
     "tema": "Pozemek p. č. 36 s budovou v Krčínově ulici – kupující neuhradil cenu, zastupitelstvo schválilo odstoupení od smlouvy",
     "tema_ai": true,
@@ -23336,7 +23355,7 @@
     ],
     "pro_obcany": null,
     "pro_obcany_ai": null,
-    "poznamka": "Zdroj hlasoval po výrocích; kód zatím čte jako usnesení jen výrok I (bere na vědomí). Další výroky téhož usnesení (odstoupení od smlouvy, nový záměr prodeje za 11 130 000 Kč s kaucí 50 000 Kč) jsou v zápisu na straně 4. Kupující je fyzická osoba, ve zdroji je anonymizována.",
+    "poznamka": "O usnesení se hlasovalo po výrocích. Nový záměr prodeje má minimální nabídkovou cenu 11 130 000 Kč a kauci 50 000 Kč. Kupující je fyzická osoba, ve zdroji je anonymizována.",
     "otazky": [],
     "overeni": "overeno_kodem",
     "schvaleni": {
