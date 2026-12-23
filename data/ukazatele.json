@@ -11,7 +11,7 @@
       {
         "klic": "zastupitelstvo",
         "nazev": "Zastupitelstvo",
-        "hodnota": 5
+        "hodnota": 6
       }
     ],
     "jednotka": "jednání",
@@ -51,12 +51,12 @@
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 54
+        "hodnota": 55
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 47
+        "hodnota": 54
       },
       {
         "klic": "rozpocet",
@@ -76,7 +76,7 @@
       {
         "klic": "kultura",
         "nazev": "Kultura",
-        "hodnota": 26
+        "hodnota": 27
       },
       {
         "klic": "verejne_zakazky",
@@ -89,14 +89,14 @@
         "hodnota": 22
       },
       {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
         "hodnota": 21
       },
       {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 19
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
+        "hodnota": 21
       },
       {
         "klic": "skolstvi",
@@ -153,7 +153,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 335,
+    "celkem": 344,
     "neprijato": 4,
     "kategorie_ai": true
   },
@@ -169,7 +169,7 @@
       {
         "klic": "bydleni_pece",
         "nazev": "Bydlení a péče",
-        "hodnota": 23
+        "hodnota": 24
       },
       {
         "klic": "skoly",
@@ -179,7 +179,7 @@
       {
         "klic": "sport_kultura",
         "nazev": "Sport, kultura a spolky",
-        "hodnota": 46
+        "hodnota": 47
       },
       {
         "klic": "spolecnosti",
@@ -189,7 +189,7 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 173
+        "hodnota": 180
       }
     ],
     "jednotka": "usnesení",
@@ -211,7 +211,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 335,
+    "celkem": 344,
     "kategorie_ai": true
   },
   {
@@ -411,16 +411,16 @@
     "nazev": "Dotace přiznané radou a zastupitelstvem",
     "hodnota": [
       {
+        "klic": "kultury a cestovního ruchu",
+        "nazev": "Kultury a cestovního ruchu",
+        "pocet": 6,
+        "hodnota": 641000.0
+      },
+      {
         "klic": "tělovýchovy a sportu",
         "nazev": "Sport a tělovýchova",
         "pocet": 22,
         "hodnota": 546000.0
-      },
-      {
-        "klic": "kultury a cestovního ruchu",
-        "nazev": "Kultury a cestovního ruchu",
-        "pocet": 4,
-        "hodnota": 226000.0
       },
       {
         "klic": "sociálních služeb a zdravotnictví",
@@ -456,7 +456,7 @@
     "srovnatelnost": "Přiznaná částka, ne vyplacená. DPH se u dotací neuplatňuje.",
     "druh": "dotace_priznana",
     "s_dph": null,
-    "celkem_pocet": 36
+    "celkem_pocet": 38
   },
   {
     "id": "investice-rozpocet",
