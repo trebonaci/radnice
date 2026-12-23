@@ -107,6 +107,12 @@ function gisRow(entry) {
     gisSymbol(entry).label + ' · ' + situation + '</small></button></li>';
 }
 
+function zmRadek(change) {
+  const source = change.url ? ' <a href="' + esc(change.url) + '" target="_blank" rel="noopener">' + esc(change.usneseni_cislo || "Zdroj") + '</a>' : "";
+  return '<li><span class="d">' + esc(dat(change.datum)) + '</span><div>' + esc(change.text) +
+    '<small>' + esc(change.kdo || "") + (change.kdo ? " · " : "") + 'zdroj:' + source + '</small></div></li>';
+}
+
 function gisCard(entry) {
   const { p, type, approx, geometry, places } = entry;
   if (type === "misto") {
