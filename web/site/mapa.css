@@ -1,5 +1,5 @@
 .gis-intro{max-width:65ch}
-body[data-str=mapa] #karty{max-width:1180px}
+body[data-str=projekty] #karty:has(.gis-layout){max-width:1180px}
 .gis-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:18px 0}
 .gis-controls label{display:grid;gap:5px;font-weight:650;font-size:.88rem;min-width:0}
 .gis-controls label:first-child{flex:1 1 240px}

@@ -4,9 +4,8 @@ const GIS_STATES = {
   probiha: { label: "Probíhá", color: "#004bb3" },
   hotovo: { label: "Dokončeno", color: "#14623d" },
 };
-const GIS_SERVICE = { label: "Změny v místech a službách", color: "#790b88" };
-// okruh stejný jako na ostatních stránkách (FO a okruhChips v sablona.html; je v adrese #mapa/<okruh>, 23. 11. 2026)
-const gisFilters = { q: "", state: "", view: "map", selected: "" };
+// výběr určuje seznam Projekty (#434) – mapa nemá vlastní filtry a ukazuje totéž
+const gisFilters = { selected: "" };
 let closeGis;
 let leafletAssets;
 
@@ -35,69 +34,34 @@ function loadLeaflet() {
   return leafletAssets;
 }
 
-function gisProjects() {
+// položky seznamu Projekty (pjFiltr v sablona.html) doplněné o polohu
+function gisEntries(items) {
   const geo = new Map(GIS.map(item => [item.typ + "/" + item.id, item]));
-  function entry(p, type, changes = [], okruh = p.okruh) {
-    const id = type + "/" + p.id;
+  return items.map(({ typ, id: pid, p, stav, okruh }) => {
+    const id = typ + "/" + pid;
     const loc = geo.get(id);
-    const state = p.faze === "dokonceno" ? "hotovo" : p.faze === "probiha" ? "probiha" : "priprava";
-    const topic = OBLAST[p.oblast] ? p.oblast : "jine";
     const places = (loc?.misto || []).filter(place => place.bod || place.linie?.length);
     return {
-      id, p, type, state: type === "misto" ? "sluzby" : state, changes, places, geometry: loc?.geometrie,
-      topic,
-      topicLabel: OBLAST[topic],
-      okruh: OKN[okruh] ? okruh : "rozvoj_sprava",
+      id, p, type: typ, okruh, places, geometry: loc?.geometrie,
+      state: stav === "hotovo" ? "hotovo" : stav === "realizace" ? "probiha" : "priprava",
       approx: places.some(place => place.jistota !== "dolozeno"),
-      text: bezDia([p.nazev,p.popis,OBLAST[topic],OKN[okruh]?.nazev,...changes.map(change => change.text),...places.map(place => place.nazev)].filter(Boolean).join(" ")),
     };
-  }
-  const services = M.flatMap(place => {
-    const changes = ZM.filter(change => change.misto_id === place.id);
-    return changes.length ? [entry(place,"misto",changes)] : [];
   });
-  const unlocated = ZM.filter(change => !M.some(place => place.id === change.misto_id)).map(change =>
-    entry({id:change.id,nazev:change.kdo || change.text,oblast:change.oblast},"misto",[change],change.okruh));
-  return [...P.map(p => entry(p,"investice")), ...zPol().map(p => entry(p,"zasobnik")), ...services, ...unlocated]
-    .sort((a,b) => a.p.nazev.localeCompare(b.p.nazev,"cs"));
 }
-
-function gisKpi(projects) {
-  const n = t => projects.filter(p => p.type === "investice" && p.state === t).length;
-  const karta = (l, v, s) => '<div class="kpi"><span>' + l + '</span><b>' + v + '</b><small>' + s + '</small></div>';
-  return '<div class="kpis ak-kpi">' +
-    karta("Celkem v mapě", projects.filter(p => p.geometry).length,
-          "z " + projects.length + " " + (projects.length === 1 ? "vybrané akce nebo místa" : "vybraných akcí a míst")) +
-    karta("Staví se", n("probiha"), "stavba podle dokladů probíhá") +
-    karta("V přípravě", n("priprava"), "projektuje se nebo běží výběrové řízení") +
-    karta("Dokončeno", n("hotovo"), "stavba podle dokladů skončila") + '</div>';
-}
-function gisHtml(projects) {
-  return '<section><span class="eyebrow">Prostorová data města</span><h1 class="st" tabindex="-1">Mapa staveb, oprav a služeb</h1>' +
-    '<p class="gis-intro">Najděte stavby, opravy a změny v místních službách podle ulice nebo okruhu.</p>' +
-    '<div data-gis-kpi>' + gisKpi(projects) + '</div>' +
-    '<div class="gis-controls">' +
-    '<label>Hledat<input data-gis-query type="search" placeholder="Ulice, místo nebo název akce" value="' + esc(gisFilters.q) + '"></label>' +
-    '<label>Co zobrazit<select data-gis-state><option value="">Vše</option><option value="stavby"' + (gisFilters.state==="stavby"?' selected':'') + '>Všechny stavby a opravy</option>' +
-    Object.entries(GIS_STATES).map(([k,s]) => '<option value="' + k + '"' + (gisFilters.state===k?' selected':'') + '>' + s.label + '</option>').join("") +
-    '<option value="sluzby"' + (gisFilters.state==="sluzby"?' selected':'') + '>Změny v místech a službách</option>' +
-    '</select></label><div role="group" aria-label="Zobrazení">' +
-    '<button type="button" data-gis-view="map">Mapa</button><button type="button" data-gis-view="list">Seznam</button></div></div>' +
-    okruhChips("mapa") +
-    '<p class="gis-summary" data-gis-summary aria-live="polite"></p>' +
+function gisHtml() {
+  return '<p class="gis-summary" data-gis-summary aria-live="polite"></p>' +
     '<div class="gis-layout"><div class="gis-map-frame"><div class="gis-canvas" role="region" aria-label="Interaktivní mapa Třeboně"></div>' +
     '<p class="gis-status pozn" role="status"></p><div class="gis-tools"><button type="button" class="gis-reset">Ukázat celý výběr</button>' +
     '<ul class="gis-key" aria-label="Legenda mapy">' +
     Object.values(GIS_STATES).map(s => '<li><i aria-hidden="true" style="--gis-color:' + s.color + '"></i>' + s.label + '</li>').join("") +
-    '<li><i class="gis-service" aria-hidden="true" style="--gis-color:' + GIS_SERVICE.color + '"></i>' + GIS_SERVICE.label + '</li>' +
     '</ul></div><p class="pozn">Přerušovaná značka označuje přibližnou polohu. Čára ukazuje ulici či trasu, rozsah prací ověřte v dokladech.</p></div>' +
     '<div class="gis-panel"><section class="gis-overlap" tabindex="-1" aria-label="Akce v okolí vybraného bodu"></section>' +
     '<section class="gis-card" tabindex="-1" aria-label="Vybraná akce"></section>' +
-    '<section class="gis-results"><h2>Výsledky</h2><div class="gis-list"></div></section></div></div></section>';
+    '<section class="gis-results"><h2>Výsledky</h2><div class="gis-list"></div></section></div></div>';
 }
 
 function gisSymbol(entry) {
-  return entry.type === "misto" ? GIS_SERVICE : GIS_STATES[entry.state];
+  return GIS_STATES[entry.state];
 }
 
 function gisRow(entry) {
@@ -107,31 +71,14 @@ function gisRow(entry) {
     gisSymbol(entry).label + ' · ' + situation + '</small></button></li>';
 }
 
-function zmRadek(change) {
-  const page = stranaPdf(change.url);
-  const where = "Usnesení " + (change.organ === "zastupitelstvo" ? "zastupitelstva" : "rady") + " z " + dat(change.datum) + (page ? ", str. " + page : "");
-  const source = change.url ? '<a href="' + esc(change.url) + '" target="_blank" rel="noopener">' + esc(where) + '</a>' : esc(where);
-  return '<li><span class="d">' + esc(dat(change.datum)) + '</span><div>' + esc(change.text) +
-    '<small>' + (change.plati_od ? '<b>Platí od ' + esc(dat(change.plati_od)) + '.</b> ' : "") + source +
-    (change.usneseni_cislo ? ' (' + esc(change.usneseni_cislo) + ')' : "") +
-    (change.pro_obcany_ai ? ' <span class="ai-znacka" title="Shrnutí píše AI; citaci ověřuje kód, závazné je znění ve zdroji">AI</span>' : "") +
-    '</small></div></li>';
-}
-
 function gisCard(entry) {
   const { p, type, approx, geometry, places } = entry;
-  if (type === "misto") {
-    const place = M.find(item => item.id === p.id);
-    return '<h2>' + esc(p.nazev) + '</h2><p class="pozn">' + esc(OKN[entry.okruh].nazev) + '</p>' +
-      '<ul class="zm">' + entry.changes.map(change => zmRadek(change,false)).join("") + '</ul>' +
-      '<p class="pozn">' + (geometry ? 'Značka ukazuje adresu místa nebo sídlo služby.' : 'Změna je dostupná v seznamu bez značky na mapě.') + '</p>' +
-      (place ? '<a class="gis-detail" href="/misto-' + esc(place.id) + '">Místo a související akce →</a>' : '');
-  }
-  let amount, priceLabel, href;
+  let amount, priceLabel, href, linkLabel;
   if (type === "investice") {
     [priceLabel,amount] = hlavni(p);
     href = "/" + p.id;
-  } else {
+    linkLabel = "Detail a doklady";
+  } else if (type === "zasobnik") {
     const preparation = p.cena_pripravy?.smlouvy;
     if (preparation) {
       amount = [
@@ -141,8 +88,13 @@ function gisCard(entry) {
     }
     priceLabel = "smlouvy na přípravu";
     href = "/priprava-" + p.id;
+    linkLabel = "Příprava a doklady";
+  } else {
+    href = posledniMilnik(p)?.url;
+    linkLabel = "Doklad";
   }
   const sources = [...new Set(places.map(place => place.zdroj).filter(Boolean))].join(" · ");
+  const inPlaces = M.filter(place => (type === "zasobnik" ? place.zasobnik : place.investice).some(item => item.id === p.id));
   return '<h2>' + esc(rozepis(p.nazev)) + '</h2><p class="pozn">' +
     esc((type === "investice" && stavText(p)) || gisSymbol(entry).label) + ' · ' + esc(OKN[entry.okruh].nazev) + '</p>' +
     (amount ? '<p><b>' + esc(amount) + '</b> · ' + esc(priceLabel) + '</p>' : '') +
@@ -151,7 +103,8 @@ function gisCard(entry) {
       (places.some(place => place.druh === "ulice") ? ". Čára může zahrnovat i úsek ulice mimo stavbu." : ".")) +
     '</p>' + places.filter(place => place.druh === 'usek' && place.zdroj_url?.startsWith('https://')).map(place =>
       '<p><a href="' + esc(place.zdroj_url) + '">' + esc(place.nazev || 'Doklad k rozsahu úseku') + '</a></p>'
-    ).join('') + '<a class="gis-detail" href="' + esc(href) + '">' + (type === "investice" ? "Detail a doklady" : "Příprava a doklady") + ' →</a>';
+    ).join('') + inPlaces.map(place => '<p>Místo: <a href="/misto-' + esc(place.id) + '">' + esc(rozepis(place.nazev)) + '</a></p>').join("") +
+    (href ? '<a class="gis-detail" href="' + esc(href) + '">' + linkLabel + ' →</a>' : '');
 }
 
 // Je vrstva (bod nebo čára) na stejném místě jako kliknutá? Body se porovnávají jen s body a jen na
@@ -179,11 +132,7 @@ function gisKreslit() {
 }
 
 function openGis(el) {
-  const projects = gisProjects();
-  const predchozi = document.body.dataset.str;
-  zobraz(el,gisHtml(projects),"mapa","Mapa staveb, oprav a služeb");
-  posun2(predchozi,"mapa");
-  const layout = el.querySelector(".gis-layout");
+  el.innerHTML = gisHtml();
   const frame = el.querySelector(".gis-map-frame");
   const canvas = el.querySelector(".gis-canvas");
   const message = el.querySelector(".gis-status");
@@ -192,14 +141,14 @@ function openGis(el) {
   const card = el.querySelector(".gis-card");
   const overlap = el.querySelector(".gis-overlap");
   const summary = el.querySelector("[data-gis-summary]");
-  let map, layers, L, pending, disposed;
+  let map, layers, L, pending, disposed, narrowed;
   const shapes = new Map();
-  let filtered = [];
+  let projects = [], filtered = [];
 
-  closeGis = () => {
+  function zavri() {
     disposed = true;
     if (map) map.remove();
-  };
+  }
 
   function showPanel(panel) {
     panel.focus({preventScroll:true});
@@ -217,6 +166,11 @@ function openGis(el) {
     else map.setView([49.004,14.772],13,{animate:false});
   }
 
+  function vyrez() {
+    if (narrowed) fit();
+    else map.setView([49.004,14.772],14,{animate:false});
+  }
+
   function select(entry, fromList) {
     overlap.innerHTML = "";
     gisFilters.selected = entry.id;
@@ -225,7 +179,7 @@ function openGis(el) {
       b.setAttribute("aria-pressed",String(b.dataset.gisProject === entry.id)));
     emphasize();
     const shape = shapes.get(entry.id);
-    if (fromList && map && gisFilters.view === "map" && shape?.getBounds().isValid()) {
+    if (fromList && map && shape?.getBounds().isValid()) {
       map.fitBounds(shape.getBounds(),{padding:[35,35],maxZoom:17,animate:false});
     }
     showPanel(card);
@@ -330,7 +284,7 @@ function openGis(el) {
           alt:entry.p.nazev + ' · ' + gisSymbol(entry).label,
           icon:L.divIcon({
             className:"gis-marker",iconSize:[iconSize,iconSize],
-            html:'<span aria-hidden="true" class="gis-pin' + (entry.approx?' approx':'') + (entry.type==="misto"?' gis-service':'') + '" style="--gis-color:' + color + '"></span>',
+            html:'<span aria-hidden="true" class="gis-pin' + (entry.approx?' approx':'') + '" style="--gis-color:' + color + '"></span>',
           }),
         }),
       }).addTo(layers);
@@ -347,7 +301,7 @@ function openGis(el) {
     reset.disabled = true;
     try {
       L = await loadLeaflet();
-      if (disposed || gisFilters.view !== "map") return;
+      if (disposed) return;
       // kolečko myši přibližuje (Ondřej 16. 12. 2026)
       map = L.map(canvas,{scrollWheelZoom:true, attributionControl:false,zoomControl:false});
       L.control.zoom({zoomInTitle:'Přiblížit',zoomOutTitle:'Oddálit'}).addTo(map);
@@ -369,8 +323,7 @@ function openGis(el) {
         vrstva.on("tileerror",() => { message.textContent = "Část podkladové mapy se nepodařilo načíst. Značky a seznam jsou dál k dispozici."; });
       layers = L.featureGroup().addTo(map);
       redrawMap();
-      if (gisFilters.q || gisFilters.state || FO.okruh) fit();
-      else map.setView([49.004,14.772],14,{animate:false});
+      vyrez();
       emphasize();
       if (gisKreslit() !== null) { startDrawing(); emphasize(); }
       message.textContent = "";
@@ -386,20 +339,16 @@ function openGis(el) {
     }
   }
 
-  function refresh() {
-    const words = koreny(gisFilters.q);
-    const state = gisFilters.state;
-    filtered = projects.filter(p => (!state || p.state === state || (state === "stavby" && p.type !== "misto")) &&
-      (!FO.okruh || p.okruh === FO.okruh) && words.every(word => p.text.includes(word)));
+  // items = výběr seznamu Projekty; zuzeny = něco je filtrované, mapa se přiblíží na výběr
+  function ukaz(items, zuzeny) {
+    projects = gisEntries(items);
+    filtered = projects;
+    narrowed = zuzeny;
     const mapped = filtered.filter(p => p.geometry);
-    const missing = filtered.filter(p => !p.geometry);
-    // dlaždice počítají stejný výběr jako mapa a seznam (okruh, hledání, stav – nález Codexu v #258)
-    const kpi = el.querySelector("[data-gis-kpi]");
-    if (kpi) kpi.innerHTML = gisKpi(filtered);
     summary.textContent = filtered.length ?
-      pl(filtered.length,"výsledek","výsledky","výsledků") + " · v mapě " + mapped.length + " · bez polohy " + missing.length :
-      "Výběru neodpovídá žádný záznam.";
-    // výsledky po okruzích ve stejném pořadí jako na ostatních stránkách; v okruhu nejdřív akce se značkou
+      "V mapě " + mapped.length + " z " + filtered.length + " · bez doložené polohy " + (filtered.length - mapped.length) :
+      "Mezi projekty, které sledujeme, jsme k tomuto výběru nic nepřiřadili.";
+    // po oblastech; v oblasti nejdřív akce se značkou
     result.innerHTML = OK.map(o => {
       const v = filtered.filter(p => p.okruh === o.id);
       if (!v.length) return "";
@@ -414,33 +363,16 @@ function openGis(el) {
     } else card.innerHTML = gisCard(filtered.find(p => p.id === gisFilters.selected));
     overlap.innerHTML = "";
     redrawMap();
+    if (map) vyrez();
+    else ensureMap();
   }
 
-  el.querySelector("[data-gis-query]").oninput = e => { gisFilters.q = e.target.value; refresh(); };
-  el.querySelector("[data-gis-state]").onchange = e => { gisFilters.state = e.target.value; refresh(); if (map) fit(); };
   for (const panel of [result,overlap]) {
     panel.onclick = e => {
       const button = e.target.closest("[data-gis-project]");
       if (button) select(filtered.find(p => p.id === button.dataset.gisProject),panel === result);
     };
   }
-  reset.onclick = fit;
-
-  const views = el.querySelectorAll("[data-gis-view]");
-  function setView(view) {
-    gisFilters.view = view;
-    frame.hidden = view === "list";
-    layout.classList.toggle("is-list",frame.hidden);
-    views.forEach(b => b.setAttribute("aria-pressed",String(b.dataset.gisView === view)));
-    if (frame.hidden) {
-      overlap.innerHTML = "";
-    } else {
-      canvas.hidden = false;
-      if (map) map.invalidateSize();
-      else ensureMap();
-    }
-  }
-  views.forEach(b => b.onclick = () => setView(b.dataset.gisView));
-  refresh();
-  setView(gisFilters.view);
+  reset.onclick = () => fit();
+  return { ukaz, zavri };
 }
