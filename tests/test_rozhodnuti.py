@@ -1,0 +1,145 @@
+"""Jeden seznam Rozhodnutí místo Co se děje, Usnesení a Míst a služeb (#433, docs/NAVRH-ZJEDNODUSENI.md)."""
+import collections
+import functools
+import http.server
+import json
+import re
+import shutil
+import subprocess
+import threading
+
+import pytest
+
+from web import build
+from web.zpravy import rozhodnuti_pro_web
+
+
+def _seznam():
+    beh = json.loads((build.KOREN / "data" / "beh.json").read_text(encoding="utf-8"))
+    return rozhodnuti_pro_web(build.usneseni_pro_web(build._json("usneseni"), build._json("jednani")),
+                              build.zpravy_stranky(build._json("zpravy"), build._json("okruhy"), beh)["zpravy"],
+                              build._json("zmeny"))
+
+
+def test_kazde_usneseni_je_v_seznamu_prave_jednou():
+    r = _seznam()
+    usneseni = [u["id"] for u in build._json("usneseni")]
+    pocty = collections.Counter(x["id"] for x in r if x["typ"] == "u")
+    assert set(pocty) == set(usneseni), "usnesení chybí nebo přebývá"
+    assert all(n == 1 for n in pocty.values()) and len(usneseni) == len(set(usneseni))
+    # usnesení se nevrací jako samostatná zpráva (změna, usnesení, rozpočtové opatření)
+    zpravy = {x["id"] for x in r if x["typ"] == "z"}
+    assert not any(x["druh"] in ("zmena", "usneseni", "rozpoctove_opatreni") for x in r if x["typ"] == "z")
+    assert not {f"zprava-{u}" for u in usneseni} & zpravy
+
+
+def test_veta_pro_lidi_je_uvnitr_usneseni():
+    r = {x["id"]: x for x in _seznam()}
+    zmeny = build._json("zmeny")
+    assert zmeny, "data/zmeny.json je prázdné"
+    for z in zmeny:
+        assert r[z["usneseni_id"]]["pro_lidi"]["text"] == z["text"]
+    assert sum(1 for x in r.values() if x.get("pro_lidi")) == len({z["usneseni_id"] for z in zmeny})
+
+
+def test_seznam_je_od_nejnovejsiho_a_proceduralni_jsou_oznacena():
+    r = _seznam()
+    data = [x["datum"] or "" for x in r]
+    assert data == sorted(data, reverse=True)
+    assert any(x.get("proc") for x in r) and not any(x.get("proc") for x in r if x["typ"] == "z")
+
+
+def test_parovani_na_vzorku():
+    us = [{"id": "rm-1-u2", "datum": "2026-12-02", "organ": "rada", "cislo": "RM 2", "tema": "Program jednání rady",
+           "shrnuti": "S2", "okruh": "rozvoj_sprava"},
+          {"id": "rm-1-u10", "datum": "2026-12-02", "organ": "rada", "cislo": "RM 10", "tema": "Nájem hřiště",
+           "shrnuti": "S10", "okruh": "sport_kultura"},
+          {"id": "rm-1-u3", "datum": "2026-12-02", "organ": "rada", "cislo": "RM 3", "tema": "Rozpočtové opatření č. 1"}]
+    zp = [{"id": "zprava-zmena-rm-1-u10", "druh": "zmena", "datum": "2026-12-02", "projekt_id": "hriste", "zdroje": []},
+          {"id": "zprava-rm-1-u3", "druh": "rozpoctove_opatreni", "datum": "2026-12-02", "shrnuti": "Položky",
+           "castka": {"hodnota": 5, "s_dph": None, "druh": "rozpoctove_opatreni"}, "jistota": "doloženo", "zdroje": []},
+          {"id": "zprava-rs-1", "druh": "smlouva", "datum": "2026-12-05", "zdroje": []}]
+    zm = [{"id": "zmena-rm-1-u10", "usneseni_id": "rm-1-u10", "text": "Hřiště bude otevřené.", "pro_obcany_ai": True}]
+    r = rozhodnuti_pro_web(us, zp, zm)
+    assert [x["id"] for x in r] == ["zprava-rs-1", "rm-1-u10", "rm-1-u3", "rm-1-u2"]   # číslo usnesení číselně
+    u10, u3, u2 = r[1], r[2], r[3]
+    assert u10["pro_lidi"] == {"text": "Hřiště bude otevřené.", "plati_od": None, "ai": True, "misto_id": None, "url": None}
+    assert u10["projekt_id"] == "hriste"
+    assert u3["druh"] == "rozpoctove_opatreni" and u3["castka"]["hodnota"] == 5 and u3["shrnuti"] == "Položky"
+    assert u2["proc"] and not u10["proc"]
+
+
+# ---------- staré adresy v prohlížeči (headless Chromium; bez něj se test přeskočí) ----------
+PROHLIZEC = next((shutil.which(p) for p in ("chromium", "chromium-browser", "google-chrome") if shutil.which(p)), None)
+
+
+@pytest.fixture(scope="module")
+def web(tmp_path_factory):
+    cil = tmp_path_factory.mktemp("site")
+    (cil / "index.html").write_text(build.sestav(), encoding="utf-8")
+
+    class H(http.server.SimpleHTTPRequestHandler):
+        def send_head(self):   # jako Cloudflare Pages: neznámá cesta → index.html
+            if not (cil / self.path.split("?")[0].lstrip("/")).is_file():
+                self.path = "/index.html"
+            return super().send_head()
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(cil)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+
+
+def _otevri(url):
+    p = subprocess.run([PROHLIZEC, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=5000",
+                        "--enable-logging=stderr", "--v=0", "--dump-dom", url],
+                       capture_output=True, text=True, timeout=90)
+    assert "Uncaught" not in p.stderr, p.stderr[-2000:]
+    return p.stdout
+
+
+def _stranka(dom):
+    return re.search(r'<body[^>]*data-str="([^"]*)"', dom).group(1)
+
+
+def _oblast(dom):
+    m = re.search(r'<a href="/deje(?:/(\w+))?" class="on[^"]*" aria-current="true"', dom)
+    return m and (m.group(1) or "")
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_stare_adresy_vedou_na_rozhodnuti(web):
+    usn = build._json("usneseni")
+    proc = next(u["id"] for u in usn if re.search(r"ověřovatel|program\w* jednání", u.get("tema") or "", re.I))
+    zm = next(u["id"] for u in usn if u["id"].startswith("zm-"))
+    misto = build._json("mista")[0]
+    kat = usn[0]["kategorie"][0]
+    ocekavane = {   # adresa → (stránka, vybraná oblast, co musí být na stránce)
+        "/": ("domu", "", 'id="rseznam"'),
+        "/deje": ("domu", "", 'id="rseznam"'),
+        "/deje/skoly": ("domu", "skoly", 'id="rseznam"'),
+        "/usneseni": ("domu", "", 'id="rseznam"'),
+        "/usneseni/skoly": ("domu", "skoly", 'id="rseznam"'),
+        "/mista": ("domu", "", 'id="rseznam"'),
+        "/mista/bydleni_pece": ("domu", "bydleni_pece", 'id="rseznam"'),
+        f"/usneseni-{kat}": ("domu", "", "data-rkat"),
+        f"/{proc}": ("domu", "", f'id="{proc}" class="o-'),
+        f"/{zm}": ("domu", "", f'id="{zm}" class="o-'),
+        f"/misto-{misto['id']}": ("misto", None, "Rozhodnutí o tomto místě"),
+        "/misto-neexistuje": ("domu", "", 'id="rseznam"'),
+        "/rm-2026-j999-u1": ("domu", "", 'id="rseznam"'),
+        "/investice": ("investice", None, 'id="vysledky"'),
+        "/projekty": ("projekty", None, "<h1"),
+    }
+    for adresa, (stranka, oblast, obsah) in ocekavane.items():
+        dom = _otevri(web + adresa)
+        assert _stranka(dom) == stranka, adresa
+        if oblast is not None:
+            assert _oblast(dom) == oblast, adresa
+        assert obsah in dom, adresa
+    # procedurální usnesení je jinak skryté, otevřené odkazem je vidět a zvýrazněné
+    assert f'id="{proc}"' not in _otevri(web + "/")
+    assert re.search(rf'id="{proc}" class="o-\w+ cil"', _otevri(web + f"/{proc}"))

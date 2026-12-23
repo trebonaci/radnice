@@ -110,3 +110,58 @@ def zpravy_pro_web(zpravy: list[dict], okruhy: list[str], dnes: date) -> dict:
     sloucene.sort(key=lambda z: (z["datum"], z["id"]), reverse=True)
     return {"zpravy": [{k: z[k] for k in POLE_WEB if k in z} for z in sloucene],
             "kpi": kpi_30_dni(sloucene, okruhy, dnes)}
+
+
+# ---------- jeden seznam „Rozhodnutí“ (#433, návrh docs/NAVRH-ZJEDNODUSENI.md) ----------
+# Každé usnesení je v seznamu právě jednou. Věta „co to mění pro lidi“ (data/zmeny.json) je uvnitř
+# položky usnesení; zprávy druhu `zmena` a `usneseni` se samostatně nevypisují. Rozpočtové opatření
+# schválené usnesením je táž položka (druh `rozpoctove_opatreni`, částka z pipeline). Smlouvy,
+# výběrová řízení a dodatky zůstávají jako samostatné položky (jiný dokument než usnesení).
+DRUHY_Z_USNESENI = ("usneseni", "zmena", "rozpoctove_opatreni")
+
+
+def _poradi_usneseni(u: dict) -> int:
+    m = re.search(r"-u(\d+)$", u.get("id") or "")
+    return int(m.group(1)) if m else 0
+
+
+def rozhodnuti_pro_web(usneseni_web: list[dict], zpravy_web: list[dict], zmeny: list[dict]) -> list[dict]:
+    """Položky seznamu Rozhodnutí od nejnovější: usnesení (`typ` "u") a ostatní zprávy (`typ` "z").
+
+    `usneseni_web` je výstup `web.build.usneseni_pro_web`, `zpravy_web` seznam `zpravy` ze `zpravy_pro_web`.
+    Nic se nepočítá, jen se párují existující údaje přes `usneseni_id` a id zprávy `zprava-<usneseni_id>`."""
+    from pipeline.zpravy import PROCEDURALNI   # stejný výběr procedurálních usnesení jako pipeline
+
+    pro_lidi = {z["usneseni_id"]: z for z in zmeny if z.get("usneseni_id")}
+    usn_zmeny = {z["id"]: z["usneseni_id"] for z in zmeny if z.get("usneseni_id")}
+    zprava_usn = {}                              # usneseni_id → zpráva odvozená z usnesení (projekt, částka RO)
+    for z in zpravy_web:
+        if z["druh"] in DRUHY_Z_USNESENI and z["id"].startswith("zprava-"):
+            klic = z["id"][len("zprava-"):]
+            zprava_usn.setdefault(usn_zmeny.get(klic, klic), z)
+    polozky = []
+    for u in sorted(usneseni_web, key=lambda u: (u.get("datum") or "", u.get("organ") or "", _poradi_usneseni(u)),
+                    reverse=True):
+        zp = zprava_usn.get(u["id"]) or {}
+        zm = pro_lidi.get(u["id"])
+        ro = zp.get("druh") == "rozpoctove_opatreni"
+        polozky.append({
+            "typ": "u", "druh": "rozpoctove_opatreni" if ro else "usneseni",
+            "id": u["id"], "datum": u.get("datum"), "organ": u.get("organ"), "cislo": u.get("cislo"),
+            "jednani_cislo": u.get("jednani_cislo"), "titulek": u.get("tema") or u.get("cislo"),
+            "titulek_ai": bool(u.get("tema_ai")),
+            # rozpočtové opatření: shrnutí po položkách skládá kód pipeline (bez AI), jinak věta pro občany
+            "shrnuti": zp.get("shrnuti") if ro else u.get("shrnuti"),
+            "shrnuti_ai": bool(zp.get("shrnuti_ai")) if ro else bool(u.get("shrnuti_ai")),
+            "castka": zp.get("castka") if ro else None,
+            "okruh": u.get("okruh") or zp.get("okruh"), "okruhy": u.get("okruhy") or [],
+            "kategorie": u.get("kategorie") or ["ostatni"], "vysledek": u.get("vysledek"),
+            "url": u.get("url"), "strana": u.get("strana"), "zapis": u.get("zapis"),
+            "projekt_id": zp.get("projekt_id"), "jistota": zp.get("jistota") or "doloženo",
+            "proc": bool(PROCEDURALNI.search(u.get("tema") or "")),
+            "pro_lidi": {"text": zm["text"], "plati_od": zm.get("plati_od"), "ai": bool(zm.get("pro_obcany_ai")),
+                         "misto_id": zm.get("misto_id"), "url": zm.get("url")} if zm else None,
+        })
+    ostatni = [{"typ": "z", **z} for z in zpravy_web if z["druh"] not in DRUHY_Z_USNESENI]
+    # stabilní řazení jen podle data: uvnitř dne usnesení podle jednání a čísla, zprávy podle id
+    return sorted(polozky + ostatni, key=lambda x: x.get("datum") or "", reverse=True)

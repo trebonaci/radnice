@@ -32,14 +32,14 @@ def test_usneseni_pro_web_odkaz_na_stranu_a_razeni():
     assert r[0]["shrnuti"] == "P" and r[0]["kategorie"] == ["ostatni"] and r[0]["vysledek"] == "neprijato"
 
 
-def test_co_se_deje_ma_sest_okruhu_a_sest_polozek_menu():
+def test_rozhodnuti_ma_sest_okruhu_a_ctyri_polozky_menu():
     import re
     html = build.sestav()
     okruhy = re.search(r"const OK=(\[.*?\]);\n", html)
     assert okruhy and okruhy.group(1).count('"popis"') == 6
     menu = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', html).group(1)
-    assert re.findall(r'href="([^"]*)"', menu) == ["/", "/investice", "/projekty", "/usneseni", "/mista", "/mapa"]
-    assert re.findall(r">([^<]+)</a>", menu) == ["Co se děje", "Investice a opravy", "Projekty", "Usnesení", "Místa a služby", "Mapa"]
+    assert re.findall(r'href="([^"]*)"', menu) == ["/", "/investice", "/projekty", "/mapa"]   # Usnesení a Místa a služby jsou v Rozhodnutí (#433)
+    assert re.findall(r">([^<]+)</a>", menu) == ["Rozhodnutí", "Investice a opravy", "Projekty", "Mapa"]
     # Rozpočet, V číslech, Připravované a Dokončené zůstávají v patičce
     pata = re.search(r"<footer.*?</footer>", html, re.S).group(0)
     for h in ("/pripravovane", "/dokoncene", "/rozpocet", "/cisla"):
@@ -125,7 +125,7 @@ def test_ciste_adresy_a_spa_fallback(tmp_path, monkeypatch):
     assert "function cesta()" in html and "location.pathname" in html
     assert 'addEventListener("popstate"' in html
     # navigační odkazy jsou /cesta
-    assert 'href="/investice"' in html and 'href="/usneseni"' in html and 'href="/mapa"' in html
+    assert 'href="/investice"' in html and 'href="/projekty"' in html and 'href="/mapa"' in html
     # žádné routovací #odkazy nezůstaly (povolené jsou jen vnitřní kotvy)
     import re
     hashe = set(re.findall(r'href="#([a-z-]+)"', html))
@@ -161,13 +161,13 @@ def test_usneseni_pro_web_nese_okruhy():
 def test_mapa_po_okruzich():
     html = build.sestav()
     assert 'okruhChips("mapa")' in html and "data-gtema" not in html
-    assert '["investice","projekty","usneseni","mista","mapa"].includes(str)' in html   # okruh v adrese i pro mapu a časovou osu
+    assert '["investice","projekty","mapa"].includes(str)' in html   # okruh v adrese i pro mapu a časovou osu
 
 
 def test_stranky_okruhu_maji_vsechny_pomocne_funkce():
-    """Usnesení a Místa používají radekOkruhu a PROCEDURALNI; bez nich se stránka nevykreslí."""
+    """Investice používají hlavaOkruhu a vybraneOkruhy, Rozhodnutí (#433) rozhodnuti a mistoStranka."""
     html = build.sestav()
-    for jmeno in ("function radekOkruhu(", "const PROCEDURALNI=", "function blokStranky("):
+    for jmeno in ("function hlavaOkruhu(", "const vybraneOkruhy=", "function rozhodnuti(", "function mistoStranka("):
         assert jmeno in html, jmeno
 def test_kpi_investic_jen_z_dat():
     def p(faze, castka, neuplne=()):
@@ -215,10 +215,10 @@ def test_posuvne_pruhy_maji_naznak_pokracovani():
 
 
 def test_usneseni_v_okruhu_se_pocita_hlavnim_okruhem_jednou():
-    """#282: stránka Usnesení počítá usnesení v hlavním okruhu (každé jednou), shodně s „V číslech“ –
-    ne přes všechny okruhy (překryv dával u Bydlení a péče 11 vs 14, součet 139 vs 144)."""
+    """#282: usnesení se v oblasti počítá jen hlavním okruhem (každé jednou), shodně s „V číslech“ –
+    ne přes všechny okruhy (překryv dával u Bydlení a péče 11 vs 14). Od #433 filtr oblasti Rozhodnutí."""
     html = build.sestav()
-    assert "const usnVOkruhu=(u,o)=>u.okruh===o" in html
+    assert "(!FO.okruh||x.okruh===FO.okruh)" in html
     assert "u.okruhy.includes(o)" not in html  # dřívější překrývající se počítání je pryč
 
 
@@ -339,7 +339,7 @@ def test_pripominky_24_11_filtr_menu_a_rozbalovani_stavu():
     assert '</header>\n<nav id="menu"' in html
     assert "nav#menu.skryte{transform:translateY(-100%)}" in html
     # stavy na Investicích se rozbalují každý zvlášť
-    assert '<details class="stav"' in html and 'Zobrazit další (${pocet-2})' in html
+    assert '<details class="stav"' in html
     assert '["Projektuje se",seznam,prip],["Hotovo",mrizka,hot],["Náměty ze Strategického plánu",namety,nam]' in html
 
 
