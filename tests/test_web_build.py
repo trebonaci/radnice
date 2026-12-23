@@ -32,28 +32,24 @@ def test_usneseni_pro_web_odkaz_na_stranu_a_razeni():
     assert r[0]["shrnuti"] == "P" and r[0]["kategorie"] == ["ostatni"] and r[0]["vysledek"] == "neprijato"
 
 
-def test_rozhodnuti_ma_sest_okruhu_a_ctyri_polozky_menu():
+def test_rozhodnuti_ma_sest_okruhu_a_tri_polozky_menu():
     import re
     html = build.sestav()
     okruhy = re.search(r"const OK=(\[.*?\]);\n", html)
     assert okruhy and okruhy.group(1).count('"popis"') == 6
     menu = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', html).group(1)
-    assert re.findall(r'href="([^"]*)"', menu) == ["/", "/projekty"]   # Rozhodnutí (#433) a Projekty (#434)
-    assert re.findall(r">([^<]+)</a>", menu) == ["Rozhodnutí", "Projekty"]
-    # Peníze (#435) jsou v patičce; /rozpocet a /cisla na ně vedou
+    assert re.findall(r'href="([^"]*)"', menu) == ["/", "/projekty", "/penize"]   # #437
+    assert re.findall(r">([^<]+)</a>", menu) == ["Rozhodnutí", "Projekty", "Peníze"]
+    # Peníze (#435) jsou i v patičce; /rozpocet a /cisla na ně vedou
     pata = re.search(r"<footer.*?</footer>", html, re.S).group(0)
     assert 'href="/penize"' in pata
     assert "Tailwind" not in html and "fonts.googleapis" not in html and "cdn." not in html
 
 
-def test_datum_posledniho_dokladu_a_filtr_bez_zelene_tecky():
-    """#283: seznamová karta akce ukazuje datum posledního dokladu („Naposledy“); aktivní filtr má
-    výplň + podsvícení (okruh ve své barvě), ne zelenou tečku vlevo."""
+def test_datum_posledniho_dokladu():
+    """#283: položka seznamu projektů ukazuje datum posledního dokladu („Naposledy“)."""
     html = build.sestav()
     assert 'class="od-datum"' in html and "Naposledy" in html
-    # zelená (limetková) tečka u aktivního filtru je potlačená; aktivní okruh je ve své barvě + podsvícení
-    assert ".chips button.on::before,.okr a.on::before{content:none}" in html
-    assert ".okr a.on{background:var(--ok" in html and "box-shadow:0 0 0 3px var(--ok-tint" in html
 
 
 def test_ai_je_znacka_ne_opakovana_veta_a_tlacitko_nahoru():
@@ -214,13 +210,18 @@ def test_lhuta_ze_smlouvy_se_v_seznamu_projektu_escapuje():
     assert "${esc(t.citace)}" in radek and "${t.citace}" not in radek
 
 
-def test_posuvne_pruhy_maji_naznak_pokracovani():
-    """#282: vodorovně posuvné pruhy (menu, hero okruhy, filtry) mají náznak, že pokračují –
-    pravý okraj zeslábne (mask) a tenký posuvník místo úplně skrytého (scrollbar-width:none)."""
+def test_filtry_jsou_pod_jednim_tlacitkem_a_nic_se_neposouva_do_strany():
+    """#437: na mobilu filtry rozbaluje jedno tlačítko s aria-expanded; menu ani filtry nejsou posuvné řady."""
+    import re
     html = build.sestav()
-    assert "scrollbar-width:none" not in html  # skrytý posuvník bez náhrady je pryč
-    # fade na pravém okraji aspoň u menu a hero pruhu okruhů
-    assert html.count("mask-image:linear-gradient(to right") >= 3
+    assert 'class="filtry-tl" aria-expanded="${filtryOtevrene}" aria-controls=' in html
+    assert ".filtry-tl[aria-expanded=true]+.filtry{display:flex}" in html
+    for pravidlo in re.findall(r"(?:nav#menu|\.chips|\.filtry)[^{}]*\{[^}]*\}", html):
+        assert "overflow-x" not in pravidlo and "nowrap" not in pravidlo, pravidlo
+
+
+def test_jak_vznika_prehled_neni_na_strance_dvakrat():
+    assert "body[data-str=jak] .pata #paticka{display:none}" in build.sestav()
 
 
 def test_usneseni_v_okruhu_se_pocita_hlavnim_okruhem_jednou():

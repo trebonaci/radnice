@@ -21,11 +21,13 @@ PRED = "<script>window.T=new URLSearchParams(location.search)</script>"
 # po webu: klik=<selektor>[|<selektor>] klepne, vse=1 zobrazí celý seznam; výsledek se zapíše na <body>
 PO = """<script>{
   for(const s of (T.get("klik")||"").split("|").filter(Boolean)) document.querySelector(s).click();
+  if(T.get("vyber")){const [id,v]=T.get("vyber").split(":");const s=document.querySelector("#"+id);s.value=v;s.dispatchEvent(new Event("change"));}
   if(T.get("vse")) for(let b;(b=document.querySelector("[data-pvic]"));) b.click();
   const stisk=a=>[...document.querySelectorAll(`[data-${a}][aria-pressed=true]`)].map(b=>b.dataset[a]).join();
+  const vybrano=id=>document.querySelector("#"+id)?.value||"";
   const ids=s=>[...document.querySelectorAll(s)].map(e=>e.dataset.pid||e.dataset.gisProject).join(" ");
   const d=document.body.dataset;
-  d.url=location.pathname+location.search; d.stav=stisk("pstav"); d.okruh=stisk("pokruh"); d.zobr=stisk("pzobr");
+  d.url=location.pathname+location.search; d.stav=vybrano("pstav"); d.okruh=vybrano("pokruh"); d.zobr=stisk("pzobr");
   d.seznam=ids(".psez>li"); d.mapa=ids(".gis-list [data-gis-project]");
   d.fokus=[...document.querySelectorAll(".psez>li")].indexOf(document.activeElement);
   d.zpet=document.querySelector(".zpet a")?.getAttribute("href")||"";
@@ -97,7 +99,7 @@ def test_mapa_ukazuje_totez_co_seznam(web, adresa):
 
 
 def test_zmena_filtru_v_mape_zmeni_mapu(web):
-    mapa, _ = _otevri(web + "/projekty?mapa=1", klik='[data-pstav="hotovo"]')
+    mapa, _ = _otevri(web + "/projekty?mapa=1", vyber="pstav:hotovo")
     seznam, _ = _otevri(web + "/projekty?stav=hotovo", vse=1)
     assert sorted(mapa["mapa"].split()) == sorted(seznam["seznam"].split())
 
