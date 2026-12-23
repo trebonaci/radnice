@@ -154,7 +154,7 @@ def test_zobrazit_dalsi_preda_fokus_prvni_nove_polozce(web):
 
 def test_prazdny_vyber_netvrdi_ze_projekt_neexistuje(web):
     _, dom = _otevri(web + "/projekty?q=xyzxyzxyz")
-    assert "Neznamená to, že takový projekt neexistuje." in dom
+    assert "Mezi projekty, které sledujeme, takový není. Neznamená to, že neexistuje." in dom
 
 
 def test_stare_adresy_rozpoctu_a_cisel_vedou_na_penize(web):

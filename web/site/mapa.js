@@ -57,7 +57,7 @@ function gisHtml() {
     '</ul></div><p class="pozn">Přerušovaná značka označuje přibližnou polohu. Čára ukazuje ulici či trasu, rozsah prací ověřte v dokladech.</p></div>' +
     '<div class="gis-panel"><section class="gis-overlap" tabindex="-1" aria-label="Akce v okolí vybraného bodu"></section>' +
     '<section class="gis-card" tabindex="-1" aria-label="Vybraná akce"></section>' +
-    '<section class="gis-results"><h2>Výsledky</h2><div class="gis-list"></div></section></div></div>';
+    '<section class="gis-results"><h2>Projekty podle oblastí</h2><div class="gis-list"></div></section></div></div>';
 }
 
 function gisSymbol(entry) {
@@ -77,7 +77,7 @@ function gisCard(entry) {
   if (type === "investice") {
     [priceLabel,amount] = hlavni(p);
     href = "/" + p.id;
-    linkLabel = "Detail a doklady";
+    linkLabel = "Průběh, ceny a doklady";
   } else if (type === "zasobnik") {
     const preparation = p.cena_pripravy?.smlouvy;
     if (preparation) {
@@ -320,7 +320,7 @@ function openGis(el) {
       const tiles = podklady["Mapa"].addTo(map);
       L.control.layers(podklady, null, {position:"topright", collapsed:false}).addTo(map);
       for (const vrstva of Object.values(podklady))
-        vrstva.on("tileerror",() => { message.textContent = "Část podkladové mapy se nepodařilo načíst. Značky a seznam jsou dál k dispozici."; });
+        vrstva.on("tileerror",() => { message.textContent = "Část podkladové mapy se nepodařilo načíst. Značky a seznam fungují dál."; });
       layers = L.featureGroup().addTo(map);
       redrawMap();
       vyrez();
@@ -347,7 +347,7 @@ function openGis(el) {
     const mapped = filtered.filter(p => p.geometry);
     summary.textContent = filtered.length ?
       "V mapě " + mapped.length + " z " + filtered.length + " · bez doložené polohy " + (filtered.length - mapped.length) :
-      "Mezi projekty, které sledujeme, jsme k tomuto výběru nic nepřiřadili.";
+      "Mezi projekty, které sledujeme, takový není. Neznamená to, že neexistuje.";
     // po oblastech; v oblasti nejdřív akce se značkou
     result.innerHTML = OK.map(o => {
       const v = filtered.filter(p => p.okruh === o.id);
