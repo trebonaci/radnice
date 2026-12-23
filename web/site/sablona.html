@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Co se děje na radnici v Třeboni – Třeboňáci</title>
+<title>Co se rozhodlo na radnici v Třeboni – Třeboňáci</title>
 <link rel="icon" href="/obr/logo-trebonaci.jpg">
 <link rel="alternate" type="application/atom+xml" title="Otevřená radnice – co se děje v Třeboni" href="/feed.xml">
 <style>
@@ -462,7 +462,7 @@ __GISCSS__
 .zpr p{margin:0 0 4px;font-size:14px;color:var(--ink)}
 .zpr .cena{font-size:13.5px;font-weight:600}
 .zpr .zdr{display:grid;gap:6px;margin:10px 0 0}
-.okruh .zpr .zdr a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start;
+.okruh .zpr .zdr a,.rozh .zdr a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:start;
   width:100%;margin:0;padding:9px 10px;border:0;border-inline-start:3px solid currentColor;
   border-radius:var(--rounded);background:var(--doklad-bg,#f1f5f9);color:var(--doklad-ink,#334155);
   font-size:13px;line-height:1.45;overflow-wrap:anywhere}
@@ -478,6 +478,12 @@ __GISCSS__
 .zpr .sk>summary,.zpr .sk>.skn{font:700 14.5px var(--font-h);cursor:pointer}
 .zpr .sk ul{list-style:none;margin:6px 0 0;padding:0 0 0 12px;border-left:3px solid var(--border-subtle)}.zpr .sk ul li{padding:6px 0}
 .zpr .pri{border-left:3px solid var(--category-stavba);padding-left:10px}
+/* seznam Rozhodnutí (#433) */
+.rozh .lidi{font-weight:600}.rozh .kde{font-size:13.5px}.rozh small.usn{display:block;font-size:13px;color:var(--mute);margin-top:4px}.rozh small.usn a{color:inherit}
+.rozh .np{display:inline-block;font-size:12px;font-weight:700;color:var(--k-soutez);border:1px solid currentColor;border-radius:var(--r-pill);padding:0 7px;margin-left:6px}
+.zpr>li.cil{outline:3px solid var(--blue-light);outline-offset:2px}.rozh>li:focus{outline:2px solid var(--blue-light)}
+.zp-filtr .prep{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:4px 0 2px}.zp-filtr .prep input{margin-right:6px}
+.vic{text-align:center;margin:14px 0}.misto h2{font:700 18px var(--font-h);margin:20px 0 8px}
 .mista-data{margin:26px 0 6px}.mista-data h2{margin:0 0 4px}.mista-data p{margin:0 0 10px;max-width:64ch;color:var(--mute)}
 /* Investice a opravy: karty akcí podle návrhu (23. 11. 2026) */
 .ak-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:16px 0 20px}
@@ -662,11 +668,11 @@ __GISCSS__
  .pj .tr{height:30px}.pj .tr button.u{top:6px;height:18px}.pj .tr i.plan,.pj .tr i.skluz{top:6px;height:18px}}
 </style></head><body>
 <header class="lista"><div class="hl"><a class="zn" href="https://trebonaci.cz" aria-label="Třeboňáci – hlavní web"><img src="/obr/logo-trebonaci.jpg" alt=""></a><div class="zn-col"><a class="zn-name" href="https://trebonaci.cz"><b>Třeboňáci</b> <span>· Otevřená radnice</span></a><a class="podpora" href="https://www.starostove.cz" target="_blank" rel="noopener">s podporou Starostů</a></div><span class="bd">__STITEK__</span></div></header>
-<nav id="menu" aria-label="Sekce"><a href="/">Co se děje</a><a href="/investice">Investice a opravy</a><a href="/projekty">Projekty</a><a href="/usneseni">Usnesení</a><a href="/mista">Místa a služby</a><a href="/mapa">Mapa</a></nav>
+<nav id="menu" aria-label="Sekce"><a href="/">Rozhodnutí</a><a href="/investice">Investice a opravy</a><a href="/projekty">Projekty</a><a href="/mapa">Mapa</a></nav>
 <header class="band"><div class="wrap">
 <div class="hero"><div>
-<span class="eyebrow">Sledujeme pro vás</span><h1>Co se děje na <em>radnici v Třeboni</em></h1><p class="lead">Co se staví, co radnice rozhodla a co se mění ve službách – v šesti okruzích, nejnovější nahoře. U každého údaje je odkaz na dokument.</p></div>
-<div id="hero-medailon"></div></div><div id="hero-kpi"></div></div></header>
+<span class="eyebrow">Sledujeme pro vás</span><h1>Co se rozhodlo na <em>radnici v Třeboni</em></h1><p class="lead">Usnesení rady a zastupitelstva, smlouvy, zakázky a změny rozpočtu v jednom seznamu, nejnovější nahoře. U každého údaje je odkaz na dokument.</p></div>
+</div></div></header>
 <main class="band" style="padding-top:18px"><div class="wrap"><p class="vyd">Přehled připravují <b>Třeboňáci</b> z veřejných dokumentů města · data k __DATUM__ · <a href="#paticka" data-paticka>Jak vzniká přehled</a></p></div><div class="wrap" id="karty"></div>
 </main>
 <footer class="pata"><div class="wrap"><div class="sl-pat"><div><h2>Třeboňáci · Otevřená radnice</h2><p>Co a jak se v Třeboni děje: investice, rozhodnutí a změny ve službách z veřejných dokumentů města.</p><p><a href="https://trebonaci.cz">trebonaci.cz</a></p><p>Sledujte nás: <a href="https://www.facebook.com/trebonaci" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/trebonaci" target="_blank" rel="noopener">Instagram</a></p><p>Odběr novinek: <a href="/feed.xml">RSS / Atom feed</a> <small class="pozn">(do čtečky nebo e-mailové služby)</small></p></div>
@@ -684,14 +690,13 @@ const ILU=__ILUSTRACE__;   // ilustrační obrázky akcí (#396): web/site/obr/a
 const M=__MISTA__;
 const ZM=__ZMENY__;
 const OK=__OKRUHY__;
-const ZP=__ZPRAVY__;
 const OKN=Object.fromEntries(OK.map(o=>[o.id,o]));
 // vybraný okruh (audit 23. 11. 2026): je v adrese (#investice/skoly) a pamatuje se mezi stránkami
 const FO={okruh:""};
 const H=__HARMONOGRAM__;
 const HARM=H;
 const U=__UKAZATELE__;
-const US=__USNESENI__;
+const R=__ROZHODNUTI__;   // seznam Rozhodnutí (#433), web/zpravy.py:rozhodnuti_pro_web
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kc=v=>v==null?"–":Math.abs(v)>=1e6?(v/1e6).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil. Kč":new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:0}).format(v)+" Kč";
 const kcp=v=>v==null?"–":new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:0}).format(v)+" Kč";
@@ -1217,7 +1222,7 @@ function sloupce(u,rada,f=cis){const max=Math.max(1,...rada.map(r=>r.hodnota));
 function zdrojUk(u){const o=u.obdobi||{};const obd=o.od&&o.do?` Období: ${dat(o.od)} – ${dat(o.do)}.`:"";
   return `<p class="pozn">${esc(u.definice)}${u.srovnatelnost?" "+esc(u.srovnatelnost):""}${obd} Zdroj: ${(u.zdroj||[]).map(z=>`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.nazev)}</a>`).join(", ")}.</p>`;}
 const UKV={
-  "usneseni-okruhy":u=>`<div class="vel">${cis(u.celkem)}<small>usnesení</small></div>${sloupce(u,u.hodnota.map(r=>({...r,odkaz:"/usneseni/"+r.klic})))}<p><a href="/usneseni">Všechna rozhodnutí →</a></p>`,
+  "usneseni-okruhy":u=>`<div class="vel">${cis(u.celkem)}<small>usnesení</small></div>${sloupce(u,u.hodnota)}<p><a href="/">Všechna rozhodnutí →</a></p>`,
   "investice-rozpocet":u=>`<div class="vel">${kc(u.po_zmenach)}<small>na investice po změnách, bez rezervy</small></div>${sloupce(u,u.hodnota,kc)}<p><a href="/rozpocet">Rozpočet po položkách →</a></p>`,
   "jednani":u=>sloupce(u,u.hodnota),
   "investicni-akce":u=>sloupce(u,u.hodnota),
@@ -1228,79 +1233,77 @@ function cisla(){
   return `<section><h1 class="st" tabindex="-1">V číslech</h1><p class="pozn" style="font-size:15px;max-width:62ch">Co rada a zastupitelstvo schválily, kolik smluv a zakázek město a jeho společnosti uzavírají a komu jdou dotace. Počty a součty počítá testovaný kód ze zveřejněných dat.</p>
   ${Object.keys(UKV).map(k=>U.find(u=>u.id===k)).filter(Boolean).map(u=>`<div class="uk"><h3>${esc(u.nazev)}</h3>${UKV[u.id](u)}${zdrojUk(u)}</div>`).join("")}</section>`;}
 
-// ---------- usnesení rady a zastupitelstva (#usneseni, #198) ----------
-
-const FU={organ:"",oblast:"",hledat:"",kat:""};
-// každé usnesení se počítá jednou – ve svém hlavním okruhu, shodně s „V číslech“ (jinak 11 vs 14, #282);
-// všechny okruhy usnesení zůstávají jako štítky u položky, takže se dá dohledat i přes věcný okruh
-const usnVOkruhu=(u,o)=>u.okruh===o;
-function usneseniFiltr(){const t=koreny(FU.hledat);
-  return US.filter(u=>(!FU.organ||u.organ===FU.organ)&&(!FO.okruh||usnVOkruhu(u,FO.okruh))&&(!FU.oblast||temataU(u).includes(FU.oblast))&&(!FU.kat||u.kategorie.includes(FU.kat))
-    &&(!t.length||t.every(w=>bezDia([u.tema,u.shrnuti,u.cislo].join(" ")).includes(w))));}
-function usneseniSeznam(rr){const r=rr||usneseniFiltr();const jd=[...new Set(r.map(u=>u.jednani_id))];
-  const filtr=!rr&&(FU.organ||FU.oblast||FU.hledat||FU.kat);
-  const hl=rr?"":`<p class="pocet" aria-live="polite">${pl(r.length,"usnesení","usnesení","usnesení")}${r.some(u=>u.vysledek==="neprijato")?` · z toho ${pl(r.filter(u=>u.vysledek==="neprijato").length,"nepřijaté","nepřijatá","nepřijatých")}`:""}${filtr?` · <button class="tl" data-uzrusit>Zrušit filtry</button>`:""}</p>`;
-  if(!r.length)return hl+`<div class="sez prazdne"><p style="margin:0 0 10px">Žádné usnesení neodpovídá výběru.</p><button data-uzrusit>Zrušit filtry a hledání</button></div>`;
-  return hl+jd.map(id=>{const us=r.filter(u=>u.jednani_id===id);const a=us[0];const z=a.organ==="zastupitelstvo";
-    return `<section class="jd"><h2>${z?"Zastupitelstvo":"Rada"} ${dat(a.datum)}<small>${a.jednani_cislo?`${a.jednani_cislo}. jednání · `:""}${pl(us.length,"usnesení","usnesení","usnesení")}${a.zapis?` · <a href="${esc(a.zapis)}" target="_blank" rel="noopener">zápis (PDF)</a>`:""}</small></h2>
-    <ul class="us">${us.map(u=>`<li id="${u.id}" class="box">${rr?"":`<span class="tm">${[...new Set(u.okruhy.map(o=>OKN[o]?.nazev).filter(Boolean))].map(esc).join(" · ")}</span>`}<b>${esc(u.tema||u.cislo)}${u.vysledek==="neprijato"?'<span class="np">nepřijato</span>':u.vysledek==="castecne"?'<span class="np">přijato jen zčásti</span>':""}</b>${u.shrnuti?`<p>${esc(u.shrnuti)}</p>`:""}
-     <small>${u.url?`<a href="${esc(u.url)}" target="_blank" rel="noopener">Usnesení ${esc(u.cislo)}${u.strana?`, str. ${u.strana} zápisu`:""} ↗</a>`:esc(u.cislo)}${u.shrnuti_ai||u.tema_ai?' <span class="ai-znacka" title="Název a shrnutí píše AI; závazné je znění v zápisu, citaci ověřuje kód">AI</span>':""}</small></li>`).join("")}</ul></section>`;}).join("");}
-// jeden způsob, jak psát počet usnesení, na všech stránkách (#202)
-function pocetUsneseni(){const n=US.filter(u=>u.vysledek==="neprijato").length;return `${pl(US.length,"usnesení","usnesení","usnesení")}${n?` (${US.length-n} přijatých, ${n} nepřijaté)`:""}`;}
-function usneseniBlok(o){const r=US.filter(u=>usnVOkruhu(u,o.id));
-  const nahled=`<ol>${r.filter(u=>!PROCEDURALNI.test(u.tema||"")).slice(0,2).map(u=>radekOkruhu({druh:"",datum:u.datum,kdo:u.organ==="zastupitelstvo"?"zastupitelstvo":"rada",nazev:u.tema||u.cislo,href:"/"+u.id})).join("")}</ol>`;
-  return blokStranky(o,r.length,nahled,usneseniSeznam(r));}
-const usneseniObsah=()=>FU.hledat||FU.kat?usneseniSeznam():`<div class="okruhy">${vybraneOkruhy().map(usneseniBlok).join("")}</div>`;
-function kpiUsneseni(){
-  const ne=US.filter(u=>u.vysledek==="neprijato").length,ano=US.length-ne;
-  const zm=US.filter(u=>u.organ==="zastupitelstvo").length;
-  return `<div class="kpis ak-kpi">
-   <div class="kpi"><span>Celkem usnesení</span><b>${cis(US.length)}</b><small>ze zápisů rady a zastupitelstva</small></div>
-   <div class="kpi"><span>Přijato</span><b>${cis(ano)}</b><small>${ne?`${pl(ne,"usnesení nebylo přijato","usnesení nebyla přijata","usnesení nebylo přijato")}`:"všechna usnesení byla přijata"}</small></div>
-   <div class="kpi"><span>Zastupitelstvo</span><b>${cis(zm)}</b><small>zbylých ${cis(US.length-zm)} přijala rada města</small></div>
-   <div class="kpi"><span>S doslovnou citací</span><b>${cis(US.filter(u=>u.strana).length)}</b><small>shrnutí ověřené kódem proti zápisu</small></div></div>`;}
-function usneseniStranka(){
-  const d=US.map(u=>u.datum).filter(Boolean).sort();
-  return `<section><span class="eyebrow">Auditní stopa samosprávy</span><h1 class="st" tabindex="-1">Usnesení rady a zastupitelstva</h1>
-  <p class="pozn" style="max-width:64ch;margin-top:0">${pocetUsneseni()} z jednání od ${dat(d[0])} do ${dat(d.at(-1))}, srozumitelně a s odkazem na stranu zápisu.</p>
-  ${kpiUsneseni()}
-  <div class="hledani"><label class="sr" for="uq">Hledat v rozhodnutích</label><input id="uq" type="search" autocomplete="off" placeholder="Hledat v rozhodnutích (ulice, budova, téma…)" value="${esc(FU.hledat)}"></div>
-  ${okruhChips("usneseni")}
-  ${FU.kat?`<p class="pocet">Kategorie: <b>${esc(USN_NAZEV[FU.kat]||FU.kat)}</b> <button class="tl" data-uzrusit>× zrušit</button></p>`:""}
-  <div id="useznam">${usneseniObsah()}</div>
-  <p class="pozn">Názvy a shrnutí připravuje AI; každé shrnutí má doslovnou citaci, kterou kontroluje kód. Závazné je znění usnesení v zápisu.</p></section>`;}
-function usneseniOvl(el){
-  const obnov=()=>{el.querySelector("#useznam").innerHTML=usneseniObsah();};
-  el.querySelector("#uq").oninput=e=>{FU.hledat=e.target.value;obnov();};
-  el.querySelectorAll("[data-uorgan]").forEach(b=>b.onclick=()=>{FU.organ=b.dataset.uorgan;el.querySelectorAll("[data-uorgan]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});obnov();});
-  el.querySelectorAll("[data-utema]").forEach(b=>b.onclick=()=>{FU.oblast=b.dataset.utema;el.querySelectorAll("[data-utema]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});obnov();});
-  el.onclick=e=>{if(e.target.closest("[data-uzrusit]")){Object.assign(FU,{organ:"",oblast:"",hledat:"",kat:""});
-    // odkaz z „V číslech“ nese kategorii v adrese – zrušení filtrů ji musí smazat, jinak by ji render() vrátil (#179)
-    if(cesta()!=="usneseni")history.replaceState(null,"","/usneseni");render();}};
+// ---------- Rozhodnutí (#433): jeden seznam místo Co se děje, Usnesení a Míst a služeb ----------
+// Data skládá web/zpravy.py:rozhodnuti_pro_web: každé usnesení právě jednou, věta „co to mění pro lidi“
+// (data/zmeny.json) uvnitř položky, smlouvy, zakázky a dodatky jako samostatné položky. Web nic nepočítá.
+const ROZ_DRUHY=[["","Vše"],["usneseni","Usnesení"],["smlouvy","Smlouvy a zakázky"],["rozpocet","Rozpočet"]];
+const ROZ_KROK=30;
+const FR={druh:"",hledat:"",kat:"",lidi:false,proc:false,n:ROZ_KROK,cil:""};
+const MISTO=Object.fromEntries(M.map(m=>[m.id,m]));
+const rozDruh=x=>x.druh==="rozpoctove_opatreni"?(x.typ==="u"?["usneseni","rozpocet"]:["rozpocet"]):x.typ==="u"?["usneseni"]:["smlouvy"];
+const rozText=x=>x._t??=bezDia([x.titulek,x.shrnuti,x.cislo,x.pro_lidi?.text,x.jmeno_podnikatele,x.komentar?.text].filter(Boolean).join(" "));
+// procedurální usnesení (program, ověřovatelé, komise) jsou výchozí skrytá; hledání je najde vždy; odkaz /rm-… vždy
+function rozFiltr(){const t=koreny(FR.hledat);
+  return R.filter(x=>x.id===FR.cil||((!FR.druh||rozDruh(x).includes(FR.druh))&&(!FO.okruh||x.okruh===FO.okruh)
+    &&(!FR.kat||x.typ==="u"&&x.kategorie.includes(FR.kat))&&(!FR.lidi||x.pro_lidi)&&(!x.proc||FR.proc||t.length)
+    &&(!t.length||t.every(w=>rozText(x).includes(w)))));}
+function rozUsneseni(x,naMiste){const v=x.pro_lidi;const m=!naMiste&&v?.misto_id&&MISTO[v.misto_id];const pr=P.filter(q=>(q.usneseni||[]).some(z=>z.id===x.id));   // usnesení může patřit k více projektům
+  const stav=x.vysledek==="neprijato"?' <span class="np">nepřijato</span>':x.vysledek==="castecne"?' <span class="np">přijato jen zčásti</span>':"";
+  return `<li id="${esc(x.id)}" class="o-${esc(x.okruh)}${x.id===FR.cil?" cil":""}" tabindex="-1"><div class="hl2"><span class="pill ${esc(x.druh)}">${DRUH_NAZEV[x.druh]||"Usnesení"}</span><span>${dat(x.datum)} · ${x.organ==="zastupitelstvo"?"zastupitelstvo":"rada"}</span>${OKN[x.okruh]?`<span>${esc(OKN[x.okruh].nazev)}</span>`:""}${x.proc?"<span>procedurální</span>":""}${x.jistota==="naše propojení"?"<span>naše propojení</span>":""}</div>
+   <b class="t">${esc(x.titulek)}${stav}</b>
+   ${v?`<p class="lidi"><b>Co to mění pro lidi:</b> ${esc(v.text)}${v.plati_od?` <b>Platí od ${dat(v.plati_od)}.</b>`:""}${v.ai?' <span class="ai-znacka" title="Větu píše AI; citaci ověřuje kód, závazné je znění ve zdroji">AI</span>':""}</p>`:""}
+   ${x.shrnuti&&x.shrnuti!==v?.text?`<p>${esc(x.shrnuti)}</p>`:""}${zprCastky(x)}
+   ${m?`<p class="kde">Místo: <a href="/misto-${esc(m.id)}">${esc(rozepis(m.nazev))}</a></p>`:""}${pr.length?`<p class="kde">${pr.length>1?"Projekty":"Projekt"} (naše propojení): ${pr.map(p=>`<a href="/${esc(p.id)}">${esc(p.nazev)}</a>`).join(", ")}</p>`:""}
+   <small class="usn">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Usnesení ${esc(x.cislo)}${x.strana?`, str. ${x.strana} zápisu`:""} ↗</a>`:esc(x.cislo)}${x.shrnuti_ai||x.titulek_ai?' <span class="ai-znacka" title="Název a shrnutí píše AI; závazné je znění v zápisu, citaci ověřuje kód">AI</span>':""}</small></li>`;}
+const rozPolozka=x=>x.typ==="u"?rozUsneseni(x):zprava(x);
+let rozZobrazeno=0;
+function rozSeznam(){const r=rozFiltr();const filtr=FR.druh||FR.hledat||FR.kat||FR.lidi||FR.proc||FO.okruh;
+  let n=FR.n;if(FR.cil){const i=r.findIndex(x=>x.id===FR.cil);if(i>=n)n=Math.ceil((i+1)/ROZ_KROK)*ROZ_KROK;}
+  rozZobrazeno=Math.min(n,r.length);
+  const hl=`<p class="pocet" aria-live="polite">${pl(r.length,"položka","položky","položek")}, nejnovější nahoře${filtr?` · <button type="button" class="tl" data-rzrusit>Zrušit filtry</button>`:""}</p>`;
+  if(!r.length)return hl+`<div class="prazdne"><p style="margin:0 0 10px">Nic neodpovídá výběru.</p><button type="button" data-rzrusit>Zrušit filtry a hledání</button></div>`;
+  return hl+`<ul class="zpr rozh">${r.slice(0,n).map(rozPolozka).join("")}</ul>`
+    +(r.length>n?`<p class="vic"><button type="button" class="tl" data-rvic>Zobrazit další (${Math.min(ROZ_KROK,r.length-n)} z ${r.length-n})</button></p>`:"");}
+// starší jednání (před 1. 11. 2026) bere pipeline/sestav.py jen výběrově, proto se netvrdí pokrytí celých let
+function usnPokryti(){return `<p class="pozn">Usnesení máme soustavně od listopadu 2026. Ze starších jednání jsou tu jen některá, a z nich hlavně to, co se týká investic. Když tu starší rozhodnutí nenajdete, neznamená to, že nepadlo. Ze smluv a dodatků tu jsou ty, které se týkají sledovaných projektů, a z ostatních jen ty od 500 000 Kč. Všechny zveřejněné smlouvy najdete v <a href="https://smlouvy.gov.cz/" target="_blank" rel="noopener">registru smluv</a>.</p>`;}
+function rozhodnuti(){
+  const ch=(attr,akt,pol)=>pol.map(([v,n])=>`<button type="button" data-${attr}="${v}" class="${akt===v?"on":""}" aria-pressed="${akt===v}">${n}</button>`).join("");
+  return usnPokryti()+`<div class="zp-filtr">
+   <div class="hledani"><label class="sr" for="rq">Hledat v rozhodnutích</label><input id="rq" type="search" autocomplete="off" placeholder="Hledat (ulice, budova, téma, číslo usnesení…)" value="${esc(FR.hledat)}"></div>
+   <div class="jmeno">Druh</div><nav class="chips" aria-label="Druh">${ch("rdruh",FR.druh,ROZ_DRUHY)}</nav>
+   <div class="jmeno">Oblast</div>${okruhChips("deje")}
+   <div class="prep"><label><input type="checkbox" data-rlidi${FR.lidi?" checked":""}> Jen co mění něco pro lidi</label><label><input type="checkbox" data-rproc${FR.proc?" checked":""}> I procedurální (program jednání, ověřovatelé, komise)</label></div>
+   ${FR.kat?`<p class="pocet">Kategorie: <b>${esc(USN_NAZEV[FR.kat]||FR.kat)}</b> <button type="button" class="tl" data-rkat>× zrušit</button></p>`:""}
+  </div>
+  <div id="rseznam">${rozSeznam()}</div>
+  <p class="pozn">Názvy a shrnutí usnesení připravuje AI; každé shrnutí má doslovnou citaci, kterou kontroluje kód. Závazné je znění ve zdroji.</p>`;}
+function rozhodnutiOvl(el){
+  const obnov=()=>{FR.cil="";FR.n=ROZ_KROK;el.querySelector("#rseznam").innerHTML=rozSeznam();};
+  const q=el.querySelector("#rq");q.oninput=()=>{FR.hledat=q.value;obnov();};
+  el.querySelectorAll("[data-rdruh]").forEach(b=>b.onclick=()=>{FR.druh=b.dataset.rdruh;
+    el.querySelectorAll("[data-rdruh]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});obnov();});
+  el.querySelector("[data-rlidi]").onchange=e=>{FR.lidi=e.target.checked;obnov();};
+  el.querySelector("[data-rproc]").onchange=e=>{FR.proc=e.target.checked;obnov();};
+  el.onclick=e=>{
+    if(e.target.closest("[data-rvic]")){const pred=rozZobrazeno;FR.n=pred+ROZ_KROK;el.querySelector("#rseznam").innerHTML=rozSeznam();
+      el.querySelectorAll("#rseznam .rozh>li")[pred]?.focus({preventScroll:true});return;}   // fokus na první nově zobrazenou položku
+    if(e.target.closest("[data-rzrusit]")){Object.assign(FR,{druh:"",hledat:"",kat:"",lidi:false,proc:false,n:ROZ_KROK,cil:""});FO.okruh="";
+      if(cesta())history.replaceState(null,"","/");render();return;}
+    if(e.target.closest("[data-rkat]")){FR.kat="";obnov();el.querySelector("[data-rkat]").parentNode.remove();}};
 }
-
-// ---------- místa a služby + co se mění (#mista, #183) ----------
-const ZMP=Object.fromEntries(ZM.map(z=>[z.id,z]));
-function zmRadek(z,sMistem){const m=sMistem&&z.misto_id?M.find(x=>x.id===z.misto_id):null;const str=stranaPdf(z.url);
-  const kde=`Usnesení ${z.organ==="zastupitelstvo"?"zastupitelstva":"rady"} z ${dat(z.datum)}${str?", str. "+str:""}`;
-  return `<li><span class="d">${dat(z.datum)}</span><span>${m?`<a href="/misto-${m.id}"><b>${esc(m.nazev)}</b></a><br>`:""}${esc(z.text)}<small>${z.plati_od?"<b>Platí od "+dat(z.plati_od)+".</b> ":""}${z.url?`<a href="${esc(z.url)}" target="_blank" rel="noopener">${kde}</a>`:kde} (${esc(z.usneseni_cislo)})${z.pro_obcany_ai?' <span class="ai-znacka" title="Shrnutí píše AI; citaci ověřuje kód, závazné je znění ve zdroji">AI</span>':""}</small></span></li>`;}
-function kartaMista(m){return `<article class="ms" id="misto-${m.id}"><h3>${esc(rozepis(m.nazev))}</h3>${m.popis?`<p class="po">${esc(m.popis)}</p>`:""}
-   ${m.zmeny.length?`<ul class="zm">${m.zmeny.map(i=>zmRadek(ZMP[i],false)).join("")}</ul>`:'<p class="pozn">Zatím žádná změna v usneseních od září 2026.</p>'}
-   ${m.investice.length||m.zasobnik.length?`<div class="inv">${m.investice.map(i=>`<a href="/${i.id}"><b>${(FAZE[i.faze]||["Investice"])[0]}</b> · ${esc(i.nazev)}</a>`).join("")}${m.zasobnik.map(i=>`<a href="/priprava-${esc(i.id)}">Projektuje se · ${esc(i.nazev)}</a>`).join("")}</div>`:""}
-  </article>`;}
-function mistaBlok(o){
-  const ms=M.filter(m=>m.okruh===o.id).sort((a,b)=>(b.posledni_zmena||"").localeCompare(a.posledni_zmena||"")||a.nazev.localeCompare(b.nazev,"cs"));
-  const bez=ZM.filter(z=>z.okruh===o.id&&!M.some(m=>m.id===z.misto_id));
-  const nahledPol=[...ms.map(m=>{const z=ZMP[m.zmeny[0]];return {druh:"zmena",datum:z?.datum||m.posledni_zmena,nazev:rozepis(m.nazev),pod:z?z.text:"",href:"/misto-"+m.id};}),
-    ...bez.map(z=>({druh:"zmena",datum:z.datum,nazev:z.text,pod:z.organ==="zastupitelstvo"?"zastupitelstvo":"rada",href:"/mista/"+o.id}))].sort((a,b)=>(b.datum||"").localeCompare(a.datum||""));
-  const cely=ms.map(kartaMista).join("")+(bez.length?`<div class="hh">Změny bez konkrétního místa</div><div class="ms"><ul class="zm">${bez.map(z=>zmRadek(z,false)).join("")}</ul></div>`:"");
-  return blokStranky(o,ms.length+bez.length,`<ol>${nahledPol.slice(0,2).map(radekOkruhu).join("")}</ol>`,cely);}
-function mistaStranka(){
-  return `<section><span class="eyebrow">Co se mění v místech, která lidé používají</span><h1 class="st" tabindex="-1">Místa a služby</h1>
-  <p style="max-width:62ch">Co se mění v místech a službách, které lidé používají, a co se v nich staví. <a href="/mapa">Na mapě →</a></p>
-  ${okruhChips("mista")}
-  <div class="okruhy">${vybraneOkruhy().map(mistaBlok).join("")}</div></section>`;
-}
+// místo (#433): samostatná stránka /misto-<id> – popis, rozhodnutí o něm, projekty v něm, odkaz na mapu
+function mistoStranka(m){
+  const zm=new Set([...(m.zmeny||[]),...ZM.filter(z=>z.misto_id===m.id).map(z=>z.id)]);
+  const usn=new Set(ZM.filter(z=>zm.has(z.id)).map(z=>z.usneseni_id));
+  const r=R.filter(x=>x.typ==="u"&&usn.has(x.id));
+  const proj=[...m.investice.map(i=>`<a href="/${esc(i.id)}"><b>${(FAZE[i.faze]||["Investice"])[0]}</b> · ${esc(i.nazev)}</a>`),
+    ...m.zasobnik.map(i=>`<a href="/priprava-${esc(i.id)}"><b>Projektuje se</b> · ${esc(i.nazev)}</a>`)];
+  return `<div class="zpet"><a href="/">← Rozhodnutí</a></div>
+  <article class="ms misto o-${esc(m.okruh)}"><span class="eyebrow">${esc(OKN[m.okruh]?.nazev||"Místo")}</span><h1 class="st" tabindex="-1">${esc(rozepis(m.nazev))}</h1>${m.popis?`<p class="po">${esc(m.popis)}</p>`:""}
+   <h2>Co se tu mění pro lidi</h2>${r.length?`<ul class="zpr rozh">${r.map(x=>rozUsneseni(x,true)).join("")}</ul>`:'<p class="pozn">Zatím jsme z usnesení nevybrali žádnou změnu pro lidi.</p>'}
+   <p class="pozn">Další usnesení o tomto místě můžete zkusit <a href="/">vyhledat v Rozhodnutích</a>.</p>
+   <h2>Projekty</h2>${proj.length?`<div class="inv">${proj.join("")}</div>`:'<p class="pozn">K tomuto místu zatím nemáme přiřazený žádný projekt.</p>'}
+   <p><a href="/mapa${OKN[m.okruh]?"/"+esc(m.okruh):""}">Místo a projekty na mapě →</a></p></article>`;}
 // ---------- navigace: přehled (#) · detail akce (#<id>) · rozpočet investic (#rozpocet) ----------
 const STAV=[["vse","Vše"],["probiha","Probíhá"],["dokonceno","Hotovo"],["pripravuje_se","Připravuje se"],["soutezi_se","Soutěž"]];
 const F={stav:"vse",oblast:"",hledat:"",razeni:"datum",osa:""};
@@ -1328,7 +1331,7 @@ function jinde(){const t=koreny(F.hledat);if(!t.length||t.join("").length<2)retu
   if(!zp.length&&!ms.length&&!zm.length)return "";
   return `<div class="jinde"><div class="hh">Našli jsme také</div><div class="sez" style="padding:8px 22px">
    ${ms.map(m=>`<a href="/misto-${m.id}"><span><b>${esc(m.nazev)}</b><small>místo nebo služba · ${pl(m.zmeny.length,"změna","změny","změn")}</small></span></a>`).join("")}
-   ${zm.filter(z=>!ms.some(m=>m.id===z.misto_id)).slice(0,5).map(z=>`<a href="/mista"><span><b>${esc(z.text)}</b><small>rozhodnutí ${z.organ==="zastupitelstvo"?"zastupitelstva":"rady"} z ${dat(z.datum)}</small></span></a>`).join("")}
+   ${zm.filter(z=>!ms.some(m=>m.id===z.misto_id)).slice(0,5).map(z=>`<a href="/${esc(z.usneseni_id)}"><span><b>${esc(z.text)}</b><small>rozhodnutí ${z.organ==="zastupitelstvo"?"zastupitelstva":"rady"} z ${dat(z.datum)}</small></span></a>`).join("")}
    ${zp.map(x=>`<a href="/pripravovane"><span><b>${esc(x.nazev)}</b><small>připravovaný projekt – zatím bez stavby</small></span></a>`).join("")}</div></div>`;}
 function sprmText(p,kratce){const odkaz=`<a href="${SPRM_URL}" target="_blank" rel="noopener">Strategický plán rozvoje města Třeboň 2021–2030</a>`;
   if(!p.sprm?.length)return kratce?"Strategický plán: vazbu zatím neznáme":`Vazbu na aktivitu v dokumentu ${odkaz} zatím neznáme.`;
@@ -1443,7 +1446,7 @@ function prehled(){
   ${okruhChips("investice")}
   <div id="vysledky">${koreny(F.hledat).length?"":zvyraznena()}${stavbyBloky()}</div>
   <aside class="ak-box"><h2>Jak evidujeme investice</h2><p>Každá akce je karta složená z veřejných dokumentů: rozpočtu města, registru smluv, výběrových řízení v E-ZAK a usnesení rady a zastupitelstva. Fázi akce a propojení dokladů určuje náš kód, proto je u některých údajů poznámka „podle dokladů“; nejde o stanovisko města.</p>
-  <p class="od"><a href="/projekty">Projekty →</a><a href="/mapa">Investice na mapě →</a><a href="/usneseni">Usnesení →</a></p></aside>`;
+  <p class="od"><a href="/projekty">Projekty →</a><a href="/mapa">Investice na mapě →</a><a href="/">Rozhodnutí →</a></p></aside>`;
 }
 function vysledky(r,filtr){
   const pocet=`<p class="pocet" aria-live="polite">${pl(r.length,"stavba nebo oprava","stavby nebo opravy","staveb a oprav")}${filtr?` odpovídá hledání · <button class="tl" data-zrusit>Zrušit hledání</button>`:""}</p>`;
@@ -1456,9 +1459,9 @@ function detail(p){
   return `<div class="zpet"><a href="/investice">← Investice a opravy</a><span>${pred?`<a href="/${pred.id}" title="${esc(pred.nazev)}">‹ předchozí</a>`:""}${dal?`<a href="/${dal.id}" title="${esc(dal.nazev)}">další ›</a>`:""}</span></div>${karta(p)}`;
 }
 function menu(h){document.querySelectorAll("#menu a").forEach(a=>{const zak=(a.dataset.zak??=a.getAttribute("href"));
-    a.setAttribute("href",FO.okruh&&["/investice","/usneseni","/mista","/mapa"].includes(zak)?zak+"/"+FO.okruh:FO.okruh&&zak==="/"?"/deje/"+FO.okruh:zak);const on=zak.slice(1)===h;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(on){const n=a.parentNode;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}});}
+    a.setAttribute("href",FO.okruh&&["/investice","/mapa"].includes(zak)?zak+"/"+FO.okruh:FO.okruh&&zak==="/"?"/deje/"+FO.okruh:zak);const on=zak.slice(1)===h;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(on){const n=a.parentNode;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}});}
 const TITUL="Sledujeme pro vás · Třeboňáci";
-const ALIAS={harmonogram:"projekty",zasobnik:"pripravovane",stavby:"investice","casova-osa":"projekty"};   // staré adresy se přesměrují
+const ALIAS={harmonogram:"projekty",zasobnik:"pripravovane",stavby:"investice","casova-osa":"projekty",usneseni:"deje",mista:"deje"};   // staré adresy se přesměrují; Usnesení a Místa a služby → Rozhodnutí (#433)
 document.addEventListener("click",e=>{const a=e.target.closest("[data-paticka]");if(a){e.preventDefault();const f=document.getElementById("paticka");f.scrollIntoView({behavior:"smooth"});f.focus({preventScroll:true});}});
 function zobraz(el,html,h,nazev){el.onclick=null;el.innerHTML=html;document.body.dataset.str=h;document.title=nazev+" – "+TITUL;menu(h==="detail"?"investice":h);
   const t=el.querySelector("h1");if(t)t.focus({preventScroll:true});}
@@ -1486,23 +1489,13 @@ function archivProjektu(projekty){
 
 function okruhChips(str){const a=(id,n)=>{const on=FO.okruh===id;return `<a href="/${str}${id?"/"+id:""}" class="${on?"on ":""}${id?"o-"+id:""}"${on?' aria-current="true"':""}>${n}</a>`;};
   return `<nav class="chips okr" aria-label="Okruh">${a("","Vše")}${OK.map(o=>a(o.id,esc(o.nazev))).join("")}</nav>`;}
-// blok okruhu na stránce: 2 položky náhledu a „Zobrazit další“; s vybraným okruhem rovnou celý obsah
-// krátký řádek v náhledu okruhu (Usnesení, Místa a služby): druh, datum, název a jeden údaj
-const DRUH={stavba:"stavba",rozhodnuti:"rozhodnutí",zmena:"změna"};
-function radekOkruhu(x){return `<li><a href="${esc(x.href)}"><small>${x.druh?`<span class="dr ${x.druh}">${DRUH[x.druh]||""}</span> · `:""}${dat(x.datum)}${x.kdo?` · ${esc(x.kdo)}`:""}</small><b>${esc(x.nazev)}</b>${x.pod?`<small>${esc(x.pod)}</small>`:""}</a></li>`;}
-// procedurální usnesení se v náhledu okruhu nepřipomínají; stejný výběr jako pipeline/zpravy.py:PROCEDURALNI
-const PROCEDURALNI=/program\w* jednání|ověřovatel|zapisovatel|návrhov\w* komis|volba \w*\s*komis|volba členů \w*\s*komis/i;
 function hlavaOkruhu(o,pocet,odkaz){
   const nazev=odkaz?`<a href="/${document.body.dataset.cil}/${o.id}">${esc(o.nazev)}</a>`:esc(o.nazev);
   return `<div class="hlava">${ikonaOkruhu(o.id)}<div><h2 id="h-${o.id}">${nazev}</h2><p class="op">${esc(o.popis)}</p></div>
    <span class="pocet-okruhu">${pocet?pl(pocet,"položka","položky","položek"):"zatím nic"}</span></div>`;}
-function blokStranky(o,pocet,nahled,cely,vic=pocet>2){
-  if(FO.okruh)return `<section class="okruh cely o-${o.id}" id="okruh-${o.id}">${hlavaOkruhu(o,pocet,false)}<div class="telo">${pocet?cely:`<p class="nic">Zatím tu nic není.</p>`}</div></section>`;
-  return `<section class="okruh o-${o.id}" id="okruh-${o.id}">${hlavaOkruhu(o,pocet,true)}
-   <div class="telo">${pocet?nahled:`<p class="nic">Zatím tu nic není.</p>`}${vic?`<details><summary>${pocet>2?`Zobrazit další (${pocet-2})`:"Zobrazit vše"}</summary>${cely}</details>`:""}</div></section>`;}
 const vybraneOkruhy=()=>FO.okruh?[OKN[FO.okruh]]:OK;
 
-// Co se děje (#244): zprávy z data/zpravy.json (druh, datum, titulek, věta, částka, zdroj). Slučování a KPI počítá web/zpravy.py.
+// zprávy (smlouvy, zakázky, dodatky) v seznamu Rozhodnutí: druh, datum, titulek, věta, částka, zdroj; slučování dělá web/zpravy.py
 // jednoduché vlastní ikony okruhů (ne značky ani logo)
 const IKONY={
  doprava_prostor:'<path d="M3 17h18M7 17l1.6-9h6.8L17 17M9.2 8.5l-.6 8.5M14.8 8.5l.6 8.5"/>',
@@ -1512,13 +1505,9 @@ const IKONY={
  spolecnosti:'<path d="M4 20h16M6 20V7l6-3 6 3v13"/><path d="M9.5 11h1.2M13.3 11h1.2M9.5 14.5h1.2M13.3 14.5h1.2"/>',
  rozvoj_sprava:'<path d="M3.5 20h17M5 20V10l7-5 7 5v10"/><path d="M9.5 20v-5h5v5"/>'};
 const ikonaOkruhu=id=>`<span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24">${IKONY[id]||IKONY.rozvoj_sprava}</svg></span>`;
-const DRUHY_ZPRAV=[["","Všechny"],["usneseni","Usnesení"],["zmena","Změna"],["vyberove_rizeni","Výběrové řízení"],["smlouva","Smlouva"],["dodatek","Dodatek"],["rozpoctove_opatreni","Rozpočet"]];
 const DRUH_NAZEV={usneseni:"Usnesení",zmena:"Změna pro občany",vyberove_rizeni:"Výběrové řízení",smlouva:"Smlouva",dodatek:"Dodatek",rozpoctove_opatreni:"Rozpočtové opatření"};
 const CASTKA_NAZEV={smluvni:"cena podle smlouvy",dodatek:"dodatek",rozpoctove_opatreni:"změna rozpočtu"};
-const FZ={druh:""};
 const zprDruhy=z=>z.druhy||[z.druh];
-const ROK_ZPET=(()=>{const d=new Date(ZP.kpi.do);d.setFullYear(d.getFullYear()-1);return d.toISOString().slice(0,10);})();
-const zprVyber=()=>ZP.zpravy.filter(z=>z.datum>=ROK_ZPET&&(!FZ.druh||zprDruhy(z).includes(FZ.druh)));
 const ZDROJ_2P={"Zadávací profil (E-ZAK)":"zadávacího profilu (E-ZAK)","Registr smluv":"registru smluv"};
 function zprCastka(c,zdroj){if(!c)return"";const dph=c.s_dph===true?"s DPH":c.s_dph===false?"bez DPH":"DPH neuvedeno";
   return `<span class="cena">${kcp(c.hodnota)} · ${dph}${CASTKA_NAZEV[c.druh]?` (${CASTKA_NAZEV[c.druh]})`:""}${zdroj?` <small>podle ${esc(ZDROJ_2P[zdroj]||zdroj)}</small>`:""}</span>`;}
@@ -1541,65 +1530,11 @@ function zprZdroje(z){
 function zprava(z){
   const pillky=zprDruhy(z).map(d=>`<span class="pill ${d}">${DRUH_NAZEV[d]}</span>`).join(" ");
   const od=z.plati_od?` · platí od ${dat(z.plati_od)}`:"";
-  return `<li><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
+  return `<li class="o-${esc(z.okruh)}" tabindex="-1"><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
    <b class="t">${esc(z.titulek)}</b>${z.komentar?`<p class="kom" title="${esc(z.komentar.citace)}">${esc(z.komentar.text)} ${z.komentar.komentar_ai?'<span class="ai-znacka" title="Komentář píše AI z textu dodatku; doslovnou citaci ověřuje kód, závazné je znění dodatku">AI</span>':""}</p>`:""}<p>${esc(z.shrnuti)}${z.jmeno_podnikatele?` <span class="pozn">Dodavatel: ${esc(z.jmeno_podnikatele)}.</span>`:""}</p>${zprCastky(z)}${zprZdroje(z)}${z.shrnuti_ai?`<span class="ai-znacka" title="Větu píše AI; závazné je znění ve zdroji, citaci ověřuje kód">AI</span>`:""}</li>`;}
-// zprávy k jedné akci ve stejný den jsou pod jejím názvem (jedna položka bloku)
-function zprJednotky(v){const out=[];const sk=new Map();
-  for(const z of v){if(z.skupina){let g=sk.get(z.skupina.id);if(!g){g={skupina:z.skupina,zpravy:[]};sk.set(z.skupina.id,g);out.push(g);}g.zpravy.push(z);}else out.push({zpravy:[z]});}
-  return out;}
-function zprJednotka(j){if(!j.skupina)return zprava(j.zpravy[0]);
-  const n=j.zpravy.length;return `<li class="sk"><details open><summary>${esc(j.skupina.nazev)} · ${dat(j.zpravy[0].datum)} · ${pl(n,"nový dokument","nové dokumenty","nových dokumentů")}</summary><ul class="zpr">${j.zpravy.map(zprava).join("")}</ul></details></li>`;}
-function blokOkruhu(o,vyber){const v=zprJednotky(vyber.filter(z=>z.okruh===o.id));const pocet=vyber.filter(z=>z.okruh===o.id).length;
-  const hlava=FO.okruh?esc(o.nazev):`<a href="/deje/${o.id}">${esc(o.nazev)}</a>`;
-  const prvni=v.slice(0,2),dalsi=v.slice(2,FO.okruh?200:22);
-  return `<section class="okruh${FO.okruh?" cely":""} o-${o.id}" id="okruh-${o.id}" aria-labelledby="h-${o.id}">
-   <div class="hlava">${ikonaOkruhu(o.id)}<div><h2 id="h-${o.id}">${hlava}</h2><p class="op">${esc(o.popis)}</p></div>
-   <span class="pocet-okruhu">${pocet?pl(pocet,"zpráva","zprávy","zpráv"):"zatím nic"}</span></div>
-   <div class="telo">${v.length?`<ul class="zpr">${prvni.map(zprJednotka).join("")}</ul>`:`<p class="nic">Zatím nic nového.</p>`}
-   ${dalsi.length?`<details><summary>Zobrazit další (${dalsi.length})</summary><ul class="zpr">${dalsi.map(zprJednotka).join("")}</ul>${v.length>dalsi.length+2?`<p class="nic"><a href="/deje/${o.id}">Celý okruh (${v.length}) →</a></p>`:""}${v.length>dalsi.length+2?`<p class="nic">Starší zprávy najdete na stránkách Investice a opravy, Usnesení a Místa a služby.</p>`:""}</details>`:""}</div>
-  </section>`;}
-// hero: medailon s počtem zpráv za 30 dní a pruh okruhů (návrh 23. 11. 2026)
-function heroMedailon(){const k=ZP.kpi;
-  return `<div class="medailon"><span class="l">Aktivní sledování</span><b>${cis(k.celkem)}</b><span>${k.celkem===1?"zpráva":"zpráv"} za ${k.dni} dní</span><span>ze šesti okruhů</span></div>`;}
-function kpiDny(){const k=ZP.kpi;
-  return `<h2 class="sr">Zprávy za posledních ${k.dni} dní podle okruhů</h2><div class="kpi-dny" role="list">`+
-   OK.map(o=>`<a role="listitem" href="/deje/${o.id}" class="o-${o.id}${FO.okruh===o.id?" on":""}"><span>${esc(o.nazev)}</span><b>${k.okruhy[o.id]??0}</b><small>zpráv za ${k.dni} dní</small></a>`).join("")+
-   `</div>`;}
-// pruh rozložení všech zpráv po okruzích: šířka podle počtu, barva podle pořadí okruhu
+// barvy okruhů (pruh rozložení na úvodu zanikl v #433; úklid v kroku 6 návrhu)
 // stejné hodnoty jako třídy .o-<okruh> v CSS výše (hlídá tests/test_web_build.py)
 const BARVY_OKRUHU={doprava_prostor:"#ea580c",bydleni_pece:"#9333ea",skoly:"#0369a1",sport_kultura:"#059669",spolecnosti:"#be123c",rozvoj_sprava:"#166534"};
-function rozlozeni(vyber){const po=OK.map(o=>[o,vyber.filter(z=>z.okruh===o.id).length,BARVY_OKRUHU[o.id]||"var(--tertiary)"]).filter(([,n])=>n);
-  if(!po.length)return "";
-  return `<div class="rozlozeni" role="img" aria-label="Rozložení zpráv po okruzích: ${po.map(([o,n])=>`${o.nazev} ${n}`).join(", ")}">`+
-   po.map(([o,n,b])=>`<span style="flex:${n};background:${b}" title="${esc(o.nazev)}: ${n}"></span>`).join("")+
-   `</div><p class="rozlozeni-popis">Rozložení ${pl(vyber.length,"zprávy","zpráv","zpráv")} podle okruhů${FZ.druh?` (druh: ${esc(DRUHY_ZPRAV.find(x=>x[0]===FZ.druh)[1].toLowerCase())})`:""}.</p>`;}
-function druhChips(rozl=""){return `<div class="zp-filtr"><div class="jmeno">Druh zprávy</div><nav class="chips" aria-label="Druh zprávy">${DRUHY_ZPRAV.map(([d,n])=>`<button type="button" data-druh="${d}" class="${FZ.druh===d?"on":""}" aria-pressed="${FZ.druh===d}">${n}</button>`).join("")}</nav>
-   <div class="jmeno">Okruh</div>${okruhChips("deje")}${rozl}</div>`;}
-function coSeDeje(){const vyber=zprVyber();const k=ZP.kpi;
-  const usnOd=ZP.zpravy.reduce((m,z)=>((z.druh==="usneseni"||(z.druhy||[]).includes("usneseni"))&&z.datum&&(!m||z.datum<m))?z.datum:m,"");
-  return druhChips(rozlozeni(vyber))+
-  `<div class="sekce-nadpis"><h2>Šest okruhů samosprávy</h2><p>${pl(vyber.length,"zpráva","zprávy","zpráv")} za posledních 12 měsíců (do ${dat(k.do)}), nejnovější nahoře${usnOd?` · usnesení zatím jen od ${dat(usnOd)}`:""}</p></div>
-  <div class="okruhy">${vybraneOkruhy().map(o=>blokOkruhu(o,vyber)).join("")}</div>
-  <div class="sekce-nadpis"><h2>Data spojená s konkrétními místy</h2></div>
-  <p class="pozn" style="margin:0 0 10px">Každá položka může mít své místo: ulici, školu, hřiště nebo městský objekt. Zprávy o místech a službách najdete na stránce Místa a služby, polohu staveb na mapě.</p>
-  <div class="prehledy">
-   <a href="/mista"><b>Místa a služby →</b><small>Co se mění ve školách, domech s pečovatelskou službou a dalších místech</small></a>
-   <a href="/mapa"><b>Mapa →</b><small>Kde přesně se staví a opravuje</small></a>
-   <a href="/investice"><b>Investice a opravy →</b><small>Co se staví, za kolik a kdo to dělá</small></a>
-  </div>
-  <div class="sekce-nadpis"><h2>Další přehledy</h2></div>
-  <div class="prehledy">
-   <a href="/projekty"><b>Projekty →</b><small>Časová osa od přípravy po dokončení</small></a>
-   <a href="/usneseni"><b>Usnesení →</b><small>Rozhodnutí rady a zastupitelstva s odkazem na zápis</small></a>
-   <a href="/pripravovane"><b>Připravované projekty →</b><small>Co se projektuje a co je zatím námět</small></a>
-   <a href="/dokoncene"><b>Dokončené projekty →</b><small>Archiv hotových staveb a oprav</small></a>
-   <a href="/rozpocet"><b>Rozpočet →</b><small>Investice v rozpočtu města po změnách</small></a>
-   <a href="/cisla"><b>V číslech →</b><small>Jednání, usnesení, dotace a zakázky v souhrnu</small></a>
-  </div>`;}
-function coSeDejeOvl(el){
-  document.getElementById("hero-medailon").innerHTML=heroMedailon();
-  document.getElementById("hero-kpi").innerHTML=kpiDny();
-  el.querySelectorAll("[data-druh]").forEach(b=>b.onclick=()=>{FZ.druh=b.dataset.druh;render();});}
 // posun stránky: při změně filtru (okruh, druh zprávy) zůstane stránka stát, při přechodu na jinou stránku jde nahoru (připomínka 24. 11.)
 let yPosun=0;
 function posun2(pred,nyni){
@@ -1633,27 +1568,31 @@ function renderObsah(){
   yPosun=window.scrollY;
   let h=cesta();const [h0,...hz]=h.split("/");if(Object.hasOwn(ALIAS,h0)){h=[ALIAS[h0],...hz].join("/");history.replaceState(null,"","/"+h);}
   // okruh v adrese: #investice/skoly, #usneseni/skoly, #mista/skoly, #mapa/skoly
-  const [str,ok]=h.split("/");
-  if(str==="deje"){FO.okruh=OKN[ok]?ok:"";h="";}
-  else if(["investice","projekty","usneseni","mista","mapa"].includes(str)){FO.okruh=OKN[ok]?ok:"";h=str;document.body.dataset.cil=str;}
+  let [str,ok]=h.split("/");
+  if(str==="deje"){FO.okruh=OKN[ok]?ok:"";h="";if(!FO.okruh)history.replaceState(null,"","/");}
+  else if(["investice","projekty","mapa"].includes(str)){FO.okruh=OKN[ok]?ok:"";h=str;document.body.dataset.cil=str;}
   const el=document.getElementById("karty");
   if(str==="dodavatel"&&ok){const s=document.body.dataset.str;const d=DODget()[ok];document.body.dataset.cil="";zobraz(el,strankaDodavatele(ok),"dodavatel",d?d.jmeno:"Dodavatel");posun2(s,"dodavatel");return;}
   if(h==="mapa"){openGis(el);return;}
   if(h==="dokoncene"){const s=document.body.dataset.str;zobraz(el,archivProjektu(P),h,"Dokončené projekty");posun2(s,h);el.querySelectorAll("[data-atema]").forEach(b=>b.onclick=()=>{FA.tema=b.dataset.atema;render();});return;}
   if(h==="rozpocet"){const s=document.body.dataset.str;zobraz(el,investice(INV),h,"Rozpočet");posun2(s,h);return;}
-  if(h==="mista"||h.startsWith("misto-")){document.body.dataset.cil="mista";if(h.startsWith("misto-"))FO.okruh=M.find(m=>"misto-"+m.id===h)?.okruh||"";const s=document.body.dataset.str;zobraz(el,mistaStranka(),"mista","Místa a služby");const t=h.startsWith("misto-")&&document.getElementById(h);t?t.scrollIntoView():posun2(s,"mista");return;}
+  if(h.startsWith("misto-")){const m=MISTO[h.slice(6)];if(m){const s0=document.body.dataset.str;zobraz(el,mistoStranka(m),"misto",rozepis(m.nazev));posun2(s0,"misto:"+m.id);return;}}   // neznámé místo → Rozhodnutí
   if(h==="projekty"){const s=document.body.dataset.str;zobraz(el,harmonogram(),h,"Projekty");posun2(s,h);casovaOsa(el);return;}
   if(h.startsWith("priprava-")&&!zVse().some(y=>"priprava-"+y.id===h)&&P.some(p=>p.id===h.slice(9))){h=h.slice(9);history.replaceState(null,"","/"+h);}   // projekt přešel do investic (#350)
   if(h.startsWith("priprava-")){const x=zVse().find(y=>"priprava-"+y.id===h);if(x){zobraz(el,kartaPripravy(x),"pripravovane",x.nazev);window.scrollTo(0,0);return;}}
   if(h==="pripravovane"||h.startsWith("priprava-")){const s0=document.body.dataset.str;if(h.startsWith("priprava-"))FT.zas="";zobraz(el,zasobnik(),"pripravovane","Připravované projekty");el.querySelectorAll("[data-ztema]").forEach(b=>b.onclick=()=>{FT.zas=b.dataset.ztema;history.replaceState(null,"","/pripravovane");render();});const target=document.getElementById(h);target?target.scrollIntoView():posun2(s0,"pripravovane");return;}
   if(h==="cisla"){const s=document.body.dataset.str;zobraz(el,cisla(),h,"V číslech");posun2(s,h);return;}
-  if(h==="usneseni"||h.startsWith("usneseni-")){document.body.dataset.cil="usneseni";if(h==="usneseni")FU.kat="";if(h.startsWith("usneseni-")){Object.assign(FU,{organ:"",hledat:"",oblast:"",kat:h.slice(9)});FO.okruh="";}const s=document.body.dataset.str;zobraz(el,usneseniStranka(),"usneseni","Usnesení rady a zastupitelstva");usneseniOvl(el);posun2(s,"usneseni");return;}
-  if(/^(rm|zm)-\d{4}-/.test(h)&&US.some(u=>u.id===h)){Object.assign(FU,{organ:"",oblast:"",hledat:"",kat:""});document.body.dataset.cil="usneseni";FO.okruh=US.find(u=>u.id===h).okruh;zobraz(el,usneseniStranka(),"usneseni","Usnesení rady a zastupitelstva");usneseniOvl(el);const t=document.getElementById(h);t&&t.scrollIntoView();return;}
+  // /usneseni-<kategorie> (odkazy z V číslech) nastaví filtr kategorie; /rm-… a /zm-… otevřou dané usnesení i procedurální (#433)
+  if(h.startsWith("usneseni-")){Object.assign(FR,{druh:"",hledat:"",lidi:false,proc:false,n:ROZ_KROK,cil:"",kat:h.slice(9)});FO.okruh="";h="";str="";history.replaceState(null,"","/");}
+  const cil=/^(rm|zm)-\d{4}-/.test(h)&&R.some(x=>x.typ==="u"&&x.id===h)?h:"";
+  FR.cil=cil;   // zvýraznění platí jen pro adresu usnesení, při přechodu jinam končí
+  if(cil){Object.assign(FR,{druh:"",hledat:"",kat:"",lidi:false,proc:false,n:ROZ_KROK,cil});FO.okruh="";h="";}
   if(h==="jak"){const s=document.body.dataset.str;zobraz(el,`<h1 class="st" tabindex="-1">Jak vzniká přehled</h1><div class="karta">${document.getElementById("paticka").innerHTML}</div>`,h,"Jak vzniká přehled");posun2(s,h);return;}
   const p=P.find(x=>x.id===h);
   if(p){zobraz(el,detail(p),"detail",p.nazev,true);window.scrollTo(0,0);
     el.querySelectorAll("[data-kotva]").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.kotva);t.scrollIntoView({behavior:"smooth"});});return;}
-  if(h!=="investice"){const s0=document.body.dataset.str;if(h)history.replaceState(null,"","/");if(str!=="deje")FO.okruh="";document.body.dataset.str="domu";document.title=TITUL;menu("");el.onclick=null;el.innerHTML=coSeDeje();coSeDejeOvl(el);posun2(s0,"domu");return;}
+  if(h!=="investice"){const s0=document.body.dataset.str;if(h)history.replaceState(null,"","/");if(str!=="deje"&&!cil)FO.okruh="";document.body.dataset.str="domu";document.title="Rozhodnutí – "+TITUL;menu("");el.onclick=null;el.innerHTML=rozhodnuti();rozhodnutiOvl(el);
+    if(cil){const t=document.getElementById(cil);t?.scrollIntoView();t?.focus({preventScroll:true});}else posun2(s0,"domu");return;}
   const sI=document.body.dataset.str;document.body.dataset.str="investice";document.title="Investice a opravy – "+TITUL;menu("investice");
   el.innerHTML=prehled();window.scrollTo(0,sI==="investice"?yPosun:sI==="detail"?scrollPrehled:0);
   const q=el.querySelector("#q");q.oninput=()=>{F.hledat=q.value;el.querySelector("#vysledky").innerHTML=(koreny(F.hledat).length?"":zvyraznena())+stavbyBloky();};   // zvýrazněná karta se řídí dotazem (#255)

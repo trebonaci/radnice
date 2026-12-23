@@ -204,3 +204,29 @@ def test_vycerpane_predplatne_pocka_a_neni_to_pokus():
                    issue(2, "agent:claude", "obor:kod")]
     assert a.naplanuj(u(2), [], TED, limity=[TED + timedelta(hours=2)]) == ([], [])          # čekají i ostatní
     assert [n for n, _ in a.naplanuj(u(-1), [], TED, limity=[TED - timedelta(hours=1)])[0]] == [1, 2]
+
+
+def test_cekani_na_otevrene_pr_plati_jako_na_issue():
+    u = [issue(40, "agent:claude", "obor:kod", body="Čeká na: #41")]
+    assert a.naplanuj(u, [{"number": 41, "body": ""}], TED)[0] == []
+    assert a.naplanuj(u, [], TED)[0] == [(40, "programator")]
+
+
+def test_pokus_pred_zavrenim_zavislosti_se_nepocita():
+    """#434 až #438: štítek je spustil hned po založení, pokusy zapsané za čekání nesmí vyčerpat MAX_POKUSU."""
+    k = [pokus("programator", 9), pokus("programator", 5)]
+    u = [issue(41, "agent:claude", "obor:kod", body="Čeká na: #30", comments=k)]
+    zavreno = {30: TED - timedelta(hours=1)}
+    assert a.naplanuj(u, [], TED, zavreno=zavreno) == ([(41, "programator")], [])
+    assert a.naplanuj(u, [], TED)[1] != []                        # bez znalosti zavření platí staré pravidlo
+    assert a.naplanuj(u, [], TED, zavreno={30: TED - timedelta(hours=10)})[1] != []   # oba pokusy jsou až po zavření
+
+
+def test_stitek_pri_zalozeni_dodrzi_frontu(monkeypatch):
+    ukoly = [issue(50, "agent:claude", "obor:kod"), issue(51, "agent:claude", "obor:kod", body="Čeká na: #50"),
+             issue(52, "agent:claude", "obor:kod"), issue(53, "agent:claude", "obor:kod")]
+    for bezi, cislo, ocekavano in ((0, 50, True), (0, 51, False), (0, 52, True), (0, 53, False), (1, 52, False)):
+        monkeypatch.setattr(a, "nacti_github", lambda repo, b=bezi: (ukoly, [], [], b))
+        monkeypatch.setattr(a, "nacti_limity", lambda repo: [])
+        monkeypatch.setattr(a, "kdy_zavreno", lambda repo, i, p: {})
+        assert a.smi_bezet("o/r", cislo, TED) is ocekavano, (bezi, cislo)
