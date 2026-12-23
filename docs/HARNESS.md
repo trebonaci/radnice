@@ -54,6 +54,7 @@ issue (agent:claude + obor)          denní běh dat
 | Vyčerpané předplatné Claude | úkoly i posudky počkají do obnovení (`ai-limit`), nepočítá se to jako pokus; **data na tom nezávisí** |
 | GitHub sloučení odmítne | důvod jde do PR, dorovnání, po třetím odmítnutí člověk |
 | PR neprojde Kontrolou | Sloučení ho dorovná s `main`, pak dvakrát zadá opravu, potom člověk |
+| Štítek `agent:claude` při založení úkolu, který na něco čeká | `claude.yml` se před spuštěním modelu zeptá stejným kódem jako Fronta (`python -m pipeline.agenti smi`): čeká-li úkol na otevřené issue či PR nebo se nevejde do dvou souběžných, skončí bez modelu a bez zápisu pokusu, spustí ho Fronta; pokusy zapsané před zavřením závislosti se do `MAX_POKUSU` nepočítají |
 | Úkol blokuje jiný úkol | agent napíše `Čeká na: #číslo`, Fronta ho po zavření toho druhého spustí znovu |
 | PR je v konfliktu s `main` | `dorovnani.yml` vezme stažené zdroje z `main` a data sestaví znovu; jiný konflikt předá člověku |
 | Zdroj dat nejde stáhnout | má vlastní časový limit, zůstanou poslední data, vznikne issue „Zdroj nedostupný“ |

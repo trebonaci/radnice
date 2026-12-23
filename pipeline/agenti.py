@@ -4,6 +4,7 @@ Rozhoduje kód, ne model. Model jen dělá úkol nebo píše posudek; co se smí
 Role jsou v `.claude/agents/<role>.md`, architektura v `docs/HARNESS.md`.
 
     python -m pipeline.agenti role ISSUE            role a model pro claude.yml (→ GITHUB_OUTPUT)
+    python -m pipeline.agenti smi ISSUE             smí se úkol spustit hned po štítku? (→ GITHUB_OUTPUT)
     python -m pipeline.agenti fronta                spustí čekající úkoly a pohlídá stáří dat
     python -m pipeline.agenti posudek PR pr.json SLOZKA   posudek PR rozbaleného ve SLOZKA → posudek.json
     python -m pipeline.agenti limit CISLO SOUBOR    po vyčerpání předplatného zapíše, do kdy počkat
@@ -29,6 +30,7 @@ MAX_SOUBEZNE = 2                      # kolik úkolů smí běžet najednou (še
 MAX_POKUSU = 2                        # na jednu roli; pak rozhoduje člověk
 POKUS_TRVA = timedelta(hours=2)       # claude.yml má limit 45 min + čekání ve frontě Actions
 MAX_KOL_OPRAV = 2
+ZAVRENO_DAVNO = datetime.min.replace(tzinfo=timezone.utc)
 DATA_STARA = timedelta(hours=30)
 DATA_PORUCHA = timedelta(hours=72)
 PR_BEHU_STARY = timedelta(hours=12)
@@ -83,10 +85,13 @@ def zavislosti(text: str) -> set[int]:
 
 
 def naplanuj(issues: list[dict], prs: list[dict], ted: datetime, bezi: int = 0, koren: Path = KOREN,
-             limity: list[datetime] = ()) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
+             limity: list[datetime] = (), zavreno: dict[int, datetime] | None = None
+             ) -> tuple[list[tuple[int, str]], list[tuple[int, str]]]:
     """Vrací (spustit [(issue, role)], předat člověku [(issue, důvod)]). `issues` = všechna otevřená issue
-    s `comments` u těch, která mají `agent:claude`."""
-    otevrena = {i["number"] for i in issues}
+    s `comments` u těch, která mají `agent:claude`. Čekat se dá na otevřené issue i PR; `zavreno` = kdy se zavřelo
+    to, na co úkol čekal (pokus zapsaný dřív se nepočítá, úkol tehdy čekat měl)."""
+    zavreno = zavreno or {}
+    otevrena = {i["number"] for i in issues} | {p["number"] for p in prs if "number" in p}
     resi_se = {int(n) for p in prs for n in RE_ZAVIRA.findall(p.get("body") or "")}
     spustit, predat = [], []
     volno = 0 if any(t > ted for t in limity) else MAX_SOUBEZNE - bezi      # předplatné vyčerpané → nepálit pokusy
@@ -105,6 +110,8 @@ def naplanuj(issues: list[dict], prs: list[dict], ted: datetime, bezi: int = 0, 
                 pokusy = []                                   # ani vyčerpané předplatné není nezdařený pokus
         if ceka & otevrena - {i["number"]}:
             continue
+        if ceka and any(n in zavreno for n in ceka):
+            pokusy = [t for t in pokusy if t > max(zavreno.get(n, ZAVRENO_DAVNO) for n in ceka)]
         zapis = RE_ZAPIS.search(telo)
         if zapis and not (koren / "raw" / "texty" / zapis.group(1)).is_dir():
             continue      # text zápisu ještě není v main; dřív se úkol spustil naprázdno a už nikdy znovu
@@ -149,6 +156,23 @@ def nacti_limity(repo: str) -> list[datetime]:
     return [cas(t) for x in k if x["user"]["login"] in BOT for t in RE_LIMIT.findall(x["body"] or "")]
 
 
+def kdy_zavreno(repo: str, issues: list[dict], prs: list[dict]) -> dict[int, datetime]:
+    """Kdy se zavřelo to, na co čekají úkoly (issue i PR; GitHub je u `issues/N` vrací stejně)."""
+    otevrena = {i["number"] for i in issues} | {p["number"] for p in prs}
+    cizi = {n for i in issues if "agent:claude" in stitky(i)
+            for n in zavislosti(i.get("body")) | {c for k in i["comments"] if k["author"] in AGENTI for c in zavislosti(k["body"])}
+            if n not in otevrena}
+    vysledek = {}
+    for n in cizi:
+        try:
+            kdy = json.loads(gh(["api", f"repos/{repo}/issues/{n}"])).get("closed_at")
+        except (subprocess.CalledProcessError, ValueError):
+            continue
+        if kdy:
+            vysledek[n] = cas(kdy)
+    return vysledek
+
+
 def nacti_github(repo: str) -> tuple[list[dict], list[dict], list[dict], int]:
     def api(cesta: str) -> list:
         return [x for strana in json.loads(gh(["api", "--paginate", "--slurp", f"repos/{repo}/{cesta}"])) for x in strana]
@@ -164,15 +188,17 @@ def nacti_github(repo: str) -> tuple[list[dict], list[dict], list[dict], int]:
            for p in api("pulls?state=open&per_page=100")]
     behy = json.loads(gh(["api", f"repos/{repo}/actions/workflows/beh.yml/runs?per_page=30"]))["workflow_runs"]
     bezi = 0
+    vlastni = os.environ.get("GITHUB_RUN_ID")      # při kontrole z claude.yml se nepočítá běh, který se právě ptá
     for stav in ("in_progress", "queued"):
-        bezi += len(zive(json.loads(gh(["api", f"repos/{repo}/actions/workflows/claude.yml/runs?status={stav}&per_page=30"]))["workflow_runs"]))
+        bezi += len([b for b in zive(json.loads(gh(["api", f"repos/{repo}/actions/workflows/claude.yml/runs?status={stav}&per_page=30"]))["workflow_runs"])
+                     if str(b["id"]) != vlastni])
     return issues, prs, behy, bezi
 
 
 def fronta(repo: str, ted: datetime | None = None) -> int:
     ted = ted or datetime.now(timezone.utc)
     issues, prs, behy, bezi = nacti_github(repo)
-    spustit, predat = naplanuj(issues, prs, ted, bezi, limity=nacti_limity(repo))
+    spustit, predat = naplanuj(issues, prs, ted, bezi, limity=nacti_limity(repo), zavreno=kdy_zavreno(repo, issues, prs))
     print(f"běží {bezi}, spustit {len(spustit)}, předat člověku {len(predat)}")
     chyb = 0
     for cislo, role in spustit:
@@ -198,6 +224,15 @@ def fronta(repo: str, ted: datetime | None = None) -> int:
     elif hlaseni and not porucha:
         gh(["issue", "close", str(hlaseni["number"]), "--repo", repo, "--comment", "Data se zase aktualizují."])
     return 1 if chyb else 0
+
+
+def smi_bezet(repo: str, cislo: int, ted: datetime | None = None) -> bool:
+    """Smí se úkol spustit hned po přidání štítku? Stejné rozhodnutí jako ve frontě (závislosti, souběh, limit,
+    stav „už ho řeší PR“); co se nevejde, spustí fronta později. Nic nezapisuje."""
+    ted = ted or datetime.now(timezone.utc)
+    issues, prs, _, bezi = nacti_github(repo)
+    spustit, _ = naplanuj(issues, prs, ted, bezi, limity=nacti_limity(repo), zavreno=kdy_zavreno(repo, issues, prs))
+    return cislo in {n for n, _ in spustit}
 
 
 # --- posudek -------------------------------------------------------------------------------------------------------
@@ -394,6 +429,9 @@ def main(argv: list[str] | None = None) -> int:
     if a[:1] == ["role"]:
         role, model = urci_roli(json.loads(gh(["api", f"repos/{repo}/issues/{int(a[1])}"])))
         vystup(role=role, model=model)
+        return 0
+    if a[:1] == ["smi"]:
+        vystup(smi=str(smi_bezet(repo, int(a[1]))).lower())
         return 0
     if a[:1] == ["fronta"]:
         return fronta(repo)
