@@ -2798,9 +2798,65 @@
     "cislo": 28,
     "datum": "2026-04-20",
     "obdobi": "2022-2026",
-    "pritomno_na_zacatku": 25,
+    "pritomno_na_zacatku": 24,
     "clenu": 25,
-    "pritomnost_zmeny": [],
+    "pritomnost_zmeny": [
+      {
+        "cas": "18:42",
+        "udalost": "odchod",
+        "osoba": "Vít Zavadil",
+        "pocet": 23
+      },
+      {
+        "cas": "18:46",
+        "udalost": "prichod",
+        "osoba": "Ing. Vítězslav Lamač",
+        "pocet": 24
+      },
+      {
+        "cas": "18:47",
+        "udalost": "prichod",
+        "osoba": "Vít Zavadil",
+        "pocet": 25
+      },
+      {
+        "cas": "19:05",
+        "udalost": "odchod",
+        "osoba": "Ing. Petr Čížek",
+        "pocet": 24
+      },
+      {
+        "cas": "19:07",
+        "udalost": "prichod",
+        "osoba": "Ing. Petr Čížek",
+        "pocet": 25
+      },
+      {
+        "cas": "19:30",
+        "udalost": "odchod",
+        "osoba": "Zdeněk Mráz"
+      },
+      {
+        "cas": "19:30",
+        "udalost": "odchod",
+        "osoba": "Ing. František Korda"
+      },
+      {
+        "cas": "19:34",
+        "udalost": "odchod",
+        "osoba": "MVDr. Jiří Skála"
+      },
+      {
+        "cas": "19:34",
+        "udalost": "odchod",
+        "osoba": "Ing. Jana Grammetbauerová"
+      },
+      {
+        "cas": "19:38",
+        "udalost": "prichod",
+        "osoba": "Ing. Jana Grammetbauerová"
+      }
+    ],
     "dokument": {
       "dokument_id": "zapis-zm-2026-04-20",
       "url": "https://www.mesto-trebon.cz/uploads/news/id14610/Z-28-26-04-20-A.pdf",
