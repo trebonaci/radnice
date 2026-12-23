@@ -69,9 +69,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python -m pipeline.agenti role "$CISLO"
 
+      # Štítek úkol jen nabídne; čeká-li na jiný nebo je plno, spustí ho později Fronta
+      - name: Smí úkol běžet hned?
+        id: fronta
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pipeline.agenti smi "$CISLO"
+
       # Fronta svoje pokusy zapisuje sama; tady jen spuštění štítkem, aby úkol nespustila podruhé
       - name: Zapsat pokus
-        if: github.event_name == 'issues'
+        if: github.event_name == 'issues' && steps.fronta.outputs.smi == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ROLE: ${{ steps.role.outputs.role }}
@@ -81,6 +89,7 @@ jobs:
 
       - uses: anthropics/claude-code-action@v1
         id: claude
+        if: github.event_name != 'issues' || steps.fronta.outputs.smi == 'true'
         env:
           # gh CLI uvnitř běhu (otevření PR, štítek ke-kontrole)
           GH_TOKEN: ${{ github.token }}
