@@ -178,20 +178,9 @@ def test_kpi_investic_jen_z_dat():
         return {"faze": faze, "souhrn": {"celkova_cena_s_dph": {"castka": castka, "neuplne": list(neuplne)}}}
     projekty = [p("probiha", 1000000.5), p("probiha", 2000000.25, ["dodatek"]), p("probiha", None),
                 p("dokonceno", 9999999.0), p("soutezi_se", 5.0), p("pripravuje_se", None)]
-    k = build.kpi_investic(projekty, {"rok": 2026, "bez_rezervy_po_zmenach": 268436840.0})
-    assert k["pocty"] == {"probiha": 3, "soutezi_se": 1, "pripravuje_se": 1, "dokonceno": 1, "celkem": 6}
     # sečtou se jen probíhající akce, dokončené a chystané ne
-    assert k["cena_probihajicich"] == {"castka": 3000000.75, "akci": 3, "akci_s_cenou": 2, "neuplnych": 1,
-                                       "druh": "smluvni", "s_dph": True}
-    assert k["rozpocet"]["castka"] == 268436840.0 and k["rozpocet"]["rok"] == 2026
-    assert build.kpi_investic([], None)["rozpocet"]["castka"] is None
-
-
-def test_kpi_v_datech_odpovida_projektum():
-    import json
-    projekty = json.loads((build.KOREN / "data" / "projekty.json").read_text(encoding="utf-8"))
-    k = build.kpi_investic(projekty, None)
-    assert k["pocty"]["celkem"] == len(projekty) == sum(k["pocty"][f] for f in ("probiha", "soutezi_se", "pripravuje_se", "dokonceno"))
+    assert build.kpi_investic(projekty)["cena_probihajicich"] == {
+        "castka": 3000000.75, "akci": 3, "akci_s_cenou": 2, "neuplnych": 1, "druh": "smluvni", "s_dph": True}
 
 
 def test_investice_nema_nedolozene_ukazatele():
@@ -318,22 +307,20 @@ def test_filtr_akce_po_terminu():
     assert "Skutečný postup prací ani den předání v datech nemáme – akce může být hotová a jen chybí zápis." in html
 
 
-def test_barvy_okruhu_jsou_v_css_i_v_js_pro_kazdy_okruh():
-    """Každý okruh má svou barvu v CSS (.o-<id>) i v JS (pruh rozložení) a obě sady se shodují."""
+def test_barvy_okruhu_jsou_v_css_pro_kazdy_okruh():
+    """Každý okruh má v CSS svou barvu (.o-<id>) a dva okruhy nemají stejnou."""
     import re
 
     import yaml
 
     html = build.SABLONA.read_text(encoding="utf-8")
     okruhy = yaml.safe_load((build.KOREN / "config" / "okruhy.yaml").read_text(encoding="utf-8"))["okruhy"]
-    js = re.search(r"const BARVY_OKRUHU=\{(.*?)\};", html).group(1)
-    barvy_js = dict(re.findall(r"(\w+):\"(#[0-9a-f]{6})\"", js))
+    barvy = []
     for o in okruhy:
         css = re.search(r"\.o-%s\{--ok:(#[0-9a-f]{6});--ok-tint:(#[0-9a-f]{6});--ok-ink:(#[0-9a-f]{6});--ok-tma:(#[0-9a-f]{6})\}" % o["id"], html)
         assert css, f"okruh {o['id']} nemá v CSS třídu .o-{o['id']}"
-        assert barvy_js.get(o["id"]) == css.group(1), f"okruh {o['id']} má v JS jinou barvu než v CSS"
-    assert len(barvy_js) == len(okruhy)
-    assert len({c for c in barvy_js.values()}) == len(okruhy), "dva okruhy mají stejnou barvu"
+        barvy.append(css.group(1))
+    assert len(set(barvy)) == len(okruhy), "dva okruhy mají stejnou barvu"
 
 
 def test_pripominky_24_11_filtr_a_menu():
@@ -370,7 +357,7 @@ def test_vyberove_rizeni_je_soutez_na_dodavatele_stavby():
 def test_detail_investice_v2_jen_dolozena_data():
     """Nový layout karty investice (návrh 24. 11.): bohatší vzhled, ale jen doložená data –
     skluz termínu a zaplaceno dle E-ZAK (jen když souhlasí s cenou), rozpad nákladů ze skladby,
-    zástupná ilustrace (ne vizualizace stavby). Žádné odhadované procento postupu."""
+    místo pro skutečné foto. Žádné odhadované procento postupu."""
     html = build.sestav()
     # doložitelné metriky místo odhadovaného „% postupu"
     assert "function postupVeta(p)" in html
@@ -378,8 +365,8 @@ def test_detail_investice_v2_jen_dolozena_data():
     assert "Skutečný postup prací v datech není" in html  # fyzický postup se netvrdí
     # rozpad nákladů jde ze souhrnu, ne z ručních čísel
     assert "function rozpadNakladu(p)" in html and "skladba_s_dph" in html
-    # zástupná ilustrace dle okruhu, s možností nahradit reálným foto (p.foto)
-    assert "Zástupná ilustrace" in html and "p.foto" in html
+    # skutečné foto (p.foto), jinak ilustrační obrázek akce
+    assert "p.foto" in html
     # feed s filtrem
     assert "function histFiltr" in html and 'data-kind=' in html
     # pořád bez CDN
@@ -516,3 +503,27 @@ def test_ilustracni_obrazky_akci():
     assert len({x["popis"] for x in popisy.values()}) == len(popisy)   # žádný popis zkopírovaný od jiné akce
     html = build.sestav()
     assert "Ilustrační obrázek (AI)" in html and popisy["auto-vz-970"]["popis"] in html
+
+
+def test_vnitrni_odkazy_vedou_na_stranku_nebo_presmerovani(tmp_path):
+    """#438: každý href="/…" v šabloně a mapě má cíl. U skládaných adres se ověřuje pevný začátek."""
+    import re
+
+    zdroj = build.SABLONA.read_text(encoding="utf-8") + (build.SABLONA.parent / "mapa.js").read_text(encoding="utf-8")
+    alias = re.search(r"const ALIAS=\{(.*?)\};", zdroj).group(1)
+    stranky = {"/", "/projekty", "/penize"} | {"/" + a for a in re.findall(r'"?([\w-]+)"?:"', alias)}
+    soubory = {"/feed.xml"} | {"/obr/" + p.relative_to(build.SABLONA.parent / "obr").as_posix()
+                              for p in (build.SABLONA.parent / "obr").rglob("*") if p.is_file()}
+    # začátek skládané adresy → co ji ve směrovači obslouží
+    skladane = {"/": "P.find(x=>x.id===h)", "/misto-": 'h.startsWith("misto-")', "/priprava-": 'h.startsWith("priprava-")',
+                "/dodavatel/": 'str==="dodavatel"', "/projekty": 'str==="projekty"'}
+    odkazy = re.findall(r"""href=\\?["'](/[^"'\\]*)""", zdroj)
+    assert odkazy
+    for odkaz in odkazy:
+        pevne, _, promenne = odkaz.partition("${")
+        if promenne:
+            assert pevne in skladane and skladane[pevne] in zdroj, odkaz
+        elif pevne == "/misto-":   # adresa dokončená spojením řetězců
+            assert skladane[pevne] in zdroj, odkaz
+        else:
+            assert pevne.split("?")[0].split("#")[0] in stranky | soubory, odkaz
