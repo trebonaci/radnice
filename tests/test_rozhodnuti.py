@@ -76,9 +76,9 @@ PROHLIZEC = next((shutil.which(p) for p in ("chromium", "chromium-browser", "goo
 @pytest.fixture(scope="module")
 def web(tmp_path_factory):
     cil = tmp_path_factory.mktemp("site")
-    # ?klik=/adresa po načtení klepne na odkaz s touto adresou (přechod uvnitř webu)
-    klik = """<script>{const k=new URLSearchParams(location.search).get("klik");
-      if(k)document.querySelector(`a[href="${k}"]`).click();}</script>"""
+    # ?oblast=<id> po načtení vybere oblast ve filtru (přechod uvnitř webu)
+    klik = """<script>{const k=new URLSearchParams(location.search).get("oblast");
+      if(k){const s=document.querySelector("#roblast");s.value=k;s.dispatchEvent(new Event("change"));}}</script>"""
     (cil / "index.html").write_text(build.sestav() + klik, encoding="utf-8")
 
     class H(http.server.SimpleHTTPRequestHandler):
@@ -109,8 +109,11 @@ def _stranka(dom):
 
 
 def _oblast(dom):
-    m = re.search(r'<a href="/deje(?:/(\w+))?" class="on[^"]*" aria-current="true"', dom)
-    return m and (m.group(1) or "")
+    m = re.search(r'<select id="roblast">(.*?)</select>', dom, re.S)
+    if not m:
+        return None
+    v = re.search(r'<option value="(\w*)" selected', m.group(1))
+    return v.group(1) if v else ""
 
 
 @pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
@@ -152,7 +155,7 @@ def test_stare_adresy_vedou_na_rozhodnuti(web):
 def test_zvyraznene_usneseni_nezustane_po_prechodu_na_oblast(web):
     proc = next(u for u in build._json("usneseni") if re.search(r"ověřovatel|program\w* jednání", u.get("tema") or "", re.I))
     jina = next(o["id"] for o in build._json("okruhy") if o["id"] != proc["okruh"])
-    dom = _otevri(web + f"/{proc['id']}?klik=/deje/{jina}")
+    dom = _otevri(web + f"/{proc['id']}?oblast={jina}")
     assert _oblast(dom) == jina
     assert f'id="{proc["id"]}"' not in dom
 
