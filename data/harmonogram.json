@@ -1911,7 +1911,7 @@
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/38721704",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": {
           "datum": "2026-12-09",
           "druh": "datum",
@@ -2083,11 +2083,11 @@
         "faze": "stavba",
         "nazev": "stavba",
         "od": "2026-08-10",
-        "do": "2026-12-08",
+        "do": "2026-11-25",
         "otevreno": false,
         "url": "https://smlouvy.gov.cz/smlouva/39062598",
         "jistota": "dolozeno",
-        "konec_jistota": "posledni_doklad",
+        "konec_jistota": "ukonceni_plneni",
         "planovany_konec": null
       }
     ],
@@ -2212,7 +2212,13 @@
         "url": "https://smlouvy.gov.cz/smlouva/40716814",
         "jistota": "dolozeno",
         "konec_jistota": null,
-        "planovany_konec": null
+        "planovany_konec": {
+          "datum": "2027-03-14",
+          "druh": "datum",
+          "citace": "Dokončení díla: 14.03.2027",
+          "url": "https://smlouvy.gov.cz/smlouva/soubor/49015798/Smlouva%20o%20d%C3%ADlo%20-%20byt%201%20Dukelsk%C3%A1%20148_anonymizovan%C3%A1.pdf#page=2",
+          "podle": "smlouva"
+        }
       }
     ],
     "milniky": [],

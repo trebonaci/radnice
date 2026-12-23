@@ -8487,7 +8487,13 @@
     },
     "sprm": [],
     "termin_dokonceni": null,
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-11-25",
+      "citace": "Plnění smlouvy ukončeno 25.11.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_960.html",
+      "zakazka_id": "ezak-VZ-960",
+      "jistota": "dolozeno"
+    },
     "okruh": "doprava_prostor",
     "okruh_podle": "téma"
   },
@@ -12506,6 +12512,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Mění se konstrukční vrstvy komunikace a opravy asfaltu v křižovatce; kvůli většímu rozsahu prací se termín prodlužuje o 8 kalendářních dnů.",
+              "citace": "prodloužení termínu dokončení díla o 8 kalendářních dnů, z důvodu zvětšení rozsahu prací dle Změnového listu č. 1",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/43582665/Dodatek%201%20s%20pril%20RS.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           },
           {
@@ -12517,7 +12530,14 @@
             "bez_castky": false,
             "datum": "2025-12-12",
             "zdroj_id": "rs-36026805",
-            "url": "https://smlouvy.gov.cz/smlouva/36026805"
+            "url": "https://smlouvy.gov.cz/smlouva/36026805",
+            "komentar": {
+              "text": "Snižuje se rozsah prací: kvůli klimatickým podmínkám se neprovede živičný spojovací postřik a zalití rostlin a odpadnou i některé vedlejší náklady stavby.",
+              "citace": "Méněpráce – z klimatických důvodů neprováděný živičný spojovací postřik a zalití rostlin",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/43690313/Dodatek%202%20s%20pril%20RS.pdf#page=3",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -13150,7 +13170,14 @@
             "bez_castky": false,
             "datum": "2025-12-19",
             "zdroj_id": "rs-36172641",
-            "url": "https://smlouvy.gov.cz/smlouva/36172641"
+            "url": "https://smlouvy.gov.cz/smlouva/36172641",
+            "komentar": {
+              "text": "Úprava ulice Valy: ubyly plochy Národního památkového ústavu a část prací, kvůli archeologickému nálezu se měnila kanalizace. Přibylo také kácení stromu.",
+              "citace": "Méněpráce – změna trasy kanalizace z důvodu archeologicky cenného nálezu",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/43856701/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20kryc%C3%AD%20anonymizovan%C3%BD.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 3,
@@ -13161,7 +13188,14 @@
             "bez_castky": false,
             "datum": "2026-01-29",
             "zdroj_id": "rs-36612953",
-            "url": "https://smlouvy.gov.cz/smlouva/36612953"
+            "url": "https://smlouvy.gov.cz/smlouva/36612953",
+            "komentar": {
+              "text": "Úprava ulice Valy: místo zpevněné plochy z valounů je záhon na růže a neprovádí se ani měření osvětlení a výmalba.",
+              "citace": "místo zpevněné plochy z valounů je záhon na růže",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/44349121/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%202%20-%20kryc%C3%AD%20list%20anonymizovan%C3%BD.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -14349,6 +14383,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "U veřejného osvětlení v Táboritské ulici se mění cena díla kvůli méněpracím a vícepracím nutným k jeho dokončení.",
+              "citace": "na základě provedení méněprací a víceprací nutných k dokončení díla",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/45746453/VO%20Taboritska%20dod%201%20s%20pril%20RS.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           }
         ],
@@ -14946,7 +14987,17 @@
       "url": "https://smlouvy.gov.cz/smlouva/40716814"
     },
     "sprm": [],
-    "termin_dokonceni": null,
+    "termin_dokonceni": {
+      "zdroj_id": "rs-40716814",
+      "druh": "datum",
+      "datum": "2027-03-14",
+      "citace": "Dokončení díla: 14.03.2027",
+      "strana": 2,
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/49015798/Smlouva%20o%20d%C3%ADlo%20-%20byt%201%20Dukelsk%C3%A1%20148_anonymizovan%C3%A1.pdf#page=2",
+      "smlouva_url": "https://smlouvy.gov.cz/smlouva/40716814",
+      "jistota": "dolozeno",
+      "podle": "smlouva"
+    },
     "ukonceni_plneni": null,
     "okruh": "bydleni_pece",
     "okruh_podle": "téma"
@@ -15631,7 +15682,22 @@
             "bez_castky": false,
             "datum": "2026-12-08",
             "zdroj_id": "rs-40717010",
-            "url": "https://smlouvy.gov.cz/smlouva/40717010"
+            "url": "https://smlouvy.gov.cz/smlouva/40717010",
+            "duvod": {
+              "text": "vícepráce (a méněpráce, změna ceny díla)",
+              "citace": "1., a to na základě méněprací neprováděných prací a potřeby provedení víceprací nutných k dokončení díla (geodetického zaměření skutečného provedení stavby, osazení vodo",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/49016022/Dodatek%20%C4%8D.3%20ke%20SOD%20-%20kolon%C3%A1da%20Bertiny%20l%C3%A1zn%C4%9B_anonymizovan%C3%BD.pdf#page=2",
+              "jistota": "dolozeno",
+              "duvod_ai": false,
+              "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Mění se cena: některé zemní, silniční a povrchové práce se neprovedou, přibude zaměření stavby, dopravní značení a bourání patek po sloupech osvětlení.",
+              "citace": "na základě méněprací neprováděných prací a potřeby provedení víceprací nutných k dokončení díla",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/49016022/Dodatek%20%C4%8D.3%20ke%20SOD%20-%20kolon%C3%A1da%20Bertiny%20l%C3%A1zn%C4%9B_anonymizovan%C3%BD.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -16196,7 +16262,13 @@
       "jistota": "dolozeno",
       "podle": "dodatek č. 2"
     },
-    "ukonceni_plneni": null,
+    "ukonceni_plneni": {
+      "datum": "2026-12-08",
+      "citace": "Plnění smlouvy ukončeno 08.12.2026",
+      "url": "https://zakazky.mesto-trebon.cz/contract_display_961.html",
+      "zakazka_id": "ezak-VZ-961",
+      "jistota": "dolozeno"
+    },
     "okruh": "sport_kultura",
     "okruh_podle": "téma"
   },
