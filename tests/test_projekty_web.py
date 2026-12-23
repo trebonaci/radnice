@@ -1,0 +1,160 @@
+"""Jeden seznam Projekty se zobrazením na mapě (#434, docs/NAVRH-ZJEDNODUSENI.md)."""
+import functools
+import html
+import http.server
+import json
+import re
+import shutil
+import subprocess
+import threading
+from urllib.parse import quote
+
+import pytest
+
+from web import build
+
+PROHLIZEC = next((shutil.which(p) for p in ("chromium", "chromium-browser", "google-chrome") if shutil.which(p)), None)
+pytestmark = pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+
+# před webem: zapamatuje si parametry testu (web je z adresy odstraní)
+PRED = "<script>window.T=new URLSearchParams(location.search)</script>"
+# po webu: klik=<selektor>[|<selektor>] klepne, vse=1 zobrazí celý seznam; výsledek se zapíše na <body>
+PO = """<script>{
+  for(const s of (T.get("klik")||"").split("|").filter(Boolean)) document.querySelector(s).click();
+  if(T.get("vse")) for(let b;(b=document.querySelector("[data-pvic]"));) b.click();
+  const stisk=a=>[...document.querySelectorAll(`[data-${a}][aria-pressed=true]`)].map(b=>b.dataset[a]).join();
+  const ids=s=>[...document.querySelectorAll(s)].map(e=>e.dataset.pid||e.dataset.gisProject).join(" ");
+  const d=document.body.dataset;
+  d.url=location.pathname+location.search; d.stav=stisk("pstav"); d.okruh=stisk("pokruh"); d.zobr=stisk("pzobr");
+  d.seznam=ids(".psez>li"); d.mapa=ids(".gis-list [data-gis-project]");
+  d.fokus=[...document.querySelectorAll(".psez>li")].indexOf(document.activeElement);
+  d.zpet=document.querySelector(".zpet a")?.getAttribute("href")||"";
+}</script>"""
+
+
+@pytest.fixture(scope="module")
+def web(tmp_path_factory):
+    cil = tmp_path_factory.mktemp("site")
+    stranka = build.sestav().replace("<head>", "<head>" + PRED, 1)
+    if PRED not in stranka:
+        stranka = PRED + stranka
+    (cil / "index.html").write_text(stranka + PO, encoding="utf-8")
+    shutil.copytree(build.SABLONA.parent / "leaflet", cil / "leaflet")
+
+    class H(http.server.SimpleHTTPRequestHandler):
+        def send_head(self):   # jako Cloudflare Pages: neznámá cesta → index.html
+            if not (cil / self.path.split("?")[0].lstrip("/")).is_file():
+                self.path = "/index.html"
+            return super().send_head()
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(cil)))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+
+
+def _otevri(url, **test):
+    if test:
+        url += ("&" if "?" in url else "?") + "&".join(f"{k}={quote(str(v))}" for k, v in test.items())
+    p = subprocess.run([PROHLIZEC, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=5000",
+                        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",   # bez mapových dlaždic ze sítě
+                        "--enable-logging=stderr", "--v=0", "--dump-dom", url],
+                       capture_output=True, text=True, timeout=90)
+    assert "Uncaught" not in p.stderr, p.stderr[-2000:]
+    body = re.search(r"<body([^>]*)>", p.stdout).group(1)
+    d = {k: html.unescape(v) for k, v in re.findall(r'data-([\w-]+)="([^"]*)"', body)}
+    return d, p.stdout
+
+
+def _vsechny():
+    return ([f"investice/{p['id']}" for p in build._json("projekty")]
+            + [f"zasobnik/{x['id']}" for x in build._json("zasobnik") if x["typ"] == "polozka"]
+            + [f"aktivita/{r['id']}" for r in build._json("harmonogram") if r["typ"] == "aktivita"])
+
+
+def test_kazdy_projekt_je_v_seznamu_prave_jednou(web):
+    d, dom = _otevri(web + "/projekty", vse=1)
+    seznam = d["seznam"].split()
+    assert sorted(seznam) == sorted(_vsechny()) and len(seznam) == len(set(seznam))
+    for namet in (x for x in build._json("zasobnik") if x["typ"] == "namet"):
+        assert f'data-pid="zasobnik/{namet["id"]}"' not in dom
+    # výchozí pořadí: v realizaci, připravuje se, hotovo
+    faze = {f"investice/{p['id']}": {"probiha": 0, "dokonceno": 2}.get(p["faze"], 1) for p in build._json("projekty")}
+    poradi = [faze[i] for i in seznam if i in faze]
+    assert poradi == sorted(poradi)
+
+
+@pytest.mark.parametrize("adresa", ["/projekty", "/projekty?stav=hotovo", "/projekty/doprava_prostor?stav=pripravuje",
+                                    "/projekty?q=Branná", "/projekty?po-terminu=1"])
+def test_mapa_ukazuje_totez_co_seznam(web, adresa):
+    seznam, _ = _otevri(web + adresa, vse=1)
+    mapa, _ = _otevri(web + adresa, klik='[data-pzobr="mapa"]')
+    assert mapa["zobr"] == "mapa" and "mapa=1" in mapa["url"]
+    assert sorted(mapa["mapa"].split()) == sorted(seznam["seznam"].split())
+
+
+def test_zmena_filtru_v_mape_zmeni_mapu(web):
+    mapa, _ = _otevri(web + "/projekty?mapa=1", klik='[data-pstav="hotovo"]')
+    seznam, _ = _otevri(web + "/projekty?stav=hotovo", vse=1)
+    assert sorted(mapa["mapa"].split()) == sorted(seznam["seznam"].split())
+
+
+@pytest.mark.parametrize("adresa,url,stav,okruh,zobr", [
+    ("/investice", "/projekty", "", "", ""),
+    ("/investice/skoly", "/projekty/skoly", "", "skoly", ""),
+    ("/stavby/skoly", "/projekty/skoly", "", "skoly", ""),
+    ("/pripravovane", "/projekty?stav=pripravuje", "pripravuje", "", ""),
+    ("/zasobnik", "/projekty?stav=pripravuje", "pripravuje", "", ""),
+    ("/dokoncene", "/projekty?stav=hotovo", "hotovo", "", ""),
+    ("/mapa", "/projekty?mapa=1", "", "", "mapa"),
+    ("/mapa/sport_kultura", "/projekty/sport_kultura?mapa=1", "", "sport_kultura", "mapa"),
+    ("/mapa?kreslit=abc", "/projekty?mapa=1&kreslit=abc", "", "", "mapa"),
+    ("/harmonogram", "/projekty", "", "", ""),
+    ("/casova-osa", "/projekty", "", "", ""),
+    ("/priprava-neexistuje", "/projekty?stav=pripravuje", "pripravuje", "", ""),
+])
+def test_stare_adresy(web, adresa, url, stav, okruh, zobr):
+    d, _ = _otevri(web + adresa)
+    assert (d["str"], d["url"], d["stav"], d["okruh"], d["zobr"]) == ("projekty", url, stav, okruh, zobr)
+
+
+def test_karty_a_dodavatel_funguji(web):
+    p = build._json("projekty")[0]
+    x = next(x for x in build._json("zasobnik") if x["typ"] == "polozka")
+    assert _otevri(web + f"/{p['id']}")[0]["str"] == "detail"
+    assert _otevri(web + f"/priprava-{x['id']}")[0]["str"] == "pripravovane"
+    firma = next(c["dodavatel"]["nazev"] for p in build._json("projekty") for c in p["casti"]
+                 if c["dodavatel"]["nazev"].endswith("s.r.o."))
+    _, dom = _otevri(web + "/projekty?q=" + quote(firma), klik=".psez a")
+    slug = re.search(r'href="/dodavatel/([a-z0-9-]+)"', dom).group(1)
+    d, dom = _otevri(web + f"/dodavatel/{slug}")
+    assert d["str"] == "dodavatel" and "Dodavatel města" in dom
+
+
+def test_filtry_se_neprenaseji_a_zpet_vede_na_vybrany_seznam(web):
+    menu = 'nav#menu a[href="/projekty"]'
+    for adresa in ("/projekty/skoly?stav=hotovo", "/deje/skoly"):
+        d, _ = _otevri(web + adresa, klik=menu)
+        assert (d["url"], d["stav"], d["okruh"]) == ("/projekty", "", ""), adresa
+    d, _ = _otevri(web + "/projekty?stav=hotovo", klik=".psez a")
+    assert d["str"] == "detail" and d["zpet"] == "/projekty?stav=hotovo"
+    d, _ = _otevri(web + "/projekty?stav=hotovo", klik=".psez a|.zpet a")
+    assert (d["url"], d["stav"]) == ("/projekty?stav=hotovo", "hotovo")
+
+
+def test_zobrazit_dalsi_preda_fokus_prvni_nove_polozce(web):
+    d, _ = _otevri(web + "/projekty", klik="[data-pvic]")
+    assert d["fokus"] == "30" and len(d["seznam"].split()) == 60
+
+
+def test_prazdny_vyber_netvrdi_ze_projekt_neexistuje(web):
+    _, dom = _otevri(web + "/projekty?q=xyzxyzxyz")
+    assert "Neznamená to, že takový projekt neexistuje." in dom
+
+
+def test_penize_z_investic_zustaly_na_rozpoctu(web):
+    _, dom = _otevri(web + "/rozpocet")
+    assert "Dodatky, co zdražují nebo mění termín" in dom and "Cena probíhajících akcí" in dom

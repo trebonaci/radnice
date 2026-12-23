@@ -134,7 +134,7 @@ def test_stare_adresy_vedou_na_rozhodnuti(web):
         f"/misto-{misto['id']}": ("misto", None, "Co se tu mění pro lidi"),
         "/misto-neexistuje": ("domu", "", 'id="rseznam"'),
         "/rm-2026-j999-u1": ("domu", "", 'id="rseznam"'),
-        "/investice": ("investice", None, 'id="vysledky"'),
+        "/investice": ("projekty", None, 'id="vysledky"'),
         "/projekty": ("projekty", None, "<h1"),
     }
     for adresa, (stranka, oblast, obsah) in ocekavane.items():
