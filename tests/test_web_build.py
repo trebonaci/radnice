@@ -32,29 +32,24 @@ def test_usneseni_pro_web_odkaz_na_stranu_a_razeni():
     assert r[0]["shrnuti"] == "P" and r[0]["kategorie"] == ["ostatni"] and r[0]["vysledek"] == "neprijato"
 
 
-def test_co_se_deje_ma_sest_okruhu_a_sest_polozek_menu():
+def test_rozhodnuti_ma_sest_okruhu_a_tri_polozky_menu():
     import re
     html = build.sestav()
     okruhy = re.search(r"const OK=(\[.*?\]);\n", html)
     assert okruhy and okruhy.group(1).count('"popis"') == 6
     menu = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', html).group(1)
-    assert re.findall(r'href="([^"]*)"', menu) == ["/", "/investice", "/projekty", "/usneseni", "/mista", "/mapa"]
-    assert re.findall(r">([^<]+)</a>", menu) == ["Co se děje", "Investice a opravy", "Projekty", "Usnesení", "Místa a služby", "Mapa"]
-    # Rozpočet, V číslech, Připravované a Dokončené zůstávají v patičce
+    assert re.findall(r'href="([^"]*)"', menu) == ["/", "/projekty", "/penize"]   # #437
+    assert re.findall(r">([^<]+)</a>", menu) == ["Rozhodnutí", "Projekty", "Peníze"]
+    # Peníze (#435) jsou i v patičce; /rozpocet a /cisla na ně vedou
     pata = re.search(r"<footer.*?</footer>", html, re.S).group(0)
-    for h in ("/pripravovane", "/dokoncene", "/rozpocet", "/cisla"):
-        assert f'href="{h}"' in pata
+    assert 'href="/penize"' in pata
     assert "Tailwind" not in html and "fonts.googleapis" not in html and "cdn." not in html
 
 
-def test_datum_posledniho_dokladu_a_filtr_bez_zelene_tecky():
-    """#283: seznamová karta akce ukazuje datum posledního dokladu („Naposledy“); aktivní filtr má
-    výplň + podsvícení (okruh ve své barvě), ne zelenou tečku vlevo."""
+def test_datum_posledniho_dokladu():
+    """#283: položka seznamu projektů ukazuje datum posledního dokladu („Naposledy“)."""
     html = build.sestav()
     assert 'class="od-datum"' in html and "Naposledy" in html
-    # zelená (limetková) tečka u aktivního filtru je potlačená; aktivní okruh je ve své barvě + podsvícení
-    assert ".chips button.on::before,.okr a.on::before{content:none}" in html
-    assert ".okr a.on{background:var(--ok" in html and "box-shadow:0 0 0 3px var(--ok-tint" in html
 
 
 def test_ai_je_znacka_ne_opakovana_veta_a_tlacitko_nahoru():
@@ -78,7 +73,9 @@ def test_hlavicka_ma_podporu_starostu_a_odkaz_na_hlavni_web():
 
 def test_stare_adresy_se_presmeruji():
     html = build.sestav()
-    assert 'stavby:"investice","casova-osa":"projekty"' in html
+    for stara in ("investice", "pripravovane", "dokoncene", "mapa", "stavby", "harmonogram", "zasobnik"):
+        assert f'{stara}:"projekty"' in html, stara
+    assert '"casova-osa":"projekty"' in html
     assert "const [h0,...hz]=h.split" in html   # okruh za lomítkem zůstává (#stavby/skoly → #investice/skoly)
     assert "#stavby" not in html and "#casova-osa" not in html
 
@@ -112,6 +109,7 @@ def test_datova_json_a_cors_pro_modul_radnice(tmp_path, monkeypatch):
 def test_ciste_adresy_a_spa_fallback(tmp_path, monkeypatch):
     """Čisté adresy bez # (#283): router čte cestu (pathname), odkazy uvnitř jsou /cesta,
     #kotva zůstává vnitřní odkaz; SPA fallback zajišťuje Cloudflare Pages (bez _redirects)."""
+    import re
     import sys
     monkeypatch.setattr(sys, "argv", ["build", "--vystup", str(tmp_path)])
     build.main()
@@ -125,12 +123,13 @@ def test_ciste_adresy_a_spa_fallback(tmp_path, monkeypatch):
     assert "function cesta()" in html and "location.pathname" in html
     assert 'addEventListener("popstate"' in html
     # navigační odkazy jsou /cesta
-    assert 'href="/investice"' in html and 'href="/usneseni"' in html and 'href="/mapa"' in html
+    assert 'href="/projekty"' in html
+    for stara in ("investice", "pripravovane", "dokoncene", "mapa"):
+        assert not re.search(rf'href="/{stara}\b', html), stara   # na zaniklé stránky web neodkazuje
     # žádné routovací #odkazy nezůstaly (povolené jsou jen vnitřní kotvy)
-    import re
     hashe = set(re.findall(r'href="#([a-z-]+)"', html))
-    assert hashe <= {"paticka", "k-ceny", "projekty-seznam"}, hashe
-    # aktiva absolutně, aby fungovala i na hluboké cestě (/investice/skoly)
+    assert hashe <= {"paticka", "k-ceny"}, hashe
+    # aktiva absolutně, aby fungovala i na hluboké cestě (/projekty/skoly)
     assert 'src="/obr/' in html and 'href="/feed.xml"' in html
     # pořád bez CDN
     assert "cdn." not in html and "fonts.googleapis" not in html and "Tailwind" not in html
@@ -158,67 +157,67 @@ def test_usneseni_pro_web_nese_okruhy():
     assert r[0]["okruh"] == "skoly" and r[0]["okruhy"] == ["skoly", "rozvoj_sprava"]
 
 
-def test_mapa_po_okruzich():
+def test_mapa_je_zobrazeni_seznamu_projektu():
+    """#434: mapa nemá vlastní filtry, dostává přesně výběr seznamu."""
     html = build.sestav()
-    assert 'okruhChips("mapa")' in html and "data-gtema" not in html
-    assert '["investice","projekty","usneseni","mista","mapa"].includes(str)' in html   # okruh v adrese i pro mapu a časovou osu
+    assert "gis.ukaz(r," in html and "data-gis-query" not in html and "data-gis-state" not in html
+    assert '["deje"' not in html and 'else if(str==="projekty")' in html   # oblast v adrese
 
 
-def test_stranky_okruhu_maji_vsechny_pomocne_funkce():
-    """Usnesení a Místa používají radekOkruhu a PROCEDURALNI; bez nich se stránka nevykreslí."""
+def test_stranky_maji_vsechny_pomocne_funkce():
     html = build.sestav()
-    for jmeno in ("function radekOkruhu(", "const PROCEDURALNI=", "function blokStranky("):
+    for jmeno in ("function projekty(", "function pjFiltr(", "function openGis(", "function rozhodnuti(", "function mistoStranka("):
         assert jmeno in html, jmeno
+    # zaniklé pohledy (#434) v šabloně nezůstaly
+    for jmeno in ("function prehled(", "function zasobnik(", "function harmonogram(", "function archivProjektu(", "function filtrovane("):
+        assert jmeno not in html, jmeno
+
+
 def test_kpi_investic_jen_z_dat():
     def p(faze, castka, neuplne=()):
         return {"faze": faze, "souhrn": {"celkova_cena_s_dph": {"castka": castka, "neuplne": list(neuplne)}}}
     projekty = [p("probiha", 1000000.5), p("probiha", 2000000.25, ["dodatek"]), p("probiha", None),
                 p("dokonceno", 9999999.0), p("soutezi_se", 5.0), p("pripravuje_se", None)]
-    k = build.kpi_investic(projekty, {"rok": 2026, "bez_rezervy_po_zmenach": 268436840.0})
-    assert k["pocty"] == {"probiha": 3, "soutezi_se": 1, "pripravuje_se": 1, "dokonceno": 1, "celkem": 6}
     # sečtou se jen probíhající akce, dokončené a chystané ne
-    assert k["cena_probihajicich"] == {"castka": 3000000.75, "akci": 3, "akci_s_cenou": 2, "neuplnych": 1,
-                                       "druh": "smluvni", "s_dph": True}
-    assert k["rozpocet"]["castka"] == 268436840.0 and k["rozpocet"]["rok"] == 2026
-    assert build.kpi_investic([], None)["rozpocet"]["castka"] is None
-
-
-def test_kpi_v_datech_odpovida_projektum():
-    import json
-    projekty = json.loads((build.KOREN / "data" / "projekty.json").read_text(encoding="utf-8"))
-    k = build.kpi_investic(projekty, None)
-    assert k["pocty"]["celkem"] == len(projekty) == sum(k["pocty"][f] for f in ("probiha", "soutezi_se", "pripravuje_se", "dokonceno"))
+    assert build.kpi_investic(projekty)["cena_probihajicich"] == {
+        "castka": 3000000.75, "akci": 3, "akci_s_cenou": 2, "neuplnych": 1, "druh": "smluvni", "s_dph": True}
 
 
 def test_investice_nema_nedolozene_ukazatele():
     html = build.sestav()
     for zakazane in ("termínová spolehlivost", "Termínová spolehlivost", "z toho dotace", "zpoždění"):
         assert zakazane not in html
-    assert "Jak evidujeme investice" in html
+    # metoda a výhrady (#436): fáze a propojení nejsou stanovisko města, zásobník není dokument města
+    for vyhrada in ("Jak vzniká přehled", "není to stanovisko města", "ne dokument schválený městem", "ne že je hotová"):
+        assert vyhrada in html, vyhrada
 
 
-def test_lhuta_ze_smlouvy_se_na_karte_investice_escapuje():
+def test_lhuta_ze_smlouvy_se_v_seznamu_projektu_escapuje():
     """Review #255 (P1): citace lhůty ze smlouvy je text z dokumentu, do HTML se vkládá přes esc()."""
+    html = build.sestav()
+    radek = html[html.index("function pjRadek(e)"):html.index("function pjPocet(r)")]
+    assert "${esc(t.citace)}" in radek and "${t.citace}" not in radek
+
+
+def test_filtry_jsou_pod_jednim_tlacitkem_a_nic_se_neposouva_do_strany():
+    """#437: na mobilu filtry rozbaluje jedno tlačítko s aria-expanded; menu ani filtry nejsou posuvné řady."""
     import re
     html = build.sestav()
-    radek = re.search(r'<dl class="ak-d">.*?</dl>', html, re.S).group(0)
-    assert "${esc(t.h||t.pozn)}" in radek and "${esc(t.pozn)}" in radek
+    assert 'class="filtry-tl" aria-expanded="${filtryOtevrene}" aria-controls=' in html
+    assert ".filtry-tl[aria-expanded=true]+.filtry{display:flex}" in html
+    for pravidlo in re.findall(r"(?:nav#menu|\.chips|\.filtry)[^{}]*\{[^}]*\}", html):
+        assert "overflow-x" not in pravidlo and "nowrap" not in pravidlo, pravidlo
 
 
-def test_posuvne_pruhy_maji_naznak_pokracovani():
-    """#282: vodorovně posuvné pruhy (menu, hero okruhy, filtry) mají náznak, že pokračují –
-    pravý okraj zeslábne (mask) a tenký posuvník místo úplně skrytého (scrollbar-width:none)."""
-    html = build.sestav()
-    assert "scrollbar-width:none" not in html  # skrytý posuvník bez náhrady je pryč
-    # fade na pravém okraji aspoň u menu a hero pruhu okruhů
-    assert html.count("mask-image:linear-gradient(to right") >= 3
+def test_jak_vznika_prehled_neni_na_strance_dvakrat():
+    assert "body[data-str=jak] .pata #paticka{display:none}" in build.sestav()
 
 
 def test_usneseni_v_okruhu_se_pocita_hlavnim_okruhem_jednou():
-    """#282: stránka Usnesení počítá usnesení v hlavním okruhu (každé jednou), shodně s „V číslech“ –
-    ne přes všechny okruhy (překryv dával u Bydlení a péče 11 vs 14, součet 139 vs 144)."""
+    """#282: usnesení se v oblasti počítá jen hlavním okruhem (každé jednou), shodně s „V číslech“ –
+    ne přes všechny okruhy (překryv dával u Bydlení a péče 11 vs 14). Od #433 filtr oblasti Rozhodnutí."""
     html = build.sestav()
-    assert "const usnVOkruhu=(u,o)=>u.okruh===o" in html
+    assert "(!FO.okruh||x.okruh===FO.okruh)" in html
     assert "u.okruhy.includes(o)" not in html  # dřívější překrývající se počítání je pryč
 
 
@@ -301,46 +300,38 @@ def test_karta_procento_vs_plan_vypocet():
     assert json.loads(out) == [10, -20, 0, None, None, None]
 
 
-def test_prehled_akce_po_terminu():
-    """#283: přehled „Akce po termínu" – stavby po smluvním termínu, co podle dokladů běží, s poctivým
-    caveatem (skutečný postup prací v datech nemáme)."""
+def test_filtr_akce_po_terminu():
+    """#283, #434: stavby po smluvním termínu jsou štítek a filtr, s poctivým vysvětlením."""
     html = build.sestav()
-    assert "function poTerminu()" in html
-    assert "Akce po termínu" in html
-    assert "Skutečný postup prací v datech nemáme" in html
+    assert "Jen akce po termínu" in html and "Po termínu o " in html
+    assert "Skutečný postup prací ani den předání v datech nemáme – akce může být hotová a jen chybí zápis." in html
 
 
-def test_barvy_okruhu_jsou_v_css_i_v_js_pro_kazdy_okruh():
-    """Každý okruh má svou barvu v CSS (.o-<id>) i v JS (pruh rozložení) a obě sady se shodují."""
+def test_barvy_okruhu_jsou_v_css_pro_kazdy_okruh():
+    """Každý okruh má v CSS svou barvu (.o-<id>) a dva okruhy nemají stejnou."""
     import re
 
     import yaml
 
     html = build.SABLONA.read_text(encoding="utf-8")
     okruhy = yaml.safe_load((build.KOREN / "config" / "okruhy.yaml").read_text(encoding="utf-8"))["okruhy"]
-    js = re.search(r"const BARVY_OKRUHU=\{(.*?)\};", html).group(1)
-    barvy_js = dict(re.findall(r"(\w+):\"(#[0-9a-f]{6})\"", js))
+    barvy = []
     for o in okruhy:
         css = re.search(r"\.o-%s\{--ok:(#[0-9a-f]{6});--ok-tint:(#[0-9a-f]{6});--ok-ink:(#[0-9a-f]{6});--ok-tma:(#[0-9a-f]{6})\}" % o["id"], html)
         assert css, f"okruh {o['id']} nemá v CSS třídu .o-{o['id']}"
-        assert barvy_js.get(o["id"]) == css.group(1), f"okruh {o['id']} má v JS jinou barvu než v CSS"
-    assert len(barvy_js) == len(okruhy)
-    assert len({c for c in barvy_js.values()}) == len(okruhy), "dva okruhy mají stejnou barvu"
+        barvy.append(css.group(1))
+    assert len(set(barvy)) == len(okruhy), "dva okruhy mají stejnou barvu"
 
 
-def test_pripominky_24_11_filtr_menu_a_rozbalovani_stavu():
-    """Připomínky 24. 11.: filtr nemění svislý posun, menu je lepkavé, stavy se rozbalují samostatně."""
+def test_pripominky_24_11_filtr_a_menu():
+    """Připomínky 24. 11.: filtr nemění svislý posun, menu je lepkavé."""
     html = build.sestav()
-    # filtr: render si pamatuje posun a při stejné stránce ho vrací (žádný skok na začátek)
     assert "yPosun=window.scrollY" in html and "function posun2(pred,nyni)" in html
     # nahoru se jde jen při přechodu na jinou stránku (posun2), na kartu akce a na kartu projektu v zásobníku (#348)
     assert html.count("window.scrollTo(0,0)") == 3
     # menu je samostatný prvek za hlavičkou, aby lepkavost platila pro celou stránku
     assert '</header>\n<nav id="menu"' in html
     assert "nav#menu.skryte{transform:translateY(-100%)}" in html
-    # stavy na Investicích se rozbalují každý zvlášť
-    assert '<details class="stav"' in html and 'Zobrazit další (${pocet-2})' in html
-    assert '["Projektuje se",seznam,prip],["Hotovo",mrizka,hot],["Náměty ze Strategického plánu",namety,nam]' in html
 
 
 def test_vyberove_rizeni_je_soutez_na_dodavatele_stavby():
@@ -362,32 +353,11 @@ def test_vyberove_rizeni_je_soutez_na_dodavatele_stavby():
     assert 'prvni("soutez")' not in telo
 
 
-def test_harmonogram_filtr_stavu_a_oddeleni_v_kategoriich():
-    """Harmonogram (návrh 25. 11.): filtr podle stavu (vše/běžící/plánované/dokončené) a oddělení stavů
-    uvnitř kategorie; jen z dat harmonogramu, nic vymyšleného."""
-    html = build.sestav()
-    # stavový filtr a jeho logika
-    assert "function harmFiltr" in html
-    # přestavba 7. 12. 2026: dlaždice se součty jsou zároveň filtrem stavu (žádná druhá řada tlačítek)
-    assert 'class="pj-kpi"' in html and "class=\"harm-tabs\"" not in html
-    for s, n in (("beh", "Staví se"), ("plan", "Připravuje se"), ("hot", "Hotovo")):
-        assert f'dl("{s}","{n}"' in html
-    # osa: výchozí okno od loňska, celé období na přepnutí; skluz jen z termínu ve smlouvě
-    assert 'const OD=HARM_CELE?"2023-01-01":(rok-1)+"-01-01"' in html and "function harmRozsah()" in html
-    assert 'td?.druh==="datum"' in html and "po termínu ${pl(dni" in html
-    assert "%  hotovo" not in html and "postup prací" not in html.split("function harmonogram(){")[1].split("function cisla")[0]
-    # stav řádku a oddělené podskupiny v kategorii
-    assert "const stavRadku=" in html and 'data-stav="${stavRadku(r)}"' in html
-    assert 'class="sub" data-stav=' in html and 'class="sub-h"' in html
-    assert 'class="harm" data-f="vse"' in html
-    # pořád bez CDN
-    assert "cdn." not in html and "fonts.googleapis" not in html and "Tailwind" not in html
-
 
 def test_detail_investice_v2_jen_dolozena_data():
     """Nový layout karty investice (návrh 24. 11.): bohatší vzhled, ale jen doložená data –
     skluz termínu a zaplaceno dle E-ZAK (jen když souhlasí s cenou), rozpad nákladů ze skladby,
-    zástupná ilustrace (ne vizualizace stavby). Žádné odhadované procento postupu."""
+    místo pro skutečné foto. Žádné odhadované procento postupu."""
     html = build.sestav()
     # doložitelné metriky místo odhadovaného „% postupu"
     assert "function postupVeta(p)" in html
@@ -395,8 +365,8 @@ def test_detail_investice_v2_jen_dolozena_data():
     assert "Skutečný postup prací v datech není" in html  # fyzický postup se netvrdí
     # rozpad nákladů jde ze souhrnu, ne z ručních čísel
     assert "function rozpadNakladu(p)" in html and "skladba_s_dph" in html
-    # zástupná ilustrace dle okruhu, s možností nahradit reálným foto (p.foto)
-    assert "Zástupná ilustrace" in html and "p.foto" in html
+    # skutečné foto (p.foto), jinak ilustrační obrázek akce
+    assert "p.foto" in html
     # feed s filtrem
     assert "function histFiltr" in html and 'data-kind=' in html
     # pořád bez CDN
@@ -478,8 +448,8 @@ def test_karta_projektu_v_zasobniku():
     html = build.sestav()
     assert "function kartaPripravy(x)" in html
     assert 'if(h.startsWith("priprava-")){const x=zVse().find(' in html
-    assert 'href="/priprava-${esc(x.id)}"' in html
-    karta = html[html.index("function kartaPripravy(x)"):html.index("function zasobnik(){")]
+    assert 'href="/priprava-${esc(p.id)}"' in html
+    karta = html[html.index("function kartaPripravy(x)"):html.index("// ---------- Projekty (#434)")]
     assert "sm.s_dph+" not in karta and "sm.bez_dph+" not in karta
 
 
@@ -533,3 +503,27 @@ def test_ilustracni_obrazky_akci():
     assert len({x["popis"] for x in popisy.values()}) == len(popisy)   # žádný popis zkopírovaný od jiné akce
     html = build.sestav()
     assert "Ilustrační obrázek (AI)" in html and popisy["auto-vz-970"]["popis"] in html
+
+
+def test_vnitrni_odkazy_vedou_na_stranku_nebo_presmerovani(tmp_path):
+    """#438: každý href="/…" v šabloně a mapě má cíl. U skládaných adres se ověřuje pevný začátek."""
+    import re
+
+    zdroj = build.SABLONA.read_text(encoding="utf-8") + (build.SABLONA.parent / "mapa.js").read_text(encoding="utf-8")
+    alias = re.search(r"const ALIAS=\{(.*?)\};", zdroj).group(1)
+    stranky = {"/", "/projekty", "/penize"} | {"/" + a for a in re.findall(r'"?([\w-]+)"?:"', alias)}
+    soubory = {"/feed.xml"} | {"/obr/" + p.relative_to(build.SABLONA.parent / "obr").as_posix()
+                              for p in (build.SABLONA.parent / "obr").rglob("*") if p.is_file()}
+    # začátek skládané adresy → co ji ve směrovači obslouží
+    skladane = {"/": "P.find(x=>x.id===h)", "/misto-": 'h.startsWith("misto-")', "/priprava-": 'h.startsWith("priprava-")',
+                "/dodavatel/": 'str==="dodavatel"', "/projekty": 'str==="projekty"'}
+    odkazy = re.findall(r"""href=\\?["'](/[^"'\\]*)""", zdroj)
+    assert odkazy
+    for odkaz in odkazy:
+        pevne, _, promenne = odkaz.partition("${")
+        if promenne:
+            assert pevne in skladane and skladane[pevne] in zdroj, odkaz
+        elif pevne == "/misto-":   # adresa dokončená spojením řetězců
+            assert skladane[pevne] in zdroj, odkaz
+        else:
+            assert pevne.split("?")[0].split("#")[0] in stranky | soubory, odkaz

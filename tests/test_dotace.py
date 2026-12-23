@@ -42,3 +42,16 @@ def test_tabulka_dotaci():
 def test_bez_tabulky():
     u = {"id": "x", "cislo": "RM 1/2026-1", "jednani_id": "j", "vysledek_hlasovani": "prijato"}
     assert d.z_usneseni(u, [], "I. schvaluje program jednání.", "z", None) == ([], [])
+
+
+def test_protinavrh_pred_usnesenim():
+    """Neschválený protinávrh má stejnou úvodní větu; bere se tabulka, která je v textu usnesení."""
+    navrh = ["poskytnutí dotací žadatelům v oblasti kultury takto:",
+             "  Okolo Třeboně z.s.   Akce Okolo Třeboně 2026   161.000,00", "II. neschvaluje"]
+    schvaleno = ["poskytnutí dotací žadatelům v oblasti kultury takto:",
+                 "  Okolo Třeboně z.s.   Akce Okolo Třeboně 2026   135.000,00", "II. schvaluje"]
+    verejny = "\n".join(r.strip() for r in schvaleno)
+    u = {"id": "zm-u42", "cislo": "42/2026-28", "jednani_id": "zm-2026-04-20", "vysledek_hlasovani": "prijato"}
+    zaz, chyby = d.z_usneseni(u, navrh + schvaleno, verejny, "zapis", "2026-04-20")
+    assert chyby == []
+    assert [z["castka"]["hodnota"] for z in zaz] == [135000.0]

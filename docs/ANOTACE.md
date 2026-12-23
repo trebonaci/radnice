@@ -5,6 +5,22 @@ deterministicky čte `pipeline/zapisy.py`. Sestavení (`python -m pipeline.sesta
 doslova (po sjednocení mezer) v textu zápisu; co neprojde, zůstane ve stavu `navrh` nebo sestavení selže.
 Obecná pravidla: `METODIKA.md`, `AGENTS.md` (Pravidla obsahu). Vzorem jsou existující soubory v `anotace/`.
 
+## Jak psát shrnutí (závazné pravidlo: `ZADANI.md` 4.9)
+
+Pravidlo o srozumitelném znění je jen v `ZADANI.md` 4.9, tady se neopakuje. Platí pro `shrnuti` i `pro_obcany`;
+u `pro_obcany` navíc platí omezení níže (pohled občana, nejvýš 220 znaků). Příklady jsou ilustrační, ne skutečná usnesení.
+
+**Příklad 1: vzala na vědomí × schválila**
+
+- Před: „RM bere na vědomí informaci OŽP o stavu realizace dle předloženého materiálu.“
+- Po: „Rada jen vzala na vědomí zprávu o stavu stavby. Nic neschválila ani nezměnila.“
+
+**Příklad 2: schválení záměru × schválení realizace**
+
+- Před: „RM schválila záměr města v souladu s § 39 zákona o obcích, dle důvodové zprávy.“
+- Po: „Rada schválila záměr prodat pozemek. Prodej tím ještě není rozhodnutý: o něm musí rozhodnout zastupitelstvo.“
+  (Takové doplnění jen tehdy, když ho zápis nebo podklad dokládá; jinak druhou větu vynech.)
+
 ## Hlavička
 
 ```yaml
@@ -46,6 +62,9 @@ v přehledu „Co se v Třeboni mění“, proto musí obstát i bez kontextu.
       text: "Klubovna v domě s pečovatelskou službou v Chelčického ulici zůstává do konce roku 2030 seniorům, šachistům, pěveckému sboru a malířům; náklady na provoz hradí město."
       oblast: socialni
       plati_od: "2027-01-01"     # jen když datum výslovně uvádí zdroj, jinak pole vynechat
+      odkaz:                     # nepovinný proklik pro obyvatele na oficiální stránku (ceník, formulář…)
+        url: "https://www.mesto-trebon.cz/…"
+        text: "Ceník pro rok 2027 (Městská vodohospodářská)"
       citace: "prodloužení doby výprůjčky do 31.12.2030"
 ```
 
@@ -68,4 +87,7 @@ investice (mají vlastní kartu), majetkové převody bez dopadu na veřejné u�
 - `kdo` = krátký název organizace nebo místa, kterého se věc týká (nejvýš 60 znaků; „ZŠ Sokolská“, „MŠ Sluníčko“,
   „Hotel Sport, sportovní hala“); zobrazí se jako nadpis karty, aby se podobné karty nepletly. Slova musí být
   v textu usnesení (sestavení to ověří, toleruje skloňování); zkratky ZŠ, MŠ, DPS jsou povolené;
-- `citace` = doslovný úsek usnesení, který větu dokládá; nesmí obsahovat řetězec z `anonymizace`.
+- `citace` = doslovný úsek usnesení, který větu dokládá; nesmí obsahovat řetězec z `anonymizace`;
+- `odkaz` (nepovinné) = proklik pro obyvatele na oficiální stránku, kde najdou podrobnost, kterou zápis
+  neobsahuje (ceník, formulář, pravidla): `url` (musí začínat `https://`) a `text` (nejvýš 100 znaků).
+  Nepřepisuje citaci ani čísla ze zápisu – jen odkazuje na zdroj pro čtenáře.

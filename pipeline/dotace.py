@@ -42,11 +42,29 @@ def druh_ucelu(ucel: str) -> str:
     return "jine"
 
 
-def tabulka(radky_stran: list[str], uvod: str) -> list[dict]:
-    """Řádky tabulky za úvodní větou `uvod` (porovnání po sjednocení mezer) do „II.“."""
-    start = next((i for i, r in enumerate(radky_stran) if normalizuj(uvod) in normalizuj(r)), None)
-    if start is None:
+def tabulka(radky_stran: list[str], uvod: str, verejny_text: str | None = None) -> list[dict]:
+    """Řádky tabulky za úvodní větou `uvod` (porovnání po sjednocení mezer) do „II.“.
+
+    Věta se může na stranách opakovat (např. u neschváleného protinávrhu před schváleným usnesením).
+    Je-li dán `verejny_text`, vezme se první výskyt, jehož všechny řádky jsou v něm doslova;
+    jinak (nebo když žádný nevyhoví) první výskyt."""
+    starty = [i for i, r in enumerate(radky_stran) if normalizuj(uvod) in normalizuj(r)]
+    if not starty:
         return []
+    kandidati = [_tabulka_od(radky_stran, i) for i in starty]
+    if verejny_text is not None:
+        cil = normalizuj(verejny_text)
+        for k in kandidati:
+            if k and all(normalizuj(_citace(r)) in cil for r in k):
+                return k
+    return kandidati[0]
+
+
+def _citace(r: dict) -> str:
+    return r["radek"].split(ANONYM, 1)[1].strip() if ANONYM in " ".join(r["zadatel"]) else r["radek"]
+
+
+def _tabulka_od(radky_stran: list[str], start: int) -> list[dict]:
     vysledek: list[dict] = []
     ucel_sloupec = None
     for r in radky_stran[start + 1:]:
@@ -82,7 +100,7 @@ def z_usneseni(u: dict, radky_stran: list[str], verejny_text: str, dokument_id: 
     if not m:
         return [], []
     chyby = []
-    radky = tabulka(radky_stran, m.group(0))
+    radky = tabulka(radky_stran, m.group(0), verejny_text)
     if not radky:
         return [], [f"{u['id']}: tabulka dotací nenalezena"]
     vysledek = []

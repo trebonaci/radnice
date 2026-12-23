@@ -73,7 +73,10 @@ def _polozky(retezce: list) -> list[tuple[str, str]]:
 
 def anonymizuj(text: str, retezce: list) -> str:
     for r, nahrada in _polozky(retezce):
-        text = text.replace(r, nahrada)
+        # mezera v řetězci odpovídá i zalomení řádku či několika bílým znakům ve zdroji
+        vzor = r"\s+".join(re.escape(c) for c in r.split())
+        if vzor:
+            text = re.sub(vzor, lambda _m, n=nahrada: n, text)
     return text
 
 
@@ -117,6 +120,13 @@ def zkontroluj_pro_obcany(pro: dict, text_usneseni: str | None = None) -> list[s
     od = pro.get("plati_od")
     if od is not None and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(od)):
         chyby.append(f"plati_od není datum RRRR-MM-DD: {od!r}")
+    odkaz = pro.get("odkaz")
+    if odkaz is not None:
+        if not isinstance(odkaz, dict) or not str(odkaz.get("url") or "").startswith("https://") \
+                or not str(odkaz.get("text") or "").strip():
+            chyby.append("odkaz pro obyvatele musí mít url (https://) a text")
+        elif len(str(odkaz.get("text"))) > 100:
+            chyby.append(f"odkaz.text má {len(str(odkaz.get('text')))} znaků (nejvýš 100)")
     return chyby
 
 
@@ -143,6 +153,16 @@ def anonymizuj_urednici(text: str, osoby: dict) -> str:
 RE_TITULY = re.compile(r"^(?:(?:Ing|Mgr|Bc|MUDr|MVDr|PaedDr|JUDr|PhDr|RNDr|doc|prof)\.\s*)+")
 
 
+def nejvyssi_pritomnost(meta: dict) -> int:
+    """Nejvyšší počet přítomných během jednání: počet na začátku + příchody - odchody."""
+    stav = nejvyssi = meta["pritomno"]
+    for z in sorted(meta.get("pritomnost_zmeny", []), key=lambda x: x.get("cas") or ""):
+        # `pocet` ze zápisu má přednost před dopočtem z příchodů a odchodů
+        stav = z.get("pocet") or stav + (1 if z.get("udalost") == "prichod" else -1 if z.get("udalost") == "odchod" else 0)
+        nejvyssi = max(nejvyssi, stav)
+    return nejvyssi
+
+
 def je_zastupitel(jmeno_s_titulem: str, osoby: dict, obdobi: str | None = None) -> bool:
     """Přesná shoda po celých slovech: jméno (bez titulů) musí začínat některým
     povoleným tvarem jména zastupitele. Regex může zachytit i slovo z dalšího řádku
@@ -167,11 +187,19 @@ def najdi_osobni_udaje(text: str, osoby: dict, obdobi: str | None = None) -> lis
     for m in RE_TITUL_JMENO.finditer(text):
         if not je_zastupitel(m.group(0), osoby, obdobi):
             nalezy.append(" ".join(m.group(0).split()))
+    # Úředník může mít stejné příjmení jako zastupitel: celá jména zastupitelů daného období se nejdřív vynechají.
+    # Samotné příjmení zůstává nálezem, protože nejde poznat, komu patří.
+    zbytek = text
+    for z in osoby["zastupitele"]:
+        if obdobi is None or obdobi in z.get("obdobi", []):
+            for tvar in sorted(z["tvary"], key=len, reverse=True):
+                if tvar in zbytek:
+                    zbytek = re.sub(rf"(?<!\w){re.escape(tvar)}(?!\w)", " ", zbytek)
     for u in osoby["urednici"]:
         for v in u["varianty"]:
             hledat = v if isinstance(v, str) else v["text"]
             prijmeni = hledat.split()[-1]
-            if prijmeni[0].isupper() and prijmeni in text:
+            if prijmeni[0].isupper() and prijmeni in zbytek:
                 nalezy.append(prijmeni)
     for m in RE_ZAPSAL.finditer(text):
         if not m.group(1).startswith(("pracovn", "zapisovatel")):
@@ -292,7 +320,7 @@ def zpracuj_jednani(jednani_id: str, manifest: dict, chyby: list[str], osoby: di
             "castky": [{**c, "mena": "CZK"} for c in a.get("castky", [])],
             "parcely": a.get("parcely", []),
             "pro_obcany": {"text": pro["text"], "kdo": pro.get("kdo"), "oblast": pro.get("oblast"),
-                           "plati_od": pro.get("plati_od"),
+                           "plati_od": pro.get("plati_od"), "odkaz": pro.get("odkaz"),
                            "citace": {"dokument_id": dok["dokument_id"], "strany": u["strany"], "text": pro["citace"]}}
             if pro else None,
             "pro_obcany_ai": True if pro else None,
@@ -308,9 +336,10 @@ def zpracuj_jednani(jednani_id: str, manifest: dict, chyby: list[str], osoby: di
         usneseni_out[-1]["_dotace"] = dot
 
     hlasovani_out = []
+    max_pritomno = nejvyssi_pritomnost(meta)
     for h in rozlozeno["hlasovani"]:
         soucet = h["pro"] + h["proti"] + h["zdrzel"]
-        if soucet > meta["pritomno"]:
+        if soucet > max_pritomno:
             chyby.append(f"{jednani_id}: hlasování {h['zdroj_radek']} má víc hlasů ({soucet}) než přítomných")
         zaznam = {k: v for k, v in h.items() if k != "zdroj_radek"} | {"hlasu_celkem": soucet}
         if zaznam.get("predmet"):

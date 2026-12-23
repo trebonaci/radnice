@@ -17,11 +17,10 @@ from __future__ import annotations
 import re
 
 from pipeline import okruhy as modul_okruhy
+from pipeline.proceduralni import PROCEDURALNI
 
 PRAH = 500_000.0
 DRUHY = ("usneseni", "zmena", "vyberove_rizeni", "smlouva", "dodatek", "rozpoctove_opatreni")
-PROCEDURALNI = re.compile(
-    r"program\w* jednání|ověřovatel|zapisovatel|návrhov\w* komis|volba \w*\s*komis|volba členů \w*\s*komis", re.I)
 RE_DODATEK = re.compile(r"dodat\w*", re.I)
 RE_DODATEK_USN = re.compile(r"Dodatku č\.\s*(\d+)\s+ke\s+smlouvě[^.]{0,80}?č\.\s*([\d/]+)")
 RE_RO = re.compile(r"^Rozpočtov\w+ opatření", re.I)

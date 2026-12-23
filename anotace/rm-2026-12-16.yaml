@@ -1,0 +1,282 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# 4. jednání RM volebního období 2026–2030, zdroj: issue #413.
+jednani:
+  organ: rada
+  druh: radne
+  cislo: 4
+  datum: "2026-12-16"
+  obdobi: "2026-2030"
+  pritomno: 7
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 7 členů rady města."
+  dokument_id: zapis-rm-2026-12-16
+
+usneseni:
+  rm-2026-j4-u101:
+    tema: Program jednání a zveřejňování zápisů
+    kategorie: [samosprava]
+    shrnuti: Rada schválila program svého 4. jednání a zveřejňování zápisů.
+    citace: "program 4. jednání rady města a schválení zveřejnění zápisů."
+
+  rm-2026-j4-u102:
+    tema: Nájem části pozemku pro staveniště Nové Cihelny
+    kategorie: [majetek_najem, investice]
+    shrnuti: Rada schválila nájem části pozemku p. č. 1087/17 (asi 530 m2) pro staveniště novostavby Nová Cihelna od 1. 1. do 29. 1. 2027 a záměr dalšího nájmu od 30. 1. do 28. 2. 2027.
+    citace: "Smlouva bude uzavřena na dobu určitou od 01.01.2027 do 29.01.2027."
+    castky:
+      - hodnota: 76850.00
+        jednotka: Kč
+        druh: najemne_sazba
+        s_dph: false
+        obdobi: "2027-01-01/2027-01-29"
+        citace: "Nájemné bude hrazeno ve výši 76.850,- Kč + DPH"
+      - hodnota: 79500.00
+        jednotka: Kč
+        druh: najemne_sazba
+        s_dph: false
+        obdobi: "2027-01-30/2027-02-28"
+        citace: "Nájemné bude hrazeno ve výši 79.500,- Kč + DPH"
+    parcely:
+      - ku: Třeboň
+        cislo: "1087/17"
+        cast: true
+        citace: "část pozemku p. č. 1087/17 o výměře cca 530 m2 k. ú. Třeboň"
+    poznamka: Nájemce je obchodní společnost. Druhé nájemné je jen u záměru nájmu, ten se teprve zveřejní.
+
+  rm-2026-j4-u103:
+    tema: Služebnost pro kabel NN v Třeboni
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zřízení služebnosti pro uložení kabelu NN v pozemku p. č. 2195/35 v Třeboni ve prospěch distribuční společnosti.
+    citace: "které bude spočívat v právu uložení, vedení, údržby a oprav kabelu NN"
+    parcely:
+      - ku: Třeboň
+        cislo: "2195/35"
+        citace: "na pozemku p. č. 2195/35 k. ú. Třeboň"
+
+  rm-2026-j4-u104:
+    tema: Služebnost pro kabel NN v Branné
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zřízení služebnosti pro uložení kabelu NN v pozemku p. č. 2049/52 v Branné ve prospěch distribuční společnosti.
+    citace: "které bude spočívat v právu uložení, vedení, údržby a oprav kabelu NN"
+    parcely:
+      - ku: Branná
+        cislo: "2049/52"
+        citace: "na pozemku p. č. 2049/52 k. ú. Branná"
+
+  rm-2026-j4-u105:
+    tema: Služebnost pro plynovodní přípojku
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zřízení služebnosti pro plynovod a plynovodní přípojku v pozemcích p. č. 2484 a 2489 v Třeboni ve prospěch vlastníka sousedního pozemku. Dlážděný povrch se musí vrátit do původního stavu.
+    citace: "které bude spočívat v právu uložení, vedení, údržby a oprav plynovodu a plynovodní přípojky"
+    parcely:
+      - ku: Třeboň
+        cislo: "2484"
+        citace: "na pozemcích p. č. 2484, p. č. 2489 k. ú. Třeboň"
+      - ku: Třeboň
+        cislo: "2489"
+        citace: "na pozemcích p. č. 2484, p. č. 2489 k. ú. Třeboň"
+
+  rm-2026-j4-u106:
+    tema: Souhlas s dlažbou na městském pozemku
+    kategorie: [majetek_najem]
+    shrnuti: Rada souhlasila s tím, že bytové družstvo na vlastní náklady položí dlažbu na části městského pozemku p. č. 1910/15 (asi 12 m2).
+    citace: "veškeré náklady spojené se stavebními úpravami (položení dlažby) bude hradit"
+    parcely:
+      - ku: Třeboň
+        cislo: "1910/15"
+        cast: true
+        citace: "části pozemku p. č. KN 1910/15 o výměře cca 12 m2 k. ú. Třeboň"
+    poznamka: Úkon „uděluje souhlas“ pipeline zatím nezná (upozornění při čtení zápisu); hlasování je přijato.
+
+  rm-2026-j4-u107:
+    tema: Prodloužení lhůty opravy rybníka Činátl
+    kategorie: [majetek_najem, investice]
+    shrnuti: Rada schválila dodatek k pachtovní smlouvě, kterým se lhůta odbahnění a opravy hráze rybníka Činátl prodlužuje z 5. 5. 2026 do 31. 12. 2029.
+    citace: "se nahrazuje termínem nejdéle do 31.12.2029"
+
+  rm-2026-j4-u108:
+    pro_obcany:
+      kdo: "Nájemní byty města"
+      text: "Nájemné v městských bytech se má od 1. 6. 2027 zvýšit; nájemcům město pošle návrh s novou výší."
+      oblast: bydleni
+      plati_od: "2027-06-01"
+      citace: "s účinností od 01.06.2027 zvýšení nájemného v nájemních bytech města Třeboně"
+    tema: Zvýšení nájemného v městských bytech od 1. 6. 2027
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila zvýšení nájemného v nájemních bytech města od 1. 6. 2027 na výši uvedenou v důvodové zprávě.
+    citace: "s účinností od 01.06.2027 zvýšení nájemného v nájemních bytech města Třeboně"
+    poznamka: Nová výše nájemného je v důvodové zprávě, která není součástí zápisu; částky zde neuvádíme.
+
+  rm-2026-j4-u109:
+    tema: Dodatek k nájmu bytu v ulici Husova
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila dodatek k nájemní smlouvě bytu v ulici Husova, kterým se do smlouvy doplňuje manželka nájemce.
+    citace: "z důvodu rozšíření nájemní smlouvy o manželku nájemce"
+    poznamka: Nájemce je fyzická osoba, město ji v zápisu anonymizovalo.
+
+  rm-2026-j4-u110:
+    pro_obcany:
+      kdo: "DPS, Svatopluka Čecha 20/II"
+      text: "Město chce pronajmout byt 1+0 v domě s pečovatelskou službou v ulici Svatopluka Čecha seniorům a invalidním důchodcům, kteří bydlí v Třeboni nebo tam mají rodinu; nájemné je 2 578 Kč a vybavení 299 Kč měsíčně."
+      oblast: bydleni
+      citace: "zveřejnění záměru nájmu bytu č. 14 o velikosti 1+0 (32,23 m2) v čp. 20/II v ulici Svatopluka Čecha"
+    tema: Záměr nájmu bytu v domě s pečovatelskou službou
+    kategorie: [majetek_najem, socialni]
+    shrnuti: Rada schválila zveřejnění záměru nájmu bytu č. 14 (1+0, 32,23 m2) v ulici Svatopluka Čecha pro uchazeče, kteří jsou poživateli starobního nebo invalidního důchodu a mají vazbu na Třeboň.
+    citace: "zveřejnění záměru nájmu bytu č. 14 o velikosti 1+0 (32,23 m2) v čp. 20/II v ulici Svatopluka Čecha"
+    castky:
+      - hodnota: 2578.00
+        jednotka: Kč
+        druh: najemne_sazba
+        s_dph: null
+        citace: "s nájemným podlahové plochy bytu v částce 2.578 Kč"
+      - hodnota: 299.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "v částce 299 Kč splatným měsíčně předem"
+        poznamka: Úhrada za vybavení bytu (kuchyňská linka, digestoř, vařič, vestavná skříň).
+    poznamka: Jde o záměr, ne o uzavření nájmu.
+
+  rm-2026-j4-u111:
+    tema: Ukončení nájmu bytu v ulici Chelčického
+    kategorie: [majetek_najem]
+    shrnuti: Rada schválila ukončení nájmu bytu č. 21 v ulici Chelčického dohodou k 31. 12. 2026.
+    citace: "Nájemní vztah bude ukončen dohodou smluvních stran k 31.12.2026."
+    poznamka: Nájemce je fyzická osoba, město ji v zápisu anonymizovalo.
+
+  rm-2026-j4-u112:
+    tema: Směrnice o řízení a kontrole veřejných financí
+    kategorie: [samosprava, rozpocet]
+    shrnuti: Rada schválila Směrnici o řízení a kontrole veřejných financí a uložila seznámit s ní všechny zaměstnance.
+    citace: "schvaluje Směrnici o řízení a kontrole veřejných financí dle přílohy důvodové zprávy"
+
+  rm-2026-j4-u113:
+    tema: Rozpočtové opatření č. 66 – provoz Domu přírody Třeboňska
+    kategorie: [rozpocet, kultura]
+    shrnuti: Rada schválila rozpočtové opatření č. 66 k provozu Domu přírody Třeboňska, které snižuje příjem z dotace a o stejnou částku zvyšuje příjem ze vstupného.
+    citace: "schvaluje provedení rozpočtového opatření č. 66"
+    poznamka: Čísla rozpočtového opatření čte pipeline/rozpocet.py.
+
+  rm-2026-j4-u114:
+    tema: Dodatky pro Technické služby – dětská hřiště a veřejné osvětlení
+    kategorie: [lazne_spolecnosti, rozpocet, voda_odpady]
+    shrnuti: Rada schválila dva dodatky ke smlouvám s Technickými službami Třeboň, které zvyšují cenu za údržbu dětských hřišť a laviček a za veřejné osvětlení v roce 2026, a rozpočtové opatření č. 67.
+    citace: "celková cena plnění pro rok 2026 se zvyšuje na částku 2.970.000,00 Kč včetně DPH"
+    castky:
+      - hodnota: 170000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "navýšení ceny plnění o 170.000,00 Kč vč. DPH"
+      - hodnota: 193000.00
+        jednotka: Kč
+        druh: dodatek
+        s_dph: true
+        citace: "navýšení ceny plnění o 193.000,00 Kč vč. DPH"
+
+  rm-2026-j4-u115:
+    pro_obcany:
+      kdo: "Koncert České mše vánoční"
+      text: "Město přispěje 7 500 Kč na slavnostní koncert České mše vánoční Jakuba Jana Ryby v Třeboni."
+      oblast: kultura
+      citace: "za účelem uspořádání slavnostního koncertního provedení České mše vánoční Jakuba Jana Ryby v Třeboni"
+    tema: Dar na koncert České mše vánoční
+    kategorie: [dotace_dary, kultura, rozpocet]
+    shrnuti: Rada schválila dar 7 500 Kč na slavnostní koncert České mše vánoční v Třeboni, darovací smlouvu a rozpočtové opatření č. 68.
+    citace: "schvaluje poskytnutí finančního daru ve výši 7.500,00 Kč"
+    castky:
+      - hodnota: 7500.00
+        jednotka: Kč
+        druh: dar_poskytnuty
+        s_dph: null
+        citace: "poskytnutí finančního daru ve výši 7.500,00 Kč"
+    anonymizace:
+      - retezec: "žadateli Radomíru Švecovi, IČ 03902641, se sídlem Růžová č.ev. 228, 252 30 Řevnice"
+        nahrada: "žadateli – fyzické osobě"
+      - retezec: "žadatelem Radomírem Švecem, IČ 03902641, se sídlem Růžová č.ev. 228, 252 30 Řevnice"
+        nahrada: "žadatelem – fyzickou osobou"
+    poznamka: Příjemce daru je fyzická osoba, jméno, IČ a adresu nezveřejňujeme.
+
+  rm-2026-j4-u116:
+    tema: Veřejnosprávní kontrola v Mateřské škole Sluníčko
+    kategorie: [skolstvi, prispevkove_organizace]
+    shrnuti: Rada vzala na vědomí výsledek veřejnosprávní kontroly v Mateřské škole Sluníčko Třeboň.
+    citace: "bere na vědomí výsledek veřejnosprávní kontroly u příspěvkové organizace Mateřská škola Sluníčko Třeboň"
+
+  rm-2026-j4-u117:
+    tema: Krytí případné ztráty z doplňkové činnosti školy
+    kategorie: [skolstvi, prispevkove_organizace]
+    shrnuti: Rada souhlasila s tím, že případná ztráta z doplňkové činnosti za rok 2026 se pokryje z výsledku hospodaření v hlavní činnosti.
+    citace: "souhlasí s pokrytím případné ztráty v doplňkové činnosti za rok 2026"
+
+  rm-2026-j4-u118:
+    tema: Výběrové řízení na městského architekta
+    kategorie: [samosprava]
+    shrnuti: Rada schválila vyhlášení výběrového řízení na městského architekta a vzorovou příkazní smlouvu. Po výběru předloží útvar tajemníka radě návrh smlouvy s vybraným uchazečem.
+    citace: "schvaluje vyhlášení výběrového řízení na pozici městského architekta pro město Třeboň"
+
+  rm-2026-j4-u119:
+    tema: Změna směrnice o zadávání veřejných zakázek
+    kategorie: [samosprava, verejne_zakazky]
+    shrnuti: Rada schválila změnu č. 13 Směrnice o zadávání veřejných zakázek.
+    citace: "schvaluje Směrnici o zadávání veřejných zakázek – změnu č. 13"
+
+  rm-2026-j4-u120:
+    tema: Komise rady města pro volební období 2026–2030
+    kategorie: [samosprava]
+    shrnuti: Rada zřídila komise rady města pro volební období 2026–2030 a schválila jejich složení; členy zde neuvádíme.
+    citace: "schvaluje zřízení Komisí Rady města Třeboně a jejich složení pro volební období 2026 - 2030"
+    anonymizace:
+      - retezec: "NÁZEV                    PŘEDSEDA          TAJEMNÍK                   ČLENOVÉ\nKomise Zdravého města                                               Denisa Nováková\npro místní Agendu 21                                Ing. Petra      Václav Činčura\nMgr. Petr Kouba\nMejdrechová     Iva Bělíková\n(5 členů + tajemník)                                                Jana Vítková\nKomise sociální                                                     Ing. Jana Grammetbauerová\nIng. Petra Mejdrechová\n(6 členů + tajemník)                                Mgr. Kateřina\nBc. Radka                            Vít Zavadil\nKarásková\nKaiseršatová\nNováčková       Lucie Řehořová\nMgr. Maria Čížková\nPracovní skupina pro                                                Miroslava Sadilová\nsociální komisi                                                     Eva Princová\nLenka Souchová\n(10 členů + tajemník)                                               Květuše Lišková\nMgr. Kateřina\nMgr. Simona\nKarásková\nNovotná\nHana Marková\nNováčková                            Alžběta Rosenkrancová\nBožena Masopustová\nMarta Weberová\nJana Jáchimová\nBytová komise                                                     Ing. arch. Kryštof Vicherek\nIng. Lenka                         Mgr. Anna Holčáková\nRadka Bicková\nBlažková                           Lukáš Durek\n(5 členů + tajemník)                                              Mgr. Antonín Ettler\nKomise ochrany,                                                     Martin Ille\nveřejného pořádku                                                   Bc. Vladan Pikl, MPA\na BESIP                                             Bc. Stanislav\nVladimír Školka\nSklenář\nMgr. Adéla Kambová\n(6 členů + tajemník)                                                Mgr. Jaroslav Dušek\nJUDr. Pavel Pumpr\nKomise pro mládež                                                   Mgr. Filip Čábela\na sport                                                             Jan Záruba\nTomáš Petržala\n(9 členů + tajemník)                                Ing. Ivana      Jan Matoušek\nIng. Lubomír Skála\nStellnerová     Mgr. Zbyněk Mácha\nIng. Petr Chalupa\nLuboš Baierling\nJUDr. Pavel Pumpr\nKomise kulturní                                                     Tereza Rybová\nSára Skoczková\nBc. Zuzana      Zdeněk Drtina\n(7 členů + tajemník)           Ing. Petr Müller\nSkočná          Bc. Erika Suchanová, DiS.\nIng. Marie Košinová\nKryštof Šimek\nKomise pro digitalizaci                                             Ing. Pavel Janda\nIng. Petr Čížek      Jiří Wojtěch\nVojtěch Týnavský\n(4 členové + tajemník)                                              Bc. Jiří Burda\nZápis ze 4. jednání RM ze dne 16.12.2026"
+        nahrada: "[složení komisí je v původním zápisu]"
+    poznamka: Tabulka složení komisí obsahuje jména nevolených osob, proto je v anotaci nepřebíráme.
+
+  rm-2026-j4-u121:
+    tema: Zpráva a plán Zdravého města Třeboň
+    kategorie: [samosprava]
+    shrnuti: Rada schválila Zprávu o činnosti a aktivitách Zdravého města Třeboň za rok 2026 a Plán zlepšování pro rok 2027.
+    citace: "schvaluje Plán zlepšování pro rok 2027"
+
+  rm-2026-j4-u122:
+    tema: Informace o projektu Zdravé město Třeboň
+    kategorie: [samosprava]
+    shrnuti: Rada vzala na vědomí informace o aktivitách a fungování projektu Zdravé město Třeboň.
+    citace: "bere na vědomí informace o aktivitách a fungování projektu Zdravé města Třeboň"
+
+  rm-2026-j4-u123:
+    tema: Pravomoc jednatelů městské společnosti nakupovat
+    kategorie: [lazne_spolecnosti]
+    shrnuti: Rada zrušila tři starší usnesení a stanovila, že jednatelé společnosti rozhodují o nákupech do 3 000 000 Kč bez DPH sami, o dražších po souhlasu rady.
+    citace: "do celkové hodnoty ve výši 3.000.000,- Kč bez DPH"
+    castky:
+      - hodnota: 3000000.00
+        jednotka: Kč
+        druh: jine
+        s_dph: false
+        citace: "do celkové hodnoty ve výši 3.000.000,- Kč bez DPH"
+        poznamka: Limit pro samostatné rozhodnutí jednatelů, ne cena ani výdaj.
+    poznamka: Usnesení neuvádí název společnosti ani důvod změny.
+
+  rm-2026-j4-u124:
+    tema: Připomínka k nájmu Muzea čokolády a marcipánu
+    kategorie: [majetek_najem, podnety]
+    shrnuti: Rada vzala na vědomí připomínku a podnět k prověření využívání městských prostor nájemcem Muzeum čokolády a marcipánu a uložila nájemce vyzvat k vyjádření.
+    citace: "vyzvat nájemce MUZEUM ČOKOLÁDY a MARCIPÁNU o.p.s."
+    poznamka: Autor připomínky je v zápisu anonymizován. Usnesení jen bere podnět na vědomí, nic nehodnotí.
+
+  rm-2026-j4-u125:
+    tema: Rozpočtové opatření č. 69 – náhrady mezd při nemoci
+    kategorie: [rozpocet]
+    shrnuti: Rada schválila rozpočtové opatření č. 69, které přesouvá finanční prostředky mezi položkami výdajů.
+    citace: "schvaluje provedení rozpočtového opatření č. 69"
+    poznamka: Čísla rozpočtového opatření čte pipeline/rozpocet.py.
+
+  rm-2026-j4-u126:
+    tema: Podnět odborů k hospodaření Základní školy Sokolská
+    kategorie: [skolstvi, prispevkove_organizace, podnety]
+    shrnuti: Rada vzala na vědomí podnět odborové organizace k vedení Základní školy Sokolská a uložila ho dál prověřovat. O případných opatřeních rozhodne až po výsledcích kontrol, mimo jiné České školní inspekce.
+    citace: "o případných opatřeních vůči příspěvkové organizaci Základní škola Třeboň, Sokolská 296, IČ 60818174, případně o dalších krocích, bude Rada města Třeboně jednat a rozhodovat až po obdržení a vyhodnocení výsledků"
+    poznamka: Usnesení nehodnotí důvodnost podnětu. Má sedm výroků; pipeline u výroku IV čte úkon „konstatuje“ jako neznámý.

@@ -1,0 +1,172 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Historické jednání (staré volební období): anotována jen usnesení relevantní k investicím a majetku.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+jednani:
+  organ: zastupitelstvo
+  cislo: 27
+  druh: radne
+  datum: "2026-03-09"
+  obdobi: "2022-2026"
+  pritomno: 24
+  clenu: 25
+  citace: "Přítomni: dle prezenční listiny přítomno 24 členů ZM."
+  dokument_id: zapis-zm-2026-03-09
+
+usneseni:
+  zm-2026-j27-u21:
+    tema: Záměr prodeje tří městských bytů v Husově ulici
+    kategorie: [majetek_prevod]
+    shrnuti: Kupující tří bytů v domě č. p. 127 v Husově ulici nezaplatil včas kupní ceny. Pokud peníze nepřijdou nejpozději do 13. 3. 2026, zastupitelstvo souhlasí s odstoupením města od kupních smluv a město zveřejní nový záměr prodeje bytů s nejnižšími nabídkovými cenami 3 830 000, 4 705 000 a 4 820 000 Kč.
+    citace: "souhlasí s odstoupením od kupních smluv mezi městem Třeboň a"
+    castky:
+      - hodnota: 3830000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "minimální nabídková cena je 3.830.000,- Kč"
+        poznamka: Nejnižší nabídková cena bytu 127/1; zda je s DPH, zdroj neuvádí.
+      - hodnota: 4705000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "minimální nabídková cena je 4.705.000,- Kč"
+        poznamka: Nejnižší nabídková cena bytu 127/5; zda je s DPH, zdroj neuvádí.
+      - hodnota: 4820000
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "minimální nabídková cena je 4.820.000,- Kč"
+        poznamka: Nejnižší nabídková cena bytu 127/6; zda je s DPH, zdroj neuvádí.
+    poznamka: Jde o záměr prodeje a souhlas s odstoupením, obojí platí jen tehdy, když kupní ceny nebudou zaplaceny do 13. 3. 2026. Nejde o hotový prodej ani o hotové odstoupení.
+
+  zm-2026-j27-u22:
+    tema: Záměr dohody o převodu nemovitostí se Stavebním bytovým družstvem
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru dohody se Stavebním bytovým družstvem Města Třeboň 2000. Město by mu převedlo podíly ve třech bytových domech a čtyři pozemky, získalo by jeden pozemek a nebytové prostory, vystoupilo by z družstva a družstvo by městu zaplatilo 16 864 172 Kč.
+    citace: "zveřejnění záměru uzavření Dohody o narovnání a o převodu nemovitých věcí mezi městem Třeboň a"
+    castky:
+      - hodnota: 16864172
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "úhradě celkové finanční náhrady ve výši 16.864.172 Kč"
+        poznamka: Finanční náhrada, kterou by družstvo zaplatilo městu (kupní cena a vypořádací podíl); zda je s DPH, zdroj neuvádí.
+    poznamka: Jde o záměr (zveřejnění), ne o uzavřenou dohodu.
+
+  zm-2026-j27-u23:
+    tema: Záměr prodeje pozemku p. č. 2531/2 v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje pozemku o výměře 1 m2 za 3 000 Kč/m2 plus DPH.
+    citace: "zveřejnění záměru prodeje pozemku p. č. 2531/2 o výměře 1 m2 v k. ú. Třeboň"
+    castky:
+      - hodnota: 3000
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: false
+        citace: "za cenu 3.000,- Kč/m2+ DPH"
+        poznamka: Cena za m2 v záměru prodeje; DPH se k ceně přičítá.
+    parcely:
+      - ku: Třeboň
+        cislo: "2531/2"
+        citace: "pozemku p. č. 2531/2 o výměře 1 m2 v k. ú. Třeboň"
+    poznamka: Jde o záměr prodeje, ne o schválený prodej.
+
+  zm-2026-j27-u24:
+    tema: Záměr prodeje části pozemku p. č. 25/4 ve Staré Hlíně
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje části pozemku o výměře cca 72 m2 za 500 Kč/m2.
+    citace: "zveřejnění záměru prodeje části pozemku p. č. 25/4 o výměře cca 72 m2 v k. ú. Stará Hlína"
+    castky:
+      - hodnota: 500
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 500,00 Kč/m2"
+        poznamka: Cena za m2 v záměru prodeje; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Stará Hlína
+        cislo: "25/4"
+        cast: true
+        citace: "části pozemku p. č. 25/4 o výměře cca 72 m2 v k. ú. Stará Hlína"
+    poznamka: Jde o záměr prodeje. Výměra se upřesní geometrickým plánem.
+
+  zm-2026-j27-u25:
+    tema: Záměr prodeje části pozemku p. č. 3185 v Břilicích
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje části pozemku o výměře cca 13 m2 za 1 000 Kč/m2 plus DPH.
+    citace: "zveřejnění záměru prodeje části pozemku p. č. 3185 o výměře cca 13 m2 v k. ú. Břilice"
+    castky:
+      - hodnota: 1000
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: false
+        citace: "za cenu 1.000,- Kč/m2 + DPH"
+        poznamka: Cena za m2 v záměru prodeje; DPH se k ceně přičítá.
+    parcely:
+      - ku: Břilice
+        cislo: "3185"
+        cast: true
+        citace: "části pozemku p. č. 3185 o výměře cca 13 m2 v k. ú. Břilice"
+    poznamka: Jde o záměr prodeje. Výměra se upřesní geometrickým plánem.
+
+  zm-2026-j27-u27:
+    tema: Prodej pozemku p. č. 1072/2 ve Staré Hlíně
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo kupní smlouvu na prodej pozemku o výměře 33 m2 ve Staré Hlíně včetně zeleně za 500 Kč/m2.
+    citace: "pozemek p. č. 1072/2 o výměře 33 m2 k. ú. Stará Hlína, včetně zeleně, za cenu 500,00 Kč/m2."
+    castky:
+      - hodnota: 500
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 500,00 Kč/m2"
+        poznamka: Cena za m2 v kupní smlouvě; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Stará Hlína
+        cislo: "1072/2"
+        citace: "pozemek p. č. 1072/2 o výměře 33 m2 k. ú. Stará Hlína"
+    anonymizace: ["bytem: Stará Hlína 97, Třeboň"]
+    poznamka: Jde o schválení kupní smlouvy. Náklady na vklad do katastru a geometrický plán hradí kupující.
+
+  zm-2026-j27-u28:
+    tema: Záměr bezúplatného převodu pozemků a mostu u lesní cesty Hrádečková hráz
+    kategorie: [majetek_prevod, investice]
+    shrnuti: Zastupitelstvo schválilo záměr bezúplatně předat pozemky, cestu a most státnímu podniku Lesy České republiky kvůli opravě lesní cesty Hrádečková hráz.
+    citace: "z důvodu sjednocení vlastnictví lesní cesty „Hrádečková hráz“ a její celoplošné opravy"
+    parcely:
+      - ku: Třeboň
+        cislo: "4554"
+        citace: "p. č. 4554 o výměře 5 988 m2"
+      - ku: Třeboň
+        cislo: "4555"
+        citace: "p. č. 4555 o výměře 4 946 m2"
+      - ku: Třeboň
+        cislo: "4556"
+        citace: "p. č. 4556 o výměře 3 160 m2"
+      - ku: Třeboň
+        cislo: "2154/12"
+        citace: "p. č. 2154/12 o výměře 1 390 m2"
+      - ku: Třeboň
+        cislo: "4511"
+        citace: "p. č. 4511 o výměře 5 633 m2"
+      - ku: Třeboň
+        cislo: "4339"
+        citace: "mostu přes Podřezanskou stoku (pozemek p. č. 4339)"
+    stitky:
+      - stitek: investice
+        duvod: Převod souvisí s celoplošnou opravou lesní cesty.
+        citace: "její celoplošné opravy"
+        faze: planovana
+    poznamka: Jde o záměr převodu, ne o dokončený převod. Kdo opravu zaplatí, zdroj neuvádí.
+
+  zm-2026-j27-u29:
+    tema: Novostavba bytového domu v Třeboni
+    kategorie: [investice]
+    shrnuti: Zastupitelstvo schválilo realizaci stavební akce Novostavba bytového domu v letech 2026 a 2027.
+    citace: "realizaci stavební akce „Novostavba bytového domu, Třeboň“ v letech 2026 a 2027."
+    stitky:
+      - stitek: investice
+        duvod: Usnesení schvaluje realizaci stavební akce.
+        citace: "realizaci stavební akce „Novostavba bytového domu, Třeboň“"
+        faze: planovana
+    poznamka: Usnesení neuvádí cenu ani místo stavby; částky v něm nejsou.

@@ -15,7 +15,7 @@ RE_CISLO_STRANY = re.compile(r"^\d{1,3}$")
 RE_BOD = re.compile(r"^k bodu (\d+)$")
 RE_USNESENI = re.compile(r"^Usnesení (ZM|RM) č\. (\d+)/(\d{4})-(\d+)$")
 # „Pro: 21 Proti: 0 Zdrželi se: 0“ i dílčí „pro: 21 proti: 0 zdržel se: 0“ (ZM 21. 9. 2026, usnesení 87)
-RE_HLASY = re.compile(r"^Pro:\s*(\d+)\s+Proti:\s*(\d+)\s+Zdrž(?:eli|el) se:\s*(\d+)$", re.IGNORECASE)
+RE_HLASY = re.compile(r"^Pro:\s*(\d+)\s+Proti:\s*(\d+)\s+Zdrž(?:eli|el) se:\s*(\d+)(?:\s+Nehlasoval[ai]?:\s*\d+)?$", re.IGNORECASE)
 RE_PREDMET_POSTUPU = re.compile(r"^(Návrh na .*|Program:)$")
 RE_CAST = re.compile(r"^(I{1,3}|IV|V|VI{0,3})\.\s+(\S.*)$")
 RE_PROGRAM_POLOZKA = re.compile(r"^(\d+)\.\s+(\S.*)$")
@@ -154,6 +154,8 @@ def _zpracuj_bod(jednani_id: str, bod: dict, out: dict) -> None:
     mimo_kontext = None # popis hlasování mimo usnesení (protinávrh / kandidát)
     protinavrh_text = None
     ceka_hlasy = False
+    dilci = False       # usnesení se hlasuje po výrocích: za výsledkem následuje další výrok
+    casti_hlasu: list[str] = []  # výroky, o kterých se hlasuje společně (od posledního výsledku)
 
     def uzavri():
         nonlocal usn
@@ -187,6 +189,8 @@ def _zpracuj_bod(jednani_id: str, bod: dict, out: dict) -> None:
             }
             cast = None
             mimo_kontext = None
+            dilci = False
+            casti_hlasu = []
         elif t.startswith("Protinávrh"):
             protinavrh_text = t
             j = i + 1
@@ -220,7 +224,15 @@ def _zpracuj_bod(jednani_id: str, bod: dict, out: dict) -> None:
                 zaznam.update({"usneseni_id": None, "typ": "protinavrh", "predmet": mimo_kontext["predmet"]})
             elif mimo_kontext and mimo_kontext["typ"] == "kandidati":
                 kandidat = radky[i - 1].text
-                zaznam.update({"usneseni_id": None, "typ": "volba_kandidata", "predmet": kandidat})
+                if kandidat.startswith("Výsledek hlasování"):
+                    # procedurální hlasování uvozené jen „Výsledek hlasování“ (není volba kandidáta);
+                    # předmět jen z řádku „Hlasování o …“, jinak bez předmětu (mohl by obsahovat jméno občana)
+                    pred = radky[i - 2].text if i >= 2 else ""
+                    zaznam.update({"usneseni_id": None, "typ": "postup",
+                                   "predmet": pred if pred.startswith("Hlasování o") else None})
+                    mimo_kontext = None
+                else:
+                    zaznam.update({"usneseni_id": None, "typ": "volba_kandidata", "predmet": kandidat})
             else:
                 # hlasování o postupu (program, návrhová komise, ověřovatelé) před návrhem usnesení
                 predmet = next((x.text.rstrip(":") for x in reversed(radky[:i])
@@ -235,7 +247,25 @@ def _zpracuj_bod(jednani_id: str, bod: dict, out: dict) -> None:
             if r.strana not in usn["strany"]:
                 usn["strany"].append(r.strana)
         elif t in VYSLEDKY:
-            if usn is not None:
+            if usn is not None and (dilci or (i + 1 < len(radky) and RE_CAST.match(radky[i + 1].text)
+                                              and not any(u.get("vysledek") for u in usn["ukony"]))):
+                # hlasování po výrocích (zápis: „HLASOVÁNÍ PO VÝROCÍCH“): výsledek patří výrokům od posledního
+                # hlasování, usnesení se tím neuzavírá; část (I., III.–IV.) i výsledek dostane každé hlasování
+                dilci = True
+                vysledek = VYSLEDKY[t]
+                for u_ in usn["ukony"]:
+                    if u_["cast"] in casti_hlasu and "vysledek" not in u_:
+                        u_["vysledek"] = vysledek
+                posledni = next((h for h in reversed(out["hlasovani"]) if h.get("usneseni_id") == usn["id"]), None)
+                if posledni is not None:
+                    posledni.update({"cast": ", ".join(casti_hlasu) or posledni["cast"], "vysledek": vysledek})
+                casti_hlasu = []
+                if r.strana not in usn["strany"]:
+                    usn["strany"].append(r.strana)
+                if not (i + 1 < len(radky) and RE_CAST.match(radky[i + 1].text)):
+                    usn["vysledek_zapis"] = None
+                    uzavri()
+            elif usn is not None:
                 usn["vysledek_hlasovani"] = VYSLEDKY[t]
                 usn["vysledek_zapis"] = t
                 if r.strana not in usn["strany"]:
@@ -251,6 +281,7 @@ def _zpracuj_bod(jednani_id: str, bod: dict, out: dict) -> None:
                 m_cast = RE_CAST.match(t)
                 if m_cast:
                     cast = m_cast.group(1)
+                    casti_hlasu.append(cast)
                     kod, sloveso = urci_ukon(m_cast.group(2))
                     usn["ukony"].append({"cast": cast, "ukon": kod, "sloveso": sloveso})
                     if kod == "jiny":

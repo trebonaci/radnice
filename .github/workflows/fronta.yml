@@ -1,0 +1,37 @@
+name: Fronta
+
+# Dispečer: spouští čekající úkoly agentům, opakuje nedokončené a hlídá stáří dat. Rozhoduje kód (pipeline/agenti.py).
+# GitHub plánované běhy při zátěži odkládá i o hodiny, proto se fronta posune i po každém dokončeném úkolu,
+# běhu dat a sloučení PR.
+
+on:
+  schedule:
+    - cron: "11,31,51 * * * *"
+  workflow_run:
+    workflows: ["Claude", "Běh"]
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: fronta
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: read
+  actions: write
+
+jobs:
+  fronta:
+    # Claude se „spustí“ i u každého komentáře a hned přeskočí; takové běhy frontu neposouvají
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - run: python3 -m pipeline.agenti fronta
+        env:
+          GH_TOKEN: ${{ github.token }}

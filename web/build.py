@@ -11,11 +11,10 @@ import argparse
 import json
 import re
 import shutil
-from datetime import date
 from pathlib import Path
 
 from web.feed import atom as atom_feed
-from web.zpravy import zpravy_pro_web
+from web.zpravy import rozhodnuti_pro_web, zpravy_pro_web
 
 KOREN = Path(__file__).resolve().parent.parent
 SABLONA = KOREN / "web" / "site" / "sablona.html"
@@ -61,18 +60,8 @@ def usneseni_pro_web(usneseni: list[dict], jednani: list[dict]) -> list[dict]:
     return vysledek
 
 
-def zpravy_stranky(zpravy: list[dict], okruhy: list[dict], beh: dict) -> dict:
-    """Zprávy a KPI pro „Co se děje“; 30 dní se počítá k datu posledního běhu (bez běhu k nejnovější zprávě)."""
-    den = (beh or {}).get("zacatek", "")[:10] or max((z["datum"] for z in zpravy), default=date.today().isoformat())
-    return zpravy_pro_web(zpravy, [o["id"] for o in okruhy], date.fromisoformat(den))
-def kpi_investic(projekty: list, investice: dict | None) -> dict:
-    """KPI stránky Investice a opravy: jen čísla z dat (počty podle fáze, cena podle smluv s DPH
-    u probíhajících akcí, investice v rozpočtu po změnách bez rezervy). Nic se neodhaduje."""
-    pocty = {f: 0 for f in ("probiha", "soutezi_se", "pripravuje_se", "dokonceno")}
-    for p in projekty:
-        if p.get("faze") in pocty:
-            pocty[p["faze"]] += 1
-    pocty["celkem"] = len(projekty)
+def kpi_investic(projekty: list) -> dict:
+    """Cena probíhajících akcí pro stránku Peníze: součet známých cen podle smluv s DPH. Nic se neodhaduje."""
     cena, s_cenou, neuplnych, akci = 0.0, 0, 0, 0
     for p in projekty:
         if p.get("faze") != "probiha":
@@ -84,14 +73,8 @@ def kpi_investic(projekty: list, investice: dict | None) -> dict:
         cena += c["castka"]
         s_cenou += 1
         neuplnych += 1 if c.get("neuplne") else 0
-    inv = investice or {}
-    return {
-        "pocty": pocty,
-        "cena_probihajicich": {"castka": round(cena, 2), "akci": akci, "akci_s_cenou": s_cenou,
-                               "neuplnych": neuplnych, "druh": "smluvni", "s_dph": True},
-        "rozpocet": {"castka": inv.get("bez_rezervy_po_zmenach"), "rok": inv.get("rok"),
-                     "druh": "rozpocet_upraveny", "s_dph": None},
-    }
+    return {"cena_probihajicich": {"castka": round(cena, 2), "akci": akci, "akci_s_cenou": s_cenou,
+                                   "neuplnych": neuplnych, "druh": "smluvni", "s_dph": True}}
 
 
 def sestav(nahled: bool = False) -> str:
@@ -109,12 +92,14 @@ def sestav(nahled: bool = False) -> str:
         "__MISTA__": _vloz(_json("mista")),
         "__ZMENY__": _vloz(_json("zmeny")),
         "__OKRUHY__": _vloz(_json("okruhy")),
-        "__ZPRAVY__": _vloz(zpravy_stranky(_json("zpravy"), _json("okruhy"), beh)),
         "__HARMONOGRAM__": _vloz(_json("harmonogram")),
         "__UKAZATELE__": _vloz(_json("ukazatele")),
-        "__USNESENI__": _vloz(usneseni_pro_web(_json("usneseni"), _json("jednani"))),
+        # jeden seznam Rozhodnutí (#433): každé usnesení jednou, věta pro lidi uvnitř, smlouvy a zakázky vedle
+        "__ROZHODNUTI__": _vloz(rozhodnuti_pro_web(usneseni_pro_web(_json("usneseni"), _json("jednani")),
+                                                   zpravy_pro_web(_json("zpravy"))["zpravy"],
+                                                   _json("zmeny"))),
         "__INVESTICE__": _vloz((investice or [None])[-1]),
-        "__KPI__": _vloz(kpi_investic(_json("projekty") or [], (investice or [None])[-1])),
+        "__KPI__": _vloz(kpi_investic(_json("projekty"))),
         "__ILUSTRACE__": _vloz(json.loads((SABLONA.parent / "obr" / "akce" / "popisy.json").read_text(encoding="utf-8"))),
         "__STITEK__": stitek,
         "__DATUM__": datum,
@@ -136,10 +121,10 @@ def main() -> None:
     cil = Path(args.vystup)
     cil.mkdir(parents=True, exist_ok=True)
     (cil / "index.html").write_text(sestav(args.nahled), encoding="utf-8")
-    # Atom feed „Co se děje“ (odběr novinek bez serveru): stejné zprávy jako na webu
+    # Atom feed rozhodnutí a změn (odběr novinek bez serveru): stejné zprávy jako na webu
     beh_feed = json.loads((KOREN / "data" / "beh.json").read_text(encoding="utf-8")) if (KOREN / "data" / "beh.json").exists() else {}
     (cil / "feed.xml").write_text(
-        atom_feed(zpravy_stranky(_json("zpravy"), _json("okruhy"), beh_feed), _json("okruhy"),
+        atom_feed(zpravy_pro_web(_json("zpravy")), _json("okruhy"),
                   (beh_feed or {}).get("zacatek", "")[:10] or None),
         encoding="utf-8")
     # obrázky šablony (logo Třeboňáků)
