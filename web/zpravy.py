@@ -134,7 +134,7 @@ def rozhodnuti_pro_web(usneseni_web: list[dict], zpravy_web: list[dict], zmeny: 
 
     pro_lidi = {z["usneseni_id"]: z for z in zmeny if z.get("usneseni_id")}
     usn_zmeny = {z["id"]: z["usneseni_id"] for z in zmeny if z.get("usneseni_id")}
-    zprava_usn = {}                              # usneseni_id → zpráva odvozená z usnesení (projekt, částka RO)
+    zprava_usn = {}                              # usneseni_id → zpráva odvozená z usnesení (částka RO, jistota)
     for z in zpravy_web:
         if z["druh"] in DRUHY_Z_USNESENI and z["id"].startswith("zprava-"):
             klic = z["id"][len("zprava-"):]
@@ -157,7 +157,7 @@ def rozhodnuti_pro_web(usneseni_web: list[dict], zpravy_web: list[dict], zmeny: 
             "okruh": u.get("okruh") or zp.get("okruh"), "okruhy": u.get("okruhy") or [],
             "kategorie": u.get("kategorie") or ["ostatni"], "vysledek": u.get("vysledek"),
             "url": u.get("url"), "strana": u.get("strana"), "zapis": u.get("zapis"),
-            "projekt_id": zp.get("projekt_id"), "jistota": zp.get("jistota") or "doloženo",
+            "jistota": zp.get("jistota") or "doloženo",
             "proc": bool(PROCEDURALNI.search(u.get("tema") or "")),
             "pro_lidi": {"text": zm["text"], "plati_od": zm.get("plati_od"), "ai": bool(zm.get("pro_obcany_ai")),
                          "misto_id": zm.get("misto_id"), "url": zm.get("url")} if zm else None,

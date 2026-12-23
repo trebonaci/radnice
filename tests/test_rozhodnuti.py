@@ -65,7 +65,6 @@ def test_parovani_na_vzorku():
     assert [x["id"] for x in r] == ["zprava-rs-1", "rm-1-u10", "rm-1-u3", "rm-1-u2"]   # číslo usnesení číselně
     u10, u3, u2 = r[1], r[2], r[3]
     assert u10["pro_lidi"] == {"text": "Hřiště bude otevřené.", "plati_od": None, "ai": True, "misto_id": None, "url": None}
-    assert u10["projekt_id"] == "hriste"
     assert u3["druh"] == "rozpoctove_opatreni" and u3["castka"]["hodnota"] == 5 and u3["shrnuti"] == "Položky"
     assert u2["proc"] and not u10["proc"]
 
@@ -172,3 +171,16 @@ def test_web_se_sestavi_bez_zavislosti():
            "from web import build\nassert len(build.sestav()) > 1000")
     p = subprocess.run([sys.executable, "-c", kod], cwd=build.KOREN, capture_output=True, text=True, timeout=120)
     assert p.returncode == 0, p.stderr[-2000:]
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_usneseni_k_vice_projektum_uvadi_vsechny(web):
+    projekty = {}
+    for p in build._json("projekty"):
+        for u in p.get("usneseni") or []:
+            projekty.setdefault(u["id"], set()).add(p["id"])
+    uid, ocekavane = next((u, p) for u, p in sorted(projekty.items()) if len(p) > 1)
+    dom = _otevri(web + f"/{uid}")
+    polozka = re.search(rf'<li id="{uid}".*?</li>', dom, re.S).group(0)
+    assert "Projekty (naše propojení)" in polozka
+    assert all(f'href="/{p}"' in polozka for p in ocekavane)

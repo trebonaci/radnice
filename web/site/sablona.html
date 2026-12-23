@@ -1247,13 +1247,13 @@ function rozFiltr(){const t=koreny(FR.hledat);
   return R.filter(x=>x.id===FR.cil||((!FR.druh||rozDruh(x).includes(FR.druh))&&(!FO.okruh||x.okruh===FO.okruh)
     &&(!FR.kat||x.typ==="u"&&x.kategorie.includes(FR.kat))&&(!FR.lidi||x.pro_lidi)&&(!x.proc||FR.proc||t.length)
     &&(!t.length||t.every(w=>rozText(x).includes(w)))));}
-function rozUsneseni(x,naMiste){const v=x.pro_lidi;const m=!naMiste&&v?.misto_id&&MISTO[v.misto_id];const p=x.projekt_id&&P.find(q=>q.id===x.projekt_id);
+function rozUsneseni(x,naMiste){const v=x.pro_lidi;const m=!naMiste&&v?.misto_id&&MISTO[v.misto_id];const pr=P.filter(q=>(q.usneseni||[]).some(z=>z.id===x.id));   // usnesení může patřit k více projektům
   const stav=x.vysledek==="neprijato"?' <span class="np">nepřijato</span>':x.vysledek==="castecne"?' <span class="np">přijato jen zčásti</span>':"";
   return `<li id="${esc(x.id)}" class="o-${esc(x.okruh)}${x.id===FR.cil?" cil":""}" tabindex="-1"><div class="hl2"><span class="pill ${esc(x.druh)}">${DRUH_NAZEV[x.druh]||"Usnesení"}</span><span>${dat(x.datum)} · ${x.organ==="zastupitelstvo"?"zastupitelstvo":"rada"}</span>${OKN[x.okruh]?`<span>${esc(OKN[x.okruh].nazev)}</span>`:""}${x.proc?"<span>procedurální</span>":""}${x.jistota==="naše propojení"?"<span>naše propojení</span>":""}</div>
    <b class="t">${esc(x.titulek)}${stav}</b>
    ${v?`<p class="lidi"><b>Co to mění pro lidi:</b> ${esc(v.text)}${v.plati_od?` <b>Platí od ${dat(v.plati_od)}.</b>`:""}${v.ai?' <span class="ai-znacka" title="Větu píše AI; citaci ověřuje kód, závazné je znění ve zdroji">AI</span>':""}</p>`:""}
    ${x.shrnuti&&x.shrnuti!==v?.text?`<p>${esc(x.shrnuti)}</p>`:""}${zprCastky(x)}
-   ${m?`<p class="kde">Místo: <a href="/misto-${esc(m.id)}">${esc(rozepis(m.nazev))}</a></p>`:""}${p?`<p class="kde">Projekt: <a href="/${esc(p.id)}">${esc(p.nazev)}</a></p>`:""}
+   ${m?`<p class="kde">Místo: <a href="/misto-${esc(m.id)}">${esc(rozepis(m.nazev))}</a></p>`:""}${pr.length?`<p class="kde">${pr.length>1?"Projekty":"Projekt"} (naše propojení): ${pr.map(p=>`<a href="/${esc(p.id)}">${esc(p.nazev)}</a>`).join(", ")}</p>`:""}
    <small class="usn">${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Usnesení ${esc(x.cislo)}${x.strana?`, str. ${x.strana} zápisu`:""} ↗</a>`:esc(x.cislo)}${x.shrnuti_ai||x.titulek_ai?' <span class="ai-znacka" title="Název a shrnutí píše AI; závazné je znění v zápisu, citaci ověřuje kód">AI</span>':""}</small></li>`;}
 const rozPolozka=x=>x.typ==="u"?rozUsneseni(x):zprava(x);
 let rozZobrazeno=0;
