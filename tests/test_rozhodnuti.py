@@ -12,13 +12,12 @@ import threading
 import pytest
 
 from web import build
-from web.zpravy import rozhodnuti_pro_web
+from web.zpravy import rozhodnuti_pro_web, zpravy_pro_web
 
 
 def _seznam():
-    beh = json.loads((build.KOREN / "data" / "beh.json").read_text(encoding="utf-8"))
     return rozhodnuti_pro_web(build.usneseni_pro_web(build._json("usneseni"), build._json("jednani")),
-                              build.zpravy_stranky(build._json("zpravy"), build._json("okruhy"), beh)["zpravy"],
+                              zpravy_pro_web(build._json("zpravy"))["zpravy"],
                               build._json("zmeny"))
 
 
@@ -64,7 +63,7 @@ def test_parovani_na_vzorku():
     r = rozhodnuti_pro_web(us, zp, zm)
     assert [x["id"] for x in r] == ["zprava-rs-1", "rm-1-u10", "rm-1-u3", "rm-1-u2"]   # číslo usnesení číselně
     u10, u3, u2 = r[1], r[2], r[3]
-    assert u10["pro_lidi"] == {"text": "Hřiště bude otevřené.", "plati_od": None, "ai": True, "misto_id": None, "url": None}
+    assert u10["pro_lidi"] == {"text": "Hřiště bude otevřené.", "plati_od": None, "ai": True, "misto_id": None}
     assert u3["druh"] == "rozpoctove_opatreni" and u3["castka"]["hodnota"] == 5 and u3["shrnuti"] == "Položky"
     assert u2["proc"] and not u10["proc"]
 
@@ -78,7 +77,8 @@ def web(tmp_path_factory):
     cil = tmp_path_factory.mktemp("site")
     # ?oblast=<id> po načtení vybere oblast ve filtru (přechod uvnitř webu)
     klik = """<script>{const k=new URLSearchParams(location.search).get("oblast");
-      if(k){const s=document.querySelector("#roblast");s.value=k;s.dispatchEvent(new Event("change"));}}</script>"""
+      if(k){const s=document.querySelector("#roblast"),n=history.length;s.focus();s.value=k;s.dispatchEvent(new Event("change"));
+        Object.assign(document.body.dataset,{pribylo:history.length-n,fokus:document.activeElement.id,url:location.pathname});}}</script>"""
     (cil / "index.html").write_text(build.sestav() + klik, encoding="utf-8")
 
     class H(http.server.SimpleHTTPRequestHandler):
@@ -187,3 +187,12 @@ def test_usneseni_k_vice_projektum_uvadi_vsechny(web):
     polozka = re.search(rf'<li id="{uid}".*?</li>', dom, re.S).group(0)
     assert "Projekty (naše propojení)" in polozka
     assert all(f'href="/{p}"' in polozka for p in ocekavane)
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_zmena_oblasti_nepridava_krok_v_historii_a_nechava_fokus(web):
+    """Posudek #448: stejně jako v Projektech; tlačítko Zpět nemá procházet jednotlivé volby filtru."""
+    dom = _otevri(web + "/?oblast=skoly")
+    body = re.search(r"<body[^>]*>", dom).group(0)
+    assert 'data-pribylo="0"' in body and 'data-fokus="roblast"' in body and 'data-url="/deje/skoly"' in body
+    assert _oblast(dom) == "skoly"

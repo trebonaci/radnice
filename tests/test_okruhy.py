@@ -36,9 +36,6 @@ def test_web_ma_stejna_temata_jako_ciselnik():
     html = (KOREN / "web" / "site" / "sablona.html").read_text(encoding="utf-8")
     oblast = dict(re.findall(r'(\w+):"([^"]+)"', re.search(r"const OBLAST=\{(.*?)\};", html).group(1)))
     assert oblast == CFG["temata"]
-    usn = dict(re.findall(r'(\w+):"(\w+)"', re.search(r"const USN_TEMA=\{(.*?)\};", html).group(1)))
-    for k in KATEGORIE:   # temaU v šabloně: USN_TEMA[k] || (OBLAST[k] ? k : "jine")
-        assert (usn.get(k) or (k if k in oblast else "jine")) == okruhy.tema_kategorie(CFG, k), k
 
 
 def test_polozka_podle_tematu_osy_a_nazvu():

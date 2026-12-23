@@ -179,3 +179,48 @@ def test_souhrnne_hodnoty_nejsou_na_dvou_strankach(web):
         assert "Cena probíhajících akcí" not in dom and "Dodatky, co zdražují" not in dom, adresa
     dom = _karty(_otevri(web + "/penize")[1])
     assert "usnesení</small>" not in dom and "investičních akcí</small>" not in dom
+
+
+# ---------- proti návratu duplicit (#438) ----------
+def test_zadny_projekt_ve_dvou_seznamech_a_zadne_usneseni_na_dvou_strankach(web):
+    """Stránky z menu se berou ze šablony, takže test projde i nově přidanou stránku."""
+    menu = re.search(r'<nav id="menu".*?</nav>', build.SABLONA.read_text(encoding="utf-8"), re.S).group(0)
+    stranky = re.findall(r'href="([^"]+)"', menu)
+    assert "/" in stranky and "/projekty" in stranky
+    projekty, usneseni = [], []
+    for adresa in stranky:
+        dom = _karty(_otevri(web + adresa, vse=1)[1])
+        if 'data-pid="' in dom:
+            projekty.append(adresa)
+        ids = re.findall(r'<li id="((?:rm|zm)-[\w-]+)"', dom)
+        assert len(ids) == len(set(ids)), adresa
+        if ids:
+            usneseni.append(adresa)
+    assert projekty == ["/projekty"] and usneseni == ["/"]
+
+
+def test_usneseni_patri_nejvys_k_jednomu_mistu():
+    """Stránka místa opakuje jen „svá“ usnesení (návrh: jedna stránka na místo), nikdy tatáž na dvou místech."""
+    zmeny = build._json("zmeny")
+    mista = {}
+    for m in build._json("mista"):
+        ids = set(m.get("zmeny") or []) | {z["id"] for z in zmeny if z.get("misto_id") == m["id"]}
+        for u in {z["usneseni_id"] for z in zmeny if z["id"] in ids}:
+            mista.setdefault(u, []).append(m["id"])
+    assert mista and all(len(v) == 1 for v in mista.values()), {u: v for u, v in mista.items() if len(v) > 1}
+
+
+def test_radky_dodatku_a_dodavatele_maji_nazev_oblasti(web):
+    """Posudek #448: barevný pruh u řádku zanikl, oblast musí být napsaná slovy."""
+    nazvy = [o["nazev"] for o in build._json("okruhy")]
+    def oblasti(adresa, trida):
+        dom = _karty(_otevri(web + adresa)[1])
+        radky = re.findall(rf'<li class="o-[\w]+">.*?<span class="{trida}">(.*?)</a></li>', dom)
+        assert radky, adresa
+        for r in radky:
+            assert any(html.escape(n, quote=False) in r for n in nazvy), (adresa, r)
+    oblasti("/penize", "dz-n")
+    firma = next(c["dodavatel"]["nazev"] for p in build._json("projekty") for c in p["casti"]
+                 if c["dodavatel"]["nazev"].endswith("s.r.o."))
+    _, dom = _otevri(web + "/projekty?q=" + quote(firma), klik=".psez a")
+    oblasti("/dodavatel/" + re.search(r'href="/dodavatel/([a-z0-9-]+)"', dom).group(1), "dl-n")

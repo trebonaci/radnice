@@ -1,16 +1,16 @@
-"""Atom feed „Co se děje“ pro radnice.trebonaci.cz (#283, odběr novinek).
+"""Atom feed rozhodnutí a změn pro radnice.trebonaci.cz (#283, odběr novinek).
 
 Statická náhrada e-mailového odběru: čtečka RSS/Atom nebo služba typu „newsletter z RSS“
 si feed stáhne sama, bez serveru a databáze. Nic se tu nepočítá – jen se opisují titulek,
 datum a shrnutí z už sestavených zpráv (`data/zpravy.json` přes `web.zpravy`), takže feed
-nese stejné údaje jako stránka „Co se děje“ a drží se pravidla, že čísla počítá pipeline.
+nese stejné údaje jako seznam Rozhodnutí a drží se pravidla, že čísla počítá pipeline.
 """
 from __future__ import annotations
 
 from xml.sax.saxutils import escape, quoteattr
 
 BASE = "https://radnice.trebonaci.cz"
-NAZEV = "Otevřená radnice – co se děje v Třeboni"
+NAZEV = "Otevřená radnice – rozhodnutí a změny v Třeboni"
 POPIS = ("Investice, rozhodnutí rady a zastupitelstva a změny ve službách města Třeboně "
          "z veřejných zdrojů. Nejde o web Města Třeboň.")
 POCET = 40  # kolik nejnovějších zpráv se dá do feedu
