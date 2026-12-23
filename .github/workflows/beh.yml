@@ -7,6 +7,7 @@ name: Běh
 on:
   schedule:
     - cron: "17 5 * * *"        # denně 05:17 UTC (mimo celou hodinu, kdy bývá špička)
+    - cron: "47 14 * * *"       # náhradní pokus; když už dnešní běh uspěl, hned skončí
   workflow_dispatch:
 
 permissions:
@@ -20,9 +21,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  beh:
+  dnes:
     runs-on: ubuntu-latest
-    timeout-minutes: 75    # zdroje (E-ZAK, registr smluv) doplňují historii po částech
+    timeout-minutes: 5
+    outputs:
+      hotovo: ${{ steps.dnes.outputs.hotovo }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Uspěl už dnešní běh?
+        id: dnes
+        if: github.event.schedule == '47 14 * * *'
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/beh.yml/runs?status=success&created=%3E%3D$(date -u +%F)" --jq .total_count)
+          if [ "$n" != "0" ]; then echo "Dnešní data už jsou stažená"; echo "hotovo=ano" >> "$GITHUB_OUTPUT"; fi
+
+  beh:
+    needs: dnes
+    if: needs.dnes.outputs.hotovo != 'ano'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130   # součet limitů zdrojů (každý má vlastní `timeout`, zaseknutý zdroj nezruší celý běh)
     env:
       GH_TOKEN: ${{ github.token }}
       ODKAZ_BEHU: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -37,54 +55,43 @@ jobs:
 
       - name: Instalace (poppler-utils pro pdftotext, závislosti)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq poppler-utils
+          for _ in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && break; sleep 20; done
+          command -v pdftotext
           pip install -r requirements.txt
 
       - name: Zakázky z E-ZAK (chyba nezastaví běh, zůstanou poslední správná data)
         run: |
-          if python -m pipeline.zdroje.ezak; then echo "E-ZAK=ok" >> "$ZDROJE_STAV"; else echo "E-ZAK=chyba" >> "$ZDROJE_STAV"; echo "::warning::E-ZAK – některé exporty se nepodařilo stáhnout (viz log)"; fi
+          if timeout 10m python -m pipeline.zdroje.ezak; then echo "E-ZAK=ok" >> "$ZDROJE_STAV"; else echo "E-ZAK=chyba" >> "$ZDROJE_STAV"; echo "::warning::E-ZAK – některé exporty se nepodařilo stáhnout (viz log)"; fi
 
       - name: Registr smluv (měsíční dumpy, nejvýš 5 za běh; chyba nezastaví běh)
         run: |
-          if python -m pipeline.zdroje.registr_smluv; then echo "Registr smluv=ok" >> "$ZDROJE_STAV"; else echo "Registr smluv=chyba" >> "$ZDROJE_STAV"; echo "::warning::Registr smluv – některé dumpy se nepodařilo zpracovat (viz log)"; fi
+          if timeout 25m python -m pipeline.zdroje.registr_smluv; then echo "Registr smluv=ok" >> "$ZDROJE_STAV"; else echo "Registr smluv=chyba" >> "$ZDROJE_STAV"; echo "::warning::Registr smluv – některé dumpy se nepodařilo zpracovat (viz log)"; fi
 
       - name: Přílohy smluv na stavbu (PDF pro termíny dokončení, nejvýš 25 za běh; chyba nezastaví běh)
         run: |
-          if python -m pipeline.zdroje.prilohy_smluv; then echo "Přílohy smluv=ok" >> "$ZDROJE_STAV"; else echo "Přílohy smluv=chyba" >> "$ZDROJE_STAV"; echo "::warning::Přílohy smluv – některé PDF se nepodařilo stáhnout (viz log)"; fi
+          if timeout 35m python -m pipeline.zdroje.prilohy_smluv; then echo "Přílohy smluv=ok" >> "$ZDROJE_STAV"; else echo "Přílohy smluv=chyba" >> "$ZDROJE_STAV"; echo "::warning::Přílohy smluv – některé PDF se nepodařilo stáhnout (viz log)"; fi
 
       - name: Text naskenovaných příloh smluv z Hlídače státu (OCR, nejvýš 30 smluv za běh; chyba nezastaví běh)
         env:
           HLIDAC_STATU_TOKEN: ${{ secrets.HLIDAC_STATU_TOKEN }}
         run: |
-          if python -m pipeline.zdroje.hlidac_statu; then echo "Hlídač státu=ok" >> "$ZDROJE_STAV"; else echo "Hlídač státu=chyba" >> "$ZDROJE_STAV"; echo "::warning::Hlídač státu – některé texty příloh se nepodařilo stáhnout (viz log)"; fi
-
-      - name: Komentáře k dodatkům (AI s ověřenou citací, nejvýš 40 za běh; chyba nezastaví běh)
-        env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: |
-          npm install -g --silent @anthropic-ai/claude-code >/dev/null 2>&1 || echo "::warning::Claude CLI se nepodařilo nainstalovat"
-          python -m pipeline.komentare_dodatku || echo "::warning::Komentáře k dodatkům – krok selhal (viz log)"
+          if timeout 10m python -m pipeline.zdroje.hlidac_statu; then echo "Hlídač státu=ok" >> "$ZDROJE_STAV"; else echo "Hlídač státu=chyba" >> "$ZDROJE_STAV"; echo "::warning::Hlídač státu – některé texty příloh se nepodařilo stáhnout (viz log)"; fi
 
       - name: Rozpočet a přehled rozpočtových opatření (PDF; chyba nezastaví běh)
         run: |
-          if python -m pipeline.zdroje.rozpocet_mesta; then echo "Rozpočet=ok" >> "$ZDROJE_STAV"; else echo "Rozpočet=chyba" >> "$ZDROJE_STAV"; echo "::warning::Rozpočet – některé dokumenty se nepodařilo stáhnout (viz log)"; fi
+          if timeout 5m python -m pipeline.zdroje.rozpocet_mesta; then echo "Rozpočet=ok" >> "$ZDROJE_STAV"; else echo "Rozpočet=chyba" >> "$ZDROJE_STAV"; echo "::warning::Rozpočet – některé dokumenty se nepodařilo stáhnout (viz log)"; fi
 
       - name: Aktivity Strategického plánu z trebonaci.cz (chyba nezastaví běh)
         run: |
-          if python -m pipeline.zdroje.sprm; then echo "SPRM=ok" >> "$ZDROJE_STAV"; else echo "SPRM=chyba" >> "$ZDROJE_STAV"; echo "::warning::SPRM – evidenci se nepodařilo stáhnout (viz log)"; fi
+          if timeout 3m python -m pipeline.zdroje.sprm; then echo "SPRM=ok" >> "$ZDROJE_STAV"; else echo "SPRM=chyba" >> "$ZDROJE_STAV"; echo "::warning::SPRM – evidenci se nepodařilo stáhnout (viz log)"; fi
 
       - name: Zveřejněné nápady občanů z trebonaci.cz (#350; chyba nezastaví běh)
         run: |
-          if python -m pipeline.zdroje.napady; then echo "Nápady=ok" >> "$ZDROJE_STAV"; else echo "Nápady=chyba" >> "$ZDROJE_STAV"; echo "::warning::Nápady – seznam se nepodařilo stáhnout (viz log)"; fi
+          if timeout 3m python -m pipeline.zdroje.napady; then echo "Nápady=ok" >> "$ZDROJE_STAV"; else echo "Nápady=chyba" >> "$ZDROJE_STAV"; echo "::warning::Nápady – seznam se nepodařilo stáhnout (viz log)"; fi
 
       - name: Ulice a budovy Třeboně z RÚIAN pro mapu (měsíčně; chyba nezastaví běh)
         run: |
-          if python -m pipeline.zdroje.ruian; then echo "RÚIAN=ok" >> "$ZDROJE_STAV"; else echo "RÚIAN=chyba" >> "$ZDROJE_STAV"; echo "::warning::RÚIAN – data pro mapu se nepodařilo stáhnout (viz log)"; fi
-
-      - name: Nedostupné zdroje → issue (dedup v těle, samo se zavře po obnově)
-        if: always()
-        run: python -m pipeline.oznameni zdroje "$ZDROJE_STAV" "$ODKAZ_BEHU" || true
+          if timeout 10m python -m pipeline.zdroje.ruian; then echo "RÚIAN=ok" >> "$ZDROJE_STAV"; else echo "RÚIAN=chyba" >> "$ZDROJE_STAV"; echo "::warning::RÚIAN – data pro mapu se nepodařilo stáhnout (viz log)"; fi
 
       - name: Běh pipeline
         id: beh
@@ -92,6 +99,12 @@ jobs:
           set +e
           python -m pipeline.beh
           echo "kod=$?" >> "$GITHUB_OUTPUT"
+          # výpadek webu města běh nezastaví, ale ohlásí se jako u ostatních zdrojů
+          jq -r '.zdroje[]? | select(.nazev == "zapisy_mesta") | "Zápisy města=" + (if .stav == "ok" then "ok" else "chyba" end)' data/beh.json >> "$ZDROJE_STAV"
+
+      - name: Nedostupné zdroje → issue (dedup v těle, samo se zavře po obnově)
+        if: always()
+        run: python -m pipeline.oznameni zdroje "$ZDROJE_STAV" "$ODKAZ_BEHU" || true
 
       - name: Chyba běhu → issue „Běh selhal“, data se nemění
         if: steps.beh.outputs.kod != '0'
@@ -105,7 +118,7 @@ jobs:
         id: zmena
         if: steps.beh.outputs.kod == '0'
         run: |
-          if [ -n "$(git status --porcelain -- raw/texty raw/ezak raw/smlouvy anotace/dodatky.yaml raw/rozpocet raw/sprm raw/napady raw/ruian data/jednani.json data/usneseni.json data/hlasovani.json data/zakazky.json data/smlouvy.json data/rozpoctova_opatreni.json data/rozpocet.json data/rozpocet_zmeny.json data/projekty.json data/investice.json data/dotace.json data/mapa.json)" ]; then
+          if [ -n "$(git status --porcelain -- raw/texty raw/ezak raw/smlouvy raw/rozpocet raw/sprm raw/napady raw/ruian data/jednani.json data/usneseni.json data/hlasovani.json data/zakazky.json data/smlouvy.json data/rozpoctova_opatreni.json data/rozpocet.json data/rozpocet_zmeny.json data/projekty.json data/investice.json data/dotace.json data/mapa.json)" ]; then
             echo "zmena=ano" >> "$GITHUB_OUTPUT"
           else
             echo "zmena=ne" >> "$GITHUB_OUTPUT"
@@ -143,7 +156,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$vetev"
-          git add raw data anotace
+          git add raw data
           git commit -q -m "Běh pipeline $(date -u +%F): nové zápisy / verze / zakázky / smlouvy"
           git push -u origin "$vetev"
           python -m pipeline.oznameni shrnuti > /tmp/telo.md
@@ -157,6 +170,6 @@ jobs:
           gh workflow run ci.yml --ref "$vetev"      # CI na PR z GITHUB_TOKEN sama nenaběhne
           echo "vetev=$vetev" >> "$GITHUB_OUTPUT"
 
-      - name: Issue „Nový zápis“ pro zápisy bez anotace (jedno na zápis, bez duplicit) + spuštění Clauda
+      - name: Issue „Nový zápis“ pro zápisy bez anotace (jedno na zápis; agenta spustí Fronta, až bude text v main)
         if: steps.beh.outputs.kod == '0'
         run: python -m pipeline.oznameni zapisy "${{ steps.pr.outputs.vetev }}"

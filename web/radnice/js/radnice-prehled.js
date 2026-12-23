@@ -47,6 +47,9 @@
     var meta = esc(p.typ) + (p.oblast_nazev ? " · " + esc(p.oblast_nazev) : "");
     var krok = p.posledni_udalost ? '<p class="trb-radnice-krok">Poslední krok: ' + esc(p.posledni_udalost) + "</p>" : "";
     var dalsi = p.dalsi_krok ? '<p class="trb-radnice-krok">Další krok: ' + esc(p.dalsi_krok) + "</p>" : "";
+    var odkaz = (p.odkaz && p.odkaz.url) ? '<p class="trb-radnice-krok">Více pro obyvatele: ' +
+      '<a href="' + esc(p.odkaz.url) + '" target="_blank" rel="noopener">' + esc(p.odkaz.text || "Odkaz") +
+      '<span class="trb-radnice-sr"> – otevře se v novém okně</span></a></p>' : "";
     var ai = p.text_ai ? '<p class="trb-radnice-ai">Shrnutí připravila AI z usnesení, citace je ověřená proti zápisu.</p>' : "";
     return '<li><article class="trb-radnice-karta">' +
       '<p class="trb-radnice-meta">' + meta + "</p>" +
@@ -55,7 +58,7 @@
       '<h3 class="trb-radnice-titulek">' + esc(p.titulek) + "</h3>" +
       '<p class="trb-radnice-shrnuti">' + esc(p.shrnuti) + "</p>" + krok +
       '<p class="trb-radnice-datum"><time datetime="' + esc(p.datum) + '">' + datum(p.datum) + "</time></p>" +
-      '<p class="trb-radnice-odkaz">Zdroj: ' + odkazZdroje(p.zdroj) + "</p>" + dalsi + ai +
+      '<p class="trb-radnice-odkaz">Zdroj: ' + odkazZdroje(p.zdroj) + "</p>" + dalsi + odkaz + ai +
       "</article></li>";
   }
 

@@ -42,7 +42,7 @@ def test_vazba_polozky_na_napad():
     assert zasobnik.zkontroluj([p], {}, zverejnene) == []
     v = zasobnik.napady_polozky(p, zverejnene)
     assert v == [{"id": 5, "nazev": "Chodník k nádraží", "stav": "v_zasobniku", "stav_nazev": "V zásobníku",
-                  "podpora": 7, "diskuse": 1, "url": "https://trebonaci.cz/podnety/#napad-5",
+                  "podpora": 7, "diskuse": 1, "url": "https://trebonaci.cz/nase-priority/#napad-5",
                   "jistota": "nase_propojeni"}]
     assert any("mezi zveřejněnými" in c for c in zasobnik.zkontroluj([p | {"napady": [6]}], {}, zverejnene))
     assert any("nejsou stažené" in c for c in zasobnik.zkontroluj([p], {}, None))
@@ -99,3 +99,30 @@ def test_chybne_id_napadu_u_investice_jen_nahlasi(tmp_path, monkeypatch):
     monkeypatch.setattr(projekty, "sestav_projekt", lambda p, data: {"id": p["id"]})
     vysledek, chyby = projekty.sestav(tmp_path, {})
     assert any("není číslo" in c for c in chyby) and "napady" not in vysledek[0]
+
+
+def test_napad_u_automaticke_karty(tmp_path):
+    """Automatická karta nemá YAML, vazba na nápad je v config/napady_investic.yaml."""
+    from pipeline.projekty import napady_automatickych
+    (tmp_path / "config").mkdir()
+    cesta = tmp_path / "config/napady_investic.yaml"
+    napady_z = {5: {"id": 5, "nazev": "Hřiště", "stav": "bez_stavu"}}
+    karty = [{"id": "auto-vz-1", "automaticka": True}, {"id": "rucni"}]
+    assert napady_automatickych(tmp_path, karty, napady_z) == []   # bez souboru nic
+    cesta.write_text("auto-vz-1: [5]\n", encoding="utf-8")
+    assert napady_automatickych(tmp_path, karty, napady_z) == []
+    assert karty[0]["napady"][0]["url"] == "https://trebonaci.cz/nase-priority/#napad-5"
+    cesta.write_text("auto-vz-1: [6]\nrucni: [5]\n", encoding="utf-8")
+    assert len(napady_automatickych(tmp_path, karty, napady_z)) == 1   # neznámý nápad; ruční karta se přeskočí
+    assert "napady" not in karty[1]
+
+
+def test_vazby_automatickych_karet_plati():
+    """Karta, která dostane vlastní YAML nebo zanikne, by o vazbu tiše přišla."""
+    import yaml
+    from pathlib import Path
+    koren = Path(__file__).resolve().parent.parent
+    vazby = yaml.safe_load((koren / "config/napady_investic.yaml").read_text(encoding="utf-8"))
+    karty = {k["id"]: k for k in json.loads((koren / "data/projekty.json").read_text(encoding="utf-8"))}
+    for pid, ids in vazby.items():
+        assert [n["id"] for n in karty[pid].get("napady", [])] == ids, pid

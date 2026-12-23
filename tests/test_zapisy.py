@@ -11,6 +11,12 @@ KOREN = Path(__file__).resolve().parent.parent
 TEXTY = KOREN / "raw" / "texty"
 
 
+def test_nejvyssi_pritomnost_pocita_prichody():
+    meta = {"pritomno": 6, "pritomnost_zmeny": [{"cas": "15:16", "udalost": "prichod"}]}
+    assert sestav.nejvyssi_pritomnost(meta) == 7
+    assert sestav.nejvyssi_pritomnost({"pritomno": 6}) == 6
+
+
 @pytest.mark.parametrize("text,ocekavano", [
     ("v částce Kč 223.850,00.", 223850.0),
     ("v celkové hodnotě 25.000 Kč", 25000.0),
@@ -256,3 +262,23 @@ def test_pro_obcany_kdo_musi_byt_v_textu():
     assert zkontroluj_pro_obcany(pro, "přijetí daru Základní školou Sokolská 296") == []
     assert zkontroluj_pro_obcany(dict(pro, kdo="ZŠ Na Sadech"), "přijetí daru Základní školou Sokolská 296")
     assert zkontroluj_pro_obcany(dict(pro, kdo="x" * 61))
+
+
+def test_pro_obcany_odkaz():
+    from pipeline.sestav import zkontroluj_pro_obcany
+    base = {"text": "Vodné a stočné na rok 2027 má novou kalkulaci.", "oblast": "voda_odpady"}
+    assert zkontroluj_pro_obcany(dict(base, odkaz={
+        "url": "https://www.mv-trebon.cz/c-13-vodne-a-stocne.html", "text": "Ceník pro rok 2027"})) == []
+    assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "http://x.cz", "text": "X"}))   # bez https
+    assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "https://x.cz"}))               # bez textu
+    assert zkontroluj_pro_obcany(dict(base, odkaz={"url": "https://x.cz", "text": "x" * 101}))  # dlouhý text
+
+
+def test_stejne_prijmeni_zastupitele_a_urednika():
+    osoby = {"zastupitele": [{"jmeno": "Jan Vzor", "obdobi": ["2022-2026"], "tvary": ["Jan Vzor", "Jana Vzora"]}],
+             "urednici": [{"funkce": "člen výboru", "varianty": ["Ing. Petr Vzor"]}]}
+    assert najdi_osobni_udaje("příchod MVDr. Jan Vzor", osoby, "2022-2026") == []
+    assert "Vzor" in najdi_osobni_udaje("příchod Jan Vzor", osoby, "2026-2030")      # v jiném období soukromá osoba
+    assert "Vzor" in najdi_osobni_udaje("člen výboru Petr Vzor", osoby, "2022-2026")
+    assert "Vzor" in najdi_osobni_udaje("Jan Vzor a Petr Vzor", osoby, "2022-2026")
+    assert "Vzor" in najdi_osobni_udaje("pan Vzor", osoby, "2022-2026")
