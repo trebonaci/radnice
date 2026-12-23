@@ -155,6 +155,25 @@ def test_prazdny_vyber_netvrdi_ze_projekt_neexistuje(web):
     assert "Neznamená to, že takový projekt neexistuje." in dom
 
 
-def test_penize_z_investic_zustaly_na_rozpoctu(web):
-    _, dom = _otevri(web + "/rozpocet")
-    assert "Dodatky, co zdražují nebo mění termín" in dom and "Cena probíhajících akcí" in dom
+def test_stare_adresy_rozpoctu_a_cisel_vedou_na_penize(web):
+    for stara in ("/rozpocet", "/cisla"):
+        d, dom = _otevri(web + stara)
+        assert (d["str"], d["url"]) == ("penize", "/penize"), stara
+        assert "Dodatky, co zdražují nebo mění termín" in dom and "Cena probíhajících akcí" in dom
+        assert "Investice v rozpočtu" in dom and "Smlouvy, zakázky a dotace" in dom
+    dom = _karty(_otevri(web + "/penize")[1])
+    assert dom.count("Cena probíhajících akcí") == 1 and dom.count("Dodatky, co zdražují nebo mění termín") == 1
+
+
+def _karty(dom):
+    """Vykreslený obsah stránky bez zdrojového kódu skriptu, který je v DOM také."""
+    return dom.split('id="karty"', 1)[1].split("</main>", 1)[0]
+
+
+def test_souhrnne_hodnoty_nejsou_na_dvou_strankach(web):
+    # souhrny peněz jsou jen na /penize; Projekty a Rozhodnutí je neopakují
+    for adresa in ("/projekty", "/"):
+        dom = _karty(_otevri(web + adresa)[1])
+        assert "Cena probíhajících akcí" not in dom and "Dodatky, co zdražují" not in dom, adresa
+    dom = _karty(_otevri(web + "/penize")[1])
+    assert "usnesení</small>" not in dom and "investičních akcí</small>" not in dom

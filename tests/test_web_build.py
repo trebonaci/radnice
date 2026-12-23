@@ -40,10 +40,9 @@ def test_rozhodnuti_ma_sest_okruhu_a_ctyri_polozky_menu():
     menu = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', html).group(1)
     assert re.findall(r'href="([^"]*)"', menu) == ["/", "/projekty"]   # Rozhodnutí (#433) a Projekty (#434)
     assert re.findall(r">([^<]+)</a>", menu) == ["Rozhodnutí", "Projekty"]
-    # Rozpočet a V číslech zůstávají v patičce
+    # Peníze (#435) jsou v patičce; /rozpocet a /cisla na ně vedou
     pata = re.search(r"<footer.*?</footer>", html, re.S).group(0)
-    for h in ("/rozpocet", "/cisla"):
-        assert f'href="{h}"' in pata
+    assert 'href="/penize"' in pata
     assert "Tailwind" not in html and "fonts.googleapis" not in html and "cdn." not in html
 
 

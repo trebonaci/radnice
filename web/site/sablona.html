@@ -681,7 +681,7 @@ __GISCSS__
 <main class="band" style="padding-top:18px"><div class="wrap"><p class="vyd">Přehled připravují <b>Třeboňáci</b> z veřejných dokumentů města · data k __DATUM__ · <a href="#paticka" data-paticka>Jak vzniká přehled</a></p></div><div class="wrap" id="karty"></div>
 </main>
 <footer class="pata"><div class="wrap"><div class="sl-pat"><div><h2>Třeboňáci · Otevřená radnice</h2><p>Co a jak se v Třeboni děje: investice, rozhodnutí a změny ve službách z veřejných dokumentů města.</p><p><a href="https://trebonaci.cz">trebonaci.cz</a></p><p>Sledujte nás: <a href="https://www.facebook.com/trebonaci" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/trebonaci" target="_blank" rel="noopener">Instagram</a></p><p>Odběr novinek: <a href="/feed.xml">RSS / Atom feed</a> <small class="pozn">(do čtečky nebo e-mailové služby)</small></p></div>
-<div><h3>Další přehledy</h3><ul><li><a href="/rozpocet">Rozpočet</a></li><li><a href="/cisla">V číslech</a></li></ul></div>
+<div><h3>Další přehledy</h3><ul><li><a href="/penize">Peníze</a></li></ul></div>
 <div><h3>Zdroje dat</h3><ul><li><a href="#paticka" data-paticka>Jak přehled vzniká</a></li><li><a href="https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/rada-mesta/zapisy-z-jednani-rady-mesta/" target="_blank" rel="noopener">Zápisy rady</a></li><li><a href="https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/samosprava-mesta/zastupitelstvo-mesta/zapisy-zastupitelstva-mesta/" target="_blank" rel="noopener">Zápisy zastupitelstva</a></li><li><a href="https://smlouvy.gov.cz/" target="_blank" rel="noopener">Registr smluv</a></li><li><a href="https://zakazky.mesto-trebon.cz/profile_display_2.html" target="_blank" rel="noopener">Profil zadavatele (E-ZAK)</a></li><li><a href="https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/organizacni-struktura/odbor-financni-a-majetkovy/rozpocet.html" target="_blank" rel="noopener">Rozpočet města</a></li></ul></div></div>
 <div class="pozn" id="paticka" tabindex="-1"><p style="margin:0 0 10px"><b>Třeboňáci</b> · přehled radnice · <a href="https://trebonaci.cz">trebonaci.cz</a>. Nejde o web Města Třeboň. Data pocházejí z veřejných zdrojů uvedených u každého údaje.</p>Ceny smluv a dodatků jsou s DPH (rozpočet města počítá s cenou včetně DPH); kde zdroj uvádí jen cenu bez DPH, je to u částky napsáno. Vysoutěžená cena = cena podepsané smlouvy (registr smluv), případně nabídka vítěze v E-ZAK. Dodatek „jen termín“ podle usnesení rady cenu nemění. Zdroje: zápisy rady a zastupitelstva, rozpočet města, profil zadavatele E-ZAK, registr smluv. Přiřazení smluv a rozpočtových položek k akci jsme odvodili z jejich názvů. Přiřazení ke Strategickému plánu rozvoje města 2021–2030 vychází z evidence aktivit na trebonaci.cz; „návrh“ zatím nikdo nepotvrdil. U položek se značkou <span class="ai-znacka">AI</span> píše název a shrnutí umělá inteligence; doslovnou citaci ověřuje kód a závazné je vždy znění ve zdroji (zápis, smlouva).</div></div></footer>
 <button id="nahoru" type="button" aria-label="Zpět na začátek">↑</button>
@@ -1020,7 +1020,7 @@ function investice(I){
   const ob=skup.map(o=>`<details class="ob"><summary><span class="n">${esc(o.oblast)}<small>${o.polozky.length} ${o.polozky.length===1?"položka":o.polozky.length<5?"položky":"položek"}</small></span><span class="c">${kc(o.po_zmenach)}</span><span class="bar"><i style="width:${(100*o.po_zmenach/max).toFixed(1)}%"></i></span></summary>
    <ul class="pol"><li class="hl"><span></span><span class="c m">schváleno</span><span class="c">po změnách</span></li>${o.polozky.map(p=>`<li><span>${p.projekt_id?`<a href="/${p.projekt_id}">${esc(p.nazev)}</a>`:esc(p.nazev)}${p.nova?'<span class="nova">přidáno během roku</span>':""}</span><span class="c m">${p.schvaleny?(p.zdroj?.url?`<a href="${esc(p.zdroj.url)}#page=${p.zdroj.strana}" target="_blank" rel="noopener" title="schválený rozpočet, str. ${p.zdroj.strana}">${kcp(p.schvaleny)}</a>`:kcp(p.schvaleny)):"–"}</span><span class="c">${kcp(p.po_zmenach)}${(p.zdroje_ro||[]).length?`<small style="display:block">${p.zdroje_ro.map(r=>`<a href="${esc(r.url)}#page=${r.strana}" target="_blank" rel="noopener">RO ${r.cislo_ro}</a>`).join(", ")}</small>`:""}</span></li>`).join("")}</ul></details>`).join("");
   const rez=I.oblasti.find(o=>o.oblast==="Rezerva");
-  return `<h1 class="st" tabindex="-1">Investice v rozpočtu ${I.rok}</h1>
+  return `<h2>Investice v rozpočtu ${I.rok}</h2>
   <p style="max-width:64ch">Zastupitelstvo schválilo na investice ${kc(I.schvaleny)} včetně rezervy.${rez?` Rezerva ${kc(rez.po_zmenach)} zatím není rozdělená na konkrétní akce.`:""} Níže je rozpočet investic po rozpočtových změnách <b>bez rezervy</b>, rozdělený do okruhů podle toho, čeho se položka týká. Investice městských společností mají vlastní rozpočet a nejsou tady.</p>
   <section class="inv">
   <div class="vel">${kc(I.bez_rezervy_po_zmenach)}</div><p class="pozn" style="margin:0 0 14px">rozpočet investic po změnách bez nerozdělené rezervy · plán města, ne smluvní cena ani zaplaceno</p>
@@ -1220,13 +1220,7 @@ function projekty(el){
     zmena();};
   obnov();
 }
-// peníze z dřívější stránky Investice a opravy a ze zásobníku; do stránky Peníze je přesune krok 3 (#361)
-function penizeProjektu(){const c=KPI.cena_probihajicich,r=KPI.rozpocet;
-  return `<div class="kpis ak-kpi"><div class="kpi"><span>Cena probíhajících akcí</span><b>${kc(c.castka)}</b><small>podle smluv, s DPH · ${c.akci_s_cenou} z ${c.akci} akcí${c.neuplnych?`, u ${c.neuplnych} je součet jen známých částek`:""}</small></div>
-  <div class="kpi"><span>Investice v rozpočtu ${r.rok}</span><b>${kc(r.castka)}</b><small>po změnách, bez nerozdělené rezervy · plán města, ne cena podle smluv</small></div></div>
-  ${dodatkyZmeny()}${souhrnPripravy()}`;}
-
-// ---------- v číslech (#cisla): ukazatele z pipeline/ukazatele.py, web nic nepočítá ----------
+// ---------- Peníze (#435): rozpočet investic, dodatky a souhrny smluv, zakázek a dotací; ukazatele z pipeline/ukazatele.py, web nic nepočítá ----------
 const cis=n=>new Intl.NumberFormat("cs-CZ").format(n);
 // názvy kategorií usnesení odvozené od společných témat (#202)
 const USN_NAZEV={samosprava:"Úřad a samospráva – jednání a orgány",personalni:"Úřad a samospráva – personální věci",prispevkove_organizace:"Úřad a samospráva – městské organizace",majetek_najem:"Majetek města – nájmy a pronájmy",majetek_prevod:"Majetek města – prodej a nákup",rozpocet:"Rozpočet a dotace – rozpočet",dotace_dary:"Rozpočet a dotace – dotace a dary",investice:"Investice a zakázky – investice",verejne_zakazky:"Investice a zakázky – zakázky",lazne_spolecnosti:"Lázně a městské firmy",doprava:"Doprava a ulice",voda_odpady:"Voda, kanalizace a odpady",skolstvi:"Školy a školky",kultura:"Kultura a památky",ostatni:"Ostatní"};
@@ -1235,15 +1229,17 @@ function sloupce(u,rada,f=cis){const max=Math.max(1,...rada.map(r=>r.hodnota));
 function zdrojUk(u){const o=u.obdobi||{};const obd=o.od&&o.do?` Období: ${dat(o.od)} – ${dat(o.do)}.`:"";
   return `<p class="pozn">${esc(u.definice)}${u.srovnatelnost?" "+esc(u.srovnatelnost):""}${obd} Zdroj: ${(u.zdroj||[]).map(z=>`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.nazev)}</a>`).join(", ")}.</p>`;}
 const UKV={
-  "usneseni-okruhy":u=>`<div class="vel">${cis(u.celkem)}<small>usnesení</small></div>${sloupce(u,u.hodnota)}<p><a href="/">Všechna rozhodnutí →</a></p>`,
-  "investice-rozpocet":u=>`<div class="vel">${kc(u.po_zmenach)}<small>na investice po změnách, bez rezervy</small></div>${sloupce(u,u.hodnota,kc)}<p><a href="/rozpocet">Rozpočet po položkách →</a></p>`,
-  "jednani":u=>sloupce(u,u.hodnota),
-  "investicni-akce":u=>sloupce(u,u.hodnota),
   "smlouvy-organizace":u=>`<div class="vel">${cis(u.celkem)}<small>smluv v registru</small></div>${sloupce(u,u.hodnota)}`,
   "zakazky-organizace":u=>`<div class="vel">${cis(u.celkem)}<small>zakázek v E-ZAK</small></div>${sloupce(u,u.hodnota)}`,
   "dotace-oblasti":u=>sloupce(u,u.hodnota,kc)};
-function cisla(){
-  return `<section><h1 class="st" tabindex="-1">V číslech</h1><p class="pozn" style="font-size:15px;max-width:62ch">Co rada a zastupitelstvo schválily, kolik smluv a zakázek město a jeho společnosti uzavírají a komu jdou dotace. Počty a součty počítá testovaný kód ze zveřejněných dat.</p>
+function penize(){
+  const c=KPI.cena_probihajicich;
+  return `<h1 class="st" tabindex="-1">Peníze</h1><p class="pozn" style="font-size:15px;max-width:62ch">Kolik město počítá na investice, co se u akcí zdražilo nebo posunulo a kolik jdou smlouvy, zakázky a dotace. Částky různých druhů (rozpočet, smluvní cena, dodatek) se nesčítají, u každé je uvedeno, co znamená a zda je s DPH. Součty počítá testovaný kód ze zveřejněných dat.</p>
+  <section id="pen-rozpocet">${investice(INV)}</section>
+  <section id="pen-dodatky">${dodatkyZmeny()||`<h2>Dodatky, co zdražují nebo mění termín</h2><p class="pozn">Teď tu není žádná akce, u které by dodatek zvýšil cenu nebo posunul termín.</p>`}</section>
+  <section id="pen-smlouvy"><h2>Smlouvy, zakázky a dotace</h2>
+  <div class="kpis ak-kpi"><div class="kpi"><span>Cena probíhajících akcí</span><b>${kc(c.castka)}</b><small>podle smluv, s DPH · ${c.akci_s_cenou} z ${c.akci} akcí${c.neuplnych?`, u ${c.neuplnych} je součet jen známých částek`:""}</small></div></div>
+  ${souhrnPripravy()}
   ${Object.keys(UKV).map(k=>U.find(u=>u.id===k)).filter(Boolean).map(u=>`<div class="uk"><h3>${esc(u.nazev)}</h3>${UKV[u.id](u)}${zdrojUk(u)}</div>`).join("")}</section>`;}
 
 // ---------- Rozhodnutí (#433): jeden seznam místo Co se děje, Usnesení a Míst a služeb ----------
@@ -1362,7 +1358,7 @@ function detail(p){
 function menu(h){document.querySelectorAll("#menu a").forEach(a=>{const on=a.getAttribute("href").slice(1)===h;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current");if(on){const n=a.parentNode;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}});}
 const TITUL="Sledujeme pro vás · Třeboňáci";
 // staré adresy se přesměrují; Usnesení a Místa a služby → Rozhodnutí (#433), seznamy projektů a mapa → Projekty (#434)
-const ALIAS={harmonogram:"projekty","casova-osa":"projekty",stavby:"projekty",investice:"projekty",zasobnik:"projekty",pripravovane:"projekty",dokoncene:"projekty",mapa:"projekty",usneseni:"deje",mista:"deje"};
+const ALIAS={harmonogram:"projekty","casova-osa":"projekty",stavby:"projekty",investice:"projekty",zasobnik:"projekty",pripravovane:"projekty",dokoncene:"projekty",mapa:"projekty",usneseni:"deje",mista:"deje",rozpocet:"penize",cisla:"penize"};
 const ALIAS_FILTR={zasobnik:["stav","pripravuje"],pripravovane:["stav","pripravuje"],dokoncene:["stav","hotovo"],mapa:["mapa","1"]};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-paticka]");if(a){e.preventDefault();const f=document.getElementById("paticka");f.scrollIntoView({behavior:"smooth"});f.focus({preventScroll:true});}});
 function zobraz(el,html,h,nazev){el.onclick=null;el.innerHTML=html;document.body.dataset.str=h;document.title=nazev+" – "+TITUL;menu(["detail","pripravovane","dodavatel"].includes(h)?"projekty":h);
@@ -1441,14 +1437,13 @@ function renderObsah(){
   else if(str==="projekty"){FO.okruh=OKN[ok]?ok:"";h=str;}
   const el=document.getElementById("karty");
   if(str==="dodavatel"&&ok){const s=document.body.dataset.str;const d=DODget()[ok];zobraz(el,strankaDodavatele(ok),"dodavatel",d?d.jmeno:"Dodavatel");posun2(s,"dodavatel");return;}
-  if(h==="rozpocet"){const s=document.body.dataset.str;zobraz(el,investice(INV)+penizeProjektu(),h,"Rozpočet");posun2(s,h);return;}
+  if(h==="penize"){const s=document.body.dataset.str;zobraz(el,penize(),h,"Peníze");posun2(s,h);return;}
   if(h.startsWith("misto-")){const m=MISTO[h.slice(6)];if(m){const s0=document.body.dataset.str;zobraz(el,mistoStranka(m),"misto",rozepis(m.nazev));posun2(s0,"misto:"+m.id);return;}}   // neznámé místo → Rozhodnutí
   if(h==="projekty"){const zKarty=["detail","pripravovane","dodavatel"].includes(document.body.dataset.str);projekty(el);
     if(zKarty&&location.pathname+location.search===pjZpet)window.scrollTo(0,scrollPrehled);return;}
   if(h.startsWith("priprava-")&&!zVse().some(y=>"priprava-"+y.id===h)&&P.some(p=>p.id===h.slice(9))){h=h.slice(9);history.replaceState(null,"","/"+h);}   // projekt přešel do investic (#350)
   if(h.startsWith("priprava-")){const x=zVse().find(y=>"priprava-"+y.id===h);if(x){zobraz(el,kartaPripravy(x),"pripravovane",x.nazev);window.scrollTo(0,0);return;}}
   if(h.startsWith("priprava-")){history.replaceState(null,"","/projekty?stav=pripravuje");FO.okruh="";projekty(el);return;}
-  if(h==="cisla"){const s=document.body.dataset.str;zobraz(el,cisla(),h,"V číslech");posun2(s,h);return;}
   // /usneseni-<kategorie> (odkazy z V číslech) nastaví filtr kategorie; /rm-… a /zm-… otevřou dané usnesení i procedurální (#433)
   if(h.startsWith("usneseni-")){Object.assign(FR,{druh:"",hledat:"",lidi:false,proc:false,n:ROZ_KROK,cil:"",kat:h.slice(9)});FO.okruh="";h="";str="";history.replaceState(null,"","/");}
   const cil=/^(rm|zm)-\d{4}-/.test(h)&&R.some(x=>x.typ==="u"&&x.id===h)?h:"";
