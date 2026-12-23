@@ -23,6 +23,8 @@ def pokus(role, hodin, autor="github-actions[bot]"):
 def test_role_podle_oboru_zapisu_a_narocnosti():
     assert a.urci_roli(issue(1, "obor:grafika")) == ("grafik", "sonnet")
     assert a.urci_roli(issue(1, "obor:kod", "narocne")) == ("programator", "opus")
+    assert a.urci_roli(issue(1, "obor:texty")) == ("copywriter", "opus")
+    assert a.urci_roli(issue(1, "obor:texty", body="<!-- radnice-klic: novy-zapis:rm-2026-12-03 -->"))[0] == "redaktor"
     assert a.urci_roli(issue(1, body="<!-- radnice-klic: novy-zapis:rm-2026-12-03 -->"))[0] == "redaktor"
     assert a.urci_roli(issue(1))[0] == "koordinator"
 
@@ -61,10 +63,10 @@ def test_opakovani_a_predani_cloveku():
 
 def test_agent_zapise_na_co_ceka():
     """Redaktor narazí na chybu kódu, založí úkol datařovi a po jeho zavření pokračuje; nepočítá se to jako nezdar."""
-    k = [pokus("redaktor", 9), pokus("redaktor", 6), {"author": "claude[bot]", "body": "Brání mi čtečka.\n\nČeká na: #30"}]
+    k = [pokus("copywriter", 9), pokus("copywriter", 6), {"author": "claude[bot]", "body": "Brání mi čtečka.\n\nČeká na: #30"}]
     u = issue(20, "agent:claude", "obor:texty", comments=k)
     assert a.naplanuj([u, issue(30)], [], TED) == ([], [])
-    assert a.naplanuj([u], [], TED) == ([(20, "redaktor")], [])
+    assert a.naplanuj([u], [], TED) == ([(20, "copywriter")], [])
     u["comments"][-1]["author"] = "nekdo"
     assert a.naplanuj([u, issue(30)], [], TED)[1]      # cizí komentář závislost nezaloží
     assert a.zavislosti("Čeká na: žádné") == set()
