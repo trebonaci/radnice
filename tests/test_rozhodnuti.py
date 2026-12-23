@@ -76,7 +76,10 @@ PROHLIZEC = next((shutil.which(p) for p in ("chromium", "chromium-browser", "goo
 @pytest.fixture(scope="module")
 def web(tmp_path_factory):
     cil = tmp_path_factory.mktemp("site")
-    (cil / "index.html").write_text(build.sestav(), encoding="utf-8")
+    # ?klik=/adresa po načtení klepne na odkaz s touto adresou (přechod uvnitř webu)
+    klik = """<script>{const k=new URLSearchParams(location.search).get("klik");
+      if(k)document.querySelector(`a[href="${k}"]`).click();}</script>"""
+    (cil / "index.html").write_text(build.sestav() + klik, encoding="utf-8")
 
     class H(http.server.SimpleHTTPRequestHandler):
         def send_head(self):   # jako Cloudflare Pages: neznámá cesta → index.html
@@ -128,7 +131,7 @@ def test_stare_adresy_vedou_na_rozhodnuti(web):
         f"/usneseni-{kat}": ("domu", "", "data-rkat"),
         f"/{proc}": ("domu", "", f'id="{proc}" class="o-'),
         f"/{zm}": ("domu", "", f'id="{zm}" class="o-'),
-        f"/misto-{misto['id']}": ("misto", None, "Rozhodnutí o tomto místě"),
+        f"/misto-{misto['id']}": ("misto", None, "Co se tu mění pro lidi"),
         "/misto-neexistuje": ("domu", "", 'id="rseznam"'),
         "/rm-2026-j999-u1": ("domu", "", 'id="rseznam"'),
         "/investice": ("investice", None, 'id="vysledky"'),
@@ -143,3 +146,18 @@ def test_stare_adresy_vedou_na_rozhodnuti(web):
     # procedurální usnesení je jinak skryté, otevřené odkazem je vidět a zvýrazněné
     assert f'id="{proc}"' not in _otevri(web + "/")
     assert re.search(rf'id="{proc}" class="o-\w+ cil"', _otevri(web + f"/{proc}"))
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_zvyraznene_usneseni_nezustane_po_prechodu_na_oblast(web):
+    proc = next(u for u in build._json("usneseni") if re.search(r"ověřovatel|program\w* jednání", u.get("tema") or "", re.I))
+    jina = next(o["id"] for o in build._json("okruhy") if o["id"] != proc["okruh"])
+    dom = _otevri(web + f"/{proc['id']}?klik=/deje/{jina}")
+    assert _oblast(dom) == jina
+    assert f'id="{proc["id"]}"' not in dom
+
+
+def test_misto_a_uvod_nevydavaji_cast_usneseni_za_celek():
+    s = (build.KOREN / "web" / "site" / "sablona.html").read_text(encoding="utf-8")
+    assert "neznamená to, že nepadlo" in s
+    assert "Zatím žádné rozhodnutí" not in s and "Rozhodnutí o tomto místě" not in s

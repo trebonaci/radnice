@@ -1264,12 +1264,8 @@ function rozSeznam(){const r=rozFiltr();const filtr=FR.druh||FR.hledat||FR.kat||
   if(!r.length)return hl+`<div class="prazdne"><p style="margin:0 0 10px">Nic neodpovídá výběru.</p><button type="button" data-rzrusit>Zrušit filtry a hledání</button></div>`;
   return hl+`<ul class="zpr rozh">${r.slice(0,n).map(rozPolozka).join("")}</ul>`
     +(r.length>n?`<p class="vic"><button type="button" class="tl" data-rvic>Zobrazit další (${Math.min(ROZ_KROK,r.length-n)} z ${r.length-n})</button></p>`:"");}
-function usnPokryti(){
-  const d=R.filter(x=>x.typ==="u"&&x.datum).map(x=>x.datum).sort();
-  if(!d.length)return "";
-  const roky=[...new Set(d.map(x=>x.slice(0,4)))];
-  return `<p class="pozn">Usnesení rady a zastupitelstva zatím máme jen z ${roky.length>1?"let":"roku"} ${roky.join(", ")} (od ${dat(d[0])} do ${dat(d[d.length-1])}). Z jiných let zde chybí, i když se tehdy rozhodovalo. Smlouvy a zakázky sahají dál do minulosti.</p>`;
-}
+// starší jednání (před 1. 11. 2026) bere pipeline/sestav.py jen výběrově, proto se netvrdí pokrytí celých let
+function usnPokryti(){return `<p class="pozn">Usnesení máme soustavně od listopadu 2026. Ze starších jednání jsou tu jen některá, a z nich hlavně to, co se týká investic. Když tu starší rozhodnutí nenajdete, neznamená to, že nepadlo.</p>`;}
 function rozhodnuti(){
   const ch=(attr,akt,pol)=>pol.map(([v,n])=>`<button type="button" data-${attr}="${v}" class="${akt===v?"on":""}" aria-pressed="${akt===v}">${n}</button>`).join("");
   return usnPokryti()+`<div class="zp-filtr">
@@ -1304,7 +1300,8 @@ function mistoStranka(m){
     ...m.zasobnik.map(i=>`<a href="/priprava-${esc(i.id)}"><b>Projektuje se</b> · ${esc(i.nazev)}</a>`)];
   return `<div class="zpet"><a href="/">← Rozhodnutí</a></div>
   <article class="ms misto o-${esc(m.okruh)}"><span class="eyebrow">${esc(OKN[m.okruh]?.nazev||"Místo")}</span><h1 class="st" tabindex="-1">${esc(rozepis(m.nazev))}</h1>${m.popis?`<p class="po">${esc(m.popis)}</p>`:""}
-   <h2>Rozhodnutí o tomto místě</h2>${r.length?`<ul class="zpr rozh">${r.map(x=>rozUsneseni(x,true)).join("")}</ul>`:'<p class="pozn">Zatím žádné rozhodnutí v usneseních od září 2026.</p>'}
+   <h2>Co se tu mění pro lidi</h2>${r.length?`<ul class="zpr rozh">${r.map(x=>rozUsneseni(x,true)).join("")}</ul>`:'<p class="pozn">Zatím jsme z usnesení nevybrali žádnou změnu pro lidi.</p>'}
+   <p class="pozn">Další usnesení o tomto místě najdete <a href="/">hledáním v Rozhodnutích</a>.</p>
    <h2>Projekty</h2>${proj.length?`<div class="inv">${proj.join("")}</div>`:'<p class="pozn">Zatím žádný projekt.</p>'}
    <p><a href="/mapa${OKN[m.okruh]?"/"+esc(m.okruh):""}">Místo a projekty na mapě →</a></p></article>`;}
 // ---------- navigace: přehled (#) · detail akce (#<id>) · rozpočet investic (#rozpocet) ----------
@@ -1588,6 +1585,7 @@ function renderObsah(){
   // /usneseni-<kategorie> (odkazy z V číslech) nastaví filtr kategorie; /rm-… a /zm-… otevřou dané usnesení i procedurální (#433)
   if(h.startsWith("usneseni-")){Object.assign(FR,{druh:"",hledat:"",lidi:false,proc:false,n:ROZ_KROK,cil:"",kat:h.slice(9)});FO.okruh="";h="";str="";history.replaceState(null,"","/");}
   const cil=/^(rm|zm)-\d{4}-/.test(h)&&R.some(x=>x.typ==="u"&&x.id===h)?h:"";
+  FR.cil=cil;   // zvýraznění platí jen pro adresu usnesení, při přechodu jinam končí
   if(cil){Object.assign(FR,{druh:"",hledat:"",kat:"",lidi:false,proc:false,n:ROZ_KROK,cil});FO.okruh="";h="";}
   if(h==="jak"){const s=document.body.dataset.str;zobraz(el,`<h1 class="st" tabindex="-1">Jak vzniká přehled</h1><div class="karta">${document.getElementById("paticka").innerHTML}</div>`,h,"Jak vzniká přehled");posun2(s,h);return;}
   const p=P.find(x=>x.id===h);
