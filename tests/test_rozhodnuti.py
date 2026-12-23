@@ -134,7 +134,7 @@ def test_stare_adresy_vedou_na_rozhodnuti(web):
         f"/usneseni-{kat}": ("domu", "", "data-rkat"),
         f"/{proc}": ("domu", "", f'id="{proc}" class="o-'),
         f"/{zm}": ("domu", "", f'id="{zm}" class="o-'),
-        f"/misto-{misto['id']}": ("misto", None, "Co se tu mění pro lidi"),
+        f"/misto-{misto['id']}": ("misto", None, "Vybraná usnesení"),
         "/misto-neexistuje": ("domu", "", 'id="rseznam"'),
         "/rm-2026-j999-u1": ("domu", "", 'id="rseznam"'),
         "/investice": ("projekty", None, 'id="vysledky"'),
