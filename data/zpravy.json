@@ -999,7 +999,19 @@
       }
     ],
     "jistota": "naše propojení",
-    "jmeno_podnikatele": "Jiří Jokl"
+    "jmeno_podnikatele": "Jiří Jokl",
+    "skupina": {
+      "id": "auto-vz-961:2026-12-08",
+      "nazev": "Revitalizace kolonády Bertiných lázní",
+      "pocet": 2
+    },
+    "komentar": {
+      "text": "Mění se cena: některé zemní, silniční a povrchové práce se neprovedou, přibude zaměření stavby, dopravní značení a bourání patek po sloupech osvětlení.",
+      "citace": "na základě méněprací neprováděných prací a potřeby provedení víceprací nutných k dokončení díla",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/49016022/Dodatek%20%C4%8D.3%20ke%20SOD%20-%20kolon%C3%A1da%20Bertiny%20l%C3%A1zn%C4%9B_anonymizovan%C3%BD.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40679930",
@@ -1021,6 +1033,28 @@
       }
     ],
     "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-961-ukonceni-2026-12-08",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-12-08",
+    "okruh": "sport_kultura",
+    "titulek": "Plnění ukončeno: Revitalizace kolonády Bertiných lázní",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Revitalizace kolonády Bertiných lázní“ ukončeno.",
+    "castka": null,
+    "projekt_id": "auto-vz-961",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Revitalizace kolonády Bertiných lázní",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_961.html"
+      }
+    ],
+    "jistota": "naše propojení",
+    "skupina": {
+      "id": "auto-vz-961:2026-12-08",
+      "nazev": "Revitalizace kolonády Bertiných lázní",
+      "pocet": 2
+    }
   },
   {
     "id": "zprava-rs-40716814",
@@ -2261,6 +2295,23 @@
       {
         "nazev": "Zadávací profil (E-ZAK): Dodávka a montáž nábytku předsíní (mobiliář – budova G-LDA)",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_962.html"
+      }
+    ],
+    "jistota": "naše propojení"
+  },
+  {
+    "id": "zprava-ezak-VZ-960-ukonceni-2026-11-25",
+    "druh": "vyberove_rizeni",
+    "datum": "2026-11-25",
+    "okruh": "doprava_prostor",
+    "titulek": "Plnění ukončeno: Zkapacitnění propustku - Třeboň, Břilice",
+    "shrnuti": "Podle zadávacího profilu bylo plnění zakázky „Zkapacitnění propustku - Třeboň, Břilice“ ukončeno.",
+    "castka": null,
+    "projekt_id": "propustek-brilice",
+    "zdroje": [
+      {
+        "nazev": "Zadávací profil (E-ZAK): Zkapacitnění propustku - Třeboň, Břilice",
+        "url": "https://zakazky.mesto-trebon.cz/contract_display_960.html"
       }
     ],
     "jistota": "naše propojení"
@@ -9228,10 +9279,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a méněpráce, změna ceny díla).",
-      "citace": "ve změně ceny díla, na základě provedení méněprací a víceprací nutných k dokončení díla, podle specifikace ve schváleném Změnovém listu č",
+      "text": "U veřejného osvětlení v Táboritské ulici se mění cena díla kvůli méněpracím a vícepracím nutným k jeho dokončení.",
+      "citace": "na základě provedení méněprací a víceprací nutných k dokončení díla",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/45746453/VO%20Taboritska%20dod%201%20s%20pril%20RS.pdf#page=1",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
@@ -10918,7 +10969,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/36612953"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Úprava ulice Valy: místo zpevněné plochy z valounů je záhon na růže a neprovádí se ani měření osvětlení a výmalba.",
+      "citace": "místo zpevněné plochy z valounů je záhon na růže",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/44349121/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%202%20-%20kryc%C3%AD%20list%20anonymizovan%C3%BD.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-36589129",
@@ -11359,6 +11417,13 @@
       "id": "ulice-valy:2025-12-19",
       "nazev": "Ulice Valy – stavební úpravy",
       "pocet": 2
+    },
+    "komentar": {
+      "text": "Úprava ulice Valy: ubyly plochy Národního památkového ústavu a část prací, kvůli archeologickému nálezu se měnila kanalizace. Přibylo také kácení stromu.",
+      "citace": "Méněpráce – změna trasy kanalizace z důvodu archeologicky cenného nálezu",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43856701/Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201%20-%20kryc%C3%AD%20anonymizovan%C3%BD.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
     }
   },
   {
@@ -11728,7 +11793,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/36026805"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Snižuje se rozsah prací: kvůli klimatickým podmínkám se neprovede živičný spojovací postřik a zalití rostlin a odpadnou i některé vedlejší náklady stavby.",
+      "citace": "Méněpráce – z klimatických důvodů neprováděný živičný spojovací postřik a zalití rostlin",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/43690313/Dodatek%202%20s%20pril%20RS.pdf#page=3",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-37069157",
@@ -11890,10 +11962,10 @@
     ],
     "jistota": "naše propojení",
     "komentar": {
-      "text": "Vícepráce (a méněpráce, změna ceny díla, změna termínu dokončení).",
-      "citace": "(příloha), takto: Cena díla dle Smlouvy o dílo ze dne 10.09.2025, bez DPH 9.321.653,80 Kč Vícepráce a méněpráce dle Změnového listu č",
+      "text": "Mění se konstrukční vrstvy komunikace a opravy asfaltu v křižovatce; kvůli většímu rozsahu prací se termín prodlužuje o 8 kalendářních dnů.",
+      "citace": "prodloužení termínu dokončení díla o 8 kalendářních dnů, z důvodu zvětšení rozsahu prací dle Změnového listu č. 1",
       "url": "https://smlouvy.gov.cz/smlouva/soubor/43582665/Dodatek%201%20s%20pril%20RS.pdf#page=2",
-      "komentar_ai": false,
+      "komentar_ai": true,
       "jistota": "dolozeno"
     }
   },
