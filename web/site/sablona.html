@@ -303,6 +303,22 @@ h1:focus{outline:none}
 .psez .pa p{margin:6px 0 0;font-size:15px}.psez .pa p a{color:var(--modra);display:inline-block;padding:10px 0}
 .zn-napad{font-size:13px;font-weight:700;color:var(--ink)}
 @media(max-width:640px){.psez>li>a{grid-template-columns:minmax(0,1fr)}.psez .c{text-align:left;white-space:normal}.psez .c small{display:inline;margin-left:8px}}
+/* seznamy jako výrazné karty: barva a štítek podle oblasti, mezi kartami mezera (Ondřej 24. 12. 2026) */
+.zpr,.psez{display:grid;gap:14px;margin-top:12px}
+@media(min-width:900px){.zpr,.psez{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+.zpr>li,.psez>li,.zpr>li:last-child,.psez>li:last-child{border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:12px;background:var(--white);padding:16px 18px;box-shadow:0 1px 2px rgba(14,42,53,.06),0 4px 14px rgba(14,42,53,.07)}
+.zpr>li.cil{background:var(--ok-tint);outline:3px solid var(--modra)}
+.zpr .hl2,.psez .hl2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font-size:14px;color:var(--mid)}
+.zpr .pill,.psez .pill{background:var(--tma);color:#fff;font-size:13px;line-height:1.3;padding:4px 10px;border-radius:8px}
+.obl{background:var(--ok-tint);color:var(--ok-ink);font-size:13px;font-weight:700;line-height:1.3;padding:4px 10px;border-radius:8px}
+.psez .pill.st-hotovo{background:#e6f0d8;color:#3a5c08}.psez .pill.st-priprava{background:#e7eef1;color:var(--ink)}
+.zpr b.t,.psez b{font-size:18px;font-weight:700}
+.rozh p.lidi{background:var(--ok-tint);border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:500}
+.zpr .cena{font-size:18px;font-weight:700;margin-top:6px}
+.psez>li>a{display:flex;flex-direction:column;gap:12px;height:calc(100% + 32px);margin:-16px -18px;padding:16px 18px;border-radius:0 11px 11px 0}
+.psez>li>a:hover{background:var(--ok-tint)}
+.psez .c,.psez .c small{text-align:left}.psez .c{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:20px;font-weight:700;white-space:normal}
+.psez .c small{display:inline;margin-left:8px;font-size:14px}
 /* karta projektu, peníze a místo: bez rámečků a stínů, oddíly dělí linka */
 .karta,.inv,.uk,.ms,.dodatky-zm{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
 .uk,.ms,.dodatky-zm{border-top:1px solid var(--line);padding-top:20px;margin:28px 0}
@@ -561,7 +577,7 @@ function pruhFazi(p){
   const kroky=[["Projekt",projekt?.datum,!!projekt],["Výběrové řízení",soutez?.datum,!!soutez],["Smlouva o dílo",sod,!!sod],
     // „Staví se“ = datum stavební smlouvy, ne poslední doklad jakéhokoli druhu (#258)
     ["Staví se",p.faze==="probiha"||hotovo?sod:null,p.faze==="probiha"||p.faze==="dokonceno"],["Hotovo",hotovo,p.faze==="dokonceno"]];
-  const ted=p.faze==="dokonceno"?4:p.faze==="probiha"?3:kroky.findIndex(k=>!k[2]);
+  const ted=p.faze==="dokonceno"?5:p.faze==="probiha"?3:kroky.findIndex(k=>!k[2]);
   return `<ol class="faze-pruh" aria-label="Fáze akce">`+kroky.map(([n,d,ok],i)=>
     `<li class="${ok&&i<ted?"hot":i===ted?"ted":""}"><b>${n}</b><span>${d?dat(String(d)):(ok?"datum nemáme":"zatím ne")}</span></li>`).join("")+`</ol>`;}
 
@@ -827,13 +843,13 @@ function pjRadek(e){
   }else{
     sv=["Dlouhodobý projekt",e.stav==="hotovo"?"dokončeno":"probíhá",p.faze_jistota==="nase_propojeni"?"podle dokladů":""];
   }
-  const obsah=`<span><b>${esc(rozepis(p.nazev))}</b>${stitek}${zmena?`<small class="pz">${zmena}</small>`:""}<small class="sv">${[...sv,esc(OKN[e.okruh]?.nazev||"")].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}${datum?`<span class="od-datum" title="Datum nejnovějšího dokladu k akci">Naposledy ${dat(datum)}</span>`:""}</small></span>`;
+  const obsah=`<span><small class="hl2"><span class="pill st-${e.stav}">${sv[0]}</span>${OKN[e.okruh]?`<span class="obl">${esc(OKN[e.okruh].nazev)}</span>`:""}</small><b>${esc(rozepis(p.nazev))}</b>${stitek}${zmena?`<small class="pz">${zmena}</small>`:""}<small class="sv">${sv.slice(1).filter(Boolean).map(x=>`<span>${x}</span>`).join("")}${datum?`<span class="od-datum" title="Datum nejnovějšího dokladu k akci">Naposledy ${dat(datum)}</span>`:""}</small></span>`;
   let telo;
   if(e.typ==="aktivita"){const m=posledniMilnik(p);
     telo=`<div class="pa">${obsah}${m?`<p>${dat(m.datum)} · ${esc(m.text)}${m.text_ai?' <span class="ai-znacka" title="Shrnutí píše AI; závazné je znění ve zdroji">AI</span>':""}${m.url?` <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.cislo||"Doklad")} ↗</a>`:""}</p>`:""}</div>`;}
   else{const trida=`class="k-${e.stav==="hotovo"?"dokonceno":e.typ==="investice"?p.faze:"pripravuje_se"}"`,telicko=`${obsah}<span class="c">${kolik||"–"}<small>${co}</small></span></a>`;
     telo=e.typ==="zasobnik"?`<a href="/priprava-${esc(p.id)}" ${trida}>${telicko}`:`<a href="/${esc(p.id)}" ${trida}>${telicko}`;}
-  return `<li tabindex="-1" data-pid="${e.typ}/${esc(e.id)}">${telo}</li>`;
+  return `<li class="o-${esc(e.okruh)}" tabindex="-1" data-pid="${e.typ}/${esc(e.id)}">${telo}</li>`;
 }
 function pjPocet(r){const filtr=PF.stav||PF.po||PF.hledat||FO.okruh;
   return pl(r.length,"projekt","projekty","projektů")+(filtr?` z ${projektySeznam().length} sledovaných · <button type="button" class="tl" data-pzrusit>Zrušit filtry</button>`:"");}
@@ -938,7 +954,7 @@ function rozFiltr(){const t=koreny(FR.hledat);
     &&(!t.length||t.every(w=>rozText(x).includes(w)))));}
 function rozUsneseni(x,naMiste){const v=x.pro_lidi;const m=!naMiste&&v?.misto_id&&MISTO[v.misto_id];const pr=P.filter(q=>(q.usneseni||[]).some(z=>z.id===x.id));   // usnesení může patřit k více projektům
   const stav=x.vysledek==="neprijato"?' <span class="np">nepřijato</span>':x.vysledek==="castecne"?' <span class="np">přijato jen zčásti</span>':"";
-  return `<li id="${esc(x.id)}" class="o-${esc(x.okruh)}${x.id===FR.cil?" cil":""}" tabindex="-1"><div class="hl2"><span class="pill ${esc(x.druh)}">${DRUH_NAZEV[x.druh]||"Usnesení"}</span><span>${dat(x.datum)} · ${x.organ==="zastupitelstvo"?"zastupitelstvo":"rada"}</span>${OKN[x.okruh]?`<span>${esc(OKN[x.okruh].nazev)}</span>`:""}${x.proc?"<span>organizační</span>":""}${x.jistota==="naše propojení"?"<span>naše propojení</span>":""}</div>
+  return `<li id="${esc(x.id)}" class="o-${esc(x.okruh)}${x.id===FR.cil?" cil":""}" tabindex="-1"><div class="hl2"><span class="pill ${esc(x.druh)}">${DRUH_NAZEV[x.druh]||"Usnesení"}</span><span>${dat(x.datum)} · ${x.organ==="zastupitelstvo"?"zastupitelstvo":"rada"}</span>${OKN[x.okruh]?`<span class="obl">${esc(OKN[x.okruh].nazev)}</span>`:""}${x.proc?"<span>organizační</span>":""}${x.jistota==="naše propojení"?"<span>naše propojení</span>":""}</div>
    <b class="t">${esc(x.titulek)}${stav}</b>
    ${v?`<p class="lidi"><b>Co to mění pro lidi:</b> ${esc(v.text)}${v.plati_od?` <b>Platí od ${dat(v.plati_od)}.</b>`:""}${v.ai?' <span class="ai-znacka" title="Větu píše AI; citaci ověřuje kód, závazné je znění ve zdroji">AI</span>':""}</p>`:""}
    ${x.shrnuti&&x.shrnuti!==v?.text?`<p>${esc(x.shrnuti)}</p>`:""}${zprCastky(x)}
@@ -1082,7 +1098,7 @@ function zprZdroje(z){
 function zprava(z){
   const pillky=zprDruhy(z).map(d=>`<span class="pill ${d}">${DRUH_NAZEV[d]}</span>`).join(" ");
   const od=z.plati_od?` · platí od ${dat(z.plati_od)}`:"";
-  return `<li class="o-${esc(z.okruh)}" tabindex="-1"><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
+  return `<li class="o-${esc(z.okruh)}" tabindex="-1"><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${OKN[z.okruh]?`<span class="obl">${esc(OKN[z.okruh].nazev)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
    <b class="t">${esc(z.titulek)}</b>${z.komentar?`<p class="kom" title="${esc(z.komentar.citace)}">${esc(z.komentar.text)} ${z.komentar.komentar_ai?'<span class="ai-znacka" title="Komentář píše AI z textu dodatku; doslovnou citaci ověřuje kód, závazné je znění dodatku">AI</span>':""}</p>`:""}<p>${esc(z.shrnuti)}${z.jmeno_podnikatele?` <span class="pozn">Dodavatel: ${esc(z.jmeno_podnikatele)}.</span>`:""}</p>${zprCastky(z)}${zprZdroje(z)}${z.shrnuti_ai?`<span class="ai-znacka" title="Větu píše AI; závazné je znění ve zdroji, citaci ověřuje kód">AI</span>`:""}</li>`;}
 // posun stránky: při změně filtru (okruh, druh zprávy) zůstane stránka stát, při přechodu na jinou stránku jde nahoru (připomínka 24. 11.)
 let yPosun=0;
