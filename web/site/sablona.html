@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Co se děje na radnici v Třeboni – Třeboňáci</title>
+<title>Co se rozhodlo na radnici v Třeboni – Třeboňáci</title>
 <link rel="icon" href="/obr/logo-trebonaci.jpg">
 <link rel="alternate" type="application/atom+xml" title="Otevřená radnice – co se děje v Třeboni" href="/feed.xml">
 <style>
@@ -1265,7 +1265,7 @@ function rozSeznam(){const r=rozFiltr();const filtr=FR.druh||FR.hledat||FR.kat||
   return hl+`<ul class="zpr rozh">${r.slice(0,n).map(rozPolozka).join("")}</ul>`
     +(r.length>n?`<p class="vic"><button type="button" class="tl" data-rvic>Zobrazit další (${Math.min(ROZ_KROK,r.length-n)} z ${r.length-n})</button></p>`:"");}
 // starší jednání (před 1. 11. 2026) bere pipeline/sestav.py jen výběrově, proto se netvrdí pokrytí celých let
-function usnPokryti(){return `<p class="pozn">Usnesení máme soustavně od listopadu 2026. Ze starších jednání jsou tu jen některá, a z nich hlavně to, co se týká investic. Když tu starší rozhodnutí nenajdete, neznamená to, že nepadlo.</p>`;}
+function usnPokryti(){return `<p class="pozn">Usnesení máme soustavně od listopadu 2026. Ze starších jednání jsou tu jen některá, a z nich hlavně to, co se týká investic. Když tu starší rozhodnutí nenajdete, neznamená to, že nepadlo. Ze smluv a dodatků tu jsou ty, které se týkají sledovaných projektů, a z ostatních jen ty od 500 000 Kč. Všechny zveřejněné smlouvy najdete v <a href="https://smlouvy.gov.cz/" target="_blank" rel="noopener">registru smluv</a>.</p>`;}
 function rozhodnuti(){
   const ch=(attr,akt,pol)=>pol.map(([v,n])=>`<button type="button" data-${attr}="${v}" class="${akt===v?"on":""}" aria-pressed="${akt===v}">${n}</button>`).join("");
   return usnPokryti()+`<div class="zp-filtr">
@@ -1301,7 +1301,7 @@ function mistoStranka(m){
   return `<div class="zpet"><a href="/">← Rozhodnutí</a></div>
   <article class="ms misto o-${esc(m.okruh)}"><span class="eyebrow">${esc(OKN[m.okruh]?.nazev||"Místo")}</span><h1 class="st" tabindex="-1">${esc(rozepis(m.nazev))}</h1>${m.popis?`<p class="po">${esc(m.popis)}</p>`:""}
    <h2>Co se tu mění pro lidi</h2>${r.length?`<ul class="zpr rozh">${r.map(x=>rozUsneseni(x,true)).join("")}</ul>`:'<p class="pozn">Zatím jsme z usnesení nevybrali žádnou změnu pro lidi.</p>'}
-   <p class="pozn">Další usnesení o tomto místě najdete <a href="/">hledáním v Rozhodnutích</a>.</p>
+   <p class="pozn">Další usnesení o tomto místě můžete zkusit <a href="/">vyhledat v Rozhodnutích</a>.</p>
    <h2>Projekty</h2>${proj.length?`<div class="inv">${proj.join("")}</div>`:'<p class="pozn">K tomuto místu zatím nemáme přiřazený žádný projekt.</p>'}
    <p><a href="/mapa${OKN[m.okruh]?"/"+esc(m.okruh):""}">Místo a projekty na mapě →</a></p></article>`;}
 // ---------- navigace: přehled (#) · detail akce (#<id>) · rozpočet investic (#rozpocet) ----------
@@ -1530,7 +1530,7 @@ function zprZdroje(z){
 function zprava(z){
   const pillky=zprDruhy(z).map(d=>`<span class="pill ${d}">${DRUH_NAZEV[d]}</span>`).join(" ");
   const od=z.plati_od?` · platí od ${dat(z.plati_od)}`:"";
-  return `<li class="o-${esc(z.okruh)}"><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
+  return `<li class="o-${esc(z.okruh)}" tabindex="-1"><div class="hl2">${pillky}<span>${dat(z.datum)}${od}</span>${z.stitek?`<span>${esc(z.stitek)}</span>`:""}${z.jistota==="naše propojení"?`<span>naše propojení</span>`:""}</div>
    <b class="t">${esc(z.titulek)}</b>${z.komentar?`<p class="kom" title="${esc(z.komentar.citace)}">${esc(z.komentar.text)} ${z.komentar.komentar_ai?'<span class="ai-znacka" title="Komentář píše AI z textu dodatku; doslovnou citaci ověřuje kód, závazné je znění dodatku">AI</span>':""}</p>`:""}<p>${esc(z.shrnuti)}${z.jmeno_podnikatele?` <span class="pozn">Dodavatel: ${esc(z.jmeno_podnikatele)}.</span>`:""}</p>${zprCastky(z)}${zprZdroje(z)}${z.shrnuti_ai?`<span class="ai-znacka" title="Větu píše AI; závazné je znění ve zdroji, citaci ověřuje kód">AI</span>`:""}</li>`;}
 // barvy okruhů (pruh rozložení na úvodu zanikl v #433; úklid v kroku 6 návrhu)
 // stejné hodnoty jako třídy .o-<okruh> v CSS výše (hlídá tests/test_web_build.py)

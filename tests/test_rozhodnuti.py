@@ -161,6 +161,7 @@ def test_zvyraznene_usneseni_nezustane_po_prechodu_na_oblast(web):
 def test_misto_a_uvod_nevydavaji_cast_usneseni_za_celek():
     s = (build.KOREN / "web" / "site" / "sablona.html").read_text(encoding="utf-8")
     assert "neznamená to, že nepadlo" in s
+    assert "z ostatních jen ty od 500 000 Kč" in s   # práh je v pipeline/zpravy.py (PRAH)
     assert "Zatím žádné rozhodnutí" not in s and "Rozhodnutí o tomto místě" not in s
 
 
