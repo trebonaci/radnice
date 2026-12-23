@@ -1264,9 +1264,15 @@ function rozSeznam(){const r=rozFiltr();const filtr=FR.druh||FR.hledat||FR.kat||
   if(!r.length)return hl+`<div class="prazdne"><p style="margin:0 0 10px">Nic neodpovídá výběru.</p><button type="button" data-rzrusit>Zrušit filtry a hledání</button></div>`;
   return hl+`<ul class="zpr rozh">${r.slice(0,n).map(rozPolozka).join("")}</ul>`
     +(r.length>n?`<p class="vic"><button type="button" class="tl" data-rvic>Zobrazit další (${Math.min(ROZ_KROK,r.length-n)} z ${r.length-n})</button></p>`:"");}
+function usnPokryti(){
+  const d=R.filter(x=>x.typ==="u"&&x.datum).map(x=>x.datum).sort();
+  if(!d.length)return "";
+  const roky=[...new Set(d.map(x=>x.slice(0,4)))];
+  return `<p class="pozn">Usnesení rady a zastupitelstva zatím máme jen z ${roky.length>1?"let":"roku"} ${roky.join(", ")} (od ${dat(d[0])} do ${dat(d[d.length-1])}). Z jiných let zde chybí, i když se tehdy rozhodovalo. Smlouvy a zakázky sahají dál do minulosti.</p>`;
+}
 function rozhodnuti(){
   const ch=(attr,akt,pol)=>pol.map(([v,n])=>`<button type="button" data-${attr}="${v}" class="${akt===v?"on":""}" aria-pressed="${akt===v}">${n}</button>`).join("");
-  return `<div class="zp-filtr">
+  return usnPokryti()+`<div class="zp-filtr">
    <div class="hledani"><label class="sr" for="rq">Hledat v rozhodnutích</label><input id="rq" type="search" autocomplete="off" placeholder="Hledat (ulice, budova, téma, číslo usnesení…)" value="${esc(FR.hledat)}"></div>
    <div class="jmeno">Druh</div><nav class="chips" aria-label="Druh">${ch("rdruh",FR.druh,ROZ_DRUHY)}</nav>
    <div class="jmeno">Oblast</div>${okruhChips("deje")}

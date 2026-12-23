@@ -108,9 +108,14 @@ function gisRow(entry) {
 }
 
 function zmRadek(change) {
-  const source = change.url ? ' <a href="' + esc(change.url) + '" target="_blank" rel="noopener">' + esc(change.usneseni_cislo || "Zdroj") + '</a>' : "";
+  const page = stranaPdf(change.url);
+  const where = "Usnesení " + (change.organ === "zastupitelstvo" ? "zastupitelstva" : "rady") + " z " + dat(change.datum) + (page ? ", str. " + page : "");
+  const source = change.url ? '<a href="' + esc(change.url) + '" target="_blank" rel="noopener">' + esc(where) + '</a>' : esc(where);
   return '<li><span class="d">' + esc(dat(change.datum)) + '</span><div>' + esc(change.text) +
-    '<small>' + esc(change.kdo || "") + (change.kdo ? " · " : "") + 'zdroj:' + source + '</small></div></li>';
+    '<small>' + (change.plati_od ? '<b>Platí od ' + esc(dat(change.plati_od)) + '.</b> ' : "") + source +
+    (change.usneseni_cislo ? ' (' + esc(change.usneseni_cislo) + ')' : "") +
+    (change.pro_obcany_ai ? ' <span class="ai-znacka" title="Shrnutí píše AI; citaci ověřuje kód, závazné je znění ve zdroji">AI</span>' : "") +
+    '</small></div></li>';
 }
 
 function gisCard(entry) {
