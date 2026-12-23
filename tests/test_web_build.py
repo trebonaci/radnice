@@ -202,7 +202,9 @@ def test_investice_nema_nedolozene_ukazatele():
     html = build.sestav()
     for zakazane in ("termínová spolehlivost", "Termínová spolehlivost", "z toho dotace", "zpoždění"):
         assert zakazane not in html
-    assert "Jak evidujeme investice" in html
+    # metoda a výhrady (#436): fáze a propojení nejsou stanovisko města, zásobník není dokument města
+    for vyhrada in ("Jak vzniká přehled", "není to stanovisko města", "ne dokument schválený městem", "ne že je hotová"):
+        assert vyhrada in html, vyhrada
 
 
 def test_lhuta_ze_smlouvy_se_v_seznamu_projektu_escapuje():
