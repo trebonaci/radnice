@@ -15,7 +15,7 @@ from datetime import date
 from pathlib import Path
 
 from web.feed import atom as atom_feed
-from web.zpravy import zpravy_pro_web
+from web.zpravy import rozhodnuti_pro_web, zpravy_pro_web
 
 KOREN = Path(__file__).resolve().parent.parent
 SABLONA = KOREN / "web" / "site" / "sablona.html"
@@ -109,10 +109,12 @@ def sestav(nahled: bool = False) -> str:
         "__MISTA__": _vloz(_json("mista")),
         "__ZMENY__": _vloz(_json("zmeny")),
         "__OKRUHY__": _vloz(_json("okruhy")),
-        "__ZPRAVY__": _vloz(zpravy_stranky(_json("zpravy"), _json("okruhy"), beh)),
         "__HARMONOGRAM__": _vloz(_json("harmonogram")),
         "__UKAZATELE__": _vloz(_json("ukazatele")),
-        "__USNESENI__": _vloz(usneseni_pro_web(_json("usneseni"), _json("jednani"))),
+        # jeden seznam Rozhodnutí (#433): každé usnesení jednou, věta pro lidi uvnitř, smlouvy a zakázky vedle
+        "__ROZHODNUTI__": _vloz(rozhodnuti_pro_web(usneseni_pro_web(_json("usneseni"), _json("jednani")),
+                                                   zpravy_stranky(_json("zpravy"), _json("okruhy"), beh)["zpravy"],
+                                                   _json("zmeny"))),
         "__INVESTICE__": _vloz((investice or [None])[-1]),
         "__KPI__": _vloz(kpi_investic(_json("projekty") or [], (investice or [None])[-1])),
         "__ILUSTRACE__": _vloz(json.loads((SABLONA.parent / "obr" / "akce" / "popisy.json").read_text(encoding="utf-8"))),
