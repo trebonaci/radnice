@@ -1222,7 +1222,7 @@ function sloupce(u,rada,f=cis){const max=Math.max(1,...rada.map(r=>r.hodnota));
 function zdrojUk(u){const o=u.obdobi||{};const obd=o.od&&o.do?` Období: ${dat(o.od)} – ${dat(o.do)}.`:"";
   return `<p class="pozn">${esc(u.definice)}${u.srovnatelnost?" "+esc(u.srovnatelnost):""}${obd} Zdroj: ${(u.zdroj||[]).map(z=>`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(z.nazev)}</a>`).join(", ")}.</p>`;}
 const UKV={
-  "usneseni-okruhy":u=>`<div class="vel">${cis(u.celkem)}<small>usnesení</small></div>${sloupce(u,u.hodnota.map(r=>({...r,odkaz:"/deje/"+r.klic})))}<p><a href="/">Všechna rozhodnutí →</a></p>`,
+  "usneseni-okruhy":u=>`<div class="vel">${cis(u.celkem)}<small>usnesení</small></div>${sloupce(u,u.hodnota)}<p><a href="/">Všechna rozhodnutí →</a></p>`,
   "investice-rozpocet":u=>`<div class="vel">${kc(u.po_zmenach)}<small>na investice po změnách, bez rezervy</small></div>${sloupce(u,u.hodnota,kc)}<p><a href="/rozpocet">Rozpočet po položkách →</a></p>`,
   "jednani":u=>sloupce(u,u.hodnota),
   "investicni-akce":u=>sloupce(u,u.hodnota),
@@ -1302,7 +1302,7 @@ function mistoStranka(m){
   <article class="ms misto o-${esc(m.okruh)}"><span class="eyebrow">${esc(OKN[m.okruh]?.nazev||"Místo")}</span><h1 class="st" tabindex="-1">${esc(rozepis(m.nazev))}</h1>${m.popis?`<p class="po">${esc(m.popis)}</p>`:""}
    <h2>Co se tu mění pro lidi</h2>${r.length?`<ul class="zpr rozh">${r.map(x=>rozUsneseni(x,true)).join("")}</ul>`:'<p class="pozn">Zatím jsme z usnesení nevybrali žádnou změnu pro lidi.</p>'}
    <p class="pozn">Další usnesení o tomto místě najdete <a href="/">hledáním v Rozhodnutích</a>.</p>
-   <h2>Projekty</h2>${proj.length?`<div class="inv">${proj.join("")}</div>`:'<p class="pozn">Zatím žádný projekt.</p>'}
+   <h2>Projekty</h2>${proj.length?`<div class="inv">${proj.join("")}</div>`:'<p class="pozn">K tomuto místu zatím nemáme přiřazený žádný projekt.</p>'}
    <p><a href="/mapa${OKN[m.okruh]?"/"+esc(m.okruh):""}">Místo a projekty na mapě →</a></p></article>`;}
 // ---------- navigace: přehled (#) · detail akce (#<id>) · rozpočet investic (#rozpocet) ----------
 const STAV=[["vse","Vše"],["probiha","Probíhá"],["dokonceno","Hotovo"],["pripravuje_se","Připravuje se"],["soutezi_se","Soutěž"]];

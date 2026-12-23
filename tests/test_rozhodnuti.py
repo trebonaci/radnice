@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import threading
 
 import pytest
@@ -161,3 +162,12 @@ def test_misto_a_uvod_nevydavaji_cast_usneseni_za_celek():
     s = (build.KOREN / "web" / "site" / "sablona.html").read_text(encoding="utf-8")
     assert "neznamená to, že nepadlo" in s
     assert "Zatím žádné rozhodnutí" not in s and "Rozhodnutí o tomto místě" not in s
+
+
+def test_web_se_sestavi_bez_zavislosti():
+    """web.yml neinstaluje requirements.txt, sestavení si musí vystačit se standardní knihovnou."""
+    kod = ("import sys\n"
+           "for m in ('yaml', 'requests', 'bs4', 'lxml', 'pdfplumber', 'pypdf'): sys.modules[m] = None\n"
+           "from web import build\nassert len(build.sestav()) > 1000")
+    p = subprocess.run([sys.executable, "-c", kod], cwd=build.KOREN, capture_output=True, text=True, timeout=120)
+    assert p.returncode == 0, p.stderr[-2000:]

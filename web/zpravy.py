@@ -130,7 +130,7 @@ def rozhodnuti_pro_web(usneseni_web: list[dict], zpravy_web: list[dict], zmeny: 
 
     `usneseni_web` je výstup `web.build.usneseni_pro_web`, `zpravy_web` seznam `zpravy` ze `zpravy_pro_web`.
     Nic se nepočítá, jen se párují existující údaje přes `usneseni_id` a id zprávy `zprava-<usneseni_id>`."""
-    from pipeline.zpravy import PROCEDURALNI   # stejný výběr procedurálních usnesení jako pipeline
+    from pipeline.proceduralni import PROCEDURALNI   # stejný výběr procedurálních usnesení jako pipeline
 
     pro_lidi = {z["usneseni_id"]: z for z in zmeny if z.get("usneseni_id")}
     usn_zmeny = {z["id"]: z["usneseni_id"] for z in zmeny if z.get("usneseni_id")}
