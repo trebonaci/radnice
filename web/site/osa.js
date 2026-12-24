@@ -73,6 +73,9 @@ function osaPrehled(r) {      // obsah bubliny a popis pro čtečku
     .concat(r.plan ? ["Termín podle smlouvy: " + dat(r.plan)] : [],r.doklady.length ? ["Dokladů o přípravě: " + r.doklady.length] : []);
 }
 
+// hotové položky zásobníku harmonogram nekreslí, ale doklady mají
+const osaHotovyZasobnik = r => r.e.typ === "zasobnik" && r.e.stav === "hotovo";
+
 function osaHtml(items) {
   const vsechny = items.map(osaRadek), radky = vsechny.filter(r => r.useky.length);
   if (!items.length) return pjSeznam(items);
@@ -112,14 +115,15 @@ function osaHtml(items) {
     return '<section class="osa-s"><h2>' + nazev + ' <span>' + vse.length + '</span></h2><ul>' + s.slice(0,n).map(radek).join("") + '</ul>' +
       (s.length > n ? '<p class="vic"><button type="button" class="tl" data-osa-cele="' + stav + '">Zobrazit všech ' + s.length + '</button></p>' : '') +
       (d ? '<p class="pozn">' + (d === 1 ? "1 projekt skončil" : d < 5 ? d + " projekty skončily" : d + " projektů skončilo") + ' před rokem ' + od.slice(0,4) + '. Ukáže je volba Celé období.</p>' : '') +
-      (bez.length ? '<p class="pozn">Bez doloženého začátku: ' + bez.map(r => { const o = osaOdkaz(r.e), t = esc(rozepis(r.e.p.nazev));
-        return '<span data-osa="' + r.e.typ + "/" + esc(r.e.id) + '">' + (o ? '<a href="' + esc(o) + '">' + t + '</a>' : t) + '</span>'; }).join(", ") + '.</p>' : '') + '</section>';
+      [[bez.filter(r => !osaHotovyZasobnik(r)), "Bez doloženého začátku"], [bez.filter(osaHotovyZasobnik), "Hotovo, na ose je nezobrazujeme"]].filter(([l]) => l.length).map(([l, nadpis]) =>
+        '<p class="pozn">' + nadpis + ': ' + l.map(r => { const o = osaOdkaz(r.e), t = esc(rozepis(r.e.p.nazev));
+        return '<span data-osa="' + r.e.typ + "/" + esc(r.e.id) + '">' + (o ? '<a href="' + esc(o) + '">' + t + '</a>' : t) + '</span>'; }).join(", ") + '.</p>').join("") + '</section>';
   }).join("");
   const volba = (v, t) => '<button type="button" data-osa-obdobi="' + v + '" class="' + (OSA.vse === Boolean(v) ? "on" : "") + '" aria-pressed="' + (OSA.vse === Boolean(v)) + '">' + t + '</button>';
   return '<div class="osa" style="--mrizka:' + mrizka + '"><div class="osa-ovl"><div class="chips" role="group" aria-label="Období">' + volba("","Od roku " + (+DNES.slice(0,4)-1)) + volba("1","Celé období") + '</div>' +
     '<ul class="osa-legenda" aria-label="Legenda"><li><i class="osa-u u-priprava"></i>Příprava</li><li><i class="osa-u u-soutez"></i>Výběr dodavatele</li><li><i class="osa-u u-stavba"></i>Stavba</li>' +
     '<li><i class="osa-t"></i>Termín podle smlouvy</li><li><i class="osa-h"></i>Hotovo</li><li><i class="osa-d"></i>Doklad o přípravě</li></ul></div>' +
-    '<p class="pozn">Barva značí oblast. Příprava začíná prvním dokladem, který máme, skutečně mohla začít dřív. Smlouvy sledujeme od září 2022. Rozmazaný konec znamená, že termín není znám.</p>' +
+    '<p class="pozn">Barva značí oblast. Příprava začíná prvním dokladem, který máme, skutečně mohla začít dřív. Rozmazaný konec znamená, že termín není znám.</p>' +
     hlava + skupiny + '<div class="osa-tip" role="presentation" hidden></div></div>';
 }
 
