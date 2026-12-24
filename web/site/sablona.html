@@ -989,8 +989,8 @@ function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.
   <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Rok ${do_}. Srovnáváme výdaje bez investic, protože jedna velká stavba by obraz služby zkreslila. ${skup}</p>
   ${prep.length?`<div class="chips" id="pen-prep" role="group" aria-label="K čemu výdaje vztáhnout">${knoflik("srovnat","","Na obyvatele",true)}${prep.map(x=>knoflik("srovnat",x.id,x.prijmy.nazev,false)).join("")}</div>`:""}
   <div data-srov=""><p>Kolik jde na službu v přepočtu na jednoho obyvatele.</p>${sluzbyKarty(s,naOb)}${zdrojUk(s)}</div>
-  ${prep.map(x=>`<div data-srov="${esc(x.id)}" hidden><p>Kolik jde na službu z každých 100 Kč, které město přijme. ${esc(x.prijmy.nazev)} jsou ${esc(x.prijmy.slozeni)}. Třeboň jich v roce ${do_} měla ${kc(x.prijmy.castka)}.</p>
-   ${sluzbyKarty(x,zeSta)}<p>Investice za roky ${od} až ${do_}: Třeboň dala ${zeSta(x.investice.hodnota)} ze 100 Kč, stejně velké obce ${zeSta(x.investice.median)}.</p>${zdrojUk(x)}</div>`).join("")}</section>`;}
+  ${prep.map(x=>`<div data-srov="${esc(x.id)}" hidden><p>Kolik jde na službu z každých 100 Kč, které město přijme. ${esc(x.prijmy.nazev)} jsou ${esc(x.prijmy.slozeni)}. ${x.odecteno?`U Třeboně jsme odečetli <a href="${esc(x.odecteno.url)}" target="_blank" rel="noopener">nájem Slatinných lázní</a> ${kc(x.odecteno.hodnota)}, protože tak velký příjem z pronájmu jiná stejně velká obec nemá. Zbývá ${kc(x.prijmy.castka)}. S nájmem by na provoz celého města šlo ${zeSta(x.odecteno.s_najmem)} ze 100 Kč.`:`Třeboň jich v roce ${do_} měla ${kc(x.prijmy.castka)}, včetně nájmu Slatinných lázní.`}</p>
+   ${sluzbyKarty(x,zeSta)}${x.investice?`<p>Investice za roky ${od} až ${do_}: Třeboň dala ${zeSta(x.investice.hodnota)} ze 100 Kč, stejně velké obce ${zeSta(x.investice.median)}.</p>`:""}${zdrojUk(x)}</div>`).join("")}</section>`;}
 const zeSta=n=>n.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" Kč";
 const dvaPruhy=(x,f)=>{const q=x.podobne_prijmy,m=Math.max(x.hodnota,x.median,q?q.median:0),r=(kdo,n,t)=>`<div class="por-r${t}"><span>${kdo}</span><i style="width:${Math.max(1,100*n/m).toFixed(1)}%"></i><b>${f(n)}</b></div>`;
   return r("Třeboň",x.hodnota,"")+r("Stejně velké",x.median," jine")+(q?r("Podobné příjmy",q.median," jine druhe"):"");};
@@ -999,10 +999,10 @@ function sluzbyKarty(s,f){return `<ul class="por-s">${s.hodnota.map(r=>{
    return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">Bez investic</p>${dvaPruhy(r,f)}
    <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Stejně velké</th></tr></thead><tbody>${radek("Bez oprav",r.bez_oprav)}${radek("S investicemi",r.celkem)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
 // vlastní příjmy bez dotací: proč má Třeboň víc možností než stejně velká města (Ondřej 24. 12. 2026)
-function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return "";const l=p.najem_lazni;
+function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return "";const l=p.najem_lazni_skutecnost;
   return `<h2 class="por-h">Kolik má město vlastních příjmů</h2><p class="pozn">Kč na obyvatele v roce ${p.obdobi.do.slice(0,4)}, bez dotací. Stejně velké jsou prostřední hodnota ${p.obci} obcí s podobným počtem obyvatel.</p>
   <div class="por-2"><div class="por-k"><h3>Vlastní příjmy celkem</h3>${dvaPruhy(p,naOb)}<p>Celkem ${kc(p.celkem)}. ${p.poradi===1?"Nejvíc na obyvatele":`${p.poradi}. nejvyšší částka na obyvatele`} ze všech ${p.obci} obcí.</p></div>
-   <div class="por-k"><h3>Z toho pronájem majetku</h3>${dvaPruhy(p.pronajem,naOb)}<p>Celkem ${kc(p.pronajem.celkem)}, ${p.pronajem.podil} % vlastních příjmů.${l?` Jen za prostory Slatinných lázní Třeboň počítá <a href="${esc(l.url)}" target="_blank" rel="noopener">rozpočet na rok ${l.rok}</a> s nájmem ${kc(l.hodnota)}`:""}${l?".":""}</p></div></div>
+   <div class="por-k"><h3>Z toho pronájem majetku</h3>${dvaPruhy(p.pronajem,naOb)}<p>Celkem ${kc(p.pronajem.celkem)}, ${p.pronajem.podil} % vlastních příjmů.${l?` Z toho ${kc(l.hodnota)} zaplatily <a href="${esc(l.url)}" target="_blank" rel="noopener">Slatinné lázně</a>. ${kc(l.pohybliva)} z této částky jde do fondu na investice do lázní.`:""}</p></div></div>
   ${zdrojUk(p)}`;}
 function majetekMesta(){const m=MAJ[MAJ.length-1];if(!m)return "";
   const dluhy=MAJ.filter(x=>x.dluh>0);

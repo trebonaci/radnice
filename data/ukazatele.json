@@ -1027,6 +1027,23 @@
       "strana": 7,
       "citace": "Pronájem - nebytové prostory Slatinné lázně Třeboň                                                    89 750,00          89 750,00    82 654 759,00        93 000 000,00"
     },
+    "najem_lazni_skutecnost": {
+      "rok": 2025,
+      "hodnota": 122926028,
+      "pevna": 90160823,
+      "pohybliva": 32765205,
+      "druh": "skutecnost",
+      "s_dph": null,
+      "url": "https://www.mesto-trebon.cz/uploads/_mestsky-urad/financni/prehledy-hospodareni-mesta/2025/Z%C3%A1v%C4%9Bre%C4%8Dn%C3%BD%20%C3%BA%C4%8Det%20m%C4%9Bsta%20T%C5%99ebon%C4%9B%20za%20rok%202025%20(A).pdf#page=38",
+      "strany": [
+        38,
+        40
+      ],
+      "citace": [
+        "Pronájem - nebytové prostory Slatinné lázně Třeboň                                       89 750,00      89 750,00    90 160 823,00     100,46",
+        "Nájem Slatinné lázně Třeboň - pohyblivá složka                                                    24 000,00      24 000,00        32 765 205,00    136,52"
+      ]
+    },
     "vypocet": "pipeline/srovnani_obci.py:_podle_prijmu",
     "definice": "Skutečné daňové, nedaňové a kapitálové příjmy města v roce 2025 bez dotací a převodů mezi vlastními účty. DPH: ve výkazech neuvedeno.",
     "srovnatelnost": "Příjmy městských společností tu nejsou."
@@ -1334,22 +1351,22 @@
         "klic": "celkove_bezne",
         "nazev": "Celé město",
         "okruh": null,
-        "hodnota": 58.4,
+        "hodnota": 76.6,
         "median": 77.9,
-        "poradi": 137,
+        "poradi": 79,
         "obci": 143,
         "vyrazna": false,
         "celkem": {
-          "hodnota": 115.4,
-          "median": 116.1,
-          "poradi": 76,
+          "hodnota": 151.2,
+          "median": 116.2,
+          "poradi": 12,
           "obci": 143,
           "vyrazna": false
         },
         "bez_oprav": {
-          "hodnota": 51.3,
+          "hodnota": 67.3,
           "median": 70.7,
-          "poradi": 140,
+          "poradi": 103,
           "obci": 143,
           "vyrazna": false
         },
@@ -1364,27 +1381,27 @@
         "klic": "skolstvi",
         "nazev": "Školy a školky",
         "okruh": "skoly",
-        "hodnota": 5.5,
+        "hodnota": 7.2,
         "median": 8.2,
-        "poradi": 137,
+        "poradi": 101,
         "obci": 143,
-        "vyrazna": true,
+        "vyrazna": false,
         "celkem": {
-          "hodnota": 5.8,
+          "hodnota": 7.6,
           "median": 13.0,
-          "poradi": 140,
+          "poradi": 127,
           "obci": 143,
           "vyrazna": true
         },
         "bez_oprav": {
-          "hodnota": 4.1,
+          "hodnota": 5.4,
           "median": 7.8,
-          "poradi": 142,
+          "poradi": 135,
           "obci": 143,
-          "vyrazna": true
+          "vyrazna": false
         },
         "poznamka": null,
-        "otazka": "Kolik z toho jde na provoz škol a kolik na jednorázové opravy?",
+        "otazka": null,
         "podobne_prijmy": {
           "median": 8.4,
           "obci": 58
@@ -1394,22 +1411,22 @@
         "klic": "kultura",
         "nazev": "Kultura a památky",
         "okruh": "sport_kultura",
-        "hodnota": 4.2,
+        "hodnota": 5.5,
         "median": 5.8,
-        "poradi": 112,
+        "poradi": 88,
         "obci": 143,
         "vyrazna": true,
         "celkem": {
-          "hodnota": 5.0,
+          "hodnota": 6.6,
           "median": 6.8,
-          "poradi": 106,
+          "poradi": 81,
           "obci": 143,
           "vyrazna": false
         },
         "bez_oprav": {
-          "hodnota": 2.0,
+          "hodnota": 2.6,
           "median": 5.5,
-          "poradi": 136,
+          "poradi": 128,
           "obci": 143,
           "vyrazna": true
         },
@@ -1424,29 +1441,29 @@
         "klic": "odpady",
         "nazev": "Odpady",
         "okruh": "rozvoj_sprava",
-        "hodnota": 4.2,
+        "hodnota": 5.5,
         "median": 4.9,
-        "poradi": 96,
+        "poradi": 59,
         "obci": 143,
         "vyrazna": false,
         "celkem": {
-          "hodnota": 4.3,
-          "median": 5.0,
-          "poradi": 94,
+          "hodnota": 5.7,
+          "median": 5.1,
+          "poradi": 58,
           "obci": 143,
           "vyrazna": false
         },
         "bez_oprav": {
-          "hodnota": 4.2,
+          "hodnota": 5.5,
           "median": 4.9,
-          "poradi": 96,
+          "poradi": 58,
           "obci": 143,
           "vyrazna": false
         },
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
-          "median": 4.8,
+          "median": 4.9,
           "obci": 58
         }
       },
@@ -1454,22 +1471,22 @@
         "klic": "sport",
         "nazev": "Sport a volný čas",
         "okruh": "sport_kultura",
-        "hodnota": 2.5,
+        "hodnota": 3.2,
         "median": 3.3,
-        "poradi": 95,
+        "poradi": 75,
         "obci": 142,
         "vyrazna": false,
         "celkem": {
-          "hodnota": 30.0,
+          "hodnota": 39.3,
           "median": 6.1,
-          "poradi": 3,
+          "poradi": 2,
           "obci": 142,
           "vyrazna": true
         },
         "bez_oprav": {
-          "hodnota": 2.4,
+          "hodnota": 3.1,
           "median": 2.9,
-          "poradi": 91,
+          "poradi": 67,
           "obci": 142,
           "vyrazna": false
         },
@@ -1484,22 +1501,22 @@
         "klic": "socialni",
         "nazev": "Sociální služby",
         "okruh": "bydleni_pece",
-        "hodnota": 0.7,
+        "hodnota": 0.9,
         "median": 2.9,
-        "poradi": 128,
+        "poradi": 123,
         "obci": 142,
         "vyrazna": true,
         "celkem": {
-          "hodnota": 0.7,
+          "hodnota": 0.9,
           "median": 3.2,
-          "poradi": 129,
+          "poradi": 126,
           "obci": 142,
           "vyrazna": true
         },
         "bez_oprav": {
-          "hodnota": 0.7,
+          "hodnota": 0.9,
           "median": 2.9,
-          "poradi": 128,
+          "poradi": 123,
           "obci": 142,
           "vyrazna": true
         },
@@ -1514,21 +1531,21 @@
         "klic": "doprava",
         "nazev": "Silnice, chodníky a doprava",
         "okruh": "doprava_prostor",
-        "hodnota": 2.0,
+        "hodnota": 2.7,
         "median": 3.4,
-        "poradi": 108,
+        "poradi": 97,
         "obci": 143,
-        "vyrazna": true,
+        "vyrazna": false,
         "celkem": {
-          "hodnota": 19.6,
+          "hodnota": 25.6,
           "median": 10.1,
-          "poradi": 24,
+          "poradi": 12,
           "obci": 143,
           "vyrazna": true
         },
         "bez_oprav": null,
         "poznamka": null,
-        "otazka": "Kolik ulic potřebuje opravu a kolik jich město ročně zvládne?",
+        "otazka": null,
         "podobne_prijmy": {
           "median": 4.7,
           "obci": 58
@@ -1537,18 +1554,30 @@
     ],
     "prijmy": {
       "nazev": "Běžné příjmy",
-      "castka": 518412813,
+      "castka": 395486785,
       "slozeni": "daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace"
     },
-    "investice": {
-      "hodnota": 48,
-      "median": 34,
-      "poradi": 21,
-      "obci": 143,
-      "vyrazna": true
+    "odecteno": {
+      "rok": 2025,
+      "hodnota": 122926028,
+      "pevna": 90160823,
+      "pohybliva": 32765205,
+      "druh": "skutecnost",
+      "s_dph": null,
+      "url": "https://www.mesto-trebon.cz/uploads/_mestsky-urad/financni/prehledy-hospodareni-mesta/2025/Z%C3%A1v%C4%9Bre%C4%8Dn%C3%BD%20%C3%BA%C4%8Det%20m%C4%9Bsta%20T%C5%99ebon%C4%9B%20za%20rok%202025%20(A).pdf#page=38",
+      "strany": [
+        38,
+        40
+      ],
+      "citace": [
+        "Pronájem - nebytové prostory Slatinné lázně Třeboň                                       89 750,00      89 750,00    90 160 823,00     100,46",
+        "Nájem Slatinné lázně Třeboň - pohyblivá složka                                                    24 000,00      24 000,00        32 765 205,00    136,52"
+      ],
+      "s_najmem": 58.4
     },
+    "investice": null,
     "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
-    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč běžných příjmů. Běžné příjmy: daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace; převody mezi vlastními účty odečtené. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
+    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč běžných příjmů. Běžné příjmy: daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace; převody mezi vlastními účty odečtené. U Třeboně je odečtený i nájem Slatinných lázní. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
     "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."
   },
   {
@@ -1791,6 +1820,7 @@
       "castka": 530160439,
       "slozeni": "běžné příjmy, prodej majetku a investiční dotace"
     },
+    "odecteno": null,
     "investice": {
       "hodnota": 45,
       "median": 31,

@@ -113,6 +113,17 @@ def test_celkove_prijmy_trebone_sedi_se_zaverecnym_uctem():
     """530 160 439,80 Kč je celkový příjem po konsolidaci ze závěrečného účtu 2025."""
     u = {x["id"]: x for x in json.loads((KOREN / "data" / "ukazatele.json").read_text(encoding="utf-8"))}
     assert abs(u["sluzby-celkove-prijmy"]["prijmy"]["castka"] - 530160439.80) < 5
-    assert u["sluzby-bezne-prijmy"]["prijmy"]["castka"] == 518412813
+    b = u["sluzby-bezne-prijmy"]
+    assert b["odecteno"]["hodnota"] == 90160823 + 32765205 and b["prijmy"]["castka"] == 518412813 - 122926028
+    mesto = next(x for x in b["hodnota"] if x["klic"] == "celkove_bezne")
+    assert (mesto["hodnota"], mesto["median"], b["odecteno"]["s_najmem"]) == (76.6, 77.9, 58.4)
+    assert u["sluzby-celkove-prijmy"]["odecteno"] is None      # celkové příjmy zůstávají úplné
     for i in ("sluzby-obce", "sluzby-bezne-prijmy", "sluzby-celkove-prijmy"):
         assert all(x["obci"] <= 143 and x["podobne_prijmy"]["obci"] <= 58 for x in u[i]["hodnota"])
+
+
+def test_najem_lazni_za_jiny_rok_se_neodecte():
+    d, p = srovnani_obci.nacti(KOREN), srovnani_obci.nacti_prijmy(KOREN)
+    n = srovnani_obci.najem_lazni_skutecnost(KOREN)
+    with pytest.raises(ValueError):
+        srovnani_obci.sestav(d, p, None, {**n, "rok": n["rok"] - 1})
