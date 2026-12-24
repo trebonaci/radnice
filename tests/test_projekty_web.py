@@ -39,7 +39,8 @@ PO = """<script>{
   if(T.get("osabez")){const h=projektySeznam().filter(e=>e.typ==="investice"&&e.stav==="hotovo").slice(0,3);
     h.forEach((e,i)=>{e.p.dokonceni=e.p.ukonceni_plneni=null;const r=HARM.find(x=>x.id===e.id);
       r.useky=i<2?[{faze:"priprava",od:"2026-03-01",do:null,otevreno:true}]:[{faze:"stavba",od:"2026-03-01",do:"2026-05-01",otevreno:false,konec_jistota:"posledni_doklad"}];});
-    const x=osaHtml(h);d.neznama=x.split("datum neznáme").length-1;d.fajfek=x.split('class="osa-h" style').length-1;}
+    const x=osaHtml(h);d.delky=[["2026-10-29","2026-12-24"],["2026-12-08","2026-12-24"],["2025-01-31","2026-12-24"],["2024-12-24","2026-12-24"],["2026-01-31","2026-02-28"]].map(v=>osaDelka(...v)).join("|");
+    d.neznama=x.split("datum neznáme").length-1;d.fajfek=x.split('class="osa-h" style').length-1;}
   // lom=1: popisky u částek a štítky, jejichž text zabírá víc řádků (na šířce telefonu)
   if(T.get("lom")){while(document.querySelector("[data-pvic],[data-rvic]"))document.querySelector("[data-pvic],[data-rvic]").click();
     const m=document.querySelectorAll(".psez .c small,.zpr .cena>*,.psez .pill,.zpr .pill,.psez .obl,.por-s th,.por-4 small,.por-4 b");d.merenych=m.length;d.sirka=innerWidth;
@@ -150,6 +151,7 @@ def test_casova_osa_netvrdi_vic_nez_doklady(web):
     """Posudek #465: podpis smlouvy není začátek stavby, hotová akce bez data dokončení nemá fajfku ani datum."""
     d, dom = _otevri(web + "/projekty?osa=1", osabez=1)
     assert (d["neznama"], d["fajfek"]) == ("3", "0")
+    assert d["delky"] == "1 měsíc|16 dní|1 rok 10 měsíců|2 roky|28 dní"      # „nejméně“ jen celé uplynulé měsíce
     dom = _karty(_otevri(web + "/projekty?osa=1")[1])
     assert "Staví se od" not in dom and "Smlouvy sledujeme" not in dom
     for h in build._json("harmonogram"):

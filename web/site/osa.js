@@ -8,9 +8,11 @@ const OSA = { vse: false, cele: new Set() };
 const osaDen = d => Date.parse(d + "T00:00:00Z") / 864e5;
 const osaMesic = (rok, mesic) => new Date(Date.UTC(rok,mesic,1)).toISOString().slice(0,10);
 
+// jen celé uplynulé kalendářní měsíce, protože se píše „nejméně“
 function osaDelka(od, doKdy) {
-  const dny = Math.max(1,osaDen(doKdy)-osaDen(od)), m = Math.round(dny/30.44);
-  if (m < 1) return pl(dny,"den","dny","dní");
+  const [r1,m1,d1] = od.split("-").map(Number), [r2,m2,d2] = doKdy.split("-").map(Number);
+  const m = (r2-r1)*12 + m2-m1 - (d2 < d1 ? 1 : 0);
+  if (m < 1) return pl(Math.max(1,osaDen(doKdy)-osaDen(od)),"den","dny","dní");
   const r = Math.floor(m/12), z = m % 12;
   return [r ? pl(r,"rok","roky","let") : "",z ? pl(z,"měsíc","měsíce","měsíců") : ""].filter(Boolean).join(" ");
 }
@@ -96,7 +98,7 @@ function osaHtml(items) {
       OSA.vse ? "" : '<span class="m m' + c.m + '" style="left:' + c.x.toFixed(2) + '%">' + MES[c.m] + '</span>').join("") +
     '<span class="dnes" style="left:' + x(DNES).toFixed(2) + '%">dnes</span></span></div>';
 
-  const drive = radky.filter(r => r.e.stav === "hotovo" && (r.konec || r.useky[r.useky.length-1].do) < od);
+  const drive = radky.filter(r => r.konec && r.konec < od);
   const poradi = {
     realizace: (p,q) => (p.plan || "9999").localeCompare(q.plan || "9999") || p.od.localeCompare(q.od),
     pripravuje: (p,q) => p.od.localeCompare(q.od),
@@ -105,7 +107,7 @@ function osaHtml(items) {
   const radek = r => {
     const odkaz = osaOdkaz(r.e), z = odkaz ? "a" : "div";
     return '<li class="osa-r o-' + esc(r.e.okruh) + '" data-osa="' + r.e.typ + "/" + esc(r.e.id) + '"><' + z + (odkaz ? ' href="' + esc(odkaz) + '"' : ' tabindex="0"') +
-      ' data-tip="' + esc(osaPrehled(r).join("|")) + '"><span class="osa-n"><b>' + esc(rozepis(r.e.p.nazev)) + '</b><small>' + esc(r.popis) + '</small>' + osaZdroj(r.e) + '</span>' +
+      ' data-tip="' + esc(osaPrehled(r).join("|")) + '"><span class="osa-n"><b>' + esc(rozepis(r.e.p.nazev)) + '</b><small>' + esc(r.popis) + '</small><span class="sr">' + esc(osaPrehled(r).join(". ")) + '.</span>' + osaZdroj(r.e) + '</span>' +
       '<span class="osa-p" aria-hidden="true">' + osaPruhy(r,x) + '</span></' + z + '></li>';
   };
   const skupiny = OSA_SKUPINY.map(([stav,nazev]) => {
@@ -115,7 +117,7 @@ function osaHtml(items) {
     const n = OSA.cele.has(stav) ? s.length : Math.min(OSA_KROK,s.length), d = drive.filter(r => r.e.stav === stav).length;
     return '<section class="osa-s"><h2>' + nazev + ' <span>' + vse.length + '</span></h2>' + (s.length ? '<ul>' + s.slice(0,n).map(radek).join("") + '</ul>' : '') +
       (s.length > n ? '<p class="vic"><button type="button" class="tl" data-osa-cele="' + stav + '">Zobrazit všech ' + s.length + '</button></p>' : '') +
-      (d ? '<p class="pozn">' + (d === 1 ? "1 projekt skončil" : d < 5 ? d + " projekty skončily" : d + " projektů skončilo") + ' před rokem ' + od.slice(0,4) + '. Ukáže je volba Celé období.</p>' : '') +
+      (d ? '<p class="pozn">' + (d === 1 ? "1 projekt skončil" : d < 5 ? d + " projekty skončily" : d + " projektů skončilo") + ' před rokem ' + od.slice(0,4) + (d === 1 ? '. Ukáže ho' : '. Ukáže je') + ' volba Celé období.</p>' : '') +
       [[bez.filter(r => !osaHotovyZasobnik(r)), "Bez doloženého začátku"], [bez.filter(osaHotovyZasobnik), "Hotovo, na ose je nezobrazujeme"]].filter(([l]) => l.length).map(([l, nadpis]) =>
         '<p class="pozn">' + nadpis + ': ' + l.map(r => { const o = osaOdkaz(r.e), t = esc(rozepis(r.e.p.nazev));
         return '<span data-osa="' + r.e.typ + "/" + esc(r.e.id) + '">' + (o ? '<a href="' + esc(o) + '">' + t + '</a>' : t) + '</span>'; }).join(", ") + '.</p>').join("") + '</section>';
