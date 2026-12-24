@@ -139,6 +139,12 @@ Státní zdroj účetního výkazu města. Katalog `https://monitor.statnipoklad
 
 Spuštění: jednou ročně po zveřejnění prosincové rozvahy `python -m pipeline.zdroje.rozvaha` (nebo s rokem), pak `python -m pipeline.sestav`. Denní běh rozvahu nestahuje.
 
+## Monitor státní pokladny: příjmy obcí (#461)
+
+Státní výkaz FIN 2-12 M (plnění rozpočtu obcí, krajů a svazků), prosincový stav za roky 2021 až 2025: katalog `https://monitor.statnipokladna.gov.cz/api/opendata/monitor`, sada `FinM/RRRR_12_Data_CSUIS_FINM`. Adresy souborů jsou v `raw/vydaje_obci/manifest.json`. Výtah `raw/prijmy_obci/obce.json` má pro obce, jejichž příjmy tříd 1 až 3 za rok 2025 jsou aspoň 80 mil. Kč, skutečné příjmy v celých Kč po letech: daňové (třída 1), nedaňové (2), kapitálové (3), přijaté transfery (4), z toho zvlášť příjmy z pronájmu majetku (podseskupení 213, součást třídy 2) a převody mezi vlastními fondy (413, součást třídy 4). Jde o skutečnost „od počátku roku“, ne o rozpočet. Pronájem je jen část třídy 2 a převody jen část třídy 4, proto se k třídám nepřičítají. Hranice 80 mil. Kč se počítá ze tříd 1 až 3, tedy bez přijatých transferů (dotací). Údaj, který výkaz neobsahuje, je `null`.
+
+Obec je jednotka s druhem `04` v číselníku účetních jednotek (`CIS_UCJED.CSV`); kraje (03), dobrovolné svazky obcí (05) a regionální rady se vynechávají. Kontrola proti závěrečnému účtu: třídy 1 až 4 Třeboně za rok 2025 po odečtení převodů mezi vlastními fondy dávají 530 160 439,80 Kč. Spuštění: `python -m pipeline.zdroje.prijmy_obci` jednou ročně po uzávěrce roku, mimo denní běh.
+
 ## Co ještě ověřit v navazující implementační práci
 
 1. Validovat XML exporty E‑ZAK proti XSD a ověřit, zda se problém s profilem Technických služeb dá vyřešit přes administrátora systému; právní identitu Bertiných lázní ještě křížově ověřit v ARES.
