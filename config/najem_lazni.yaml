@@ -1,0 +1,33 @@
+# Skutečný nájem Slatinných lázní za rok 2025 (#470). Zdroj: závěrečný účet města Třeboně za rok 2025,
+# dokument A (viz raw/zaverecny_ucet/manifest.json). Citace jsou doslovné řádky z uložených stran
+# raw/zaverecny_ucet/2025/strana-N.txt; částky jsou skutečnost v Kč, kterou hlídá tests/test_najem_lazni.py.
+# DPH: závěrečný účet u nájmu neuvádí, zda jsou částky s DPH, nebo bez DPH (s_dph: neuvedeno).
+rok: 2025
+zdroj_url: "https://www.mesto-trebon.cz/uploads/_mestsky-urad/financni/prehledy-hospodareni-mesta/2025/Z%C3%A1v%C4%9Bre%C4%8Dn%C3%BD%20%C3%BA%C4%8Det%20m%C4%9Bsta%20T%C5%99ebon%C4%9B%20za%20rok%202025%20(A).pdf"
+polozky:
+  zakladni:   # nájem do rozpočtu města (pevná složka)
+    popis: "Pevná složka nájmu nebytových prostor Slatinných lázní Třeboň (do rozpočtu města)"
+    skutecnost_kc: 90160823
+    druh: skutecnost
+    s_dph: neuvedeno
+    strana: 38
+    citace: "Pronájem - nebytové prostory Slatinné lázně Třeboň                                       89 750,00      89 750,00    90 160 823,00     100,46"
+  pohybliva:  # nájem do Lázeňského investičního fondu
+    popis: "Pohyblivá složka nájmu Slatinných lázní Třeboň (příjem Lázeňského investičního fondu)"
+    skutecnost_kc: 32765205
+    druh: skutecnost
+    s_dph: neuvedeno
+    strana: 40
+    citace: "Nájem Slatinné lázně Třeboň - pohyblivá složka                                                    24 000,00      24 000,00        32 765 205,00    136,52"
+    # Vysvětlení z textu účtu (strana 27): doplatek za rok 2024 8 765,21 tis. Kč + záloha za rok 2025 24 000,00 tis. Kč.
+    poznamka: "Obsahuje doplatek za rok 2024 (8 765,21 tis. Kč) a zálohu na rok 2025 (24 000,00 tis. Kč); nejde jen o nájem za rok 2025."
+    strana_poznamky: 27
+    citace_poznamky: "z pohyblivé složky nájemného od společnosti Slatinné lázně Třeboň, s.r.o. (v tom doplatek pohyblivé složky nájmu za"
+dalsi:
+  - popis: "Příjmy z pronájmu movitých věcí (lavičky), Slatinné lázně"
+    skutecnost_kc: 7986
+    druh: skutecnost
+    s_dph: neuvedeno
+    strana: 37
+    citace: "Příjmy z pronájmu movitých věcí (lavičky - Slatinné lázně)                                   8,00               8,00          7 986,00     99,83"
+# Neuloženo (strana 9 s přehledem nájmů obsahuje jméno soukromé osoby): „SLT – pronájem Beseda, kino“ 460 533 Kč.
