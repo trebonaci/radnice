@@ -54,7 +54,7 @@ body[data-str=projekty] #karty:has(.gis-layout){max-width:1180px}
 /* karta vybraného projektu */
 .gis-card{position:absolute;z-index:3;top:68px;left:12px;width:min(330px,calc(100% - 100px));max-height:calc(100% - 100px);overflow:auto;overscroll-behavior:contain;
   box-sizing:border-box;padding:16px 18px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:12px;box-shadow:0 6px 24px rgba(14,42,53,.28)}
-.gis-card[hidden]{display:none}.gis-card:focus{outline:0}
+.gis-map-frame>.gis-card{position:relative;inset:auto;width:auto;max-height:none;box-shadow:none}.gis-card[hidden]{display:none}.gis-card:focus{outline:0}
 .gis-card h2{font:700 19px/1.3 var(--font);letter-spacing:0;margin:0 0 8px;overflow-wrap:anywhere}
 .gis-card>h2:nth-child(2){padding-right:36px}
 .gis-card p{margin:0 0 8px}

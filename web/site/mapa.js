@@ -125,12 +125,14 @@ function gisNearLine(L, map, layer, point) {
 
 // místo značky: bod, u čáry polovina délky nejdelšího úseku; [lat, lng]
 function gisKotva(g) {
-  if (g.type === "Point") return [g.coordinates[1],g.coordinates[0]];
-  const cary = g.type === "MultiLineString" ? g.coordinates : g.type === "LineString" ? [g.coordinates] : [];
+  // poloha může mít i víc bodů nebo body a ulice dohromady (pipeline/mapa.py): přednost má čára, pak první bod
+  const casti = g.type === "GeometryCollection" ? g.geometries : [g];
+  const cary = casti.flatMap(c => c.type === "MultiLineString" ? c.coordinates : c.type === "LineString" ? [c.coordinates] : []);
+  const body = casti.flatMap(c => c.type === "MultiPoint" ? c.coordinates : c.type === "Point" ? [c.coordinates] : []);
   const k = Math.cos(49 * Math.PI / 180), d = (a,b) => Math.hypot((a[0]-b[0])*k,a[1]-b[1]);
   const delka = c => c.reduce((s,b,i) => i ? s + d(c[i-1],b) : 0,0);
   const c = cary.slice().sort((a,b) => delka(b)-delka(a))[0];
-  if (!c) return null;
+  if (!c) return body.length ? [body[0][1],body[0][0]] : null;
   let zbyva = delka(c)/2;
   for (let i = 1; i < c.length; i++) {
     const u = d(c[i-1],c[i]);
@@ -240,7 +242,7 @@ function openGis(el) {
         else map.panInside(entry.kotva,{...okraje(),animate:false});
       }
     }
-    if (zeSeznamu && mobil.matches) plocha.scrollIntoView({block:"start"});
+    if (zeSeznamu && (mobil.matches || !map)) (map ? plocha : card).scrollIntoView({block:map ? "start" : "nearest"});
     else if (!zeSeznamu && !mobil.matches) {   // posouvá se jen seznam, stránka stojí
       const r = result.querySelector('[aria-pressed="true"]');
       if (r) result.scrollTop += r.getBoundingClientRect().top - result.getBoundingClientRect().top - result.clientHeight/3;
@@ -358,11 +360,12 @@ function openGis(el) {
       if (!entry.geometry || entry.geometry.type === "Point") continue;
       barva.className = "o-" + entry.okruh;
       const color = getComputedStyle(barva).getPropertyValue("--ok").trim() || "#00607d";
-      const cara = styl => L.geoJSON(entry.geometry,{style:{lineCap:"round",interactive:false,...styl}}).addTo(cary);
+      const pointToLayer = (_, bod) => L.circleMarker(bod,{radius:5});   // další body téhož projektu
+      const cara = styl => L.geoJSON(entry.geometry,{pointToLayer,style:{lineCap:"round",interactive:false,...styl}}).addTo(cary);
       cara({color:"#fff",weight:10,opacity:.9});
       shapes.set(entry.id,cara({color,weight:5,opacity:.95,dashArray:entry.state === "priprava" ? "2 9" : null}));
       // neviditelný široký pruh, aby šla čára trefit prstem
-      const pruh = L.geoJSON(entry.geometry,{style:{weight:28,opacity:0,className:"gis-pruh",bubblingMouseEvents:false}}).addTo(cary);
+      const pruh = L.geoJSON(entry.geometry,{pointToLayer,style:{weight:28,opacity:0,className:"gis-pruh",bubblingMouseEvents:false}}).addTo(cary);
       pruh.on("click",ev => {
         if (drawing) return drawing.pridej(ev.latlng);
         const bod = map.latLngToLayerPoint(ev.latlng);
@@ -403,7 +406,7 @@ function openGis(el) {
     prstyCas = setTimeout(() => plocha.classList.remove("gis-ukaz-prsty"),1200);
   },{passive:true});
 
-  plocha.addEventListener("click",e => {
+  frame.addEventListener("click",e => {
     const b = e.target.closest("button");
     if (!b) return;
     if (b.dataset.gisProject) return select(filtered.find(p => p.id === b.dataset.gisProject));
@@ -457,6 +460,7 @@ function openGis(el) {
       if (map) map.remove();
       map = null;
       plocha.hidden = true;
+      frame.append(card);   // karta s odkazem na doklady musí fungovat i bez mapy
       message.textContent = "Mapu se nepodařilo načíst. Projekty a doklady najdete v seznamu.";
     } finally {
       pending = false;
