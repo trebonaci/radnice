@@ -114,7 +114,7 @@ def test_celkove_prijmy_trebone_sedi_se_zaverecnym_uctem():
     u = {x["id"]: x for x in json.loads((KOREN / "data" / "ukazatele.json").read_text(encoding="utf-8"))}
     assert abs(u["sluzby-celkove-prijmy"]["prijmy"]["castka"] - 530160439.80) < 5
     b = u["sluzby-bezne-prijmy"]
-    assert b["odecteno"]["hodnota"] == 90160823 + 32765205 and b["prijmy"]["castka"] == 518412813 - 122926028
+    assert b["odecteno"]["hodnota"] == 90160823 + 32765205 and b["prijmy"]["castka"] == 518412813 and b["prijmy"]["zaklad"] == 518412813 - 122926028
     mesto = next(x for x in b["hodnota"] if x["klic"] == "celkove_bezne")
     assert (mesto["hodnota"], mesto["median"], b["odecteno"]["s_najmem"]) == (76.6, 77.9, 58.4)
     assert u["sluzby-celkove-prijmy"]["odecteno"] is None      # celkové příjmy zůstávají úplné

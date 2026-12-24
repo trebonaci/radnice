@@ -129,7 +129,8 @@ def _k_prijmum(d: dict, p: dict, velke: list[dict], podobne: list[dict], t: dict
     """Výdaje oblastí ze 100 Kč běžných a celkových příjmů proti stejně velkým obcím.
 
     Od běžných příjmů Třeboně se odečítá skutečný nájem lázní (Ondřej 24. 12. 2026: stejný základ jako jiné obce).
-    Celkové příjmy zůstávají úplné. Podíl investic za pět let zůstává z úplných příjmů (nájem lázní známe jen za jeden rok); objekt zůstává vyplněný, aby ho zvládla i starší šablona."""
+    Celkové příjmy zůstávají úplné. `prijmy.castka` je skutečný příjem,
+    `prijmy.zaklad` po odečtu. Podíl investic za pět let je jen u celkových příjmů, nájem lázní známe jen za jeden rok."""
     rok, vysledek = d["roky"][-1], []
     if skutecny and skutecny["rok"] != rok:
         raise ValueError(f"nájem lázní je za rok {skutecny['rok']}, příjmy za {rok}")
