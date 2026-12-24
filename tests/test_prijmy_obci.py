@@ -60,8 +60,18 @@ def test_secti_rok_podle_trid_a_pronajmu():
     s = po.secti_rok(zip_z(vzorek()), 2025)
     t = s["00247618"]
     assert t == {"dane": 5025, "nedane": 1105, "kapitalove": 300,
-                 "transfery": 2500, "pronajem": 1005, "prevody_fondy": 500}
+                 "transfery": 2500, "pronajem": 1005, "prevody_fondy": 500,
+                 "transfery_bezne": 2000, "transfery_kapitalove": 0}
     assert s["11111111"]["dane"] == 100000
+
+
+def test_transfery_bezne_a_kapitalove():
+    radky = vzorek() + [radek("00247618", "4216", "7.00"), radek("00247618", "4122", "3.00")]
+    t = po.secti_rok(zip_z(radky), 2025)["00247618"]
+    assert t["transfery_bezne"] == 2300 and t["transfery_kapitalove"] == 700 and t["prevody_fondy"] == 500
+    assert t["transfery"] == 3500 == t["transfery_bezne"] + t["transfery_kapitalove"] + t["prevody_fondy"]
+    with pytest.raises(po.ChybaPrijmu, match="mimo podseskupení 41 a 42"):
+        po.secti_rok(zip_z(vzorek() + [radek("00247618", "4311", "1.00")]), 2025)
 
 
 def test_vadne_soubory():
