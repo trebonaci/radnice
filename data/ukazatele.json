@@ -631,15 +631,33 @@
     "obyvatel": 8270,
     "zdroj": [
       {
-        "nazev": "Monitor státní pokladny, výkazy FIN 2-12 M",
-        "url": "https://monitor.statnipokladna.gov.cz/"
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2021 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2021_12_Data_CSUIS_FINM.zip"
       },
       {
-        "nazev": "Český statistický úřad, počty obyvatel",
-        "url": "https://csu.gov.cz/"
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2022 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2022_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2023 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2023_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2024 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2024_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2025 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2025_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Počty obyvatel obcí k 2025-01-01, převzato ze souboru rozpocty-obci/data.json (repozitář trebonaci/web, viz raw/vydaje_obci/manifest.json); konkrétní soubor Českého statistického úřadu zatím není doložen",
+        "url": "https://github.com/trebonaci/web/blob/main/rozpocty-obci/data.json"
       }
     ],
     "zkontrolovano": null,
+    "overeni": "navrh",
+    "jistota": "naše propojení",
     "jednotka": "Kč na obyvatele",
     "druh": "skutecnost",
     "s_dph": null,
@@ -729,15 +747,33 @@
     "obyvatel": 8270,
     "zdroj": [
       {
-        "nazev": "Monitor státní pokladny, výkazy FIN 2-12 M",
-        "url": "https://monitor.statnipokladna.gov.cz/"
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2021 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2021_12_Data_CSUIS_FINM.zip"
       },
       {
-        "nazev": "Český statistický úřad, počty obyvatel",
-        "url": "https://csu.gov.cz/"
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2022 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2022_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2023 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2023_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2024 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2024_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Monitor státní pokladny, výkaz FIN 2-12 M za rok 2025 (výdaje obcí)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2025_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "Počty obyvatel obcí k 2025-01-01, převzato ze souboru rozpocty-obci/data.json (repozitář trebonaci/web, viz raw/vydaje_obci/manifest.json); konkrétní soubor Českého statistického úřadu zatím není doložen",
+        "url": "https://github.com/trebonaci/web/blob/main/rozpocty-obci/data.json"
       }
     ],
     "zkontrolovano": null,
+    "overeni": "navrh",
+    "jistota": "naše propojení",
     "jednotka": "Kč na obyvatele",
     "druh": "skutecnost",
     "s_dph": null,
