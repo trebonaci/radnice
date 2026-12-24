@@ -59,6 +59,11 @@ def test_vyber_stran_vynecha_stranu_se_jmenem():
     assert list(vybrane) == [2] and len(upoz) == 1
 
 
+def test_pojistka_zachyti_samotne_prijmeni_u_cizeho_vstupneho():
+    assert zu.ma_jmeno_osoby("Cizí vstupné Novák   0,00", set())
+    assert not zu.ma_jmeno_osoby("Cizí vstupné [příjmení vynecháno]   0,00", set())
+
+
 def test_stahni_bez_site_zachova_data(tmp_path):
     from pipeline.zdroje import ChybaZdroje
 

@@ -45,7 +45,7 @@ def _krestni(koren: Path) -> set[str]:
 
 def ma_jmeno_osoby(text: str, krestni: set[str]) -> bool:
     """Hrubá pojistka: oslovení „pan/paní + jméno“ nebo křestní jméno těsně před velkým slovem."""
-    if RE_OSOBA.search(text):
+    if RE_OSOBA.search(text) or re.search(r"Cizí vstupné\s+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]", text):
         return True
     return any(a in krestni and b[:1].isupper() and b not in krestni
                for a, b in re.findall(r"\b([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\w+)\s+([A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ]\w+)\b", text)
