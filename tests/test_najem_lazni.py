@@ -71,3 +71,12 @@ def test_stahni_bez_site_zachova_data(tmp_path):
         raise ChybaZdroje("404")
     assert zu.stahni(tmp_path, ziskej=padni)
     assert not (tmp_path / "raw" / "zaverecny_ucet").exists()
+
+
+def test_vyber_stran_zacerni_prijmeni_u_cizeho_vstupneho():
+    strana = ("Příjmy z pronájmu movitých věcí (lavičky - Slatinné lázně)   8,00  8,00  7 986,00  99,83\n"
+              "9003  0 Cizí vstupné Novák     0,00  0,00  1 226,00  0,00\n")
+    vybrane, upozorneni = zu.vyber_strany([strana], set())
+    assert upozorneni == []
+    assert "Cizí vstupné [příjmení vynecháno]" in vybrane[1]
+    assert "Novák" not in vybrane[1]

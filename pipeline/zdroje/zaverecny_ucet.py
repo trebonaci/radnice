@@ -52,12 +52,20 @@ def ma_jmeno_osoby(text: str, krestni: set[str]) -> bool:
                if re.fullmatch(r"\w+", b) and b.endswith(("ová", "ek", "ský", "ská", "ý", "ů", "ák")))
 
 
+RE_CIZI_VSTUPNE = re.compile(r"(Cizí vstupné)[ \t]+[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+")
+
+
+def zacerni(text: str) -> str:
+    """U „cizího vstupného“ nahradí příjmení textem „[příjmení vynecháno]“ (strany 37 a 54)."""
+    return RE_CIZI_VSTUPNE.sub(r"\1 [příjmení vynecháno]", text)
+
+
 def vyber_strany(strany: list[str], krestni: set[str]) -> tuple[dict[int, str], list[str]]:
     vybrane, upozorneni = {}, []
     for i, s in enumerate(strany, start=1):
         if not any(z.search(s) for z in ZNACKY):
             continue
-        vybrane[i] = s
+        vybrane[i] = zacerni(s)
     for i in [i for i, s in vybrane.items() if ma_jmeno_osoby(s, krestni)]:
         del vybrane[i]
         upozorneni.append(f"strana {i} neuložena: obsahuje jméno osoby")
