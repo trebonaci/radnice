@@ -142,6 +142,7 @@ h1:focus{outline:none}
 .por-r.jine i{background:#8fa3aa}.por-r.jine b{font-weight:500}
 .por-inv .por-r i{background:var(--zel);height:22px}.por-inv .por-r.jine i{background:#8fa3aa}
 .por-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.por-k h3,.por-s h3{font-size:18px;margin:0 0 10px}
+.por-k>p{margin:14px 0 0}.por-k .por-r i{background:var(--modra)}.por-k .por-r.jine i{background:#8fa3aa}
 .por-k .sl li{grid-template-columns:minmax(0,150px) minmax(0,1fr) 112px}
 .por-s{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.por-s li{border-left:6px solid var(--ok)}.por-s .cele{grid-column:1/-1;--ok:var(--tma)}
 .por-s .por-p{margin:12px 0 0;font-weight:600}.por-s tbody th{padding-right:8px}
@@ -294,7 +295,7 @@ h1:focus{outline:none}
 .filtry .pozn{flex:1 0 100%;margin:0;max-width:72ch}
 /* přepínač seznam / mapa */
 .chips{display:flex;flex-wrap:wrap;margin:12px 0 6px}
-.chips button{min-width:96px;min-height:44px;font:600 15px var(--font);color:var(--ink);background:var(--white);border:1px solid var(--mid);cursor:pointer}
+.chips button{min-width:96px;padding:0 14px;min-height:44px;font:600 15px var(--font);color:var(--ink);background:var(--white);border:1px solid var(--mid);cursor:pointer}
 .chips button:first-child{border-radius:4px 0 0 4px}.chips button:last-child{border-radius:0 4px 4px 0;border-left:0}
 .chips button.on{background:var(--tma);border-color:var(--tma);color:#fff}
 .pocet{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mid);margin:8px 0}
@@ -445,6 +446,7 @@ const U=__UKAZATELE__;
 const MAJ=__MAJETEK__;   // majetek, účty a dluh po letech z rozvahy (#456)
 const R=__ROZHODNUTI__;   // seznam Rozhodnutí (#433), web/zpravy.py:rozhodnuti_pro_web
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const knoflik=(attr,v,n,on)=>`<button type="button" data-${attr}="${v}" class="${on?"on":""}" aria-pressed="${on}">${n}</button>`;
 const kc=v=>v==null?"–":Math.abs(v)>=1e6?(v/1e6).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil. Kč":new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:0}).format(v)+" Kč";
 const kcp=v=>v==null?"–":new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:0}).format(v)+" Kč";
 const kcs=(s,b,f=kcp)=>s!=null?f(s):b!=null?f(b)+" bez DPH":"–";
@@ -900,7 +902,6 @@ function projekty(el){
   const adresa=pjAdresa();history.replaceState(null,"",adresa+location.hash);
   if(PF.adresa!==adresa){PF.adresa=adresa;PF.n=PJ_KROK;}
   const predchozi=document.body.dataset.str;
-  const knoflik=(attr,v,n,on)=>`<button type="button" data-${attr}="${v}" class="${on?"on":""}" aria-pressed="${on}">${n}</button>`;
   zobraz(el,`<h1 class="st" tabindex="-1">Projekty</h1>
   <p style="max-width:68ch">Co město a jeho společnosti staví, opravují, připravují a už dokončily, podle veřejných dokumentů. Není to úplný seznam všeho, co se ve městě staví nebo chystá.</p>
   <div class="zp-filtr">
@@ -963,7 +964,7 @@ const UKV={
 // srovnání s podobně velkými obcemi (Ondřej 24. 12. 2026); čísla, pořadí i výběr otázek počítá pipeline/srovnani_obci.py
 const naOb=n=>cis(n)+" Kč";
 const otazkaPen=q=>q?`<p class="otz"><b>Na co se ptát:</b> ${esc(q)}</p>`:"";
-function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.id==="sluzby-obce");if(!i||!s)return "";
+function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.id==="sluzby-obce"),p=U.find(x=>x.id==="sluzby-prijmy");if(!i||!s)return "";
   const kdo=`${i.skupina.obci} obcí s ${cis(i.skupina.od)} až ${cis(i.skupina.do)} obyvateli`;
   const max=Math.max(i.hodnota,i.median),pct=(n,m)=>Math.max(1,100*n/m).toFixed(1);
   const od=i.obdobi.od.slice(0,4),do_=i.obdobi.do.slice(0,4);
@@ -975,14 +976,25 @@ function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.
   <div class="por-2"><div class="por-k"><h3>Investice podle let</h3>${sloupce(i,i.roky.map(r=>({nazev:String(r.rok),hodnota:r.hodnota})),kc)}</div>
    <div class="por-k"><h3>Na co peníze šly</h3>${sloupce(i,i.oblasti,kc)}<p class="pozn">„Všechno ostatní“ jsou investice mimo těchto ${i.oblasti.length-1} oblastí. Podrobnější rozpad tu nemáme.</p></div></div>
   ${zdrojUk(i)}
-  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Kč na obyvatele v roce ${do_}. Srovnáváme výdaje bez investic, protože jedna velká stavba by obraz služby zkreslila. „Podobné obce“ jsou prostřední hodnota ${kdo}.</p>
-  <ul class="por-s">${s.hodnota.map(r=>{const m=Math.max(r.hodnota,r.median);
-   const radek=(n,x)=>x?`<tr><th scope="row">${n}</th><td>${naOb(x.hodnota)}</td><td>${naOb(x.median)}</td></tr>`:"";
-   return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">Bez investic</p>
-   <div class="por-r"><span>Třeboň</span><i style="width:${pct(r.hodnota,m)}%"></i><b>${naOb(r.hodnota)}</b></div>
-   <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(r.median,m)}%"></i><b>${naOb(r.median)}</b></div>
-   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Podobné obce</th></tr></thead><tbody>${radek("Bez investic a oprav",r.bez_oprav)}${radek("Celkem s investicemi",r.celkem)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>
-  ${zdrojUk(s)}</section>`;}
+  ${vlastniPrijmy()}
+  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Rok ${do_}. Srovnáváme výdaje bez investic, protože jedna velká stavba by obraz služby zkreslila.</p>
+  ${p?`<div class="chips" id="pen-prep" role="group" aria-label="S kým Třeboň srovnat">${knoflik("srovnat","","Podobný počet obyvatel",true)}${knoflik("srovnat","prijmy","Podobné příjmy",false)}</div>`:""}
+  <div data-srov=""><p>Kč na obyvatele. Podobné obce jsou prostřední hodnota ${kdo}.</p>${sluzbyKarty(s,naOb)}${zdrojUk(s)}</div>
+  ${p?`<div data-srov="prijmy" hidden><p>Kolik jde na službu ze 100 Kč vlastních příjmů bez dotací. Podobné obce jsou prostřední hodnota ${p.skupina.obci} obcí, jejichž příjmy se od Třeboně liší nejvýš o ${p.skupina.pasmo} %. Mají ${cis(p.skupina.od)} až ${cis(p.skupina.do)} obyvatel, většinou jsou tedy větší a starají se o víc lidí. Víc než 100 Kč u celého města znamená, že část zaplatily dotace a úspory.</p>
+   ${sluzbyKarty(p,zeSta)}<p>Investice za roky ${od} až ${do_}: Třeboň dala ${p.investice.hodnota} Kč ze 100 Kč vlastních příjmů, podobné obce ${p.investice.median} Kč.</p>${zdrojUk(p)}</div>`:""}</section>`;}
+const zeSta=n=>n.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" Kč";
+const dvaPruhy=(x,f)=>{const m=Math.max(x.hodnota,x.median),r=(kdo,n,t)=>`<div class="por-r${t}"><span>${kdo}</span><i style="width:${Math.max(1,100*n/m).toFixed(1)}%"></i><b>${f(n)}</b></div>`;
+  return r("Třeboň",x.hodnota,"")+r("Podobné obce",x.median," jine");};
+function sluzbyKarty(s,f){return `<ul class="por-s">${s.hodnota.map(r=>{
+   const radek=(n,x,g=f)=>x?`<tr><th scope="row">${n}</th><td>${g(x.hodnota)}</td><td>${g(x.median)}</td></tr>`:"";
+   return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">Bez investic</p>${dvaPruhy(r,f)}
+   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Podobné obce</th></tr></thead><tbody>${radek("Bez investic a oprav",r.bez_oprav)}${radek("Celkem s investicemi",r.celkem)}${radek("Bez investic na obyvatele",r.na_obyvatele,naOb)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
+// vlastní příjmy bez dotací: proč má Třeboň víc možností než stejně velká města (Ondřej 24. 12. 2026)
+function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return "";const l=p.najem_lazni;
+  return `<h2 class="por-h">Kolik má město vlastních příjmů</h2><p class="pozn">Kč na obyvatele v roce ${p.obdobi.do.slice(0,4)}, bez dotací. Podobné obce jsou prostřední hodnota ${p.obci} obcí s podobným počtem obyvatel.</p>
+  <div class="por-2"><div class="por-k"><h3>Vlastní příjmy celkem</h3>${dvaPruhy(p,naOb)}<p>Celkem ${kc(p.celkem)}. ${p.poradi===1?"Nejvíc na obyvatele":`${p.poradi}. nejvyšší částka na obyvatele`} ze všech ${p.obci} obcí.</p></div>
+   <div class="por-k"><h3>Z toho pronájem majetku</h3>${dvaPruhy(p.pronajem,naOb)}<p>Celkem ${kc(p.pronajem.celkem)}, ${p.pronajem.podil} % vlastních příjmů.${l?` Jen za prostory Slatinných lázní Třeboň počítá <a href="${esc(l.url)}" target="_blank" rel="noopener">rozpočet na rok ${l.rok}</a> s nájmem ${kc(l.hodnota)}`:""}${l?".":""}</p></div></div>
+  ${zdrojUk(p)}`;}
 function majetekMesta(){const m=MAJ[MAJ.length-1];if(!m)return "";
   const dluhy=MAJ.filter(x=>x.dluh>0);
   const dl=(k,nazev,pozn)=>m[k]==null?"":`<div class="por-k"><span>${nazev}</span><b>${kc(m[k])}</b><small>${pozn}</small></div>`;
@@ -1206,7 +1218,11 @@ function renderObsah(){
   else if(str==="projekty"){FO.okruh=OKN[ok]?ok:"";h=str;}
   const el=document.getElementById("karty");
   if(str==="dodavatel"&&ok){const s=document.body.dataset.str;const d=DODget()[ok];zobraz(el,strankaDodavatele(ok),"dodavatel",d?d.jmeno:"Dodavatel");posun2(s,"dodavatel");return;}
-  if(h==="penize"){const s=document.body.dataset.str;zobraz(el,penize(),h,"Peníze");posun2(s,h);return;}
+  if(h==="penize"){const s=document.body.dataset.str;zobraz(el,penize(),h,"Peníze");posun2(s,h);
+    const pr=el.querySelector("#pen-prep");if(pr)pr.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+      pr.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});
+      el.querySelectorAll("[data-srov]").forEach(x=>{x.hidden=x.dataset.srov!==b.dataset.srovnat;});};
+    return;}
   if(h.startsWith("misto-")){const m=MISTO[h.slice(6)];if(m){const s0=document.body.dataset.str;zobraz(el,mistoStranka(m),"misto",rozepis(m.nazev));posun2(s0,"misto:"+m.id);return;}}   // neznámé místo → Rozhodnutí
   if(h==="projekty"){const zKarty=["detail","pripravovane","dodavatel"].includes(document.body.dataset.str);projekty(el);
     if(zKarty&&location.pathname+location.search===pjZpet)window.scrollTo(0,scrollPrehled);return;}

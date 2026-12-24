@@ -1,20 +1,28 @@
-"""Třeboň a podobně velké obce: dva ukazatele do `data/ukazatele.json` z `raw/vydaje_obci/obce.json`.
+"""Třeboň a podobné obce: ukazatele do `data/ukazatele.json` z `raw/vydaje_obci` a `raw/prijmy_obci`.
+
+Podobné obce mají dvě podoby (Ondřej 24. 12. 2026): podobný počet obyvatel (5 000 až 9 999), nebo podobné vlastní příjmy bez
+dotací (do 25 % od Třeboně). Druhá skupina jsou většinou větší města, přepočet na obyvatele tam zkresluje. Hlavní srovnání je
+proto podíl na vlastních příjmech (Kč ze 100 Kč), částka na obyvatele je vedle.
 
 - `investice-obce`: kapitálové výdaje za pět let na obyvatele, medián a pořadí, rozpad podle let a oblastí,
 - `sluzby-obce`: výdaje posledního roku na obyvatele po oblastech. Hlavní srovnání (`hodnota`, `median`) je bez investic
   (Ondřej 24. 12. 2026: u služeb se srovnávají neinvestiční výdaje), vedle něj `celkem` s investicemi a `bez_oprav`.
+- `prijmy-obce`: vlastní příjmy a příjmy z pronájmu na obyvatele proti podobně velkým obcím,
+- `sluzby-prijmy`: výdaje oblastí ze 100 Kč vlastních příjmů proti obcím s podobnými příjmy.
 Medián je prostřední hodnota skupiny včetně Třeboně. Obec bez záznamu v oblasti se do mediánu oblasti nepočítá
 (chybějící údaj není nula). Otázka se připojí jen k oblasti, která se od mediánu liší aspoň o třetinu.
 """
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from statistics import median
 
 from pipeline.zdroje.vydaje_obci import ICO, URL_FIN, URL_OBYVATEL
 
 CELKEM = "celkove_bezne"
+PASMO_PRIJMU = 0.25      # obec s podobnými příjmy: do 25 % od vlastních příjmů Třeboně
 # název, okruh (barva na webu)
 OBLASTI = {"doprava": ("Silnice, chodníky a doprava", "doprava_prostor"), "sport": ("Sport a volný čas", "sport_kultura"),
            "kultura": ("Kultura a památky", "sport_kultura"), "skolstvi": ("Školy a školky", "skoly"),
@@ -26,7 +34,7 @@ OTAZKY = {
     "sport": "Co z toho stojí provoz sportovišť a kolik jde sportovním klubům?",
     "kultura": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
     "skolstvi": "Kolik z toho jde na provoz škol a kolik na jednorázové opravy?",
-    "doprava": "Kolik ulic se za to opravilo a kolik oprav se odložilo?",
+    "doprava": "Kolik ulic potřebuje opravu a kolik jich město ročně zvládne?",
 }
 
 
@@ -36,10 +44,11 @@ def _zdroj(roky: list[int]) -> list[dict]:
         [{"nazev": "počty obyvatel, sada OBY02A (Český statistický úřad)", "url": URL_OBYVATEL}]
 
 
-def _sluzba(klic: str, nazev: str, okruh: str | None, obce: list[dict], t: dict) -> dict:
-    """Výdaje oblasti v posledním roce ve třech úrovních. Medián každé úrovně se počítá zvlášť, úrovně se neodečítají."""
+def _sluzba(klic: str, nazev: str, okruh: str | None, obce: list[dict], t: dict, zaklad, mist: int = 0) -> dict:
+    """Výdaje oblasti v posledním roce ve třech úrovních. Medián každé úrovně se počítá zvlášť, úrovně se neodečítají.
+    `zaklad(obec)` = čím se částka dělí (obyvatelé, nebo setina vlastních příjmů)."""
     def uroven(castka) -> dict:
-        return _srovnani(castka(t) / t["obyvatel"], [castka(o) / o["obyvatel"] for o in obce if o["provoz"][klic] is not None])
+        return _srovnani(castka(t) / zaklad(t), [castka(o) / zaklad(o) for o in obce if o["provoz"][klic] is not None], mist)
     bez_investic = uroven(lambda o: o["provoz"][klic])
     vysledek = {"klic": klic, "nazev": nazev, "okruh": okruh, **bez_investic,
                 "celkem": uroven(lambda o: o["provoz"][klic] + (o["investice"][klic][-1] or 0)),
@@ -62,16 +71,87 @@ def _vyrazna(hodnota: float, stred: float) -> bool:
     return stred > 0 and (hodnota >= stred * 4 / 3 or hodnota <= stred * 2 / 3)
 
 
-def _srovnani(trebon: float, vsechny: list[float]) -> dict:
+def _srovnani(trebon: float, vsechny: list[float], mist: int = 0) -> dict:
     stred = median(vsechny)
-    return {"hodnota": round(trebon), "median": round(stred), "poradi": 1 + sum(v > trebon for v in vsechny), "obci": len(vsechny),
+    return {"hodnota": round(trebon, mist or None), "median": round(stred, mist or None), "poradi": 1 + sum(v > trebon for v in vsechny), "obci": len(vsechny),
             "vyrazna": _vyrazna(trebon, stred)}
 
 
-def sestav(d: dict | None) -> list[dict]:
+def _vlastni(p: dict, rok: int = -1) -> int:
+    """Příjmy bez dotací a převodů: daňové, nedaňové a kapitálové (třídy 1 až 3)."""
+    return p["dane"][rok] + p["nedane"][rok] + p["kapitalove"][rok]
+
+
+def nacti_prijmy(koren: Path) -> dict | None:
+    cesta = Path(koren) / "raw" / "prijmy_obci" / "obce.json"
+    return json.loads(cesta.read_text(encoding="utf-8")) if cesta.exists() else None
+
+
+def najem_lazni(koren: Path) -> dict | None:
+    """Nájem za prostory Slatinných lázní ve schváleném rozpočtu města: částka, strana a doslovný řádek."""
+    slozka = Path(koren) / "raw" / "rozpocet"
+    if not (slozka / "manifest.json").exists():
+        return None
+    manifest = json.loads((slozka / "manifest.json").read_text(encoding="utf-8"))
+    klic = max((k for k in manifest if k.endswith("/rozpocet")), default=None)
+    for cesta in sorted((slozka / klic).glob("strana-*.txt")) if klic else []:
+        for radek in cesta.read_text(encoding="utf-8").splitlines():
+            if m := re.search(r"Pronájem - nebytové prostory Slatinné lázně Třeboň\s.*?(\d{1,3}(?: \d{3})*),\d\d\s*$", re.sub(r"\s{2,}", "  ", radek)):
+                strana = int(cesta.stem.split("-")[1])
+                return {"rok": int(klic.split("/")[0]), "hodnota": int(m.group(1).replace(" ", "")), "druh": "rozpocet",
+                        "url": f"{manifest[klic]['url']}#page={strana}", "strana": strana, "citace": radek.strip()}
+    return None
+
+
+def _podle_prijmu(d: dict, prijmy: dict, najem: dict | None, spolecne: dict) -> list[dict]:
+    p = {o["ico"]: o for o in prijmy["obce"]}
+    rok, t = d["roky"][-1], next(o for o in d["obce"] if o["ico"] == ICO)
+    if prijmy["roky"] != d["roky"]:
+        raise ValueError("příjmy a výdaje obcí jsou za jiné roky")
+    velke = [o for o in d["obce"] if d["od_obyvatel"] <= o["obyvatel"] <= d["do_obyvatel"]]
+    chybi = [o["nazev"] for o in velke if o["ico"] not in p]
+    if chybi:
+        raise ValueError(f"obce bez údaje o příjmech: {chybi}")
+    vlastni, moje = lambda o: _vlastni(p[o["ico"]]), _vlastni(p[ICO])
+    podobne = [o for o in d["obce"] if o["ico"] in p and abs(vlastni(o) - moje) <= PASMO_PRIJMU * moje]
+    zdroj = _zdroj(d["roky"][-1:])
+    na_ob = lambda pole: _srovnani(p[ICO][pole][-1] / t["obyvatel"], [p[o["ico"]][pole][-1] / o["obyvatel"] for o in velke])
+    obdobi = {"od": f"{rok}-01-01", "do": f"{rok}-12-31"}
+    sluzby = []
+    for k, (n, ok) in {CELKEM: ("Celé město", None), **OBLASTI}.items():
+        if t["provoz"][k] is None:
+            continue
+        x = _sluzba(k, n, ok, podobne, t, lambda o: vlastni(o) / 100, 1)
+        x["na_obyvatele"] = _srovnani(t["provoz"][k] / t["obyvatel"], [o["provoz"][k] / o["obyvatel"] for o in podobne if o["provoz"][k] is not None])
+        sluzby.append(x)
+    inv = lambda o: 100 * sum(o["investice"][CELKEM]) / sum(_vlastni(p[o["ico"]], r) for r in range(len(d["roky"])))
+    podobne_inv = [o for o in podobne if None not in o["investice"][CELKEM]]
+    return [
+        {"id": "prijmy-obce", "nazev": f"Vlastní příjmy města v roce {rok}", **spolecne, "zdroj": zdroj, "obdobi": obdobi,
+         **_srovnani(moje / t["obyvatel"], [vlastni(o) / o["obyvatel"] for o in velke]), "celkem": moje,
+         "pronajem": {**na_ob("pronajem"), "celkem": p[ICO]["pronajem"][-1], "podil": round(100 * p[ICO]["pronajem"][-1] / moje)},
+         "najem_lazni": najem, "vypocet": "pipeline/srovnani_obci.py:_podle_prijmu",
+         "definice": f"Skutečné daňové, nedaňové a kapitálové příjmy města v roce {rok} bez dotací a převodů mezi vlastními účty. DPH: ve výkazech neuvedeno.",
+         "srovnatelnost": "Příjmy městských společností tu nejsou."},
+        {"id": "sluzby-prijmy", "nazev": f"Výdaje na služby ze 100 Kč vlastních příjmů v roce {rok}", **spolecne, "zdroj": zdroj, "obdobi": obdobi,
+         "jednotka": "Kč ze 100 Kč vlastních příjmů", "hodnota": _poradi_sluzeb(sluzby),
+         "skupina": {"pasmo": round(100 * PASMO_PRIJMU), "obci": len(podobne), "od": min(o["obyvatel"] for o in podobne),
+                     "do": max(o["obyvatel"] for o in podobne), "median_obyvatel": round(median(o["obyvatel"] for o in podobne))},
+         "investice": _srovnani(inv(t), [inv(o) for o in podobne_inv]), "vypocet": "pipeline/srovnani_obci.py:_podle_prijmu",
+         "definice": f"Skutečné výdaje v roce {rok} ze 100 Kč vlastních příjmů, tedy daňových, nedaňových a kapitálových bez dotací. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
+         "srovnatelnost": "Obce s podobnými příjmy jsou většinou větší a starají se o víc lidí. Nižší podíl v Třeboni proto sám neznamená, že na službu dává málo."},
+    ]
+
+
+def _poradi_sluzeb(sluzby: list[dict]) -> list[dict]:
+    """Celé město první, silnice poslední (u nich rozhodují investice), služby mezi nimi podle neinvestičních výdajů."""
+    return sorted(sluzby, key=lambda s: ({CELKEM: 0, "doprava": 2}.get(s["klic"], 1), -s["hodnota"]))
+
+
+def sestav(d: dict | None, prijmy: dict | None = None, najem: dict | None = None) -> list[dict]:
     if not d:
         return []
-    obce, roky = d["obce"], d["roky"]
+    obce, roky = [o for o in d["obce"] if d["od_obyvatel"] <= o["obyvatel"] <= d["do_obyvatel"]], d["roky"]
     t = next(o for o in obce if o["ico"] == ICO)
     spolecne = {"skupina": {"od": d["od_obyvatel"], "do": d["do_obyvatel"], "obci": len(obce)}, "obyvatel": t["obyvatel"],
                 "zdroj": _zdroj(roky), "zkontrolovano": None,
@@ -82,9 +162,7 @@ def sestav(d: dict | None) -> list[dict]:
     oblasti = sorted((o for o in oblasti if o["hodnota"]), key=lambda o: -o["hodnota"])
     zbytek = celkem - sum(o["hodnota"] for o in oblasti)
     oblasti.append({"klic": "ostatni", "nazev": "Všechno ostatní", "okruh": None, "hodnota": zbytek})
-    sluzby = [_sluzba(k, n, ok, obce, t) for k, (n, ok) in {CELKEM: ("Celé město", None), **OBLASTI}.items() if t["provoz"][k] is not None]
-    # celé město první, silnice poslední (u nich rozhodují investice), služby mezi nimi podle výše neinvestičních výdajů
-    sluzby.sort(key=lambda s: ({CELKEM: 0, "doprava": 2}.get(s["klic"], 1), -s["hodnota"]))
+    sluzby = [_sluzba(k, n, ok, obce, t, lambda o: o["obyvatel"]) for k, (n, ok) in {CELKEM: ("Celé město", None), **OBLASTI}.items() if t["provoz"][k] is not None]
     return [
         {"id": "investice-obce", "nazev": f"Investice města {roky[0]} až {roky[-1]}", **spolecne, **inv, "celkem": celkem,
          "obdobi": {"od": f"{roky[0]}-01-01", "do": f"{roky[-1]}-12-31"}, "roky": [{"rok": r, "hodnota": v} for r, v in zip(roky, t["investice"][CELKEM])],
@@ -92,9 +170,9 @@ def sestav(d: dict | None) -> list[dict]:
          "definice": f"Skutečné kapitálové výdaje města za roky {roky[0]} až {roky[-1]}, vydělené počtem obyvatel k 1. 1. {roky[-1]}. DPH: ve výkazech neuvedeno.",
          "vypocet": "pipeline/srovnani_obci.py:sestav",
          "srovnatelnost": "Investice městských společností tu nejsou. Vysoká částka sama neříká, jestli byly peníze vynaložené dobře."},
-        {"id": "sluzby-obce", "nazev": f"Výdaje na služby v roce {roky[-1]}", **spolecne, "hodnota": sluzby,
+        {"id": "sluzby-obce", "nazev": f"Výdaje na služby v roce {roky[-1]}", **spolecne, "hodnota": _poradi_sluzeb(sluzby),
          "obdobi": {"od": f"{roky[-1]}-01-01", "do": f"{roky[-1]}-12-31"},
          "definice": f"Skutečné výdaje města v roce {roky[-1]}, vydělené počtem obyvatel k 1. 1. {roky[-1]}. Bez investic znamená běžné výdaje, opravy jsou položka 5171 Opravy a udržování. Prostřední hodnota podobných obcí se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. Příjmy, například poplatky za odpad, odečtené nejsou. DPH: ve výkazech neuvedeno.",
          "zdroj": _zdroj(roky[-1:]), "vypocet": "pipeline/srovnani_obci.py:sestav",
          "srovnatelnost": "Obce si služby zajišťují různě, někde je platí městská firma nebo jiná organizace mimo rozpočet. Vyšší výdaj neznamená lepší službu a nižší neznamená úsporu."},
-    ]
+    ] + (_podle_prijmu(d, prijmy, najem, spolecne) if prijmy else [])

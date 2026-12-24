@@ -18,7 +18,7 @@ def _obec(ico, investice, odpady, doprava=0):
 
 
 def _data(*obce):
-    return {"roky": [2021, 2022, 2023, 2024, 2025], "od_obyvatel": 5000, "do_obyvatel": 9999, "obce": list(obce)}
+    return {"roky": [2021, 2022, 2023, 2024, 2025], "od_obyvatel": 1, "do_obyvatel": 9999, "obce": list(obce)}
 
 
 def test_median_poradi_a_soucty():
@@ -75,3 +75,30 @@ def test_kultura_trebone_bez_oprav_je_pod_stredem():
     assert (k["kultura"]["hodnota"], k["kultura"]["bez_oprav"]["hodnota"], k["kultura"]["bez_oprav"]["median"]) == (2647, 1232, 2058)
     assert k["kultura"]["poznamka"] and k["skolstvi"]["poznamka"] and not k["sport"]["poznamka"] and not k["socialni"]["poznamka"]
     assert k["doprava"]["bez_oprav"] is None and k["celkove_bezne"]["celkem"]["hodnota"] == 72329
+
+
+def test_obce_s_podobnymi_prijmy_se_srovnavaji_podilem():
+    """Ondřej 24. 12. 2026: srovnání i podle vlastních příjmů bez dotací, přepočet na obyvatele u větších měst zkresluje."""
+    def prijem(ico, dane, nedane=0):
+        return {"ico": ico, "nazev": ico, "dane": [dane] * 5, "nedane": [nedane] * 5, "kapitalove": [0] * 5,
+                "transfery": [10 ** 9] * 5, "pronajem": [nedane] * 5}
+    velka = {**_obec("velka", [100] * 5, 60), "obyvatel": 20000}
+    d = {**_data(_obec("00247618", [100] * 5, 50), _obec("chuda", [100] * 5, 50), velka), "do_obyvatel": 9999}
+    prijmy = {"roky": d["roky"], "obce": [prijem("00247618", 600, 400), prijem("chuda", 500), prijem("velka", 1200)]}
+    p, s = srovnani_obci.sestav(d, prijmy)[2:]
+    assert (p["celkem"], p["obci"], p["poradi"], p["pronajem"]["podil"]) == (1000, 2, 1, 40)      # dotace se nepočítají
+    assert s["skupina"]["obci"] == 2 and s["skupina"]["do"] == 20000                                # chudá obec sem nepatří
+    odpady = next(x for x in s["hodnota"] if x["klic"] == "odpady")
+    assert (odpady["hodnota"], odpady["median"]) == (5.0, 5.0)
+    d["roky"] = [2020, 2021, 2022, 2023, 2024]
+    with pytest.raises(ValueError):
+        srovnani_obci.sestav(d, prijmy)
+
+
+def test_skutecne_prijmy_a_najem_lazni():
+    u = {x["id"]: x for x in json.loads((KOREN / "data" / "ukazatele.json").read_text(encoding="utf-8"))}
+    p = u["prijmy-obce"]
+    assert (p["hodnota"], p["median"], p["poradi"], p["pronajem"]["podil"]) == (59090, 32234, 1, 35)
+    n = srovnani_obci.najem_lazni(KOREN)
+    text = (KOREN / "raw" / "rozpocet" / str(n["rok"]) / "rozpocet" / f"strana-{n['strana']}.txt").read_text(encoding="utf-8")
+    assert n["citace"] in text and n["citace"].endswith(f"{n['hodnota']:,}".replace(",", " ") + ",00")
