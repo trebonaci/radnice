@@ -23,19 +23,20 @@ URL_OBYVATEL = "https://data.csu.gov.cz/opendata/sady/OBY02A/distribuce/csv"   #
 
 
 def vyber(data: dict) -> dict:
-    """Obce velikostní skupiny: kapitálové výdaje za posledních pět let a běžné výdaje posledního roku (Kč)."""
+    """Obce velikostní skupiny: kapitálové výdaje za posledních pět let a běžné výdaje posledního roku, z toho opravy (položka 5171), v Kč."""
     if data["meta"]["format"] != "compact-v2":
         raise ValueError("neznámý formát srovnávače")
     roky, kati = data["meta"]["roky"][-LET:], data["kati"]
     prvni, posledni = data["meta"]["roky"].index(roky[0]), data["meta"]["roky"].index(roky[-1])
     obce = {i: {"ico": o[0], "nazev": o[1], "obyvatel": o[3], "investice": {k: [None] * LET for k in kati},
-                "provoz": {k: None for k in kati}}
+                "provoz": {k: None for k in kati}, "opravy": {k: None for k in kati}}
             for i, o in enumerate(data["obce"]) if o[3] and OD_OBYVATEL <= o[3] <= DO_OBYVATEL}
     for r in data["rec"]:
         if r[0] in obce and r[1] >= prvni:
             obce[r[0]]["investice"][kati[r[2]]][r[1] - prvni] = r[4]
             if r[1] == posledni:
                 obce[r[0]]["provoz"][kati[r[2]]] = r[3]
+                obce[r[0]]["opravy"][kati[r[2]]] = r[5]
     seznam = sorted(obce.values(), key=lambda o: o["ico"])
     if ICO not in {o["ico"] for o in seznam}:
         raise ValueError("ve skupině chybí Třeboň")

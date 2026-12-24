@@ -143,7 +143,11 @@ h1:focus{outline:none}
 .por-inv .por-r i{background:var(--zel);height:22px}.por-inv .por-r.jine i{background:#8fa3aa}
 .por-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.por-k h3,.por-s h3{font-size:18px;margin:0 0 10px}
 .por-k .sl li{grid-template-columns:minmax(0,150px) minmax(0,1fr) 112px}
-.por-s{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.por-s li{border-left:6px solid var(--ok)}
+.por-s{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.por-s li{border-left:6px solid var(--ok)}.por-s .cele{grid-column:1/-1;--ok:var(--tma)}
+.por-s .por-p{margin:12px 0 0;font-weight:600}.por-s tbody th{padding-right:8px}
+.por-u{margin:0;font-weight:600;font-size:14px;color:var(--mid)}
+.por-s table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums}.por-s th,.por-s td{padding:6px 0;text-align:right;font-weight:500;white-space:nowrap}
+.por-s tbody tr{border-top:1px solid var(--line)}.por-s tbody th{text-align:left;white-space:normal}.por-s thead th{color:var(--mid)}.por-s td+td,.por-s th+th{padding-left:14px}.por-s tbody td:nth-child(2){font-weight:700}
 .por-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}.por-4 .por-k{border-top:6px solid var(--modra)}
 .por-4 span,.por-4 small{display:block;font-size:14px;line-height:1.4;color:var(--mid)}.por-4 b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.por-4{grid-template-columns:1fr 1fr}}@media(max-width:420px){.por-4{gap:10px}.por-4 .por-k{padding:14px 12px}.por-4 b{font-size:20px}}
@@ -971,10 +975,13 @@ function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.
   <div class="por-2"><div class="por-k"><h3>Investice podle let</h3>${sloupce(i,i.roky.map(r=>({nazev:String(r.rok),hodnota:r.hodnota})),kc)}</div>
    <div class="por-k"><h3>Na co peníze šly</h3>${sloupce(i,i.oblasti,kc)}<p class="pozn">„Všechno ostatní“ jsou investice mimo těchto ${i.oblasti.length-1} oblastí. Podrobnější rozpad tu nemáme.</p></div></div>
   ${zdrojUk(i)}
-  <h2 class="por-h">Kolik stojí provoz služeb</h2><p class="pozn">Kč na obyvatele v roce ${do_}. Porovnáváme s prostřední hodnotou ${kdo}.</p>
-  <ul class="por-s">${s.hodnota.map(r=>{const m=Math.max(r.hodnota,r.median);return `<li class="o-${esc(r.okruh)}"><h3>${esc(r.nazev)}</h3>
+  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Kč na obyvatele v roce ${do_}. Srovnáváme výdaje bez investic, protože jedna velká stavba by obraz služby zkreslila. „Podobné obce“ jsou prostřední hodnota ${kdo}.</p>
+  <ul class="por-s">${s.hodnota.map(r=>{const m=Math.max(r.hodnota,r.median);
+   const radek=(n,x)=>x?`<tr><th scope="row">${n}</th><td>${naOb(x.hodnota)}</td><td>${naOb(x.median)}</td></tr>`:"";
+   return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">Bez investic</p>
    <div class="por-r"><span>Třeboň</span><i style="width:${pct(r.hodnota,m)}%"></i><b>${naOb(r.hodnota)}</b></div>
-   <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(r.median,m)}%"></i><b>${naOb(r.median)}</b></div>${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>
+   <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(r.median,m)}%"></i><b>${naOb(r.median)}</b></div>
+   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Podobné obce</th></tr></thead><tbody>${radek("Bez investic a oprav",r.bez_oprav)}${radek("Celkem s investicemi",r.celkem)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>
   ${zdrojUk(s)}</section>`;}
 function majetekMesta(){const m=MAJ[MAJ.length-1];if(!m)return "";
   const dluhy=MAJ.filter(x=>x.dluh>0);
