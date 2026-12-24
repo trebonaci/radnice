@@ -133,6 +133,18 @@ Navržený oddělený veřejný výstup po redakční kontrole:
 
 Nevystavovat jméno, e-mail, původní nepročištěný text, diskusi, obrázky, přesné souřadnice, hlasování ani interní názvy odborů, předání městu a workflow. Souřadnice zaokrouhlené na 3 desetinná místa jsou pouze počáteční návrh; před zpřístupněním ověřit, že v kombinaci s textem nejde autora snadno určit. Redakční kontrola má přednost před automatickým přenosem.
 
+## Monitor státní pokladny: rozvaha města (#456)
+
+Státní zdroj účetního výkazu města. Katalog `https://monitor.statnipokladna.gov.cz/api/opendata/monitor`, datová sada `Rozvaha/RRRR_12_Data_CSUIS_ROZV` (stav k 31. 12.), soubor ZIP je v poli `distribuce`. Z celostátního souboru (kolem 6 000 až 18 000 účetních jednotek) se uloží jen řádky města (IČO 00247618, 152 řádků). Výtah `data/majetek.json` za roky 2021 až 2025 má aktiva celkem; stavby (účet 021, netto i brutto), pozemky (031) a nedokončený majetek (042); peníze na účtech (231, 236, 241, 244, 245) a dluh (281, 283, 289, 322, 326, 362, 451, 452, 453, 456, 457), vždy po účtech a se součtem. Jde o zůstatky k 31. 12., ne o rozpočet ani platby; s rozpočtem a smlouvami se nesčítají. Řádek, který výkaz neobsahuje, je `null`; nula je jen tam, kde ji výkaz sám uvádí. Výběr účtů určuje zadání #456. Účet 455 (položka D.II.4.) v něm není, a proto se do dluhu nepočítá, ačkoli měl k 31. 12. 2024 v rozvaze 50 732 880 Kč (k 31. 12. 2025 nulu); zda ho do dluhu zařadit, je věc zadání, ne kódu.
+
+Spuštění: jednou ročně po zveřejnění prosincové rozvahy `python -m pipeline.zdroje.rozvaha` (nebo s rokem), pak `python -m pipeline.sestav`. Denní běh rozvahu nestahuje.
+
+## Monitor státní pokladny: příjmy obcí (#461)
+
+Státní výkaz FIN 2-12 M (plnění rozpočtu obcí, krajů a svazků), prosincový stav za roky 2021 až 2025: katalog `https://monitor.statnipokladna.gov.cz/api/opendata/monitor`, sada `FinM/RRRR_12_Data_CSUIS_FINM`. Adresy souborů jsou v `raw/vydaje_obci/manifest.json`. Výtah `raw/prijmy_obci/obce.json` má pro obce, jejichž příjmy tříd 1 až 3 za rok 2025 jsou aspoň 80 mil. Kč, skutečné příjmy v celých Kč po letech: daňové (třída 1), nedaňové (2), kapitálové (3), přijaté transfery (4), z toho zvlášť příjmy z pronájmu majetku (podseskupení 213, součást třídy 2) a převody mezi vlastními fondy (413, součást třídy 4). Jde o skutečnost „od počátku roku“, ne o rozpočet. Pronájem je jen část třídy 2 a převody jen část třídy 4, proto se k třídám nepřičítají. Hranice 80 mil. Kč se počítá ze tříd 1 až 3, tedy bez přijatých transferů (dotací). Údaj, který výkaz neobsahuje, je `null`.
+
+Obec je jednotka s druhem `04` v číselníku účetních jednotek (`CIS_UCJED.CSV`); kraje (03), dobrovolné svazky obcí (05) a regionální rady se vynechávají. Kontrola proti závěrečnému účtu: třídy 1 až 4 Třeboně za rok 2025 po odečtení převodů mezi vlastními fondy dávají 530 160 439,80 Kč. Spuštění: `python -m pipeline.zdroje.prijmy_obci` jednou ročně po uzávěrce roku, mimo denní běh.
+
 ## Co ještě ověřit v navazující implementační práci
 
 1. Validovat XML exporty E‑ZAK proti XSD a ověřit, zda se problém s profilem Technických služeb dá vyřešit přes administrátora systému; právní identitu Bertiných lázní ještě křížově ověřit v ARES.

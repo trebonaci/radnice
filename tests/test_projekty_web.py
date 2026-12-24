@@ -182,6 +182,12 @@ def test_stare_adresy_rozpoctu_a_cisel_vedou_na_penize(web):
         assert "Dodatky, co zdražují nebo mění termín" in dom and "Cena probíhajících akcí" in dom
         assert "Investice v rozpočtu" in dom and "Smlouvy, zakázky a dotace" in dom
     dom = _karty(_otevri(web + "/penize")[1])
+    assert "Kolik Třeboň investuje proti podobným obcím" in dom and dom.count('class="otz"') == 5 + 5   # podle obyvatel i podle příjmů
+    assert re.search(r'data-srov="prijmy" hidden', dom)
+    klik = _karty(_otevri(web + "/penize", klik='[data-srovnat="prijmy"]')[1])
+    assert re.search(r'<div data-srov="" hidden', klik) and not re.search(r'data-srov="prijmy" hidden', klik)
+    maj = dom.split('id="pen-majetek"', 1)[1].split("</section>", 1)[0]
+    assert "<b>0\u00a0Kč</b>" in maj.replace("0 Kč", "0\u00a0Kč") and "181,8" in maj and "github.com" not in dom
     assert dom.count("Cena probíhajících akcí") == 1 and dom.count("Dodatky, co zdražují nebo mění termín") == 1
 
 

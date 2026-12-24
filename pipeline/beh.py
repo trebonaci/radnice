@@ -311,7 +311,9 @@ def _beh(koren: Path, zdroje: list[Zdroj], dnes: date, ted: datetime) -> int:
     # 2. staging: změny a sestavení nad kopií, ostrá data se zatím nedotknou
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
-        for podadresar in ("raw/texty", "raw/ezak", "raw/smlouvy", "raw/rozpocet", "raw/sprm", "raw/napady", "raw/ruian", "anotace", "config", "data/projekty"):
+        # raw/ celé: vyjmenovaný seznam opakovaně zapomněl nový zdroj a běh by jeho data smazal (#457)
+        for podadresar in (*sorted(p.relative_to(koren).as_posix() for p in (koren / "raw").glob("*") if p.is_dir()),
+                           "anotace", "config", "data/projekty"):
             if (koren / podadresar).exists():
                 shutil.copytree(koren / podadresar, stage / podadresar)
         for soubor in RUCNI_SOUBORY:

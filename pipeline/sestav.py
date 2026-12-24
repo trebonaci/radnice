@@ -36,11 +36,13 @@ from pipeline import duvody_dodatku as modul_duvody
 from pipeline import komentare_dodatku as modul_komentare
 from pipeline import ukoncene_smlouvy as modul_ukoncene_smlouvy
 from pipeline import ukonceni as modul_ukonceni
+from pipeline import srovnani_obci as modul_srovnani_obci
 from pipeline import ukazatele as modul_ukazatele
 from pipeline import mapa as modul_mapa
 from pipeline import mista as modul_mista
 from pipeline import prehled as modul_prehled
 from pipeline import rozpocet as modul_rozpocet
+from pipeline import rozvaha as modul_rozvaha
 from pipeline import rozpocet_akce as modul_rozpocet_akce
 from pipeline import rozpocet_zmeny as modul_rozpocet_zmeny
 from pipeline import schvaleni as modul_schvaleni
@@ -436,11 +438,14 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     chyby += (chyby_z + modul_rozpocet_zmeny.zkontroluj(rozpocet_zmeny, koren)
               + modul_rozpocet_zmeny.porovnej_s_usnesenimi(rozpocet_zmeny, rozpoctova_opatreni))
     modul_rozpocet_zmeny.doplnit_rozpocet(rozpocet, rozpocet_zmeny)
+    # majetek, peníze na účtech a dluh z rozvahy Monitoru (#456; bez AI, součty počítá kód)
+    majetek, chyby_m = modul_rozvaha.nacti(koren)
+    chyby += chyby_m + modul_rozvaha.zkontroluj(majetek)
     # smlouvy, od kterých město odstoupilo: registr to neukazuje, doklad je v zápisu
     chyby += modul_ukoncene_smlouvy.dopln(koren, smlouvy, manifest)
     vystup = {"jednani": jednani, "usneseni": usneseni, "hlasovani": hlasovani, "zakazky": zakazky,
               "smlouvy": smlouvy, "rozpoctova_opatreni": rozpoctova_opatreni, "rozpocet": rozpocet,
-              "rozpocet_zmeny": rozpocet_zmeny,
+              "rozpocet_zmeny": rozpocet_zmeny, "majetek": majetek,
               "dotace": dotace}
     # projektové karty: ručně spravované data/projekty/*.yaml + vazby na výstupy výše
     vystup["projekty"], chyby_p = modul_projekty.sestav(koren, vystup)
@@ -539,6 +544,8 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     chyby += modul_okruhy.oznac_investice(okruhy_cfg, vystup["investice"], vystup["projekty"])
     # datový přehled (#177): ukazatele počítá kód z hotových výstupů
     vystup["ukazatele"] = modul_ukazatele.sestav(vystup, modul_zasobnik.nacti_subjekty(koren))
+    vystup["ukazatele"] += modul_srovnani_obci.sestav(
+        modul_srovnani_obci.nacti(koren), modul_srovnani_obci.nacti_prijmy(koren), modul_srovnani_obci.najem_lazni(koren))   # podobně velké obce
     # kontrola osobních údajů v celém výstupu (kromě doslovných citací, ty kontroluje sestavení)
     # (zastupitelé jen z období daného jednání)
     obdobi_jednani = {j["id"]: j["obdobi"] for j in jednani}

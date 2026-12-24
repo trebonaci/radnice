@@ -77,6 +77,13 @@ def kpi_investic(projekty: list) -> dict:
                                    "neuplnych": neuplnych, "druh": "smluvni", "s_dph": True}}
 
 
+def majetek_pro_web(majetek: list[dict]) -> list[dict]:
+    """Majetek, peníze na účtech a dluh po letech (#456) bez rozpisu účtů; stránka Peníze nic nepočítá."""
+    return [{"rok": z["rok"], "k_datu": z["k_datu"], "url": z["zdroj"]["url"], "dluh": z["dluh"]["soucet"]["hodnota"],
+             "ucty": z["penize_na_uctech"]["soucet"]["hodnota"], "stavby": z["stavby"]["netto"]["hodnota"],
+             "pozemky": z["pozemky"]["netto"]["hodnota"]} for z in majetek]
+
+
 def sestav(nahled: bool = False) -> str:
     beh = json.loads((KOREN / "data" / "beh.json").read_text(encoding="utf-8")) if (KOREN / "data" / "beh.json").exists() else {}
     datum = _datum(beh)
@@ -94,6 +101,7 @@ def sestav(nahled: bool = False) -> str:
         "__OKRUHY__": _vloz(_json("okruhy")),
         "__HARMONOGRAM__": _vloz(_json("harmonogram")),
         "__UKAZATELE__": _vloz(_json("ukazatele")),
+        "__MAJETEK__": _vloz(majetek_pro_web(_json("majetek"))),
         # jeden seznam Rozhodnutí (#433): každé usnesení jednou, věta pro lidi uvnitř, smlouvy a zakázky vedle
         "__ROZHODNUTI__": _vloz(rozhodnuti_pro_web(usneseni_pro_web(_json("usneseni"), _json("jednani")),
                                                    zpravy_pro_web(_json("zpravy"))["zpravy"],
