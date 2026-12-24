@@ -21,14 +21,17 @@ function osaRadek(e) {
   _OSA_ID ??= new Map(HARM.map(h => [h.typ + "/" + h.id,h]));
   const h = _OSA_ID.get(e.typ + "/" + e.id);
   if (!h?.useky.length) return { e, useky: [] };
-  const useky = h.useky, posledni = useky[useky.length-1], plan = posledni.otevreno ? posledni.planovany_konec : null;
-  const od = useky[0].od, konec = posledni.otevreno ? null : posledni.do;
-  const popis = e.stav === "hotovo" ?
-      (posledni.faze === "stavba" ? "Stavba od " + dat(posledni.od) + " do " : "Hotovo ") + dat(konec) :
+  const hotovo = e.stav === "hotovo", puvodni = h.useky[h.useky.length-1], od = h.useky[0].od;
+  // konec hotové akce jen z doloženého dokončení nebo ukončení plnění, nikdy z data posledního dokladu
+  const konec = !hotovo ? null : (e.typ === "investice" && dokladHotovo(e.p)?.datum) || (puvodni.konec_jistota !== "posledni_doklad" && puvodni.do) || null;
+  const useky = hotovo ? h.useky.map(u => u.otevreno ? { ...u,do: konec && konec > u.od ? konec : u.od,otevreno: false } : u) : h.useky;
+  const posledni = useky[useky.length-1], plan = posledni.otevreno ? posledni.planovany_konec : null;
+  // data fází jsou data dokladů: podpis smlouvy na stavbu nedokládá, kdy se začalo stavět
+  const popis = hotovo ? (posledni.faze === "stavba" ? "Smlouva " + dat(posledni.od) + ", hotovo" : "Hotovo") + (konec ? " " + dat(konec) : ", datum neznáme") :
     e.stav === "pripravuje" ? "V přípravě " + osaDelka(od,DNES) :
     posledni.faze !== "stavba" ? "Běží nejméně od " + dat(od) :
-    "Staví se od " + dat(posledni.od) + (plan?.datum ? (plan.datum < DNES ? ", termín " + dat(plan.datum) + " uplynul" : ", termín " + dat(plan.datum)) :
-      plan ? ", termín určen lhůtou" : ", termín neznáme");
+    plan?.datum && plan.datum < DNES ? "Termín " + dat(plan.datum) + " uplynul, ukončení nezapsané" :
+    "Smlouva " + dat(posledni.od) + (plan?.datum ? ", termín " + dat(plan.datum) : plan ? ", termín určen lhůtou" : ", termín neznáme");
   return { e, useky, od, konec, popis, plan: plan?.datum || null,
     doklady: e.stav === "pripravuje" ? [...new Set(h.milniky.map(m => m.datum).filter(Boolean))] : [] };
 }
@@ -44,7 +47,6 @@ function osaObdobi(radky) {
 
 function osaPruhy(r, x) {
   const usek = (trida, a, b) => '<i class="osa-u ' + trida + '" style="left:' + x(a).toFixed(2) + '%;width:' + Math.max(0,x(b)-x(a)).toFixed(2) + '%"></i>';
-  const posledni = r.useky[r.useky.length-1];
   let html = r.useky.map(u => {
     const b = u.do || DNES;
     if (x(b) <= 0) return "";
@@ -55,7 +57,7 @@ function osaPruhy(r, x) {
     if (r.plan > DNES) html += usek("u-plan",DNES,r.plan);
     html += '<i class="osa-t" style="left:' + x(r.plan).toFixed(2) + '%"></i>';
   }
-  if (r.e.stav === "hotovo" && !posledni.otevreno) html += '<i class="osa-h" style="left:' + x(r.konec).toFixed(2) + '%"></i>';
+  if (r.konec) html += '<i class="osa-h" style="left:' + x(r.konec).toFixed(2) + '%"></i>';
   return html;
 }
 
@@ -95,11 +97,11 @@ function osaHtml(items) {
       OSA.vse ? "" : '<span class="m m' + c.m + '" style="left:' + c.x.toFixed(2) + '%">' + MES[c.m] + '</span>').join("") +
     '<span class="dnes" style="left:' + x(DNES).toFixed(2) + '%">dnes</span></span></div>';
 
-  const drive = radky.filter(r => r.konec && r.konec < od);
+  const drive = radky.filter(r => r.e.stav === "hotovo" && (r.konec || r.useky[r.useky.length-1].do) < od);
   const poradi = {
     realizace: (p,q) => (p.plan || "9999").localeCompare(q.plan || "9999") || p.od.localeCompare(q.od),
     pripravuje: (p,q) => p.od.localeCompare(q.od),
-    hotovo: (p,q) => q.konec.localeCompare(p.konec),
+    hotovo: (p,q) => (q.konec || "").localeCompare(p.konec || ""),
   };
   const radek = r => {
     const odkaz = osaOdkaz(r.e), z = odkaz ? "a" : "div";
@@ -123,8 +125,8 @@ function osaHtml(items) {
   return '<div class="osa" style="--mrizka:' + mrizka + '"><div class="osa-ovl"><div class="chips" role="group" aria-label="Období">' + volba("","Od roku " + (+DNES.slice(0,4)-1)) + volba("1","Celé období") + '</div>' +
     '<ul class="osa-legenda" aria-label="Legenda"><li><i class="osa-u u-priprava"></i>Příprava</li><li><i class="osa-u u-soutez"></i>Výběr dodavatele</li><li><i class="osa-u u-stavba"></i>Stavba</li>' +
     '<li><i class="osa-t"></i>Termín podle smlouvy</li><li><i class="osa-h"></i>Hotovo</li><li><i class="osa-d"></i>Doklad o přípravě</li></ul></div>' +
-    '<p class="pozn">Barva značí oblast. Příprava začíná prvním dokladem, který máme, skutečně mohla začít dřív. Rozmazaný konec znamená, že termín není znám.</p>' +
-    hlava + skupiny + '<div class="osa-tip" role="presentation" hidden></div></div>';
+    hlava + skupiny + '<p class="pozn osa-vys">Barva značí oblast. Fáze určují data dokladů: příprava začíná prvním, který máme, stavba podpisem smlouvy. Skutečné práce mohly začít jindy. Hotovo je většinou den, kdy E-ZAK uvádí ukončení stavební smlouvy. Rozmazaný konec znamená, že termín s datem neznáme.</p>' +
+    '<div class="osa-tip" role="presentation" hidden></div></div>';
 }
 
 // bublina s daty fází u myši a při ovládání klávesnicí; na dotyku ji nahrazuje popis pod názvem a detail projektu

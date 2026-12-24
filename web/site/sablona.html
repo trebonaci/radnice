@@ -928,7 +928,7 @@ function projekty(el){
     const r=pjFiltr(),po=pjFiltr(true).length;
     el.querySelector("[data-ppocet]").textContent=po;
     el.querySelector("[data-povysvetleni]").hidden=!po;
-    el.querySelector("[data-hotovo]").hidden=PF.stav!=="hotovo"&&!PF.osa;
+    el.querySelector("[data-hotovo]").hidden=PF.stav!=="hotovo"||PF.osa;
     el.querySelector("[data-pocet]").innerHTML=pjPocet(r);
     nastavVyber(el,"pstav",PF.stav);nastavVyber(el,"pokruh",FO.okruh);
     el.querySelector(".filtry-tl").textContent=filtryText([PF.stav,FO.okruh,PF.po].filter(Boolean).length);
