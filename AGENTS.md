@@ -35,7 +35,8 @@ Práce se dělí na malé úkoly, každý má jeden obor a jednoho agenta. Role 
 | `obor:data` | `data` | zdroje, stahování, kontroly |
 | `obor:kod` | `programator` | funkce webu a nástroje |
 | `obor:grafika` | `grafik` | vzhled, čitelnost, obrázky |
-| `obor:texty` | `redaktor` | anotace zápisů, texty pro občany |
+| `obor:texty` | `copywriter` | každý text rozhraní, pravidla v `docs/HLAS.md` |
+| (nový zápis) | `redaktor` | anotace zápisů, poslední čtení má `copywriter` |
 | `obor:automatika` | `automatik` | workflow, fronta, poruchy |
 | – | `kontrolor` | nezávislý posudek každého PR |
 

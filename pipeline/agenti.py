@@ -23,7 +23,7 @@ from pathlib import Path
 KOREN = Path(__file__).resolve().parents[1]
 BOT = ("github-actions[bot]", "github-actions")
 AGENTI = (*BOT, "claude[bot]")
-OBORY = {"obor:data": "data", "obor:kod": "programator", "obor:grafika": "grafik", "obor:texty": "redaktor",
+OBORY = {"obor:data": "data", "obor:kod": "programator", "obor:grafika": "grafik", "obor:texty": "copywriter",
          "obor:automatika": "automatik"}
 CLOVEK = "potrebuje-cloveka"
 MAX_SOUBEZNE = 2                      # kolik úkolů smí běžet najednou (šetří předplatné, omezuje konflikty)
@@ -57,12 +57,13 @@ def stitky(x: dict) -> set[str]:
 # --- kdo úkol dělá -------------------------------------------------------------------------------------------------
 
 def urci_roli(issue: dict) -> tuple[str, str]:
-    """(role, model). Bez oboru ho určí koordinátor; nový zápis patří vždy redaktorovi."""
+    """(role, model). Bez oboru ho určí koordinátor; nový zápis patří vždy redaktorovi, copywriter běží na opusu."""
     s = stitky(issue)
     role = next((r for st, r in OBORY.items() if st in s), None)
-    if role is None:
-        role = "redaktor" if RE_ZAPIS.search(issue.get("body") or "") else "koordinator"
-    return role, "opus" if "narocne" in s else "sonnet"
+    zapis = RE_ZAPIS.search(issue.get("body") or "")
+    if role is None or (role == "copywriter" and zapis):
+        role = "redaktor" if zapis else "koordinator"
+    return role, "opus" if "narocne" in s or role == "copywriter" else "sonnet"
 
 
 # --- fronta --------------------------------------------------------------------------------------------------------
