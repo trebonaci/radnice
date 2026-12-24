@@ -20,7 +20,7 @@ OBLASTI = {"doprava": ("Silnice, chodníky a doprava", "doprava_prostor"), "spor
            "odpady": ("Odpady", "rozvoj_sprava"), "socialni": ("Sociální služby", "bydleni_pece")}
 OTAZKY = {
     "investice": "Kolik z toho zaplatily dotace a kolik bude stát provoz nových staveb?",
-    "odpady": "Co provoz odpadů prodražuje a kolik z něj pokryjí poplatky a prodej vytříděných surovin?",
+    "odpady": "Co cenu provozu nejvíc ovlivňuje a kolik z ní pokryjí poplatky a prodej vytříděných surovin?",
     "socialni": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
     "sport": "Co z toho stojí provoz sportovišť a kolik jde sportovním klubům?",
     "kultura": "Kolik z toho jsou jednorázové opravy památek a kolik běžný provoz?",
@@ -81,6 +81,6 @@ def sestav(d: dict | None) -> list[dict]:
         {"id": "sluzby-obce", "nazev": f"Provoz služeb v roce {roky[-1]}", **spolecne, "hodnota": sluzby,
          "obdobi": {"od": f"{roky[-1]}-01-01", "do": f"{roky[-1]}-12-31"},
          "definice": f"Skutečné běžné výdaje města v roce {roky[-1]}, vydělené počtem obyvatel k 1. 1. {roky[-1]}. Příjmy, například poplatky za odpad, odečtené nejsou. DPH: ve výkazech neuvedeno.",
-         "vypocet": "pipeline/srovnani_obci.py:sestav",
+         "zdroj": _zdroj(roky[-1:]), "vypocet": "pipeline/srovnani_obci.py:sestav",
          "srovnatelnost": "Obce si služby zajišťují různě, někde je platí městská firma nebo jiná organizace mimo rozpočet. Vyšší výdaj neznamená lepší službu a nižší neznamená úsporu."},
     ]
