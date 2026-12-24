@@ -133,6 +133,12 @@ Navržený oddělený veřejný výstup po redakční kontrole:
 
 Nevystavovat jméno, e-mail, původní nepročištěný text, diskusi, obrázky, přesné souřadnice, hlasování ani interní názvy odborů, předání městu a workflow. Souřadnice zaokrouhlené na 3 desetinná místa jsou pouze počáteční návrh; před zpřístupněním ověřit, že v kombinaci s textem nejde autora snadno určit. Redakční kontrola má přednost před automatickým přenosem.
 
+## Monitor státní pokladny: rozvaha města (#456)
+
+Státní zdroj účetního výkazu města. Katalog `https://monitor.statnipokladna.gov.cz/api/opendata/monitor`, datová sada `Rozvaha/RRRR_12_Data_CSUIS_ROZV` (stav k 31. 12.), soubor ZIP je v poli `distribuce`. Z celostátního souboru (kolem 6 000 až 18 000 účetních jednotek) se uloží jen řádky města (IČO 00247618, 152 řádků). Výtah `data/majetek.json` za roky 2021 až 2025 má aktiva celkem; stavby (účet 021, netto i brutto), pozemky (031) a nedokončený majetek (042); peníze na účtech (231, 236, 241, 244, 245) a dluh (281, 283, 289, 322, 326, 362, 451, 452, 453, 456, 457), vždy po účtech a se součtem. Jde o zůstatky k 31. 12., ne o rozpočet ani platby; s rozpočtem a smlouvami se nesčítají. Řádek, který výkaz neobsahuje, je `null`; nula je jen tam, kde ji výkaz sám uvádí. Výběr účtů určuje zadání #456. Účet 455 (položka D.II.4.) v něm není, a proto se do dluhu nepočítá, ačkoli měl k 31. 12. 2024 v rozvaze 50 732 880 Kč (k 31. 12. 2025 nulu); zda ho do dluhu zařadit, je věc zadání, ne kódu.
+
+Spuštění: jednou ročně po zveřejnění prosincové rozvahy `python -m pipeline.zdroje.rozvaha` (nebo s rokem), pak `python -m pipeline.sestav`. Denní běh rozvahu nestahuje.
+
 ## Co ještě ověřit v navazující implementační práci
 
 1. Validovat XML exporty E‑ZAK proti XSD a ověřit, zda se problém s profilem Technických služeb dá vyřešit přes administrátora systému; právní identitu Bertiných lázní ještě křížově ověřit v ARES.
