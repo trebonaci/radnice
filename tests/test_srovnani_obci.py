@@ -14,7 +14,7 @@ KATI = ["sport", "skolstvi", "kultura", "doprava", "socialni", "odpady", "celkov
 def _obec(ico, investice, odpady, doprava=0):
     prazdne = {k: [None] * 5 for k in KATI}
     return {"ico": ico, "nazev": ico, "obyvatel": 100, "investice": {**prazdne, "celkove_bezne": investice, "doprava": [doprava] * 5},
-            "provoz": {**{k: None for k in KATI}, "odpady": odpady, "celkove_bezne": 1000}}
+            "provoz": {**{k: None for k in KATI}, "odpady": odpady, "celkove_bezne": 1000}, "opravy": {k: 0 for k in KATI}}
 
 
 def _data(*obce):
@@ -26,14 +26,14 @@ def test_median_poradi_a_soucty():
                                       _obec("b", [1000] * 5, 300), _obec("c", [0] * 5, None)))
     assert (i["hodnota"], i["median"], i["poradi"], i["obci"], i["celkem"]) == (15, 10, 2, 4, 1500)
     assert [(o["klic"], o["hodnota"]) for o in i["oblasti"]] == [("doprava", 50), ("ostatni", 1450)]
-    odpady, = s["hodnota"]                       # oblast bez záznamu Třeboně se neukazuje, obec bez záznamu není nula
+    _, odpady = s["hodnota"]                       # oblast bez záznamu Třeboně se neukazuje, obec bez záznamu není nula
     assert (odpady["hodnota"], odpady["median"], odpady["poradi"], odpady["obci"]) == (4, 3, 1, 3)
     assert odpady["otazka"]                      # 4 ku 3 je právě o třetinu víc
 
 
 def test_otazka_jen_u_vyrazne_odchylky():
     i, s = srovnani_obci.sestav(_data(_obec("00247618", [100] * 5, 310), _obec("a", [100] * 5, 300), _obec("b", [100] * 5, 290)))
-    assert i["otazka"] is None and s["hodnota"][0]["otazka"] is None
+    assert i["otazka"] is None and all(x["otazka"] is None for x in s["hodnota"])
 
 
 def test_vyber_odmitne_obec_bez_vykazu():
@@ -54,3 +54,24 @@ def test_skutecna_data_trebone():
     i = next(u for u in json.loads((KOREN / "data" / "ukazatele.json").read_text(encoding="utf-8")) if u["id"] == "investice-obce")
     assert i["celkem"] == sum(r["hodnota"] for r in i["roky"]) == sum(o["hodnota"] for o in i["oblasti"]) == 1059772345
     assert all(o["hodnota"] >= 0 for o in i["oblasti"])
+
+
+def test_sluzba_odlisi_celkem_bez_investic_a_bez_oprav():
+    """Ondřej 24. 12. 2026: u služeb se srovnávají neinvestiční výdaje, celková částka je vedle."""
+    def obec(ico, bezne, investice, opravy):
+        o = _obec(ico, [100] * 5, None)
+        o["provoz"]["kultura"], o["opravy"]["kultura"], o["investice"]["kultura"] = bezne, opravy, [None] * 4 + [investice]
+        return o
+    s = srovnani_obci.sestav(_data(obec("00247618", 1000, 5000, 600), obec("a", 900, None, 0), obec("b", 1000, 0, 0)))[1]
+    k = next(x for x in s["hodnota"] if x["klic"] == "kultura")
+    assert (k["hodnota"], k["median"]) == (10, 10)
+    assert (k["celkem"]["hodnota"], k["celkem"]["median"]) == (60, 10)
+    assert (k["bez_oprav"]["hodnota"], k["bez_oprav"]["median"]) == (4, 9) and k["otazka"]
+
+
+def test_kultura_trebone_bez_oprav_je_pod_stredem():
+    u = next(u for u in json.loads((KOREN / "data" / "ukazatele.json").read_text(encoding="utf-8")) if u["id"] == "sluzby-obce")
+    k = {x["klic"]: x for x in u["hodnota"]}
+    assert (k["kultura"]["hodnota"], k["kultura"]["bez_oprav"]["hodnota"], k["kultura"]["bez_oprav"]["median"]) == (2647, 1232, 2058)
+    assert k["kultura"]["poznamka"] and k["skolstvi"]["poznamka"] and not k["sport"]["poznamka"] and not k["socialni"]["poznamka"]
+    assert k["doprava"]["bez_oprav"] is None and k["celkove_bezne"]["celkem"]["hodnota"] == 72329
