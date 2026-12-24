@@ -1,0 +1,41 @@
+{
+  "vykazy": {
+    "2021": {
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2021_12_Data_CSUIS_FINM.zip",
+      "sha256_zip": "2eff86e28d0fd67363f8dadf3ed6147ecfefdcd09d84cfb007f7b1a00f47ac6e",
+      "bytes_zip": 19362359,
+      "jednotek_s_prijmy": 6963
+    },
+    "2022": {
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2022_12_Data_CSUIS_FINM.zip",
+      "sha256_zip": "d8b966328c7e7862ef8c2a815214a73f75e3a3aaca6467c48ee9d68f3e2c7d40",
+      "bytes_zip": 22564887,
+      "jednotek_s_prijmy": 6958
+    },
+    "2023": {
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2023_12_Data_CSUIS_FINM.zip",
+      "sha256_zip": "546ff3ec9e3f4d417df6267c6c49f04b9b0810dbef3b637045e0c2282859b389",
+      "bytes_zip": 23764761,
+      "jednotek_s_prijmy": 6963
+    },
+    "2024": {
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2024_12_Data_CSUIS_FINM.zip",
+      "sha256_zip": "634be377587abb45e61d2b2a7e2a12fad4a80cf531a5effa2815fe18c06a3ae6",
+      "bytes_zip": 24347830,
+      "jednotek_s_prijmy": 6962
+    },
+    "2025": {
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2025_12_Data_CSUIS_FINM.zip",
+      "sha256_zip": "3d48d2ea5e273273301b4c28888c03c4c3ae694c0620480d51ac8524a4f9b123",
+      "bytes_zip": 24577068,
+      "jednotek_s_prijmy": 6966
+    }
+  },
+  "ciselnik": {
+    "url": "https://monitor.statnipokladna.gov.cz/data/csv/CIS_UCJED.CSV",
+    "sha256": "dce73b80a4e0435ae2a9ab1363150eaca14ba0c748265e71aabedc0930ac27aa",
+    "bytes": 112665384
+  },
+  "chybi_z_vydaju_obci": [],
+  "stazeno": "2026-12-24"
+}
