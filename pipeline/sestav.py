@@ -544,7 +544,8 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     chyby += modul_okruhy.oznac_investice(okruhy_cfg, vystup["investice"], vystup["projekty"])
     # datový přehled (#177): ukazatele počítá kód z hotových výstupů
     vystup["ukazatele"] = modul_ukazatele.sestav(vystup, modul_zasobnik.nacti_subjekty(koren))
-    vystup["ukazatele"] += modul_srovnani_obci.sestav(modul_srovnani_obci.nacti(koren))   # podobně velké obce
+    vystup["ukazatele"] += modul_srovnani_obci.sestav(
+        modul_srovnani_obci.nacti(koren), modul_srovnani_obci.nacti_prijmy(koren), modul_srovnani_obci.najem_lazni(koren))   # podobně velké obce
     # kontrola osobních údajů v celém výstupu (kromě doslovných citací, ty kontroluje sestavení)
     # (zastupitelé jen z období daného jednání)
     obdobi_jednani = {j["id"]: j["obdobi"] for j in jednani}
