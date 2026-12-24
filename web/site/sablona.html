@@ -132,6 +132,23 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 h1.st{font:800 clamp(28px,4vw,40px)/1.1 var(--font);letter-spacing:-.02em;margin:4px 0 12px}
 h1:focus{outline:none}
+/* Třeboň a podobně velké obce */
+#pen-obce,#pen-majetek{margin:44px 0}.por-h{margin-top:40px}
+.por-inv,.por-k,.por-s li{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:20px 22px}
+.por-inv{background:var(--tma);border-color:var(--tma);color:#fff;margin:18px 0}
+.por-inv p{margin:14px 0 0;max-width:70ch}.por-inv .por-hl{margin:0 0 14px;font-size:17px}.por-hl b{display:block;font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.por-r{display:grid;grid-template-columns:104px minmax(0,1fr) 88px;gap:4px 12px;align-items:center;margin-top:8px;font-size:15px}
+.por-r i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--ok)}.por-r b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.por-r span{white-space:nowrap}
+.por-r.jine i{background:#8fa3aa}.por-r.jine b{font-weight:500}
+.por-inv .por-r i{background:var(--zel);height:22px}.por-inv .por-r.jine i{background:#8fa3aa}
+.por-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.por-k h3,.por-s h3{font-size:18px;margin:0 0 10px}
+.por-k .sl li{grid-template-columns:minmax(0,150px) minmax(0,1fr) 112px}
+.por-s{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.por-s li{border-left:6px solid var(--ok)}
+.por-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}.por-4 .por-k{border-top:6px solid var(--modra)}
+.por-4 span,.por-4 small{display:block;font-size:14px;line-height:1.4;color:var(--mid)}.por-4 b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.por-4{grid-template-columns:1fr 1fr}}@media(max-width:420px){.por-4{gap:10px}.por-4 .por-k{padding:14px 12px}.por-4 b{font-size:20px}}
+.otz{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--plocha);color:var(--ink);font-size:15px}
+@media(max-width:760px){.por-2,.por-s{grid-template-columns:minmax(0,1fr)}.por-inv,.por-k,.por-s li{padding:18px 16px}.por-r{grid-template-columns:96px minmax(0,1fr) 84px;font-size:14px;gap:4px 8px}.por-k .sl li{grid-template-columns:minmax(0,1fr) auto}}
 .uk button:focus-visible{outline:3px solid var(--blue-light)}
 .akce{display:inline-block;font-weight:600;text-decoration:none;background:var(--navy);color:#fff!important;border-radius:var(--r-pill);padding:9px 16px;margin:4px 0 12px}
 .akce:hover{background:var(--primary)}
@@ -421,6 +438,7 @@ const OKN=Object.fromEntries(OK.map(o=>[o.id,o]));
 const FO={okruh:""};
 const HARM=__HARMONOGRAM__;
 const U=__UKAZATELE__;
+const MAJ=__MAJETEK__;   // majetek, účty a dluh po letech z rozvahy (#456)
 const R=__ROZHODNUTI__;   // seznam Rozhodnutí (#433), web/zpravy.py:rozhodnuti_pro_web
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kc=v=>v==null?"–":Math.abs(v)>=1e6?(v/1e6).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil. Kč":new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:0}).format(v)+" Kč";
@@ -938,10 +956,40 @@ const UKV={
   "smlouvy-organizace":u=>`<div class="vel">${cis(u.celkem)}<small>smluv v registru</small></div>${sloupce(u,u.hodnota)}`,
   "zakazky-organizace":u=>`<div class="vel">${cis(u.celkem)}<small>zakázek v E-ZAK</small></div>${sloupce(u,u.hodnota)}`,
   "dotace-oblasti":u=>sloupce(u,u.hodnota,kc)};
+// srovnání s podobně velkými obcemi (Ondřej 24. 12. 2026); čísla, pořadí i výběr otázek počítá pipeline/srovnani_obci.py
+const naOb=n=>cis(n)+" Kč";
+const otazkaPen=q=>q?`<p class="otz"><b>Na co se ptát:</b> ${esc(q)}</p>`:"";
+function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.id==="sluzby-obce");if(!i||!s)return "";
+  const kdo=`${i.skupina.obci} obcí s ${cis(i.skupina.od)} až ${cis(i.skupina.do)} obyvateli`;
+  const max=Math.max(i.hodnota,i.median),pct=(n,m)=>Math.max(1,100*n/m).toFixed(1);
+  const od=i.obdobi.od.slice(0,4),do_=i.obdobi.do.slice(0,4);
+  return `<section id="pen-obce"><h2>Kolik Třeboň investuje proti podobným obcím</h2>
+  <div class="por-inv"><p class="por-hl"><b>${naOb(i.hodnota)}</b> na obyvatele za roky ${od} až ${do_}</p>
+   <div class="por-r"><span>Třeboň</span><i style="width:${pct(i.hodnota,max)}%"></i><b>${naOb(i.hodnota)}</b></div>
+   <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(i.median,max)}%"></i><b>${naOb(i.median)}</b></div>
+   <p>Celkem ${kc(i.celkem)}. Je to ${i.poradi}. nejvyšší částka na obyvatele z ${kdo}.</p>${otazkaPen(i.otazka)}</div>
+  <div class="por-2"><div class="por-k"><h3>Investice podle let</h3>${sloupce(i,i.roky.map(r=>({nazev:String(r.rok),hodnota:r.hodnota})),kc)}</div>
+   <div class="por-k"><h3>Na co peníze šly</h3>${sloupce(i,i.oblasti,kc)}<p class="pozn">„Všechno ostatní“ jsou investice mimo těchto ${i.oblasti.length-1} oblastí. Podrobnější rozpad tu nemáme.</p></div></div>
+  ${zdrojUk(i)}
+  <h2 class="por-h">Kolik stojí provoz služeb</h2><p class="pozn">Kč na obyvatele v roce ${do_}. Porovnáváme s prostřední hodnotou ${kdo}.</p>
+  <ul class="por-s">${s.hodnota.map(r=>{const m=Math.max(r.hodnota,r.median);return `<li class="o-${esc(r.okruh)}"><h3>${esc(r.nazev)}</h3>
+   <div class="por-r"><span>Třeboň</span><i style="width:${pct(r.hodnota,m)}%"></i><b>${naOb(r.hodnota)}</b></div>
+   <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(r.median,m)}%"></i><b>${naOb(r.median)}</b></div>${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>
+  ${zdrojUk(s)}</section>`;}
+function majetekMesta(){const m=MAJ[MAJ.length-1];if(!m)return "";
+  const dluhy=MAJ.filter(x=>x.dluh>0);
+  const dl=(k,nazev,pozn)=>m[k]==null?"":`<div class="por-k"><span>${nazev}</span><b>${kc(m[k])}</b><small>${pozn}</small></div>`;
+  return `<section id="pen-majetek"><h2>Co město vlastní a kolik dluží</h2><p class="pozn">Stav k ${dat(m.k_datu)}. Město bez svých společností a organizací, ty mají vlastní účetnictví.</p>
+  <div class="por-4">${dl("dluh","Dluh",dluhy.length?`naposledy na konci roku ${dluhy[dluhy.length-1].rok}: ${kc(dluhy[dluhy.length-1].dluh)}`:"úvěry, půjčky a dluhopisy")}${dl("ucty","Peníze na účtech","včetně fondů")}${dl("stavby","Budovy, silnice a sítě","účetní hodnota po odpisech")}${dl("pozemky","Pozemky","účetní hodnota, ne tržní cena")}</div>
+  <div class="por-2"><div class="por-k"><h3>Peníze na účtech na konci roku</h3>${sloupce(m,MAJ.filter(x=>x.ucty!=null).map(x=>({nazev:String(x.rok),hodnota:x.ucty})),kc)}</div>
+   <div class="por-k"><h3>Hodnota budov, silnic a sítí</h3>${sloupce(m,MAJ.filter(x=>x.stavby!=null).map(x=>({nazev:String(x.rok),hodnota:x.stavby})),kc)}</div></div>
+  <p class="pozn">Do dluhu počítáme úvěry, půjčky, dluhopisy a směnky, ne běžné faktury a přijaté zálohy. DPH: ve výkazech neuvedeno. Zdroj: ${MAJ.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">rozvaha ${x.rok}</a>`).join(", ")} (Monitor státní pokladny).</p></section>`;}
 function penize(){
   const c=KPI.cena_probihajicich;
-  return `<h1 class="st" tabindex="-1">Peníze</h1><p class="pozn" style="font-size:15px;max-width:62ch">Kolik město plánuje na investice, které akce se zdražily nebo posunuly a co je ve smlouvách, zakázkách a dotacích. Částky různých druhů (rozpočet, smluvní cena, dodatek) nesčítáme; u každé píšeme, co znamená a zda je s DPH.</p>
+  return `<h1 class="st" tabindex="-1">Peníze</h1><p class="pozn" style="font-size:15px;max-width:62ch">Kolik město plánuje na investice, jak je na tom proti podobným obcím, co vlastní a dluží, které akce se zdražily nebo posunuly a co je ve smlouvách, zakázkách a dotacích. Částky různých druhů (rozpočet, smluvní cena, dodatek) nesčítáme; u každé píšeme, co znamená a zda je s DPH.</p>
   <section id="pen-rozpocet">${investice(INV)}</section>
+  ${podobneObce()}
+  ${majetekMesta()}
   <section id="pen-dodatky">${dodatkyZmeny()||`<h2>Dodatky, co zdražují nebo mění termín</h2><p class="pozn">Teď tu není žádná akce, u které by dodatek zvýšil cenu nebo posunul termín.</p>`}</section>
   <section id="pen-smlouvy"><h2>Smlouvy, zakázky a dotace</h2>
   <div class="kpis ak-kpi"><div class="kpi"><span>Cena probíhajících akcí</span><b>${kc(c.castka)}</b><small>podle smluv, s DPH · ${c.akci_s_cenou} z ${c.akci} akcí${c.neuplnych?`, u ${c.neuplnych} je součet jen známých částek`:""}</small></div></div>

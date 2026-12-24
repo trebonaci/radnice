@@ -1,0 +1,17 @@
+{
+ "zdroj": "trebonaci/web:rozpocty-obci/data.json",
+ "zdroj_sha256": "562b4a8184a9e59e05960449bc98f0e4653646663af87acc93e64fc3f51bf83d",
+ "zdroj_vytvoren": "2026-06-23",
+ "vykazy": [
+  "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2021_12_Data_CSUIS_FINM.zip",
+  "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2022_12_Data_CSUIS_FINM.zip",
+  "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2023_12_Data_CSUIS_FINM.zip",
+  "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2024_12_Data_CSUIS_FINM.zip",
+  "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2025_12_Data_CSUIS_FINM.zip"
+ ],
+ "obyvatele": "https://data.csu.gov.cz/opendata/sady/OBY02A/distribuce/csv",
+ "obyvatele_sha256": "9bdbb8df3bbfc0d45e3706cc15b0ed8c032c19a457d427bd1ce3d18f0016b243",
+ "obci": 143,
+ "sha256": "e9d6afc2eff91fe9f0d89cf0c6dd06e6a716aa93cddf347ceb4301f25423e588",
+ "pripraveno": "2026-12-24"
+}
