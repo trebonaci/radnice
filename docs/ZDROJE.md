@@ -145,6 +145,10 @@ Státní výkaz FIN 2-12 M (plnění rozpočtu obcí, krajů a svazků), prosinc
 
 Obec je jednotka s druhem `04` v číselníku účetních jednotek (`CIS_UCJED.CSV`); kraje (03), dobrovolné svazky obcí (05) a regionální rady se vynechávají. Kontrola proti závěrečnému účtu: třídy 1 až 4 Třeboně za rok 2025 po odečtení převodů mezi vlastními fondy dávají 530 160 439,80 Kč. Spuštění: `python -m pipeline.zdroje.prijmy_obci` jednou ročně po uzávěrce roku, mimo denní běh.
 
+## Závěrečný účet města: skutečný nájem Slatinných lázní za rok 2025 (#470)
+
+Závěrečný účet města Třeboně za rok 2025, dokument A (stránka odboru: `…/prehled-hospodareni1/zaverecny-ucet-2025.html`). Skutečnost za rok 2025: pevná složka nájmu (do rozpočtu města) 90 160 823 Kč (strana 38) a pohyblivá složka (do Lázeňského investičního fondu) 32 765 205 Kč (strana 40). Pohyblivá složka zahrnuje doplatek za rok 2024 (8 765,21 tis. Kč) a zálohu na rok 2025 (24 000,00 tis. Kč), viz strana 27. Zvlášť jsou nájmy movitých věcí (lavičky) 7 986 Kč (strana 37). Účet neuvádí, zda jde o částky s DPH, nebo bez DPH. Nájem nebytových prostor Beseda (460 533 Kč) je na straně 38, ale účet ho nespojuje se Slatinnými lázněmi, proto není v přehledu. V uložených stranách je příjmení u „cizího vstupného“ začerněno. Částky a citace: `config/najem_lazni.yaml`, hlídá `tests/test_najem_lazni.py`.
+
 ## Co ještě ověřit v navazující implementační práci
 
 1. Validovat XML exporty E‑ZAK proti XSD a ověřit, zda se problém s profilem Technických služeb dá vyřešit přes administrátora systému; právní identitu Bertiných lázní ještě křížově ověřit v ARES.
