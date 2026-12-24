@@ -448,3 +448,13 @@ def test_beh_vidi_zakazky_z_ezak(koren):
     assert spust(koren, Web()) == 0
     assert len(json.loads(cti(koren, "data/zakazky.json"))) == 4
     assert spust(koren, Web()) == 0                      # druhý běh: žádný „pokles“
+
+
+def test_beh_bere_vsechny_zdroje_z_raw(koren):
+    """#457: zdroj, který běh nezkopíruje do pracovní kopie, by z dat po prvním běhu zmizel."""
+    zdroj = Path(__file__).resolve().parents[1] / "raw" / "vydaje_obci"
+    shutil.copytree(zdroj, koren / "raw" / "vydaje_obci")
+    web = Web()
+    assert spust(koren, web) == 0
+    ukazatele = {u["id"] for u in json.loads((koren / "data" / "ukazatele.json").read_text(encoding="utf-8"))}
+    assert {"investice-obce", "sluzby-obce"} <= ukazatele
