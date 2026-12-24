@@ -30,6 +30,18 @@ PO = """<script>{
   d.url=location.pathname+location.search; d.stav=vybrano("pstav"); d.okruh=vybrano("pokruh"); d.zobr=stisk("pzobr");
   d.seznam=ids(".psez>li"); d.mapa=ids(".gis-list [data-gis-project]");
   d.fokus=[...document.querySelectorAll(".psez>li")].indexOf(document.activeElement);
+  // gis=1: klepne na každý samostatný bod i skupinu a ověří, že střed žádné značky nic nezakrývá
+  if(T.get("gis")) setTimeout(()=>{
+    const znacky=()=>[...document.querySelectorAll(".gis-marker")],plocha=document.querySelector(".gis-plocha");plocha.scrollIntoView();
+    const zakryte=()=>{const c=plocha.getBoundingClientRect();return znacky().filter(e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
+      if(x<c.x||x>c.right||y<c.y||y>c.bottom||y<0||y>innerHeight)return false;const t=document.elementFromPoint(x,y);
+      return t&&!t.closest(".gis-card,.gis-ovladani,.gis-podklad,#menu")&&t.closest(".gis-marker")!==e;}).length;};
+    let klepnuti=0,nesedi=0,kryte=zakryte();
+    for(const id of znacky().map(e=>e.dataset.gisId).filter(i=>!i.includes(" "))){
+      const e=znacky().find(m=>m.dataset.gisId===id);if(!e)continue;e.click();klepnuti++;kryte+=zakryte();
+      if(document.querySelector(".gis-row[aria-pressed=true]")?.dataset.gisProject!==id||document.querySelector(".gis-card").hidden)nesedi++;}
+    Object.assign(d,{klepnuti,nesedi,kryte,skupin:znacky().filter(e=>e.dataset.gisId.includes(" ")).length});
+  },1500);
   d.zpet=document.querySelector(".zpet a")?.getAttribute("href")||"";
 }</script>"""
 
@@ -224,3 +236,11 @@ def test_radky_dodatku_a_dodavatele_maji_nazev_oblasti(web):
                  if c["dodavatel"]["nazev"].endswith("s.r.o."))
     _, dom = _otevri(web + "/projekty?q=" + quote(firma), klik=".psez a")
     oblasti("/dodavatel/" + re.search(r'href="/dodavatel/([a-z0-9-]+)"', dom).group(1), "dl-n")
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_na_kazdou_znacku_v_mape_jde_klepnout_i_pri_vyberu_jine(web):
+    """Ondřej 24. 12. 2026: u některých bodů nefungovalo kliknutí, když byl vybraný jiný bod."""
+    d, _ = _otevri(web + "/projekty?mapa=1", gis=1)
+    assert int(d["klepnuti"]) >= 5 and int(d["skupin"]) >= 1
+    assert d["nesedi"] == "0" and d["kryte"] == "0"
