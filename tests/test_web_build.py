@@ -275,9 +275,9 @@ def test_karta_ma_nahlasit_chybu():
 
 
 def test_karta_srovnani_vs_plan():
-    """#283 (cesta b): karta akce ukazuje u ceny „X % vs plán" tam, kde je samostatný rozpočet i cena."""
+    """#283 (cesta b): karta akce ukazuje u ceny „X % proti plánu" tam, kde je samostatný rozpočet i cena."""
     html = build.sestav()
-    assert "% vs plán" in html
+    assert "% proti plánu" in html
     assert ".vp.pod{color" in html and ".vp.nad{color" in html
 
 
@@ -304,7 +304,7 @@ def test_filtr_akce_po_terminu():
     """#283, #434: stavby po smluvním termínu jsou štítek a filtr, s poctivým vysvětlením."""
     html = build.sestav()
     assert "Jen akce po termínu" in html and "Po termínu o " in html
-    assert "Skutečný postup prací ani den předání v datech nemáme – akce může být hotová a jen chybí zápis." in html
+    assert "Skutečný postup prací ani den předání v datech nemáme. Akce může být hotová a jen chybí zápis." in html
 
 
 def test_barvy_okruhu_jsou_v_css_pro_kazdy_okruh():
@@ -465,7 +465,7 @@ def test_karta_realizovaneho_projektu():
     html = build.sestav()
     assert 'const zVse=()=>Z.filter(x=>x.typ==="polozka");' in html
     assert 'const x=zVse().find(y=>"priprava-"+y.id===h)' in html
-    assert "stavba má ukončené plnění" in html and 'const hotovo=x.faze==="realizovano",krok=hotovo?4:1;' in html
+    assert "plnění stavební smlouvy ukončeno" in html and 'const hotovo=x.faze==="realizovano",krok=hotovo?4:1;' in html
     assert '(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění")' in html   # doklad o dokončení (Codex #355)
 
 
@@ -527,3 +527,12 @@ def test_vnitrni_odkazy_vedou_na_stranku_nebo_presmerovani(tmp_path):
             assert skladane[pevne] in zdroj, odkaz
         else:
             assert pevne.split("?")[0].split("#")[0] in stranky | soubory, odkaz
+
+
+def test_vracene_obraty_se_v_sablone_neobjevi():
+    """docs/HLAS.md, „Co Ondřej vrátil“: popisek „pro lidi“ a „této zásady“ se do rozhraní nevrací."""
+    for soubor in ("sablona.html", "mapa.js"):
+        radky = (build.KOREN / "web" / "site" / soubor).read_text(encoding="utf-8").splitlines()
+        text = "\n".join(r for r in radky if not r.lstrip().startswith("//")).lower()   # komentáře v kódu návštěvník nevidí
+        for obrat in ("pro lidi", "této zásady"):
+            assert obrat not in text, (soubor, obrat)
