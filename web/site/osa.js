@@ -61,6 +61,13 @@ function osaPruhy(r, x) {
 
 function osaOdkaz(e) { return e.typ === "investice" ? "/" + e.id : e.typ === "zasobnik" ? "/priprava-" + e.id : ""; }
 
+// projekt bez vlastní stránky (aktivita) odkazuje na zdroj posledního dokladu
+function osaZdroj(e) {
+  if (osaOdkaz(e)) return "";
+  const m = posledniMilnik(e.p);
+  return m?.url ? '<a class="osa-zdroj" href="' + esc(m.url) + '" target="_blank" rel="noopener">Zdroj: ' + esc(m.cislo || "doklad") + ' ↗</a>' : "";
+}
+
 function osaPrehled(r) {      // obsah bubliny a popis pro čtečku
   return r.useky.map(u => OSA_FAZE[u.faze] + ": " + dat(u.od) + (u.do ? " až " + dat(u.do) : ", trvá"))
     .concat(r.plan ? ["Termín podle smlouvy: " + dat(r.plan)] : [],r.doklady.length ? ["Dokladů o přípravě: " + r.doklady.length] : []);
@@ -94,7 +101,7 @@ function osaHtml(items) {
   const radek = r => {
     const odkaz = osaOdkaz(r.e), z = odkaz ? "a" : "div";
     return '<li class="osa-r o-' + esc(r.e.okruh) + '" data-osa="' + r.e.typ + "/" + esc(r.e.id) + '"><' + z + (odkaz ? ' href="' + esc(odkaz) + '"' : ' tabindex="0"') +
-      ' data-tip="' + esc(osaPrehled(r).join("|")) + '"><span class="osa-n"><b>' + esc(rozepis(r.e.p.nazev)) + '</b><small>' + esc(r.popis) + '</small></span>' +
+      ' data-tip="' + esc(osaPrehled(r).join("|")) + '"><span class="osa-n"><b>' + esc(rozepis(r.e.p.nazev)) + '</b><small>' + esc(r.popis) + '</small>' + osaZdroj(r.e) + '</span>' +
       '<span class="osa-p" aria-hidden="true">' + osaPruhy(r,x) + '</span></' + z + '></li>';
   };
   const skupiny = OSA_SKUPINY.map(([stav,nazev]) => {
