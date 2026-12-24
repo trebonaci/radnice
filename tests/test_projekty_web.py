@@ -29,6 +29,7 @@ PO = """<script>{
   const ids=s=>[...document.querySelectorAll(s)].map(e=>e.dataset.pid||e.dataset.gisProject).join(" ");
   const d=document.body.dataset;
   d.url=location.pathname+location.search; d.stav=vybrano("pstav"); d.okruh=vybrano("pokruh"); d.zobr=stisk("pzobr");
+  d.osa=[...document.querySelectorAll("[data-osa]")].map(e=>e.dataset.osa).join(" ");
   d.seznam=ids(".psez>li"); d.mapa=ids(".gis-list [data-gis-project]");
   d.fokus=[...document.querySelectorAll(".psez>li")].indexOf(document.activeElement);
   // bez=1: mapa se nenačte, projekt ze seznamu přesto ukáže kartu s odkazem
@@ -121,6 +122,25 @@ def test_mapa_ukazuje_totez_co_seznam(web, adresa):
     assert sorted(mapa["mapa"].split()) == sorted(seznam["seznam"].split())
 
 
+@pytest.mark.parametrize("adresa", ["/projekty", "/projekty?stav=pripravuje", "/projekty/doprava_prostor"])
+def test_casova_osa_ukazuje_totez_co_seznam(web, adresa):
+    """Ondřej 24. 12. 2026: třetí zobrazení projektů. Projekt bez doložených dat je v ose uvedený jménem."""
+    seznam, _ = _otevri(web + adresa, vse=1)
+    skupiny = {e.split("/")[0] for e in seznam["seznam"].split()}
+    vse = "|".join(f'[data-osa-cele="{s}"]' for s in ("pripravuje", "hotovo") if s in adresa or "stav=" not in adresa)
+    osa, dom = _otevri(web + adresa + ("&" if "?" in adresa else "?") + "osa=vse", klik=vse)
+    assert osa["zobr"] == "osa" and skupiny
+    assert sorted(osa["osa"].split()) == sorted(seznam["seznam"].split())
+
+
+def test_casova_osa_kresli_faze_a_termin_jen_z_dokladu(web):
+    p = next(h for h in build._json("harmonogram") if h["typ"] == "investice" and h["faze"] == "dokonceno" and len(h["useky"]) == 3)
+    _, dom = _otevri(web + "/projekty?osa=vse&stav=hotovo", klik='[data-osa-cele="hotovo"]')
+    radek = re.search(rf'data-osa="investice/{re.escape(p["id"])}".*?</li>', _karty(dom), re.S).group(0)
+    assert [radek.count(f"osa-u u-{f}") for f in ("priprava", "soutez", "stavba", "plan")] == [1, 1, 1, 0]
+    assert radek.count("osa-h") == 1 and "osa-t" not in radek      # u hotové akce se termín nekreslí
+
+
 def test_zmena_filtru_v_mape_zmeni_mapu(web):
     mapa, _ = _otevri(web + "/projekty?mapa=1", vyber="pstav:hotovo")
     seznam, _ = _otevri(web + "/projekty?stav=hotovo", vse=1)
@@ -137,8 +157,9 @@ def test_zmena_filtru_v_mape_zmeni_mapu(web):
     ("/mapa", "/projekty?mapa=1", "", "", "mapa"),
     ("/mapa/sport_kultura", "/projekty/sport_kultura?mapa=1", "", "sport_kultura", "mapa"),
     ("/mapa?kreslit=abc", "/projekty?mapa=1&kreslit=abc", "", "", "mapa"),
-    ("/harmonogram", "/projekty", "", "", ""),
-    ("/casova-osa", "/projekty", "", "", ""),
+    ("/harmonogram", "/projekty?osa=1", "", "", "osa"),
+    ("/casova-osa", "/projekty?osa=1", "", "", "osa"),
+    ("/projekty/skoly?osa=vse", "/projekty/skoly?osa=vse", "", "skoly", "osa"),
     ("/priprava-neexistuje", "/projekty?stav=pripravuje", "pripravuje", "", ""),
 ])
 def test_stare_adresy(web, adresa, url, stav, okruh, zobr):
