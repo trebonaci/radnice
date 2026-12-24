@@ -94,6 +94,8 @@ def sestav(nahled: bool = False) -> str:
         "__DATA__": _vloz(_json("projekty")),
         "__MAPA__": _vloz(_json("mapa")),
         "__GISCSS__": (SABLONA.parent / "mapa.css").read_text(encoding="utf-8"),
+        "__OSACSS__": (SABLONA.parent / "osa.css").read_text(encoding="utf-8"),
+        "__OSAJS__": (SABLONA.parent / "osa.js").read_text(encoding="utf-8"),
         "__GISJS__": (SABLONA.parent / "mapa.js").read_text(encoding="utf-8"),
         "__ZASOBNIK__": _vloz(_json("zasobnik")),
         "__MISTA__": _vloz(_json("mista")),
