@@ -129,7 +129,7 @@ def _k_prijmum(d: dict, p: dict, velke: list[dict], podobne: list[dict], t: dict
     """Výdaje oblastí ze 100 Kč běžných a celkových příjmů proti stejně velkým obcím.
 
     Od běžných příjmů Třeboně se odečítá skutečný nájem lázní (Ondřej 24. 12. 2026: stejný základ jako jiné obce).
-    Celkové příjmy zůstávají úplné. Podíl investic za pět let je jen u celkových, nájem lázní známe jen za jeden rok."""
+    Celkové příjmy zůstávají úplné. Podíl investic za pět let zůstává z úplných příjmů (nájem lázní známe jen za jeden rok); objekt zůstává vyplněný, aby ho zvládla i starší šablona."""
     rok, vysledek = d["roky"][-1], []
     if skutecny and skutecny["rok"] != rok:
         raise ValueError(f"nájem lázní je za rok {skutecny['rok']}, příjmy za {rok}")
@@ -144,7 +144,7 @@ def _k_prijmum(d: dict, p: dict, velke: list[dict], podobne: list[dict], t: dict
             "zdroj": _zdroj(d["roky"][-1:]), "obdobi": obdobi, "jednotka": f"Kč ze 100 Kč {druhy} příjmů",
             "hodnota": _poradi_sluzeb(sluzby), "prijmy": {"nazev": nazev, "castka": prijem(p[ICO]) - odecteno, "slozeni": slozeni},
             "odecteno": {**skutecny, "s_najmem": round(t["provoz"][CELKEM] * 100 / prijem(p[ICO]), 1)} if odecteno else None,
-            "investice": None if odecteno else _srovnani(inv(t), [inv(o) for o in velke]), "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
+            "investice": _srovnani(inv(t), [inv(o) for o in velke]), "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
             "definice": f"Skutečné výdaje v roce {rok} ze 100 Kč {druhy} příjmů. {nazev}: {slozeni}; převody mezi vlastními účty odečtené.{' U Třeboně je odečtený i nájem Slatinných lázní.' if odecteno else ''} Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
             "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."})
     return vysledek

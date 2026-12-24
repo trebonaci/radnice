@@ -1575,7 +1575,13 @@
       ],
       "s_najmem": 58.4
     },
-    "investice": null,
+    "investice": {
+      "hodnota": 48,
+      "median": 34,
+      "poradi": 21,
+      "obci": 143,
+      "vyrazna": true
+    },
     "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
     "definice": "Skutečné výdaje v roce 2025 ze 100 Kč běžných příjmů. Běžné příjmy: daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace; převody mezi vlastními účty odečtené. U Třeboně je odečtený i nájem Slatinných lázní. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
     "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."
