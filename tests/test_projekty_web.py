@@ -21,10 +21,10 @@ PRED = "<script>window.T=new URLSearchParams(location.search)</script>"
 # po webu: klik=<selektor>[|<selektor>] klepne, vse=1 zobrazí celý seznam; výsledek se zapíše na <body>
 PO = """<script>{
   for(const s of (T.get("klik")||"").split("|").filter(Boolean)) document.querySelector(s).click();
-  if(T.get("vyber")){const [id,v]=T.get("vyber").split(":");const s=document.querySelector("#"+id);s.value=v;s.dispatchEvent(new Event("change"));}
+  if(T.get("vyber")){const [id,v]=T.get("vyber").split(":");document.querySelector(`#${id} input[value="${v}"]`).click();}
   if(T.get("vse")) for(let b;(b=document.querySelector("[data-pvic]"));) b.click();
   const stisk=a=>[...document.querySelectorAll(`[data-${a}][aria-pressed=true]`)].map(b=>b.dataset[a]).join();
-  const vybrano=id=>document.querySelector("#"+id)?.value||"";
+  const vybrano=id=>document.querySelector(`#${id} input:checked`)?.value||"";
   const ids=s=>[...document.querySelectorAll(s)].map(e=>e.dataset.pid||e.dataset.gisProject).join(" ");
   const d=document.body.dataset;
   d.url=location.pathname+location.search; d.stav=vybrano("pstav"); d.okruh=vybrano("pokruh"); d.zobr=stisk("pzobr");

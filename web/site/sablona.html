@@ -250,14 +250,24 @@ h1:focus{outline:none}
 /* tlačítka */
 .tl,.prazdne button,.filtry-tl{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;font:600 15px var(--font);color:var(--ink);background:var(--white);border:1px solid var(--mid);border-radius:4px;cursor:pointer}
 .tl:hover,.prazdne button:hover,.filtry-tl:hover{background:var(--plocha)}
-/* filtry: na počítači jedna řada, na mobilu pod tlačítkem */
+/* filtry: na počítači všechny vidět, na mobilu pod tlačítkem */
 .zp-filtr{margin:14px 0 6px}
 .hledani input{display:block;width:100%;min-height:48px;font:16px var(--font);padding:0 14px;border:1px solid var(--mid);border-radius:4px;background:var(--white);color:var(--ink);text-overflow:ellipsis}
 .filtry-tl{display:none}
 .filtry{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-top:12px}
 .filtry label{font-size:14px;font-weight:500}
-.filtry label.vyber{display:grid;gap:4px;flex:0 1 180px}
-.filtry select{width:100%;min-height:48px;font:16px var(--font);padding:0 10px;border:1px solid var(--mid);border-radius:4px;background:var(--white);color:var(--ink)}
+/* volby jsou přepínače (radio), vypadají jako tlačítka; barva tečky odpovídá barvě karet */
+.volby{flex:1 0 100%;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.volby legend{float:left;width:72px;padding:11px 0 0;font-size:14px;font-weight:600;color:var(--mid)}
+.volby label{position:relative;display:inline-flex;cursor:pointer}
+.volby input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.volby span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-size:15px;font-weight:600;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+.volby [class*="o-"] span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok)}
+@media(min-width:901px){.volby{gap:6px}.volby legend{width:54px}.volby span{padding:0 10px;font-size:14px;gap:7px}}   /* oblasti v jedné řadě */
+.volby input:hover+span{border-color:var(--mid)}
+.volby input:checked+span{background:var(--tma);border-color:var(--tma);color:#fff}
+.volby [class*="o-"] input:checked+span{background:var(--ok-tint);border-color:var(--ok);color:var(--ok-ink);box-shadow:inset 0 0 0 1px var(--ok)}
+.volby input:focus-visible+span{outline:3px solid var(--modra);outline-offset:2px}
 .filtry label.zask{display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px}
 .filtry input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;margin:0;accent-color:var(--modra)}
 .filtry .pozn{flex:1 0 100%;margin:0;max-width:72ch}
@@ -378,7 +388,7 @@ body[data-str=jak] .pata #paticka{display:none}
   .filtry-tl{display:inline-flex;margin-top:10px}
   .filtry{display:none;flex-direction:column;align-items:stretch}
   .filtry-tl[aria-expanded=true]+.filtry{display:flex}
-  .filtry label.vyber,.filtry .pozn{flex:0 0 auto}
+  .volby,.filtry .pozn{flex:0 0 auto}.volby legend{float:none;width:auto;padding:4px 0 6px}
   .pata{padding:36px 16px 28px}.pata .sl-pat{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -892,7 +902,7 @@ function projekty(el){
     el.querySelector("[data-povysvetleni]").hidden=!po;
     el.querySelector("[data-hotovo]").hidden=PF.stav!=="hotovo";
     el.querySelector("[data-pocet]").innerHTML=pjPocet(r);
-    el.querySelector("#pstav").value=PF.stav;el.querySelector("#pokruh").value=FO.okruh;
+    nastavVyber(el,"pstav",PF.stav);nastavVyber(el,"pokruh",FO.okruh);
     el.querySelector(".filtry-tl").textContent=filtryText([PF.stav,FO.okruh,PF.po].filter(Boolean).length);
     el.querySelectorAll("[data-pzobr]").forEach(b=>{const on=b.dataset.pzobr===(PF.mapa?"mapa":"");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
     if(PF.mapa){
@@ -990,7 +1000,7 @@ function rozhodnutiOvl(el){
   el.querySelector("#rdruh").onchange=e=>{FR.druh=e.target.value;obnov();};
   // oblast je v adrese (/deje/<oblast>); jako v Projektech bez nového kroku v historii
   el.querySelector("#roblast").onchange=e=>{const v=e.target.value;history.replaceState(null,"",v?"/deje/"+v:"/");render();
-    document.getElementById("roblast").focus({preventScroll:true});};
+    document.querySelector("#roblast input:checked")?.focus({preventScroll:true});};
   el.querySelector("[data-rlidi]").onchange=e=>{FR.lidi=e.target.checked;obnov();};
   el.querySelector("[data-rproc]").onchange=e=>{FR.proc=e.target.checked;obnov();};
   el.onclick=e=>{
@@ -1064,9 +1074,10 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-paticka]")
 function zobraz(el,html,h,nazev){el.onclick=null;el.innerHTML=html;document.body.dataset.str=h;document.title=nazev+" – "+TITUL;menu(["detail","pripravovane","dodavatel"].includes(h)?"projekty":h);
   const t=el.querySelector("h1");if(t)t.focus({preventScroll:true});}
 __GISJS__
-// filtry (#437): na počítači jedna řada, na mobilu pod jedním tlačítkem s počtem zapnutých
+// filtry (#437, tlačítka místo rozbalovacích polí 24. 12. 2026): na počítači všechny vidět, na mobilu pod jedním tlačítkem s počtem zapnutých
 let filtryOtevrene=false;
-const vyber=(id,popis,pol,akt)=>`<label class="vyber">${popis}<select id="${id}">${pol.map(([v,n])=>`<option value="${v}"${akt===v?" selected":""}>${esc(n)}</option>`).join("")}</select></label>`;
+const vyber=(id,popis,pol,akt)=>`<fieldset class="volby" id="${id}"><legend>${popis}</legend>${pol.map(([v,n])=>`<label${OKN[v]?` class="o-${v}"`:""}><input type="radio" name="${id}" value="${v}"${akt===v?" checked":""}><span>${esc(n)}</span></label>`).join("")}</fieldset>`;
+const nastavVyber=(el,id,v)=>el.querySelectorAll(`#${id} input`).forEach(i=>{i.checked=i.value===v;});
 const OBLASTI_VYBER=[["","Vše"],...OK.map(o=>[o.id,o.nazev])];
 const filtryText=n=>n?`Filtry (${n})`:"Filtry";
 const filtryTlacitko=(id,n)=>`<button type="button" class="filtry-tl" aria-expanded="${filtryOtevrene}" aria-controls="${id}">${filtryText(n)}</button>`;

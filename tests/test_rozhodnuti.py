@@ -77,8 +77,8 @@ def web(tmp_path_factory):
     cil = tmp_path_factory.mktemp("site")
     # ?oblast=<id> po načtení vybere oblast ve filtru (přechod uvnitř webu)
     klik = """<script>{const k=new URLSearchParams(location.search).get("oblast");
-      if(k){const s=document.querySelector("#roblast"),n=history.length;s.focus();s.value=k;s.dispatchEvent(new Event("change"));
-        Object.assign(document.body.dataset,{pribylo:history.length-n,fokus:document.activeElement.id,url:location.pathname});}}</script>"""
+      if(k){const n=history.length;document.querySelector(`#roblast input[value="${k}"]`).click();
+        Object.assign(document.body.dataset,{pribylo:history.length-n,fokus:document.activeElement.name+":"+document.activeElement.value,url:location.pathname});}}</script>"""
     (cil / "index.html").write_text(build.sestav() + klik, encoding="utf-8")
 
     class H(http.server.SimpleHTTPRequestHandler):
@@ -109,10 +109,10 @@ def _stranka(dom):
 
 
 def _oblast(dom):
-    m = re.search(r'<select id="roblast">(.*?)</select>', dom, re.S)
+    m = re.search(r'<fieldset class="volby" id="roblast">(.*?)</fieldset>', dom, re.S)
     if not m:
         return None
-    v = re.search(r'<option value="(\w*)" selected', m.group(1))
+    v = re.search(r'value="(\w*)" checked', m.group(1))
     return v.group(1) if v else ""
 
 
@@ -194,5 +194,5 @@ def test_zmena_oblasti_nepridava_krok_v_historii_a_nechava_fokus(web):
     """Posudek #448: stejně jako v Projektech; tlačítko Zpět nemá procházet jednotlivé volby filtru."""
     dom = _otevri(web + "/?oblast=skoly")
     body = re.search(r"<body[^>]*>", dom).group(0)
-    assert 'data-pribylo="0"' in body and 'data-fokus="roblast"' in body and 'data-url="/deje/skoly"' in body
+    assert 'data-pribylo="0"' in body and 'data-fokus="roblast:skoly"' in body and 'data-url="/deje/skoly"' in body
     assert _oblast(dom) == "skoly"
