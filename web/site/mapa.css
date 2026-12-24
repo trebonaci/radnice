@@ -1,65 +1,86 @@
 body[data-str=projekty] #karty:has(.gis-layout){max-width:1180px}
-.gis-reset{
-  padding:10px 12px;border:1px solid var(--border-mid);border-radius:4px;
-  min-height:44px;background:white;color:var(--ink);font:inherit;cursor:pointer
-}
-.gis-summary{color:var(--mute);margin:8px 0 14px}
-.gis-layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:14px;align-items:start}
-.gis-map-frame,.gis-results,.gis-card,.gis-overlap{background:var(--card);border:1px solid var(--line);border-radius:4px}
-.gis-map-frame{padding:10px;min-width:0}
-.gis-canvas{height:clamp(360px,60vh,660px);background:var(--blue-bg);border-radius:4px;isolation:isolate}
-.gis-canvas[hidden]{display:none}
-/* OSM podklad jen mírně odbarvený (dřív saturate .12 = unylé); ulice a zeleň/rybníky zůstanou živé,
-   plně syté a orámované značky i tak vyniknou */
-.gis-osm{filter:saturate(.5) contrast(1.03)}
-.gis-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:8px 0 2px}
-.gis-key{display:flex;flex-wrap:wrap;gap:6px 12px;list-style:none;padding:0;margin:6px 0;font-size:.85rem}
-.gis-key li{display:flex;align-items:center;gap:5px}
-.gis-pin,.gis-key i{display:block;width:16px;height:16px;border:2.5px solid #fff;border-radius:50%;
-  background:var(--gis-color,#004bb3);box-shadow:0 0 0 1.5px var(--gis-color,#004bb3),0 1px 4px rgba(0,0,0,.4)}
-.gis-pin{width:100%;height:100%;box-sizing:border-box;transition:opacity .15s,filter .15s,transform .15s}
-.gis-pin.approx{border:3px dashed white;
-  box-shadow:0 0 0 1px var(--gis-color,#004bb3),0 0 0 2px white,0 1px 4px #222}
+/* mapa (přestavba 24. 12. 2026): vlevo seznam, vpravo mapa; karta projektu leží přes mapu */
+.gis-summary{color:var(--mute);font-size:14px;margin:8px 0 12px}
+.gis-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.gis-results{grid-column:1;grid-row:1;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gis-map-frame{grid-column:2;grid-row:1;min-width:0}
+.gis-list{height:clamp(480px,72vh,780px);overflow:auto;overscroll-behavior:contain}
+.gis-list ul,.gis-card ul{list-style:none;margin:0;padding:0}
+.gis-row{display:flex;gap:12px;align-items:flex-start;width:100%;min-height:56px;text-align:left;background:var(--white);border:0;
+  border-bottom:1px solid var(--line);padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.gis-row strong{display:block;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.gis-row small{display:block;font-size:14px;color:var(--mid);margin-top:2px}
+.gis-row .gis-znak{flex:0 0 22px;margin-top:1px}
+.gis-row:hover{background:var(--plocha)}
+.gis-row[aria-pressed=true]{background:var(--ok-tint);box-shadow:inset 5px 0 var(--ok)}
+.gis-row:focus-visible{outline:3px solid var(--modra);outline-offset:-3px}
+.gis-plocha{position:relative;isolation:isolate;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#eef2f1}
+.gis-plocha{scroll-margin-top:64px}.gis-plocha[hidden]{display:none}
+.gis-canvas{height:clamp(480px,72vh,780px);background:#eef2f1;font:14px var(--font);z-index:0}
+.gis-osm{filter:saturate(.6) brightness(1.05);opacity:.8}
 
-/* Výběr na mapě: vybraná akce vynikne, ostatní se potlačí (sešedí). */
-.gis-pin.selected{outline:3px solid var(--navy);outline-offset:3px;transform:scale(1.3);
-  box-shadow:0 0 0 2px #fff,0 2px 10px rgba(0,0,0,.55)}
-.gis-canvas.gis-has-selection .gis-pin:not(.selected){opacity:.4;filter:grayscale(.85)}
-.gis-canvas.gis-has-selection .leaflet-overlay-pane path.gis-path:not(.gis-sel){opacity:.35;filter:grayscale(.85)}
-path.gis-path.gis-sel{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px rgba(0,0,0,.45))}
-.gis-map-frame .leaflet-marker-icon{background:none;border:0}
-.gis-path{cursor:pointer;filter:drop-shadow(1px 0 white) drop-shadow(-1px 0 white)
-  drop-shadow(0 1px white) drop-shadow(0 -1px white) drop-shadow(0 0 1px #222)}
-.gis-results{padding:12px;min-width:0}
-.gis-results h2,.gis-card h2,.gis-overlap h2{margin:0 0 10px;font-size:1.04rem}
-.gis-results ul,.gis-overlap ul{padding:0;margin:0;list-style:none}
-.gis-results .gis-list{max-height:470px;overflow:auto;overscroll-behavior:contain}
-.gis-row{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--border-color);
-  padding:10px 8px;cursor:pointer;color:var(--ink);font:inherit}
-.gis-row small{display:block;color:var(--mute);margin-top:3px}
-.gis-row[aria-pressed=true]{background:var(--green-bg);box-shadow:inset 3px 0 var(--pond)}
-.gis-card,.gis-overlap{padding:12px;margin:8px 0;scroll-margin-top:100px}
-.gis-panel .gis-card,.gis-panel .gis-overlap{background:var(--plocha)}
-.gis-card p{margin:7px 0}
-.gis-card h2{overflow-wrap:anywhere}
-.gis-card .gis-detail{display:inline-block;font-weight:700;padding:8px 0}
-.gis-tools .pozn,.gis-map-frame .pozn,.gis-card .pozn{margin:6px 0}
-.gis-map-frame .gis-status{margin:4px 0}
-.gis-overlap:empty,.gis-card:empty{display:none}
-.gis-panel{min-width:0;display:grid;gap:6px}
-@media(max-width:760px){
+/* značka: barva = oblast; plná = probíhá, prázdná = připravuje se, fajfka = dokončeno */
+.gis-znak{display:block;position:relative;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--ok);border:2px solid #fff;box-shadow:0 0 0 1px rgba(14,42,53,.45)}
+.gis-znak.s-priprava{background:#fff;border:6px solid var(--ok);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(14,42,53,.35)}
+.gis-znak.s-hotovo::after{content:"";position:absolute;left:50%;top:44%;width:27%;height:54%;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.gis-marker,.gis-vybrany{background:none;border:0}
+.gis-marker{display:grid;place-items:center;border-radius:50%}
+.gis-marker .gis-znak{width:28px;height:28px;box-shadow:0 0 0 1px rgba(14,42,53,.45),0 2px 5px rgba(14,42,53,.35)}
+.gis-marker .gis-znak.s-priprava{width:26px;height:26px;border-width:7px;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(14,42,53,.4),0 2px 5px 2px rgba(14,42,53,.3)}
+.gis-marker .gis-znak,.gis-marker .gis-shluk{pointer-events:none;transition:transform .12s}
+.gis-marker:hover>span,.gis-marker.gis-najeti>span{transform:scale(1.2)}
+.gis-marker.gis-najeti{z-index:900!important}
+.gis-marker:focus-visible{outline:3px solid var(--modra);outline-offset:0}
+.gis-shluk{display:grid;place-items:center;box-sizing:border-box;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--ink);border:3px solid var(--tma);font:700 15px/1 var(--font);box-shadow:0 2px 6px rgba(14,42,53,.35)}
+.gis-marker[class*="o-"] .gis-shluk{border-color:var(--ok)}
+.gis-vybrany{pointer-events:none!important}
+.gis-vybrany svg{display:block;width:40px;height:52px;overflow:visible;filter:drop-shadow(0 3px 4px rgba(14,42,53,.4))}
+.gis-vybrany path{fill:var(--ok);stroke:#fff;stroke-width:3}.gis-vybrany circle{fill:#fff}
+.gis-pruh{cursor:pointer}
+.gis-napoveda{font:600 14px/1.3 var(--font);color:var(--ink);padding:7px 10px;border-radius:8px;white-space:normal;width:max-content;max-width:260px}
+
+/* ovládání přes mapu */
+.gis-podklad{position:absolute;z-index:2;top:12px;left:12px;display:flex;border-radius:8px;overflow:hidden;box-shadow:0 1px 5px rgba(14,42,53,.35)}
+.gis-ovladani{position:absolute;z-index:2;top:12px;right:12px;display:grid;gap:6px;justify-items:end}
+.gis-podklad button,.gis-ovladani button{min-width:44px;min-height:44px;padding:0 12px;border:0;background:#fff;color:var(--ink);font:600 14px var(--font);cursor:pointer}
+.gis-ovladani button{border-radius:8px;box-shadow:0 1px 5px rgba(14,42,53,.35)}
+.gis-ovladani [data-gis-akce=plus],.gis-ovladani [data-gis-akce=minus]{font-size:22px;padding:0}
+.gis-podklad button:hover,.gis-ovladani button:hover{background:var(--plocha)}
+.gis-podklad button[aria-pressed=true]{background:var(--tma);color:#fff}
+.gis-plocha button:focus-visible{outline:3px solid var(--modra);outline-offset:-3px}
+.gis-prsty{position:absolute;z-index:1;inset:0;display:grid;place-items:center;margin:0;background:rgba(14,42,53,.55);color:#fff;font:600 18px var(--font);opacity:0;pointer-events:none;transition:opacity .2s}
+.gis-ukaz-prsty .gis-prsty{opacity:1}
+
+/* karta vybraného projektu */
+.gis-card{position:absolute;z-index:3;top:68px;left:12px;width:min(330px,calc(100% - 100px));max-height:calc(100% - 100px);overflow:auto;overscroll-behavior:contain;
+  box-sizing:border-box;padding:16px 18px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:12px;box-shadow:0 6px 24px rgba(14,42,53,.28)}
+.gis-map-frame>.gis-card{position:relative;inset:auto;width:auto;max-height:none;box-shadow:none}.gis-card[hidden]{display:none}.gis-card:focus{outline:0}
+.gis-card h2{font:700 19px/1.3 var(--font);letter-spacing:0;margin:0 0 8px;overflow-wrap:anywhere}
+.gis-card>h2:nth-child(2){padding-right:36px}
+.gis-card p{margin:0 0 8px}
+.gis-stitky{display:flex;flex-wrap:wrap;gap:6px;padding-right:36px}
+.gis-stav{background:var(--tma);color:#fff;font-size:13px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:8px}
+.gis-cena{font-size:14px;color:var(--mid)}.gis-cena b{font-size:20px;color:var(--ink)}
+.gis-zavrit{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:8px;background:none;font:400 26px/1 var(--font);color:var(--ink);cursor:pointer}
+.gis-zavrit:hover{background:var(--plocha)}
+.gis-card .gis-detail{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:4px;padding:0 14px;border-radius:8px;background:var(--tma);color:#fff;font-weight:700;text-decoration:none}
+.gis-card .gis-row{padding-inline:0}
+
+.gis-map-frame .pozn{margin:6px 0}.gis-map-frame .gis-status:empty{display:none}
+.gis-key{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:12px 0 6px;font-size:14px;--ok:var(--mid)}
+.gis-key li{display:flex;align-items:center;gap:8px}
+.gis-key .gis-shluk{width:26px;height:26px;border-width:2px;font-size:13px;font-style:normal;box-shadow:none}
+
+.gis-cela{position:fixed;inset:0;z-index:1000;border:0;border-radius:0}
+.gis-cela .gis-canvas{height:100%}
+.gis-bez-posunu{overflow:hidden}.gis-bez-posunu #menu,.gis-bez-posunu .pata,.gis-bez-posunu>a,.gis-bez-posunu>button{visibility:hidden}
+@media(max-width:900px){
   .gis-layout{grid-template-columns:minmax(0,1fr)}
-  .gis-canvas{height:clamp(290px,49vh,480px)}
-  .gis-results .gis-list{max-height:none;overflow:visible}
+  .gis-results,.gis-map-frame{grid-column:1;grid-row:auto}
+  .gis-canvas{height:min(68vh,620px);height:min(68svh,620px)}
+  .gis-list{height:auto;overflow:visible}
+  .gis-card{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:58%;padding:14px 16px}
 }
-
-/* mapa podle grafického návrhu 23. 11. 2026 */
-/* oblast v přehledu výsledků je napsaná textem, bez barevných rámečků (#437) */
-.gis-okruh{border-top:1px solid var(--line)}
-.gis-okruh>summary{font:600 15px/1.3 var(--font);padding:12px 0;min-height:44px;cursor:pointer}
-.gis-okruh>summary small{font-weight:400;color:var(--mute);font-size:13px}
-.gis-map-frame{overflow:hidden}
-.gis-summary{font-size:13px;color:var(--mute)}
 
 /* Kreslení přibližné trasy (?kreslit=<id>, 16. 12. 2026) */
 .gis-kresleni{margin-top:10px;padding:10px;border:2px dashed #c00000;border-radius:4px}

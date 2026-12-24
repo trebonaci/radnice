@@ -1,8 +1,9 @@
 // Mapa používá stejné karty a doklady jako seznam projektů.
+// barva = oblast (stejná jako karty a filtr), stav = vzhled značky, aby šel poznat i bez barvy
 const GIS_STATES = {
-  priprava: { label: "Připravuje se", color: "#8a3c00" },
-  probiha: { label: "Probíhá", color: "#004bb3" },
-  hotovo: { label: "Dokončeno", color: "#14623d" },
+  priprava: { label: "Připravuje se" },
+  probiha: { label: "Probíhá" },
+  hotovo: { label: "Dokončeno" },
 };
 // výběr určuje seznam Projekty (#434) – mapa nemá vlastní filtry a ukazuje totéž
 const gisFilters = { selected: "" };
@@ -49,15 +50,21 @@ function gisEntries(items) {
   });
 }
 function gisHtml() {
+  const tl = (akce, text, popis) => '<button type="button" data-gis-akce="' + akce + '"' + (popis ? ' aria-label="' + popis + '" title="' + popis + '"' : '') + '>' + text + '</button>';
   return '<p class="gis-summary" data-gis-summary aria-live="polite"></p>' +
-    '<div class="gis-layout"><div class="gis-map-frame"><div class="gis-canvas" role="region" aria-label="Interaktivní mapa Třeboně"></div>' +
-    '<p class="gis-status pozn" role="status"></p><div class="gis-tools"><button type="button" class="gis-reset">Ukázat celý výběr</button>' +
+    '<div class="gis-layout"><div class="gis-map-frame"><div class="gis-plocha">' +
+    '<div class="gis-canvas" role="region" aria-label="Interaktivní mapa Třeboně"></div>' +
+    '<div class="gis-podklad" role="group" aria-label="Podklad mapy"><button type="button" data-gis-podklad="mapa" aria-pressed="true">Mapa</button>' +
+    '<button type="button" data-gis-podklad="letecky" aria-pressed="false">Letecký snímek</button></div>' +
+    '<div class="gis-ovladani">' + tl("plus","+","Přiblížit") + tl("minus","−","Oddálit") + tl("vse","Vše","Ukázat celý výběr") + tl("cela","Zvětšit") + '</div>' +
+    '<p class="gis-prsty" aria-hidden="true">Mapu posunete dvěma prsty</p>' +
+    '<section class="gis-card" tabindex="-1" aria-label="Vybraný projekt" hidden></section></div>' +
+    '<p class="gis-status pozn" role="status"></p>' +
     '<ul class="gis-key" aria-label="Legenda mapy">' +
-    Object.values(GIS_STATES).map(s => '<li><i aria-hidden="true" style="--gis-color:' + s.color + '"></i>' + s.label + '</li>').join("") +
-    '</ul></div><p class="pozn">Přerušovaná značka označuje přibližnou polohu. Čára ukazuje ulici či trasu, rozsah prací ověřte v dokladech.</p></div>' +
-    '<div class="gis-panel"><section class="gis-overlap" tabindex="-1" aria-label="Akce v okolí vybraného bodu"></section>' +
-    '<section class="gis-card" tabindex="-1" aria-label="Vybraná akce"></section>' +
-    '<section class="gis-results"><h2>Projekty podle oblastí</h2><div class="gis-list"></div></section></div></div>';
+    Object.entries(GIS_STATES).map(([id,s]) => '<li><i aria-hidden="true" class="gis-znak s-' + id + '"></i>' + s.label + '</li>').join("") +
+    '<li><i aria-hidden="true" class="gis-shluk">3</i>Víc projektů u sebe</li></ul>' +
+    '<p class="pozn">Barva značí oblast. Čára ukazuje ulici či trasu, rozsah prací ověřte v dokladech. Zda je poloha doložená, nebo přibližná, uvádí karta projektu.</p></div>' +
+    '<section class="gis-results" aria-label="Projekty na mapě"><div class="gis-list"></div></section></div>';
 }
 
 function gisSymbol(entry) {
@@ -65,10 +72,9 @@ function gisSymbol(entry) {
 }
 
 function gisRow(entry) {
-  const situation = !entry.geometry ? "Poloha není doložena" : entry.approx ? "Přibližná poloha" : "Poloha v mapě";
-  return '<li><button type="button" class="gis-row" data-gis-project="' + esc(entry.id) + '" aria-pressed="' +
-    (gisFilters.selected===entry.id) + '"><strong>' + esc(rozepis(entry.p.nazev)) + '</strong><small>' +
-    gisSymbol(entry).label + ' · ' + situation + '</small></button></li>';
+  return '<li><button type="button" class="gis-row o-' + esc(entry.okruh) + '" data-gis-project="' + esc(entry.id) + '" aria-pressed="' +
+    (gisFilters.selected===entry.id) + '"><i aria-hidden="true" class="gis-znak s-' + entry.state + '"></i><span><strong>' + esc(rozepis(entry.p.nazev)) + '</strong><small>' +
+    gisSymbol(entry).label + (entry.geometry ? '' : ' · poloha není doložená') + '</small></span></button></li>';
 }
 
 function gisCard(entry) {
@@ -95,9 +101,10 @@ function gisCard(entry) {
   }
   const sources = [...new Set(places.map(place => place.zdroj).filter(Boolean))].join(" · ");
   const inPlaces = M.filter(place => (type === "zasobnik" ? place.zasobnik : place.investice).some(item => item.id === p.id));
-  return '<h2>' + esc(rozepis(p.nazev)) + '</h2><p class="pozn">' +
-    esc((type === "investice" && stavText(p)) || gisSymbol(entry).label) + ' · ' + esc(OKN[entry.okruh].nazev) + '</p>' +
-    (amount ? '<p><b>' + esc(amount) + '</b> · ' + esc(priceLabel) + '</p>' : '') +
+  return '<button type="button" class="gis-zavrit" data-gis-akce="zavrit" aria-label="Zavřít kartu">×</button>' +
+    '<p class="gis-stitky"><span class="gis-stav">' + esc((type === "investice" && stavText(p)) || gisSymbol(entry).label) + '</span><span class="obl">' + esc(OKN[entry.okruh].nazev) + '</span></p>' +
+    '<h2>' + esc(rozepis(p.nazev)) + '</h2>' +
+    (amount ? '<p class="gis-cena"><b>' + esc(amount) + '</b> ' + esc(priceLabel) + '</p>' : '') +
     '<p class="pozn">' + (!geometry ? "Polohu zatím nemáme doloženou." :
       (approx ? "Přibližná poloha" : "Doložená poloha") + (sources ? " · " + esc(sources) : "") +
       (places.some(place => place.druh === "ulice") ? ". Čára může zahrnovat i úsek ulice mimo stavbu." : ".")) +
@@ -107,22 +114,49 @@ function gisCard(entry) {
     (href ? '<a class="gis-detail" href="' + esc(href) + '">' + linkLabel + ' →</a>' : '');
 }
 
-// Je vrstva (bod nebo čára) na stejném místě jako kliknutá? Body se porovnávají jen s body a jen na
-// stejné adrese (≤ GIS_BOD_M metrů, nezávisle na přiblížení), čáry jen s čárami (≤ GIS_CARA px od kliknutí).
-// Dřív okruh v pixelech: v oddálené mapě se pak k domu s pečovatelskou službou přidala i škola o 100 m dál
-// (Ondřej 16. 12. 2026). Značky, které se jen vizuálně překrývají, rozliší prohlížeč – klik dostane ta horní.
-const GIS_BOD_M = 5, GIS_CARA = 4;
-function gisNearPoint(L, map, layer, point, druh, latlng) {
-  if (layer.getLatLng) return druh === "bod" && map.distance(layer.getLatLng(),latlng) <= GIS_BOD_M;
-  if (layer.getLayers) return layer.getLayers().some(child => gisNearPoint(L,map,child,point,druh,latlng));
-  if (druh !== "cara") return false;
-  function nearLine(line) {
-    if (Array.isArray(line[0])) return line.some(nearLine);
-    return line.some((vertex,i) => i > 0 && L.LineUtil.pointToSegmentDistance(
-      point, map.latLngToLayerPoint(line[i-1]), map.latLngToLayerPoint(vertex),
-    ) <= GIS_CARA);
-  }
+// Leží čára do GIS_CARA px od kliknutí? Ulici sdílí i víc projektů, pak se nabídne výběr.
+const GIS_CARA = 8, GIS_SHLUK = 40, GIS_ZOOM = 18;
+function gisNearLine(L, map, layer, point) {
+  if (layer.getLayers) return layer.getLayers().some(child => gisNearLine(L,map,child,point));
+  const nearLine = line => Array.isArray(line[0]) ? line.some(nearLine) : line.some((vertex,i) => i > 0 &&
+    L.LineUtil.pointToSegmentDistance(point,map.latLngToLayerPoint(line[i-1]),map.latLngToLayerPoint(vertex)) <= GIS_CARA);
   return layer.getLatLngs ? nearLine(layer.getLatLngs()) : false;
+}
+
+// místo značky: bod, u čáry polovina délky nejdelšího úseku; [lat, lng]
+function gisKotva(g) {
+  // poloha může mít i víc bodů nebo body a ulice dohromady (pipeline/mapa.py): přednost má čára, pak první bod
+  const casti = g.type === "GeometryCollection" ? g.geometries : [g];
+  const cary = casti.flatMap(c => c.type === "MultiLineString" ? c.coordinates : c.type === "LineString" ? [c.coordinates] : []);
+  const body = casti.flatMap(c => c.type === "MultiPoint" ? c.coordinates : c.type === "Point" ? [c.coordinates] : []);
+  const k = Math.cos(49 * Math.PI / 180), d = (a,b) => Math.hypot((a[0]-b[0])*k,a[1]-b[1]);
+  const delka = c => c.reduce((s,b,i) => i ? s + d(c[i-1],b) : 0,0);
+  const c = cary.slice().sort((a,b) => delka(b)-delka(a))[0];
+  if (!c) return body.length ? [body[0][1],body[0][0]] : null;
+  let zbyva = delka(c)/2;
+  for (let i = 1; i < c.length; i++) {
+    const u = d(c[i-1],c[i]);
+    if (u >= zbyva && u) { const t = zbyva/u; return [c[i-1][1]+(c[i][1]-c[i-1][1])*t,c[i-1][0]+(c[i][0]-c[i-1][0])*t]; }
+    zbyva -= u;
+  }
+  return [c[0][1],c[0][0]];
+}
+
+// Značky blíž než GIS_SHLUK px se spojí do jedné s počtem. Spojuje se, dokud jsou si dvě skupiny blízko,
+// takže střed každé značky zůstane volný a jde na něj klepnout.
+function gisShluky(polozky, naBod) {
+  const s = polozky.map(p => { const b = naBod(p.kotva); return {x:b.x,y:b.y,clenove:[p]}; });
+  for (let zmena = true; zmena;) {
+    zmena = false;
+    for (let i = 0; i < s.length; i++) for (let j = s.length-1; j > i; j--) {
+      const a = s[i], b = s[j];
+      if (Math.hypot(a.x-b.x,a.y-b.y) >= GIS_SHLUK) continue;
+      const n = a.clenove.length, m = b.clenove.length;
+      a.x = (a.x*n+b.x*m)/(n+m); a.y = (a.y*n+b.y*m)/(n+m); a.clenove.push(...b.clenove);
+      s.splice(j,1); zmena = true;
+    }
+  }
+  return s;
 }
 
 // ?kreslit[=<id>] v adrese zapne kreslení trasy; null = vypnuto
@@ -134,72 +168,97 @@ function gisKreslit() {
 function openGis(el) {
   el.innerHTML = gisHtml();
   const frame = el.querySelector(".gis-map-frame");
+  const plocha = el.querySelector(".gis-plocha");
   const canvas = el.querySelector(".gis-canvas");
   const message = el.querySelector(".gis-status");
-  const reset = el.querySelector(".gis-reset");
   const result = el.querySelector(".gis-list");
   const card = el.querySelector(".gis-card");
-  const overlap = el.querySelector(".gis-overlap");
   const summary = el.querySelector("[data-gis-summary]");
-  let map, layers, L, pending, disposed, narrowed;
-  const shapes = new Map();
+  const mobil = matchMedia("(max-width:900px)"), dotyk = matchMedia("(pointer:coarse)");
+  let map, L, cary, znacky, vybrana, podklady, pending, disposed, narrowed, cela = false;
+  const shapes = new Map();       // id → viditelná čára projektu
   let projects = [], filtered = [];
 
   function zavri() {
     disposed = true;
+    document.removeEventListener("keydown",klavesa);
+    document.body.classList.remove("gis-bez-posunu");
     if (map) map.remove();
-  }
-
-  function showPanel(panel) {
-    panel.focus({preventScroll:true});
-    if (matchMedia("(max-width:760px)").matches) panel.scrollIntoView({block:"nearest"});
   }
 
   // Výchozí výřez drží Třeboňsko; vzdálené body (např. rybník mimo území města) do něj nezahrnuje,
   // pokud je v mapě i něco blíž. Na vzdálený bod se mapa přiblíží po jeho výběru.
   const OKOLI = [[48.94,14.68],[49.07,14.87]];
+  // karta leží přes mapu: na počítači vlevo, na mobilu dole – vybrané místo má zůstat vedle ní
+  const okraje = () => card.hidden ? {padding:[40,40]} : mobil.matches ?
+    {paddingTopLeft:[40,70],paddingBottomRight:[70,card.offsetHeight+30]} :
+    {paddingTopLeft:[card.offsetWidth+50,70],paddingBottomRight:[90,40]};
+  function hranice(items) {
+    const b = L.latLngBounds([]);
+    for (const e of items) { b.extend(e.kotva); if (shapes.has(e.id)) b.extend(shapes.get(e.id).getBounds()); }
+    return b;
+  }
   function fit() {
-    const okoli = L.latLngBounds(OKOLI), blizko = L.latLngBounds([]);
-    layers.eachLayer(l => { const b = l.getBounds(); if (b.isValid() && okoli.contains(b.getCenter())) blizko.extend(b); });
-    const bounds = blizko.isValid() ? blizko : layers.getBounds();
-    if (bounds.isValid()) map.fitBounds(bounds,{padding:[28,28],maxZoom:16,animate:false});
+    const okoli = L.latLngBounds(OKOLI), sPolohou = filtered.filter(e => e.kotva);
+    const blizko = sPolohou.filter(e => okoli.contains(e.kotva)), b = hranice(blizko.length ? blizko : sPolohou);
+    if (b.isValid()) map.fitBounds(b,{...okraje(),maxZoom:16,animate:false});
     else map.setView([49.004,14.772],13,{animate:false});
   }
-
   function vyrez() {
     if (narrowed) fit();
-    else map.setView([49.004,14.772],14,{animate:false});
-  }
-
-  function select(entry, fromList) {
-    overlap.innerHTML = "";
-    gisFilters.selected = entry.id;
-    card.innerHTML = gisCard(entry);
-    result.querySelectorAll("[data-gis-project]").forEach(b =>
-      b.setAttribute("aria-pressed",String(b.dataset.gisProject === entry.id)));
-    emphasize();
-    const shape = shapes.get(entry.id);
-    if (fromList && map && shape?.getBounds().isValid()) {
-      map.fitBounds(shape.getBounds(),{padding:[35,35],maxZoom:17,animate:false});
+    else {
+      // střed podle prostředního projektu, aby na telefonu bylo vidět město, ne okolní pole
+      const k = filtered.filter(e => e.kotva).map(e => e.kotva), stred = i => k.map(b => b[i]).sort((a,b) => a-b)[k.length >> 1];
+      map.setView(k.length ? [stred(0),stred(1)] : [49.004,14.772],14,{animate:false});
     }
-    showPanel(card);
   }
 
-  function choose(event, entry) {
-    // v režimu kreslení klik přidává bod trasy; klik na čáru dojde i do mapy, klik na značku ne (Leaflet ho
-    // nepropouští), proto se bod ze značky přidá tady (nález Codexu v #379)
-    if (drawing) { if (event.layer?.getLatLng && event.latlng) drawing.pridej(event.latlng); return; }
-    if (!event.latlng) return select(entry,false);
-    // Kliknutá značka: seznam jen pro body na stejné adrese (porovnává se poloha značky, ne kliknutí).
-    // Kliknutá čára: seznam jen pro čáry přímo pod kurzorem. Body nad čárou mají přednost (leží nahoře).
-    const bod = Boolean(event.layer?.getLatLng);
-    const latlng = bod ? event.layer.getLatLng() : event.latlng;
-    const point = map.latLngToLayerPoint(latlng);
-    const nearby = filtered.filter(p => p.id === entry.id ||
-      (shapes.has(p.id) && gisNearPoint(L,map,shapes.get(p.id),point,bod ? "bod" : "cara",latlng)));
-    if (nearby.length === 1) return select(entry,false);
-    overlap.innerHTML = '<h2>Akce na tomto místě</h2><ul>' + nearby.map(gisRow).join("") + '</ul>';
-    showPanel(overlap);
+  function ukazKartu(html, okruh) {
+    card.className = "gis-card" + (okruh ? " o-" + okruh : "");
+    card.innerHTML = html;
+    card.hidden = !html;
+    card.scrollTop = 0;
+  }
+  function oznacRadek() {
+    result.querySelectorAll("[data-gis-project]").forEach(b =>
+      b.setAttribute("aria-pressed",String(b.dataset.gisProject === gisFilters.selected)));
+  }
+  function odznac() {
+    gisFilters.selected = "";
+    ukazKartu("");
+    oznacRadek();
+    if (map) nakresli();
+  }
+
+  function select(entry, zeSeznamu) {
+    gisFilters.selected = entry.id;
+    ukazKartu(gisCard(entry),entry.okruh);
+    oznacRadek();
+    if (map) {
+      nakresli();
+      if (entry.kotva) {
+        const b = hranice([entry]);
+        if (zeSeznamu || !map.getBounds().contains(entry.kotva)) map.fitBounds(b,{...okraje(),maxZoom:17,animate:false});
+        else map.panInside(entry.kotva,{...okraje(),animate:false});
+      }
+    }
+    if (zeSeznamu && (mobil.matches || !map)) (map ? plocha : card).scrollIntoView({block:map ? "start" : "nearest"});
+    else if (!zeSeznamu && !mobil.matches) {   // posouvá se jen seznam, stránka stojí
+      const r = result.querySelector('[aria-pressed="true"]');
+      if (r) result.scrollTop += r.getBoundingClientRect().top - result.getBoundingClientRect().top - result.clientHeight/3;
+    }
+    card.focus({preventScroll:true});
+  }
+
+  // víc projektů na jedné adrese nebo v jedné ulici: výběr se nabídne přímo v mapě
+  function nabidni(items, nadpis) {
+    gisFilters.selected = "";
+    oznacRadek();
+    ukazKartu('<button type="button" class="gis-zavrit" data-gis-akce="zavrit" aria-label="Zavřít výběr">×</button><h2>' + nadpis +
+      '</h2><ul>' + items.map(gisRow).join("") + '</ul>');
+    nakresli();
+    if (items[0].kotva) map.panInside(items[0].kotva,{...okraje(),animate:false});
+    card.focus({preventScroll:true});
   }
 
   // Kreslení přibližné trasy (Ondřej 16. 12. 2026): adresa mapy s ?kreslit=<id akce> ukáže pod mapou
@@ -243,97 +302,166 @@ function openGis(el) {
       if (b.dataset.kr === "kopirovat") { text.select(); navigator.clipboard?.writeText(text.value); }
       update();
     };
-    if (entry) {
-      gisFilters.selected = entry.id;
-      const shape = shapes.get(entry.id);
-      if (shape?.getBounds().isValid()) map.fitBounds(shape.getBounds(),{padding:[35,35],maxZoom:17,animate:false});
-    }
+    if (entry?.kotva) map.fitBounds(hranice([entry]),{padding:[35,35],maxZoom:17,animate:false});
     update();
   }
 
-  function emphasize() {
-    // Je-li něco vybráno, kontejner dostane třídu; CSS pak ostatní značky a čáry potlačí (sešedí),
-    // vybraná vynikne (obrys + zvětšení). Bez výběru se nepotlačuje nic.
-    canvas.classList.toggle("gis-has-selection", Boolean(gisFilters.selected));
-    for (const [id,shape] of shapes) {
-      const current = id === gisFilters.selected;
-      shape.setStyle({weight:current ? 9 : 6});
-      shape.eachLayer(function mark(layer) {
-        const element = layer.getElement?.();
-        if (element) {
-          if (element.tagName?.toLowerCase() === "path") element.classList.toggle("gis-sel",current);
-          element.querySelector?.(".gis-pin")?.classList.toggle("selected",current);
-        }
-        layer.eachLayer?.(mark);
-      });
+  const popisek = entry => entry.p.nazev + ' · ' + gisSymbol(entry).label;
+  function znacka(latlng, html, velikost, popis, klik, okruh) {
+    const m = L.marker(latlng,{keyboard:true,icon:L.divIcon({
+      className:"gis-marker" + (okruh ? " o-" + okruh : ""),iconSize:[velikost,velikost],html})}).addTo(znacky);
+    const e = m.getElement();
+    e.setAttribute("role","button");
+    e.setAttribute("aria-label",popis);
+    if (!dotyk.matches) m.bindTooltip(esc(popis),{direction:"top",offset:[0,-16],className:"gis-napoveda"});
+    // v režimu kreslení klik přidává bod trasy; klik na značku do mapy nedojde, proto se bod přidá tady (#379)
+    m.on("click",ev => drawing ? drawing.pridej(ev.latlng) : klik());
+    return e;
+  }
+
+  // Kreslí se znovu po každém přiblížení: co se překrývá, spojí se do jedné značky s počtem.
+  // Vybraný projekt je mimo skupiny jako špendlík, který kliknutí propouští, takže sousedy nezakryje.
+  function nakresli() {
+    znacky.clearLayers();
+    vybrana.clearLayers();
+    const z = map.getZoom(), sel = filtered.find(e => e.id === gisFilters.selected);
+    const ostatni = filtered.filter(e => e.kotva && e !== sel);
+    for (const s of gisShluky(ostatni,k => map.project(k,z))) {
+      const [e] = s.clenove;
+      if (s.clenove.length === 1) {
+        znacka(e.kotva,'<span aria-hidden="true" class="gis-znak s-' + e.state + '"></span>',40,popisek(e),() => select(e),e.okruh)
+          .dataset.gisId = e.id;
+        continue;
+      }
+      const okruhy = new Set(s.clenove.map(c => c.okruh));
+      znacka(map.unproject([s.x,s.y],z),'<span aria-hidden="true" class="gis-shluk">' + s.clenove.length + '</span>',44,
+        s.clenove.length + " projektů u sebe, klepnutím je rozdělíte",() => {
+          const body = s.clenove.map(c => map.project(c.kotva,GIS_ZOOM));
+          const rozptyl = Math.max(...body.map(a => Math.hypot(a.x-body[0].x,a.y-body[0].y)));
+          if (rozptyl < GIS_SHLUK || z >= GIS_ZOOM) nabidni(s.clenove,"Projekty na tomto místě");
+          else map.fitBounds(L.latLngBounds(s.clenove.map(c => c.kotva)),{...okraje(),maxZoom:GIS_ZOOM,animate:false});
+        },okruhy.size === 1 ? e.okruh : "").dataset.gisId = s.clenove.map(c => c.id).join(" ");
+    }
+    for (const [id,shape] of shapes) shape.setStyle({weight:id === sel?.id ? 9 : 5,opacity:sel && id !== sel.id ? .45 : .95});
+    if (sel?.kotva) {
+      shapes.get(sel.id)?.bringToFront();
+      L.marker(sel.kotva,{interactive:false,keyboard:false,zIndexOffset:1000,icon:L.divIcon({
+        className:"gis-vybrany o-" + sel.okruh,iconSize:[40,52],iconAnchor:[20,52],
+        html:'<svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51C20 51 38 32 38 19a18 18 0 1 0-36 0c0 13 18 32 18 32z"/><circle cx="20" cy="19" r="7"/></svg>'})}).addTo(vybrana);
     }
   }
 
-  function redrawMap() {
-    if (!layers) return;
+  function nakresliCary() {
+    cary.clearLayers();
     shapes.clear();
-    layers.clearLayers();
+    const barva = document.createElement("i");
+    el.append(barva);
     for (const entry of filtered) {
-      if (!entry.geometry) continue;
-      const color = gisSymbol(entry).color;
-      const iconSize = entry.approx ? 22 : 16;
-      const shape = L.geoJSON(entry.geometry,{
-        style: {color,weight:6,opacity:1,dashArray:entry.approx ? "7 6" : null,className:"gis-path"},
-        pointToLayer: (_,latlng) => L.marker(latlng,{
-          title:entry.p.nazev + ' · ' + gisSymbol(entry).label,
-          alt:entry.p.nazev + ' · ' + gisSymbol(entry).label,
-          icon:L.divIcon({
-            className:"gis-marker",iconSize:[iconSize,iconSize],
-            html:'<span aria-hidden="true" class="gis-pin' + (entry.approx?' approx':'') + '" style="--gis-color:' + color + '"></span>',
-          }),
-        }),
-      }).addTo(layers);
-      shape.on("click",event => choose(event,entry));
-      shapes.set(entry.id,shape);
+      if (!entry.geometry || entry.geometry.type === "Point") continue;
+      barva.className = "o-" + entry.okruh;
+      const color = getComputedStyle(barva).getPropertyValue("--ok").trim() || "#00607d";
+      const pointToLayer = (_, bod) => L.circleMarker(bod,{radius:5});   // další body téhož projektu
+      const cara = styl => L.geoJSON(entry.geometry,{pointToLayer,style:{lineCap:"round",interactive:false,...styl}}).addTo(cary);
+      cara({color:"#fff",weight:10,opacity:.9});
+      shapes.set(entry.id,cara({color,weight:5,opacity:.95,dashArray:entry.state === "priprava" ? "2 9" : null}));
+      // neviditelný široký pruh, aby šla čára trefit prstem
+      const pruh = L.geoJSON(entry.geometry,{pointToLayer,style:{weight:28,opacity:0,className:"gis-pruh",bubblingMouseEvents:false}}).addTo(cary);
+      pruh.on("click",ev => {
+        if (drawing) return drawing.pridej(ev.latlng);
+        const bod = map.latLngToLayerPoint(ev.latlng);
+        const tady = filtered.filter(e => e.id === entry.id || (shapes.has(e.id) && gisNearLine(L,map,shapes.get(e.id),bod)));
+        if (tady.length === 1) select(entry); else nabidni(tady,"Projekty v této ulici");
+      });
+      if (!dotyk.matches) {
+        pruh.bindTooltip(esc(popisek(entry)),{sticky:true,className:"gis-napoveda"});
+        pruh.on("tooltipopen",() => { if (gisFilters.selected === entry.id) pruh.closeTooltip(); });   // jméno už je na kartě
+      }
     }
-    emphasize();
+    barva.remove();
   }
+
+  // celá obrazovka: na mobilu se v ní mapa posouvá jedním prstem, ve stránce dvěma (jeden posouvá stránku)
+  function zvetsi(ano) {
+    cela = ano;
+    plocha.classList.toggle("gis-cela",ano);
+    document.body.classList.toggle("gis-bez-posunu",ano);
+    const b = plocha.querySelector('[data-gis-akce="cela"]');
+    b.textContent = ano ? "Zmenšit" : "Zvětšit";
+    if (!map) return;
+    if (dotyk.matches) map.dragging[ano ? "enable" : "disable"]();
+    map.invalidateSize({animate:false});
+  }
+  function klavesa(e) {
+    if (e.key !== "Escape") return;
+    if (!card.hidden) odznac();
+    else if (cela) zvetsi(false);
+  }
+  document.addEventListener("keydown",klavesa);
+
+  let prstyCas;
+  canvas.addEventListener("touchmove",e => {
+    if (cela || e.touches.length > 1) return;
+    plocha.classList.add("gis-ukaz-prsty");
+    clearTimeout(prstyCas);
+    prstyCas = setTimeout(() => plocha.classList.remove("gis-ukaz-prsty"),1200);
+  },{passive:true});
+
+  frame.addEventListener("click",e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.gisProject) return select(filtered.find(p => p.id === b.dataset.gisProject));
+    const akce = b.dataset.gisAkce;
+    if (akce === "zavrit") { odznac(); canvas.focus({preventScroll:true}); }
+    if (akce === "cela") zvetsi(!cela);
+    if (!map) return;
+    if (akce === "plus") map.zoomIn();
+    if (akce === "minus") map.zoomOut();
+    if (akce === "vse") { odznac(); fit(); }
+    if (b.dataset.gisPodklad) {
+      for (const [id,vrstva] of Object.entries(podklady)) id === b.dataset.gisPodklad ? vrstva.addTo(map) : vrstva.remove();
+      plocha.querySelectorAll("[data-gis-podklad]").forEach(x => x.setAttribute("aria-pressed",String(x === b)));
+    }
+  });
 
   async function ensureMap() {
     if (map || pending) return;
     pending = true;
     message.textContent = "Načítáme mapu…";
-    reset.disabled = true;
     try {
       L = await loadLeaflet();
       if (disposed) return;
       // kolečko myši přibližuje (Ondřej 16. 12. 2026)
-      map = L.map(canvas,{scrollWheelZoom:true, attributionControl:false,zoomControl:false});
-      L.control.zoom({zoomInTitle:'Přiblížit',zoomOutTitle:'Oddálit'}).addTo(map);
+      map = L.map(canvas,{scrollWheelZoom:true,attributionControl:false,zoomControl:false,dragging:!dotyk.matches,maxZoom:19});
       L.control.attribution({prefix:false}).addTo(map);
-      // podklad: OpenStreetMap (rozhodnutí Ondřeje 23. 11. 2026 – ČÚZK ZTM byla špatně čitelná), mírně odbarvený
-      // (třída gis-osm v mapa.css), aby barevné značky vynikly; letecký snímek dál z ČÚZK.
+      // podklad: OpenStreetMap (rozhodnutí Ondřeje 23. 11. 2026 – ČÚZK ZTM byla špatně čitelná), zesvětlený
+      // (třída gis-osm v mapa.css), aby značky vynikly; letecký snímek dál z ČÚZK.
       // Dlaždice tile.openstreetmap.org: povolené při malém provozu s viditelnou atribucí (Tile Usage Policy).
-      const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom:19, className:"gis-osm",
-        attribution:'© <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>',
-      });
-      const ortofoto = L.tileLayer("https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}", {
-        maxZoom:19, attribution:'© <a href="https://geoportal.cuzk.gov.cz">ČÚZK</a> – Ortofoto ČR',
-      });
-      const podklady = {"Mapa": osm, "Letecký snímek": ortofoto};
-      const tiles = podklady["Mapa"].addTo(map);
-      L.control.layers(podklady, null, {position:"topright", collapsed:false}).addTo(map);
+      podklady = {
+        mapa: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,className:"gis-osm",
+          attribution:'© <a href="https://www.openstreetmap.org/copyright">přispěvatelé OpenStreetMap</a>'}),
+        letecky: L.tileLayer("https://ags.cuzk.gov.cz/arcgis1/rest/services/ORTOFOTO_WM/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,
+          attribution:'© <a href="https://geoportal.cuzk.gov.cz">ČÚZK</a> – Ortofoto ČR'}),
+      };
       for (const vrstva of Object.values(podklady))
         vrstva.on("tileerror",() => { message.textContent = "Část podkladové mapy se nepodařilo načíst. Značky a seznam fungují dál."; });
-      layers = L.featureGroup().addTo(map);
-      redrawMap();
+      podklady.mapa.addTo(map);
+      cary = L.featureGroup().addTo(map);
+      znacky = L.layerGroup().addTo(map);
+      vybrana = L.layerGroup().addTo(map);
+      nakresliCary();
       vyrez();
-      emphasize();
-      if (gisKreslit() !== null) { startDrawing(); emphasize(); }
+      nakresli();
+      map.on("zoomend",nakresli);
+      map.on("click",() => { if (!drawing && !card.hidden) odznac(); });
+      if (gisKreslit() !== null) startDrawing();
       message.textContent = "";
-      reset.disabled = false;
     } catch {
       if (disposed) return;
       if (map) map.remove();
-      map = layers = null;
-      canvas.hidden = true;
-      message.textContent = "Mapu se nepodařilo načíst. Akce a doklady najdete v seznamu níže.";
+      map = null;
+      plocha.hidden = true;
+      frame.append(card);   // karta s odkazem na doklady musí fungovat i bez mapy
+      message.textContent = "Mapu se nepodařilo načíst. Projekty a doklady najdete v seznamu.";
     } finally {
       pending = false;
     }
@@ -342,37 +470,31 @@ function openGis(el) {
   // items = výběr seznamu Projekty; zuzeny = něco je filtrované, mapa se přiblíží na výběr
   function ukaz(items, zuzeny) {
     projects = gisEntries(items);
+    for (const e of projects) e.kotva = e.geometry ? gisKotva(e.geometry) : null;
     filtered = projects;
     narrowed = zuzeny;
     const mapped = filtered.filter(p => p.geometry);
     summary.textContent = filtered.length ?
       "V mapě " + mapped.length + " z " + filtered.length + " · bez doložené polohy " + (filtered.length - mapped.length) :
       "Mezi projekty, které sledujeme, takový není. Neznamená to, že neexistuje.";
-    // po oblastech; v oblasti nejdřív akce se značkou
-    result.innerHTML = OK.map(o => {
-      const v = filtered.filter(p => p.okruh === o.id);
-      if (!v.length) return "";
-      const bez = v.filter(p => !p.geometry).length;
-      return '<details class="gis-okruh o-' + o.id + '"><summary>' + esc(o.nazev) + ' <small>' +
-        v.length + (bez ? ' · bez polohy ' + bez : '') + '</small></summary><ul>' +
-        [...v.filter(p => p.geometry), ...v.filter(p => !p.geometry)].map(gisRow).join("") + '</ul></details>';
-    }).join("");
-    if (!filtered.some(p => p.id === gisFilters.selected)) {
-      gisFilters.selected = "";
-      card.innerHTML = "";
-    } else card.innerHTML = gisCard(filtered.find(p => p.id === gisFilters.selected));
-    overlap.innerHTML = "";
-    redrawMap();
-    if (map) vyrez();
+    result.innerHTML = filtered.length ? '<ul>' + [...mapped,...filtered.filter(p => !p.geometry)].map(gisRow).join("") + '</ul>' : "";
+    const sel = filtered.find(p => p.id === gisFilters.selected);
+    if (!sel) gisFilters.selected = "";
+    ukazKartu(sel ? gisCard(sel) : "",sel?.okruh);
+    if (map) { nakresliCary(); vyrez(); nakresli(); }
     else ensureMap();
   }
 
-  for (const panel of [result,overlap]) {
-    panel.onclick = e => {
-      const button = e.target.closest("[data-gis-project]");
-      if (button) select(filtered.find(p => p.id === button.dataset.gisProject),panel === result);
-    };
-  }
-  reset.onclick = () => fit();
+  result.onclick = e => {
+    const b = e.target.closest("[data-gis-project]");
+    if (b) select(filtered.find(p => p.id === b.dataset.gisProject),true);
+  };
+  // najetí na řádek ukáže, kde projekt v mapě je
+  const zvyrazni = (e, ano) => {
+    const id = e.target.closest?.("[data-gis-project]")?.dataset.gisProject;
+    if (id) for (const m of canvas.querySelectorAll(".gis-marker")) m.classList.toggle("gis-najeti",ano && m.dataset.gisId.split(" ").includes(id));
+  };
+  for (const [udalost,ano] of [["mouseover",true],["mouseout",false],["focusin",true],["focusout",false]])
+    result.addEventListener(udalost,e => zvyrazni(e,ano));
   return { ukaz, zavri };
 }
