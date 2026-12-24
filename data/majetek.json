@@ -1,0 +1,1617 @@
+[
+  {
+    "id": "majetek-2021",
+    "rok": 2021,
+    "k_datu": "2021-12-31",
+    "ico": "00247618",
+    "aktiva_celkem": {
+      "hodnota": 3069864156.89,
+      "mena": "Kč",
+      "s_dph": null,
+      "druh": "zustatek_rozvahy",
+      "rok": 2021,
+      "k_datu": "2021-12-31",
+      "ucet": "-",
+      "strana": "aktiva",
+      "polozka_vykazu": "AKTIVA",
+      "sloupec": "ZU_AONET (netto)"
+    },
+    "stavby": {
+      "netto": {
+        "hodnota": 2347298003.54,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2021,
+        "k_datu": "2021-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AONET (netto)"
+      },
+      "brutto": {
+        "hodnota": 3411501658.51,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2021,
+        "k_datu": "2021-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AOBTTO (brutto)"
+      }
+    },
+    "pozemky": {
+      "netto": {
+        "hodnota": 197130884.86,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2021,
+        "k_datu": "2021-12-31",
+        "ucet": "031",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.1.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "nedokonceny_majetek": {
+      "netto": {
+        "hodnota": 165762630.33,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2021,
+        "k_datu": "2021-12-31",
+        "ucet": "042",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.8.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "penize_na_uctech": {
+      "soucet": {
+        "hodnota": 132204498.26,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2021,
+        "k_datu": "2021-12-31",
+        "ucty": [
+          "231",
+          "236",
+          "241",
+          "244",
+          "245"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 116199591.94,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "231",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.11.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 15073383.89,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "236",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.12.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "241",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "244",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 931522.43,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "245",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.5.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "dluh": {
+      "soucet": {
+        "hodnota": 6840953.0,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2021,
+        "k_datu": "2021-12-31",
+        "ucty": [
+          "281",
+          "283",
+          "289",
+          "322",
+          "326",
+          "362",
+          "451",
+          "452",
+          "453",
+          "456",
+          "457"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "281",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "283",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "289",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "322",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.6.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "326",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "362",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.27.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 6840953.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "451",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "452",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.2.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "453",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "456",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.5.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2021,
+          "k_datu": "2021-12-31",
+          "ucet": "457",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.6.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "poznamky": [],
+    "zdroj": {
+      "nazev": "Monitor státní pokladny, Rozvaha, období 12/2021",
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/2021_12_Data_CSUIS_ROZV.zip",
+      "sada": "https://monitor.statnipokladna.gov.cz/api/opendata/monitor/Rozvaha/2021_12_Data_CSUIS_ROZV",
+      "sha256_zip": "0b44da9ec30ff43c2dcd6385b140fbbfe6045b04d96de80e6ee66c7b70e55243",
+      "stazeno": "2026-12-24",
+      "soubor": "raw/rozvaha/2021.csv"
+    },
+    "jistota": "dolozeno",
+    "overeni": "dolozeno"
+  },
+  {
+    "id": "majetek-2022",
+    "rok": 2022,
+    "k_datu": "2022-12-31",
+    "ico": "00247618",
+    "aktiva_celkem": {
+      "hodnota": 3237947780.97,
+      "mena": "Kč",
+      "s_dph": null,
+      "druh": "zustatek_rozvahy",
+      "rok": 2022,
+      "k_datu": "2022-12-31",
+      "ucet": "-",
+      "strana": "aktiva",
+      "polozka_vykazu": "AKTIVA",
+      "sloupec": "ZU_AONET (netto)"
+    },
+    "stavby": {
+      "netto": {
+        "hodnota": 2559957061.75,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2022,
+        "k_datu": "2022-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AONET (netto)"
+      },
+      "brutto": {
+        "hodnota": 3680829215.98,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2022,
+        "k_datu": "2022-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AOBTTO (brutto)"
+      }
+    },
+    "pozemky": {
+      "netto": {
+        "hodnota": 196847072.71,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2022,
+        "k_datu": "2022-12-31",
+        "ucet": "031",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.1.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "nedokonceny_majetek": {
+      "netto": {
+        "hodnota": 120187460.51,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2022,
+        "k_datu": "2022-12-31",
+        "ucet": "042",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.8.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "penize_na_uctech": {
+      "soucet": {
+        "hodnota": 119340276.89,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2022,
+        "k_datu": "2022-12-31",
+        "ucty": [
+          "231",
+          "236",
+          "241",
+          "244",
+          "245"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 57100322.21,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "231",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.11.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 31406895.48,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "236",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.12.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "241",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 30000000.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "244",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 833059.2,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "245",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.5.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "dluh": {
+      "soucet": {
+        "hodnota": 0.0,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2022,
+        "k_datu": "2022-12-31",
+        "ucty": [
+          "281",
+          "283",
+          "289",
+          "322",
+          "326",
+          "362",
+          "451",
+          "452",
+          "453",
+          "456",
+          "457"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "281",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "283",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "289",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "322",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.6.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "326",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "362",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.27.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "451",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "452",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.2.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "453",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "456",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.5.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2022,
+          "k_datu": "2022-12-31",
+          "ucet": "457",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.6.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "poznamky": [],
+    "zdroj": {
+      "nazev": "Monitor státní pokladny, Rozvaha, období 12/2022",
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/2022_12_Data_CSUIS_ROZV.zip",
+      "sada": "https://monitor.statnipokladna.gov.cz/api/opendata/monitor/Rozvaha/2022_12_Data_CSUIS_ROZV",
+      "sha256_zip": "6689c5efc4aa04023ee6d253e239e41c6a011bc8e59c491b5f079874f422e7cc",
+      "stazeno": "2026-12-24",
+      "soubor": "raw/rozvaha/2022.csv"
+    },
+    "jistota": "dolozeno",
+    "overeni": "dolozeno"
+  },
+  {
+    "id": "majetek-2023",
+    "rok": 2023,
+    "k_datu": "2023-12-31",
+    "ico": "00247618",
+    "aktiva_celkem": {
+      "hodnota": 3558136440.82,
+      "mena": "Kč",
+      "s_dph": null,
+      "druh": "zustatek_rozvahy",
+      "rok": 2023,
+      "k_datu": "2023-12-31",
+      "ucet": "-",
+      "strana": "aktiva",
+      "polozka_vykazu": "AKTIVA",
+      "sloupec": "ZU_AONET (netto)"
+    },
+    "stavby": {
+      "netto": {
+        "hodnota": 2861578880.18,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2023,
+        "k_datu": "2023-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AONET (netto)"
+      },
+      "brutto": {
+        "hodnota": 4042571363.52,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2023,
+        "k_datu": "2023-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AOBTTO (brutto)"
+      }
+    },
+    "pozemky": {
+      "netto": {
+        "hodnota": 201030225.06,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2023,
+        "k_datu": "2023-12-31",
+        "ucet": "031",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.1.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "nedokonceny_majetek": {
+      "netto": {
+        "hodnota": 41355642.81,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2023,
+        "k_datu": "2023-12-31",
+        "ucet": "042",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.8.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "penize_na_uctech": {
+      "soucet": {
+        "hodnota": 185599288.18,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2023,
+        "k_datu": "2023-12-31",
+        "ucty": [
+          "231",
+          "236",
+          "241",
+          "244",
+          "245"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 55574296.48,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "231",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.11.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 18988033.41,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "236",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.12.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "241",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 110000000.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "244",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 1036958.29,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "245",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.5.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "dluh": {
+      "soucet": {
+        "hodnota": 0.0,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2023,
+        "k_datu": "2023-12-31",
+        "ucty": [
+          "281",
+          "283",
+          "289",
+          "322",
+          "326",
+          "362",
+          "451",
+          "452",
+          "453",
+          "456",
+          "457"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "281",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "283",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "289",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "322",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.6.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "326",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "362",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.27.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "451",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "452",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.2.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "453",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "456",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.5.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2023,
+          "k_datu": "2023-12-31",
+          "ucet": "457",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.6.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "poznamky": [],
+    "zdroj": {
+      "nazev": "Monitor státní pokladny, Rozvaha, období 12/2023",
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/2023_12_Data_CSUIS_ROZV.zip",
+      "sada": "https://monitor.statnipokladna.gov.cz/api/opendata/monitor/Rozvaha/2023_12_Data_CSUIS_ROZV",
+      "sha256_zip": "4556ab04f01e33f0540f90ea5d0498f058240e95e9090aaf04a75cfa9f6f5c40",
+      "stazeno": "2026-12-24",
+      "soubor": "raw/rozvaha/2023.csv"
+    },
+    "jistota": "dolozeno",
+    "overeni": "dolozeno"
+  },
+  {
+    "id": "majetek-2024",
+    "rok": 2024,
+    "k_datu": "2024-12-31",
+    "ico": "00247618",
+    "aktiva_celkem": {
+      "hodnota": 3748218720.49,
+      "mena": "Kč",
+      "s_dph": null,
+      "druh": "zustatek_rozvahy",
+      "rok": 2024,
+      "k_datu": "2024-12-31",
+      "ucet": "-",
+      "strana": "aktiva",
+      "polozka_vykazu": "AKTIVA",
+      "sloupec": "ZU_AONET (netto)"
+    },
+    "stavby": {
+      "netto": {
+        "hodnota": 2941754624.94,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2024,
+        "k_datu": "2024-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AONET (netto)"
+      },
+      "brutto": {
+        "hodnota": 4190841073.82,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2024,
+        "k_datu": "2024-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AOBTTO (brutto)"
+      }
+    },
+    "pozemky": {
+      "netto": {
+        "hodnota": 202138631.71,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2024,
+        "k_datu": "2024-12-31",
+        "ucet": "031",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.1.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "nedokonceny_majetek": {
+      "netto": {
+        "hodnota": 98965899.43,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2024,
+        "k_datu": "2024-12-31",
+        "ucet": "042",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.8.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "penize_na_uctech": {
+      "soucet": {
+        "hodnota": 249766611.85,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2024,
+        "k_datu": "2024-12-31",
+        "ucty": [
+          "231",
+          "236",
+          "241",
+          "244",
+          "245"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 129002501.06,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "231",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.11.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 19165594.5,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "236",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.12.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "241",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 100000000.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "244",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 1598516.29,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "245",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.5.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "dluh": {
+      "soucet": {
+        "hodnota": 0.0,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2024,
+        "k_datu": "2024-12-31",
+        "ucty": [
+          "281",
+          "283",
+          "289",
+          "322",
+          "326",
+          "362",
+          "451",
+          "452",
+          "453",
+          "456",
+          "457"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "281",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "283",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "289",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "322",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.6.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "326",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "362",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.27.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "451",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "452",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.2.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "453",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "456",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.5.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2024,
+          "k_datu": "2024-12-31",
+          "ucet": "457",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.6.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "poznamky": [],
+    "zdroj": {
+      "nazev": "Monitor státní pokladny, Rozvaha, období 12/2024",
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/2024_12_Data_CSUIS_ROZV.zip",
+      "sada": "https://monitor.statnipokladna.gov.cz/api/opendata/monitor/Rozvaha/2024_12_Data_CSUIS_ROZV",
+      "sha256_zip": "63bbf2b0fcd400dbf5c0e9d8efab668fa01da8306ab6bdc7595a312cb76ff56a",
+      "stazeno": "2026-12-24",
+      "soubor": "raw/rozvaha/2024.csv"
+    },
+    "jistota": "dolozeno",
+    "overeni": "dolozeno"
+  },
+  {
+    "id": "majetek-2025",
+    "rok": 2025,
+    "k_datu": "2025-12-31",
+    "ico": "00247618",
+    "aktiva_celkem": {
+      "hodnota": 3833286404.12,
+      "mena": "Kč",
+      "s_dph": null,
+      "druh": "zustatek_rozvahy",
+      "rok": 2025,
+      "k_datu": "2025-12-31",
+      "ucet": "-",
+      "strana": "aktiva",
+      "polozka_vykazu": "AKTIVA",
+      "sloupec": "ZU_AONET (netto)"
+    },
+    "stavby": {
+      "netto": {
+        "hodnota": 3125306374.14,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2025,
+        "k_datu": "2025-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AONET (netto)"
+      },
+      "brutto": {
+        "hodnota": 4423740019.55,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2025,
+        "k_datu": "2025-12-31",
+        "ucet": "021",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.3.",
+        "sloupec": "ZU_AOBTTO (brutto)"
+      }
+    },
+    "pozemky": {
+      "netto": {
+        "hodnota": 204022785.48,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2025,
+        "k_datu": "2025-12-31",
+        "ucet": "031",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.1.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "nedokonceny_majetek": {
+      "netto": {
+        "hodnota": 29525157.4,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2025,
+        "k_datu": "2025-12-31",
+        "ucet": "042",
+        "strana": "aktiva",
+        "polozka_vykazu": "A.II.8.",
+        "sloupec": "ZU_AONET (netto)"
+      }
+    },
+    "penize_na_uctech": {
+      "soucet": {
+        "hodnota": 181819230.13,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2025,
+        "k_datu": "2025-12-31",
+        "ucty": [
+          "231",
+          "236",
+          "241",
+          "244",
+          "245"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 97701967.21,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "231",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.11.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 42467770.63,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "236",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.12.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "241",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 40000000.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "244",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 1649492.29,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "245",
+          "strana": "aktiva",
+          "polozka_vykazu": "B.III.5.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "dluh": {
+      "soucet": {
+        "hodnota": 0.0,
+        "mena": "Kč",
+        "s_dph": null,
+        "druh": "zustatek_rozvahy",
+        "rok": 2025,
+        "k_datu": "2025-12-31",
+        "ucty": [
+          "281",
+          "283",
+          "289",
+          "322",
+          "326",
+          "362",
+          "451",
+          "452",
+          "453",
+          "456",
+          "457"
+        ],
+        "sloupec": "ZU_AONET (netto)",
+        "vypocet": "součet částek v poli `ucty` (počítá kód)"
+      },
+      "ucty": [
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "281",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "283",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "289",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.4.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "322",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.6.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "326",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.9.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "362",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.III.27.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "451",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.1.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "452",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.2.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "453",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.3.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "456",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.5.",
+          "sloupec": "ZU_AONET (netto)"
+        },
+        {
+          "hodnota": 0.0,
+          "mena": "Kč",
+          "s_dph": null,
+          "druh": "zustatek_rozvahy",
+          "rok": 2025,
+          "k_datu": "2025-12-31",
+          "ucet": "457",
+          "strana": "pasiva",
+          "polozka_vykazu": "D.II.6.",
+          "sloupec": "ZU_AONET (netto)"
+        }
+      ]
+    },
+    "poznamky": [],
+    "zdroj": {
+      "nazev": "Monitor státní pokladny, Rozvaha, období 12/2025",
+      "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/Rozvaha/2025_12_Data_CSUIS_ROZV.zip",
+      "sada": "https://monitor.statnipokladna.gov.cz/api/opendata/monitor/Rozvaha/2025_12_Data_CSUIS_ROZV",
+      "sha256_zip": "80658386aff7e4254b5c5c3ba993a3fb409e29b1258f00a592e7aac94f3aa844",
+      "stazeno": "2026-12-24",
+      "soubor": "raw/rozvaha/2025.csv"
+    },
+    "jistota": "dolozeno",
+    "overeni": "dolozeno"
+  }
+]

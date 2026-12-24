@@ -41,6 +41,7 @@ from pipeline import mapa as modul_mapa
 from pipeline import mista as modul_mista
 from pipeline import prehled as modul_prehled
 from pipeline import rozpocet as modul_rozpocet
+from pipeline import rozvaha as modul_rozvaha
 from pipeline import rozpocet_akce as modul_rozpocet_akce
 from pipeline import rozpocet_zmeny as modul_rozpocet_zmeny
 from pipeline import schvaleni as modul_schvaleni
@@ -436,11 +437,14 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     chyby += (chyby_z + modul_rozpocet_zmeny.zkontroluj(rozpocet_zmeny, koren)
               + modul_rozpocet_zmeny.porovnej_s_usnesenimi(rozpocet_zmeny, rozpoctova_opatreni))
     modul_rozpocet_zmeny.doplnit_rozpocet(rozpocet, rozpocet_zmeny)
+    # majetek, peníze na účtech a dluh z rozvahy Monitoru (#456; bez AI, součty počítá kód)
+    majetek, chyby_m = modul_rozvaha.nacti(koren)
+    chyby += chyby_m + modul_rozvaha.zkontroluj(majetek)
     # smlouvy, od kterých město odstoupilo: registr to neukazuje, doklad je v zápisu
     chyby += modul_ukoncene_smlouvy.dopln(koren, smlouvy, manifest)
     vystup = {"jednani": jednani, "usneseni": usneseni, "hlasovani": hlasovani, "zakazky": zakazky,
               "smlouvy": smlouvy, "rozpoctova_opatreni": rozpoctova_opatreni, "rozpocet": rozpocet,
-              "rozpocet_zmeny": rozpocet_zmeny,
+              "rozpocet_zmeny": rozpocet_zmeny, "majetek": majetek,
               "dotace": dotace}
     # projektové karty: ručně spravované data/projekty/*.yaml + vazby na výstupy výše
     vystup["projekty"], chyby_p = modul_projekty.sestav(koren, vystup)

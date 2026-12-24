@@ -79,6 +79,9 @@ Pilot karet investic (#88): YAML obsahuje jen identitu akce – `id`, `nazev`, `
 Jeden ověřitelný krok projektu nebo téma, které zatím nemá potvrzenou vazbu na projekt.
 `id`, `projekt_id` (null, není-li vazba potvrzena) + `jistota`, `datum` + `druh_data`, `typ` (projednano / navrzeno / doporuceno / rozhodnuto / soutez_vyhlasena / smlouva_uzavrena / dodatek / zahajeni / prubezna_informace / dokonceni / jine), `nazev`, `co_rika_zdroj`, `shrnuti` + `shrnuti_ai`, `vysledek`, `zdroje` (usnesení, smlouvy, zakázky – ID), `citace[]`, `overeni`
 
+### majetek (rozvaha města, #456)
+Výstup `data/majetek.json` (`pipeline/rozvaha.py`, zdroj `raw/rozvaha/`): jeden záznam za rok 2021–2025 (stav k 31. 12.). `id`, `rok`, `k_datu`, `ico`, `aktiva_celkem`, `stavby` {`netto`, `brutto`}, `pozemky` {`netto`}, `nedokonceny_majetek` {`netto`}, `penize_na_uctech` {`soucet`, `ucty[]`}, `dluh` {`soucet`, `ucty[]`}, `poznamky[]`, `zdroj` {`url`, `sada`, `sha256_zip`, `stazeno`, `soubor`}, `jistota`, `overeni`. Částka: `hodnota` (Kč; `null` = výkaz řádek neobsahuje, není to nula), `mena`, `s_dph: null`, `druh: zustatek_rozvahy`, `rok`, `k_datu`, `ucet`, `strana` (aktiva / pasiva), `polozka_vykazu` (např. A.II.3.), `sloupec` (`ZU_AONET (netto)` / `ZU_AOBTTO (brutto)`), u chybějícího řádku `poznamka`. `soucet`: `hodnota` (`null`, když chybí kterýkoli řádek), `ucty`, `vypocet`. Peníze a dluh se vypisují po účtech, součet počítá kód.
+
 ### ukazatel (datový přehled)
 `id`, `nazev`, `hodnota` (číslo nebo řada), `jednotka`, `obdobi`, `definice`, `vypocet` (skript), `zdroj`, `zkontrolovano`, `srovnatelnost`
 
