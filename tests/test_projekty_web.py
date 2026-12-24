@@ -235,7 +235,7 @@ def test_stare_adresy_rozpoctu_a_cisel_vedou_na_penize(web):
         assert "Dodatky, co zdražují nebo mění termín" in dom and "Cena probíhajících akcí" in dom
         assert "Investice v rozpočtu" in dom and "Smlouvy, zakázky a dotace" in dom
     dom = _karty(_otevri(web + "/penize")[1])
-    assert "Kolik Třeboň investuje proti podobným obcím" in dom and dom.count('class="otz"') == 5 + 4 + 3   # na obyvatele, běžné a celkové příjmy
+    assert "Kolik Třeboň investuje proti podobným obcím" in dom and dom.count('class="otz"') == 5 + 2 + 3   # na obyvatele, běžné (bez nájmu lázní) a celkové příjmy
     # přepínač na obyvatele / běžné příjmy / celkové příjmy ukáže vždy právě jeden základ
     assert re.findall(r'data-srov="([^"]*)"(?! hidden)', dom) == [""]
     for zaklad in ("sluzby-bezne-prijmy", "sluzby-celkove-prijmy"):
