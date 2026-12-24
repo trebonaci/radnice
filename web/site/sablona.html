@@ -965,7 +965,7 @@ function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.
    <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(i.median,max)}%"></i><b>${naOb(i.median)}</b></div>
    <p>Celkem ${kc(i.celkem)}. Je to ${i.poradi}. nejvyšší částka na obyvatele z ${kdo}.</p>${otazkaPen(i.otazka)}</div>
   <div class="por-2"><div class="por-k"><h3>Investice podle let</h3>${sloupce(i,i.roky.map(r=>({nazev:String(r.rok),hodnota:r.hodnota})),kc)}</div>
-   <div class="por-k"><h3>Na co peníze šly</h3>${sloupce(i,i.oblasti,kc)}<p class="pozn">„Všechno ostatní“ jsou investice mimo těchto ${i.oblasti.length-1} oblastí, například do bydlení, vodovodů nebo městských budov.</p></div></div>
+   <div class="por-k"><h3>Na co peníze šly</h3>${sloupce(i,i.oblasti,kc)}<p class="pozn">„Všechno ostatní“ jsou investice mimo těchto ${i.oblasti.length-1} oblastí. Podrobnější rozpad tu nemáme.</p></div></div>
   ${zdrojUk(i)}
   <h2 class="por-h">Kolik stojí provoz služeb</h2><p class="pozn">Kč na obyvatele v roce ${do_}. Porovnáváme s prostřední hodnotou ${kdo}.</p>
   <ul class="por-s">${s.hodnota.map(r=>{const m=Math.max(r.hodnota,r.median);return `<li class="o-${esc(r.okruh)}"><h3>${esc(r.nazev)}</h3>

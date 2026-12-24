@@ -732,7 +732,7 @@
       }
     ],
     "otazka": "Kolik z toho zaplatily dotace a kolik bude stát provoz nových staveb?",
-    "definice": "Skutečné kapitálové výdaje města za roky 2021 až 2025, vydělené počtem obyvatel k 1. 1. 2025.",
+    "definice": "Skutečné kapitálové výdaje města za roky 2021 až 2025, vydělené počtem obyvatel k 1. 1. 2025. DPH: ve výkazech neuvedeno.",
     "vypocet": "pipeline/srovnani_obci.py:sestav",
     "srovnatelnost": "Investice městských společností tu nejsou. Vysoká částka sama neříká, jestli byly peníze vynaložené dobře."
   },
@@ -855,7 +855,7 @@
       "od": "2025-01-01",
       "do": "2025-12-31"
     },
-    "definice": "Skutečné běžné výdaje města v roce 2025, vydělené počtem obyvatel k 1. 1. 2025. Příjmy, například poplatky za odpad, odečtené nejsou.",
+    "definice": "Skutečné běžné výdaje města v roce 2025, vydělené počtem obyvatel k 1. 1. 2025. Příjmy, například poplatky za odpad, odečtené nejsou. DPH: ve výkazech neuvedeno.",
     "vypocet": "pipeline/srovnani_obci.py:sestav",
     "srovnatelnost": "Obce si služby zajišťují různě, někde je platí městská firma nebo jiná organizace mimo rozpočet. Vyšší výdaj neznamená lepší službu a nižší neznamená úsporu."
   }
