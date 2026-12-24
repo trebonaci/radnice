@@ -24,16 +24,16 @@ function osaRadek(e) {
   const hotovo = e.stav === "hotovo", puvodni = h.useky[h.useky.length-1], od = h.useky[0].od;
   // konec hotové akce jen z doloženého dokončení nebo ukončení plnění, nikdy z data posledního dokladu
   const konec = !hotovo ? null : (e.typ === "investice" && dokladHotovo(e.p)?.datum) || (puvodni.konec_jistota !== "posledni_doklad" && puvodni.do) || null;
-  const useky = hotovo ? h.useky.map(u => u.otevreno ? { ...u,do: konec && konec > u.od ? konec : u.od,otevreno: false } : u) : h.useky;
+  const useky = hotovo ? h.useky.map(u => u.otevreno ? { ...u,do: konec && konec > u.od ? konec : u.od,otevreno: false,neznamy: !konec } : { ...u,neznamy: !konec && u === puvodni }) : h.useky;
   const posledni = useky[useky.length-1], plan = posledni.otevreno ? posledni.planovany_konec : null;
   // data fází jsou data dokladů: podpis smlouvy na stavbu nedokládá, kdy se začalo stavět
   const popis = hotovo ? (posledni.faze === "stavba" ? "Smlouva " + dat(posledni.od) + ", hotovo" : "Hotovo") + (konec ? " " + dat(konec) : ", datum neznáme") :
-    e.stav === "pripravuje" ? "V přípravě " + osaDelka(od,DNES) :
+    e.stav === "pripravuje" ? "V přípravě nejméně " + osaDelka(od,DNES) :
     posledni.faze !== "stavba" ? "Běží nejméně od " + dat(od) :
     plan?.datum && plan.datum < DNES ? "Termín " + dat(plan.datum) + " uplynul, ukončení nezapsané" :
     "Smlouva " + dat(posledni.od) + (plan?.datum ? ", termín " + dat(plan.datum) : plan ? ", termín určen lhůtou" : ", termín neznáme");
   return { e, useky, od, konec, popis, plan: plan?.datum || null,
-    doklady: e.stav === "pripravuje" ? [...new Set(h.milniky.map(m => m.datum).filter(Boolean))] : [] };
+    doklady: e.typ === "zasobnik" && e.stav === "pripravuje" ? [...new Set(h.milniky.map(m => m.datum).filter(Boolean))] : [] };
 }
 
 function osaObdobi(radky) {
@@ -50,7 +50,7 @@ function osaPruhy(r, x) {
   let html = r.useky.map(u => {
     const b = u.do || DNES;
     if (x(b) <= 0) return "";
-    return usek("u-" + u.faze + (x(u.od) < 0 ? " zleva" : "") + (u.otevreno ? " otevreny" : ""),u.od,b).replace(/left:-[\d.]+%;width:[\d.]+%/,'left:0;width:' + x(b).toFixed(2) + '%');
+    return usek("u-" + u.faze + (x(u.od) < 0 ? " zleva" : "") + (u.otevreno || u.neznamy ? " otevreny" : ""),u.od,b).replace(/left:-[\d.]+%;width:[\d.]+%/,'left:0;width:' + x(b).toFixed(2) + '%');
   }).join("");
   html += r.doklady.filter(d => x(d) >= 0).map(d => '<i class="osa-d" style="left:' + x(d).toFixed(2) + '%"></i>').join("");
   if (r.plan) {
@@ -71,8 +71,8 @@ function osaZdroj(e) {
 }
 
 function osaPrehled(r) {      // obsah bubliny a popis pro čtečku
-  return r.useky.map(u => OSA_FAZE[u.faze] + ": " + dat(u.od) + (u.do ? " až " + dat(u.do) : ", trvá"))
-    .concat(r.plan ? ["Termín podle smlouvy: " + dat(r.plan)] : [],r.doklady.length ? ["Dokladů o přípravě: " + r.doklady.length] : []);
+  return r.useky.map(u => OSA_FAZE[u.faze] + ": " + dat(u.od) + (u.neznamy ? ", konec neznáme" : u.do ? " až " + dat(u.do) : ", trvá"))
+    .concat(r.plan ? ["Termín podle smlouvy: " + dat(r.plan)] : []);
 }
 
 // hotové položky zásobníku harmonogram nekreslí, ale doklady mají
@@ -81,8 +81,7 @@ const osaHotovyZasobnik = r => r.e.typ === "zasobnik" && r.e.stav === "hotovo";
 function osaHtml(items) {
   const vsechny = items.map(osaRadek), radky = vsechny.filter(r => r.useky.length);
   if (!items.length) return pjSeznam(items);
-  if (!radky.length) return '<p>U těchto projektů nemáme doložené, kdy začaly. Najdete je v seznamu.</p>';
-  const { od, konec } = osaObdobi(radky), a = osaDen(od), sirka = osaDen(konec) - a;
+  const { od, konec } = radky.length ? osaObdobi(radky) : { od: DNES.slice(0,4) + "-01-01", konec: osaMesic(+DNES.slice(0,4)+1,0) }, a = osaDen(od), sirka = osaDen(konec) - a;
   const x = d => 100 * (osaDen(d) - a) / sirka;
   const carky = [];
   for (let rok = +od.slice(0,4); rok <= +konec.slice(0,4); rok++) for (const m of [0,3,6,9]) {
@@ -114,13 +113,14 @@ function osaHtml(items) {
     const s = vse.filter(r => r.useky.length && !drive.includes(r)).sort(poradi[stav]), bez = vse.filter(r => !r.useky.length);
     if (!vse.length) return "";
     const n = OSA.cele.has(stav) ? s.length : Math.min(OSA_KROK,s.length), d = drive.filter(r => r.e.stav === stav).length;
-    return '<section class="osa-s"><h2>' + nazev + ' <span>' + vse.length + '</span></h2><ul>' + s.slice(0,n).map(radek).join("") + '</ul>' +
+    return '<section class="osa-s"><h2>' + nazev + ' <span>' + vse.length + '</span></h2>' + (s.length ? '<ul>' + s.slice(0,n).map(radek).join("") + '</ul>' : '') +
       (s.length > n ? '<p class="vic"><button type="button" class="tl" data-osa-cele="' + stav + '">Zobrazit všech ' + s.length + '</button></p>' : '') +
       (d ? '<p class="pozn">' + (d === 1 ? "1 projekt skončil" : d < 5 ? d + " projekty skončily" : d + " projektů skončilo") + ' před rokem ' + od.slice(0,4) + '. Ukáže je volba Celé období.</p>' : '') +
       [[bez.filter(r => !osaHotovyZasobnik(r)), "Bez doloženého začátku"], [bez.filter(osaHotovyZasobnik), "Hotovo, na ose je nezobrazujeme"]].filter(([l]) => l.length).map(([l, nadpis]) =>
         '<p class="pozn">' + nadpis + ': ' + l.map(r => { const o = osaOdkaz(r.e), t = esc(rozepis(r.e.p.nazev));
         return '<span data-osa="' + r.e.typ + "/" + esc(r.e.id) + '">' + (o ? '<a href="' + esc(o) + '">' + t + '</a>' : t) + '</span>'; }).join(", ") + '.</p>').join("") + '</section>';
   }).join("");
+  if (!radky.length) return '<div class="osa">' + skupiny + '</div>';
   const volba = (v, t) => '<button type="button" data-osa-obdobi="' + v + '" class="' + (OSA.vse === Boolean(v) ? "on" : "") + '" aria-pressed="' + (OSA.vse === Boolean(v)) + '">' + t + '</button>';
   return '<div class="osa" style="--mrizka:' + mrizka + '"><div class="osa-ovl"><div class="chips" role="group" aria-label="Období">' + volba("","Od roku " + (+DNES.slice(0,4)-1)) + volba("1","Celé období") + '</div>' +
     '<ul class="osa-legenda" aria-label="Legenda"><li><i class="osa-u u-priprava"></i>Příprava</li><li><i class="osa-u u-soutez"></i>Výběr dodavatele</li><li><i class="osa-u u-stavba"></i>Stavba</li>' +

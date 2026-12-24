@@ -158,6 +158,14 @@ def test_casova_osa_netvrdi_vic_nez_doklady(web):
             assert re.search(rf'data-osa="investice/{re.escape(h["id"])}".*?ukončení nezapsané', dom, re.S)
 
 
+def test_casova_osa_bez_useku_vypise_projekty_jmenem(web):
+    """Posudek #465: hotová položka zásobníku začátek doložený má, jen se na ose nekreslí."""
+    d, dom = _otevri(web + "/projekty?osa=1&q=" + quote("Chmelnici"))
+    dom = _karty(dom)
+    assert d["osa"] == "zasobnik/mk-na-chmelnici" and "Hotovo, na ose je nezobrazujeme" in dom
+    assert "Bez doloženého začátku" not in dom and "osa-hlava" not in dom
+
+
 def test_zmena_filtru_v_mape_zmeni_mapu(web):
     mapa, _ = _otevri(web + "/projekty?mapa=1", vyber="pstav:hotovo")
     seznam, _ = _otevri(web + "/projekty?stav=hotovo", vse=1)
