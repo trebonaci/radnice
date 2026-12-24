@@ -898,7 +898,7 @@ function pjSeznam(r){
 // filtry jsou jen v adrese: stará i nová adresa nastaví přesně svůj výběr, nic se nepřenáší z jiné stránky
 function pjAdresa(){const q=new URLSearchParams();
   if(PF.stav)q.set("stav",PF.stav);if(PF.po)q.set("po-terminu","1");if(PF.mapa)q.set("mapa","1");if(PF.osa)q.set("osa",OSA.vse?"vse":"1");if(PF.hledat)q.set("q",PF.hledat);
-  const k=new URLSearchParams(location.search).get("kreslit");if(k!==null)q.set("kreslit",k);
+  const k=new URLSearchParams(location.search).get("kreslit");if(k!==null&&PF.mapa)q.set("kreslit",k);
   const s=q.toString();return "/projekty"+(FO.okruh?"/"+FO.okruh:"")+(s?"?"+s:"");}
 function projekty(el){
   const q=new URLSearchParams(location.search);
