@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 from statistics import median
 
-from pipeline.zdroje.vydaje_obci import ICO, URL_FIN
+from pipeline.zdroje.vydaje_obci import ICO, URL_FIN, URL_OBYVATEL
 
 CELKEM = "celkove_bezne"
 # název, okruh (barva na webu)
@@ -29,12 +29,10 @@ OTAZKY = {
 }
 
 
-def _zdroj(roky: list[int], obyvatel_k: str) -> list[dict]:
-    """Konkrétní zdroje vstupů: roční výkazy FIN 2-12 M a přebraný soubor s počty obyvatel."""
-    vykazy = [{"nazev": f"Monitor státní pokladny, výkaz FIN 2-12 M za rok {r} (výdaje obcí)", "url": URL_FIN.format(rok=r)} for r in roky]
-    return vykazy + [{"nazev": f"Počty obyvatel obcí k {obyvatel_k}, převzato ze souboru rozpocty-obci/data.json (repozitář trebonaci/web, "
-                               "viz raw/vydaje_obci/manifest.json); konkrétní soubor Českého statistického úřadu zatím není doložen",
-                      "url": "https://github.com/trebonaci/web/blob/main/rozpocty-obci/data.json"}]
+def _zdroj(roky: list[int]) -> list[dict]:
+    """Konkrétní zdroje vstupů: roční výkazy FIN 2-12 M a datová sada počtu obyvatel."""
+    return [{"nazev": f"výkaz FIN 2-12 M za rok {r} (Monitor státní pokladny)", "url": URL_FIN.format(rok=r)} for r in roky] + \
+        [{"nazev": "počty obyvatel, sada OBY02A (Český statistický úřad)", "url": URL_OBYVATEL}]
 
 
 def nacti(koren: Path) -> dict | None:
@@ -58,7 +56,7 @@ def sestav(d: dict | None) -> list[dict]:
     obce, roky = d["obce"], d["roky"]
     t = next(o for o in obce if o["ico"] == ICO)
     spolecne = {"skupina": {"od": d["od_obyvatel"], "do": d["do_obyvatel"], "obci": len(obce)}, "obyvatel": t["obyvatel"],
-                "zdroj": _zdroj(roky, d.get("obyvatel_k") or f"{roky[-1]}-01-01"), "zkontrolovano": None,
+                "zdroj": _zdroj(roky), "zkontrolovano": None,
                 "overeni": "navrh", "jistota": "naše propojení", "jednotka": "Kč na obyvatele", "druh": "skutecnost", "s_dph": None}
     inv = _srovnani(sum(t["investice"][CELKEM]) / t["obyvatel"], [sum(o["investice"][CELKEM]) / o["obyvatel"] for o in obce])
     celkem = sum(t["investice"][CELKEM])

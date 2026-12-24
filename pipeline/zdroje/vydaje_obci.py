@@ -19,6 +19,8 @@ ICO = "00247618"
 OD_OBYVATEL, DO_OBYVATEL, LET = 5000, 9999, 5
 URL_FIN = "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/{rok}_12_Data_CSUIS_FINM.zip"
 
+URL_OBYVATEL = "https://data.csu.gov.cz/opendata/sady/OBY02A/distribuce/csv"   # stejná sada jako tools/rozpocty_populace.py ve webu
+
 
 def vyber(data: dict) -> dict:
     """Obce velikostní skupiny: kapitálové výdaje za posledních pět let a běžné výdaje posledního roku (Kč)."""
@@ -52,8 +54,10 @@ def main() -> int:
     adresar.mkdir(parents=True, exist_ok=True)
     text = json.dumps(vysledek, ensure_ascii=False, separators=(",", ":")).replace('{"ico"', '\n{"ico"') + "\n"
     (adresar / "obce.json").write_text(text, encoding="utf-8")
+    populace = json.loads((zdroj.parent / "populace.json").read_bytes())
     manifest = {"zdroj": "trebonaci/web:rozpocty-obci/data.json", "zdroj_sha256": hashlib.sha256(obsah).hexdigest(),
                 "zdroj_vytvoren": data["meta"]["generated"], "vykazy": [URL_FIN.format(rok=r) for r in vysledek["roky"]],
+                "obyvatele": URL_OBYVATEL, "obyvatele_sha256": populace["csu_sha256"],
                 "obci": len(vysledek["obce"]), "sha256": hashlib.sha256(text.encode()).hexdigest(), "pripraveno": date.today().isoformat()}
     (adresar / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(vysledek['obce'])} obcí, roky {vysledek['roky'][0]}–{vysledek['roky'][-1]}")

@@ -133,7 +133,7 @@ table.t{width:100%;border-collapse:collapse;font-size:15px}
 h1.st{font:800 clamp(28px,4vw,40px)/1.1 var(--font);letter-spacing:-.02em;margin:4px 0 12px}
 h1:focus{outline:none}
 /* Třeboň a podobně velké obce */
-#pen-obce{margin:44px 0}.por-h{margin-top:40px}
+#pen-obce,#pen-majetek{margin:44px 0}.por-h{margin-top:40px}
 .por-inv,.por-k,.por-s li{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:20px 22px}
 .por-inv{background:var(--tma);border-color:var(--tma);color:#fff;margin:18px 0}
 .por-inv p{margin:14px 0 0;max-width:70ch}.por-inv .por-hl{margin:0 0 14px;font-size:17px}.por-hl b{display:block;font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -142,8 +142,11 @@ h1:focus{outline:none}
 .por-r.jine i{background:#8fa3aa}.por-r.jine b{font-weight:500}
 .por-inv .por-r i{background:var(--zel);height:22px}.por-inv .por-r.jine i{background:#8fa3aa}
 .por-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.por-k h3,.por-s h3{font-size:18px;margin:0 0 10px}
-.por-k .sl li{grid-template-columns:minmax(0,150px) minmax(0,1fr) 100px}
+.por-k .sl li{grid-template-columns:minmax(0,150px) minmax(0,1fr) 112px}
 .por-s{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.por-s li{border-left:6px solid var(--ok)}
+.por-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}.por-4 .por-k{border-top:6px solid var(--modra)}
+.por-4 span,.por-4 small{display:block;font-size:14px;line-height:1.4;color:var(--mid)}.por-4 b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.por-4{grid-template-columns:1fr 1fr}}@media(max-width:420px){.por-4{gap:10px}.por-4 .por-k{padding:14px 12px}.por-4 b{font-size:20px}}
 .otz{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--plocha);color:var(--ink);font-size:15px}
 @media(max-width:760px){.por-2,.por-s{grid-template-columns:minmax(0,1fr)}.por-inv,.por-k,.por-s li{padding:18px 16px}.por-r{grid-template-columns:96px minmax(0,1fr) 84px;font-size:14px;gap:4px 8px}.por-k .sl li{grid-template-columns:minmax(0,1fr) auto}}
 .uk button:focus-visible{outline:3px solid var(--blue-light)}
@@ -435,6 +438,7 @@ const OKN=Object.fromEntries(OK.map(o=>[o.id,o]));
 const FO={okruh:""};
 const HARM=__HARMONOGRAM__;
 const U=__UKAZATELE__;
+const MAJ=__MAJETEK__;   // majetek, účty a dluh po letech z rozvahy (#456)
 const R=__ROZHODNUTI__;   // seznam Rozhodnutí (#433), web/zpravy.py:rozhodnuti_pro_web
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const kc=v=>v==null?"–":Math.abs(v)>=1e6?(v/1e6).toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" mil. Kč":new Intl.NumberFormat("cs-CZ",{maximumFractionDigits:0}).format(v)+" Kč";
@@ -972,11 +976,20 @@ function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.
    <div class="por-r"><span>Třeboň</span><i style="width:${pct(r.hodnota,m)}%"></i><b>${naOb(r.hodnota)}</b></div>
    <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(r.median,m)}%"></i><b>${naOb(r.median)}</b></div>${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>
   ${zdrojUk(s)}</section>`;}
+function majetekMesta(){const m=MAJ[MAJ.length-1];if(!m)return "";
+  const dluhy=MAJ.filter(x=>x.dluh>0);
+  const dl=(k,nazev,pozn)=>m[k]==null?"":`<div class="por-k"><span>${nazev}</span><b>${kc(m[k])}</b><small>${pozn}</small></div>`;
+  return `<section id="pen-majetek"><h2>Co město vlastní a kolik dluží</h2><p class="pozn">Stav k ${dat(m.k_datu)}. Město bez svých společností a organizací, ty mají vlastní účetnictví.</p>
+  <div class="por-4">${dl("dluh","Dluh",dluhy.length?`naposledy na konci roku ${dluhy[dluhy.length-1].rok}: ${kc(dluhy[dluhy.length-1].dluh)}`:"úvěry, půjčky a dluhopisy")}${dl("ucty","Peníze na účtech","včetně fondů")}${dl("stavby","Budovy, silnice a sítě","účetní hodnota po odpisech")}${dl("pozemky","Pozemky","účetní hodnota, ne tržní cena")}</div>
+  <div class="por-2"><div class="por-k"><h3>Peníze na účtech na konci roku</h3>${sloupce(m,MAJ.filter(x=>x.ucty!=null).map(x=>({nazev:String(x.rok),hodnota:x.ucty})),kc)}</div>
+   <div class="por-k"><h3>Hodnota budov, silnic a sítí</h3>${sloupce(m,MAJ.filter(x=>x.stavby!=null).map(x=>({nazev:String(x.rok),hodnota:x.stavby})),kc)}</div></div>
+  <p class="pozn">Do dluhu počítáme úvěry, půjčky, dluhopisy a směnky, ne běžné faktury a přijaté zálohy. DPH: ve výkazech neuvedeno. Zdroj: ${MAJ.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">rozvaha ${x.rok}</a>`).join(", ")} (Monitor státní pokladny).</p></section>`;}
 function penize(){
   const c=KPI.cena_probihajicich;
-  return `<h1 class="st" tabindex="-1">Peníze</h1><p class="pozn" style="font-size:15px;max-width:62ch">Kolik město plánuje na investice, jak je na tom proti podobným obcím, které akce se zdražily nebo posunuly a co je ve smlouvách, zakázkách a dotacích. Částky různých druhů (rozpočet, smluvní cena, dodatek) nesčítáme; u každé píšeme, co znamená a zda je s DPH.</p>
+  return `<h1 class="st" tabindex="-1">Peníze</h1><p class="pozn" style="font-size:15px;max-width:62ch">Kolik město plánuje na investice, jak je na tom proti podobným obcím, co vlastní a dluží, které akce se zdražily nebo posunuly a co je ve smlouvách, zakázkách a dotacích. Částky různých druhů (rozpočet, smluvní cena, dodatek) nesčítáme; u každé píšeme, co znamená a zda je s DPH.</p>
   <section id="pen-rozpocet">${investice(INV)}</section>
   ${podobneObce()}
+  ${majetekMesta()}
   <section id="pen-dodatky">${dodatkyZmeny()||`<h2>Dodatky, co zdražují nebo mění termín</h2><p class="pozn">Teď tu není žádná akce, u které by dodatek zvýšil cenu nebo posunul termín.</p>`}</section>
   <section id="pen-smlouvy"><h2>Smlouvy, zakázky a dotace</h2>
   <div class="kpis ak-kpi"><div class="kpi"><span>Cena probíhajících akcí</span><b>${kc(c.castka)}</b><small>podle smluv, s DPH · ${c.akci_s_cenou} z ${c.akci} akcí${c.neuplnych?`, u ${c.neuplnych} je součet jen známých částek`:""}</small></div></div>
