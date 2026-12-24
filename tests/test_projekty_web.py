@@ -29,11 +29,23 @@ PO = """<script>{
   const ids=s=>[...document.querySelectorAll(s)].map(e=>e.dataset.pid||e.dataset.gisProject).join(" ");
   const d=document.body.dataset;
   d.url=location.pathname+location.search; d.stav=vybrano("pstav"); d.okruh=vybrano("pokruh"); d.zobr=stisk("pzobr");
+  d.osa=[...document.querySelectorAll("[data-osa]")].map(e=>e.dataset.osa).join(" ");
   d.seznam=ids(".psez>li"); d.mapa=ids(".gis-list [data-gis-project]");
   d.fokus=[...document.querySelectorAll(".psez>li")].indexOf(document.activeElement);
   // bez=1: mapa se nenačte, projekt ze seznamu přesto ukáže kartu s odkazem
   if(T.get("bez")) setTimeout(()=>{document.querySelector(".gis-row").click();
     const k=document.querySelector(".gis-card");d.karta=k.offsetHeight>0&&k.querySelector(".gis-detail")?"ano":"ne";},1500);
+  // osabez=1: hotové akce bez doloženého data dokončení osu neshodí a datum se nevymyslí
+  if(T.get("osabez")){const h=projektySeznam().filter(e=>e.typ==="investice"&&e.stav==="hotovo").slice(0,3);
+    h.forEach((e,i)=>{e.p.dokonceni=e.p.ukonceni_plneni=null;const r=HARM.find(x=>x.id===e.id);
+      r.useky=i<2?[{faze:"priprava",od:"2026-03-01",do:null,otevreno:true}]:[{faze:"stavba",od:"2026-03-01",do:"2026-05-01",otevreno:false,konec_jistota:"posledni_doklad"}];});
+    const x=osaHtml(h);d.delky=[["2026-10-29","2026-12-24"],["2026-12-08","2026-12-24"],["2025-01-31","2026-12-24"],["2024-12-24","2026-12-24"],["2026-01-31","2026-02-28"]].map(v=>osaDelka(...v)).join("|");
+    d.neznama=x.split("datum neznáme").length-1;d.fajfek=x.split('class="osa-h" style').length-1;}
+  // lom=1: popisky u částek a štítky, jejichž text zabírá víc řádků (na šířce telefonu)
+  if(T.get("lom")){while(document.querySelector("[data-pvic],[data-rvic]"))document.querySelector("[data-pvic],[data-rvic]").click();
+    const m=document.querySelectorAll(".psez .c small,.zpr .cena>*,.psez .pill,.zpr .pill,.psez .obl,.por-s th,.por-4 small,.por-4 b");d.merenych=m.length;d.sirka=innerWidth;
+    d.lom=[...m].filter(e=>{const r=document.createRange();r.selectNodeContents(e);const q=[...r.getClientRects()].filter(x=>x.width>2);
+      return q.length>1&&q[q.length-1].top-q[0].top>8||q.some(x=>x.right>innerWidth);}).map(e=>e.textContent).join("|");}
   if(T.get("kotva")) d.kotvy=JSON.stringify([{type:"MultiPoint",coordinates:[[14.7,49],[14.8,49.1]]},
     {type:"GeometryCollection",geometries:[{type:"Point",coordinates:[14.7,49]},{type:"LineString",coordinates:[[14.7,49],[14.8,49]]}]}].map(gisKotva));
   // gis=1: klepne na každý samostatný bod a ověří, že střed žádné značky nic nezakrývá
@@ -76,10 +88,10 @@ def web(tmp_path_factory):
     srv.shutdown()
 
 
-def _otevri(url, **test):
+def _otevri(url, okno=None, **test):
     if test:
         url += ("&" if "?" in url else "?") + "&".join(f"{k}={quote(str(v))}" for k, v in test.items())
-    p = subprocess.run([PROHLIZEC, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=5000",
+    p = subprocess.run([PROHLIZEC, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=5000", *([f"--window-size={okno}"] if okno else []),
                         "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",   # bez mapových dlaždic ze sítě
                         "--enable-logging=stderr", "--v=0", "--dump-dom", url],
                        capture_output=True, text=True, timeout=90)
@@ -116,6 +128,46 @@ def test_mapa_ukazuje_totez_co_seznam(web, adresa):
     assert sorted(mapa["mapa"].split()) == sorted(seznam["seznam"].split())
 
 
+@pytest.mark.parametrize("adresa", ["/projekty", "/projekty?stav=pripravuje", "/projekty/doprava_prostor"])
+def test_casova_osa_ukazuje_totez_co_seznam(web, adresa):
+    """Ondřej 24. 12. 2026: třetí zobrazení projektů. Projekt bez doložených dat je v ose uvedený jménem."""
+    seznam, _ = _otevri(web + adresa, vse=1)
+    skupiny = {e.split("/")[0] for e in seznam["seznam"].split()}
+    vse = "|".join(f'[data-osa-cele="{s}"]' for s in ("pripravuje", "hotovo") if s in adresa or "stav=" not in adresa)
+    osa, dom = _otevri(web + adresa + ("&" if "?" in adresa else "?") + "osa=vse", klik=vse)
+    assert osa["zobr"] == "osa" and skupiny
+    assert sorted(osa["osa"].split()) == sorted(seznam["seznam"].split())
+
+
+def test_casova_osa_kresli_faze_a_termin_jen_z_dokladu(web):
+    p = next(h for h in build._json("harmonogram") if h["typ"] == "investice" and h["faze"] == "dokonceno" and len(h["useky"]) == 3)
+    _, dom = _otevri(web + "/projekty?osa=vse&stav=hotovo", klik='[data-osa-cele="hotovo"]')
+    radek = re.search(rf'data-osa="investice/{re.escape(p["id"])}".*?</li>', _karty(dom), re.S).group(0)
+    assert [radek.count(f"osa-u u-{f}") for f in ("priprava", "soutez", "stavba", "plan")] == [1, 1, 1, 0]
+    assert radek.count("osa-h") == 1 and "osa-t" not in radek      # u hotové akce se termín nekreslí
+
+
+def test_casova_osa_netvrdi_vic_nez_doklady(web):
+    """Posudek #465: podpis smlouvy není začátek stavby, hotová akce bez data dokončení nemá fajfku ani datum."""
+    d, dom = _otevri(web + "/projekty?osa=1", osabez=1)
+    assert (d["neznama"], d["fajfek"]) == ("3", "0")
+    assert d["delky"] == "1 měsíc|16 dní|1 rok 10 měsíců|2 roky|28 dní"      # „nejméně“ jen celé uplynulé měsíce
+    dom = _karty(_otevri(web + "/projekty?osa=1")[1])
+    assert "Staví se od" not in dom and "Smlouvy sledujeme" not in dom
+    for h in build._json("harmonogram"):
+        plan = (h["useky"][-1].get("planovany_konec") or {}).get("datum") if h["faze"] == "probiha" else None
+        if plan and plan < "2026-12-20":
+            assert re.search(rf'data-osa="investice/{re.escape(h["id"])}".*?ukončení nezapsané', dom, re.S)
+
+
+def test_casova_osa_bez_useku_vypise_projekty_jmenem(web):
+    """Posudek #465: hotová položka zásobníku začátek doložený má, jen se na ose nekreslí."""
+    d, dom = _otevri(web + "/projekty?osa=1&q=" + quote("Chmelnici"))
+    dom = _karty(dom)
+    assert d["osa"] == "zasobnik/mk-na-chmelnici" and "Hotovo, na ose je nezobrazujeme" in dom
+    assert "Bez doloženého začátku" not in dom and "osa-hlava" not in dom
+
+
 def test_zmena_filtru_v_mape_zmeni_mapu(web):
     mapa, _ = _otevri(web + "/projekty?mapa=1", vyber="pstav:hotovo")
     seznam, _ = _otevri(web + "/projekty?stav=hotovo", vse=1)
@@ -132,8 +184,9 @@ def test_zmena_filtru_v_mape_zmeni_mapu(web):
     ("/mapa", "/projekty?mapa=1", "", "", "mapa"),
     ("/mapa/sport_kultura", "/projekty/sport_kultura?mapa=1", "", "sport_kultura", "mapa"),
     ("/mapa?kreslit=abc", "/projekty?mapa=1&kreslit=abc", "", "", "mapa"),
-    ("/harmonogram", "/projekty", "", "", ""),
-    ("/casova-osa", "/projekty", "", "", ""),
+    ("/harmonogram", "/projekty?osa=1", "", "", "osa"),
+    ("/casova-osa", "/projekty?osa=1", "", "", "osa"),
+    ("/projekty/skoly?osa=vse", "/projekty/skoly?osa=vse", "", "skoly", "osa"),
     ("/priprava-neexistuje", "/projekty?stav=pripravuje", "pripravuje", "", ""),
 ])
 def test_stare_adresy(web, adresa, url, stav, okruh, zobr):
@@ -269,3 +322,12 @@ def test_poloha_s_vice_body_ma_misto_pro_znacku(web):
     d, _ = _otevri(web + "/projekty?mapa=1", kotva=1)
     kotvy = json.loads(d["kotvy"])
     assert kotvy[0] == [49, 14.7] and kotvy[1] == pytest.approx([49, 14.75])
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+@pytest.mark.parametrize("adresa", ["/projekty", "/", "/penize"])
+def test_popisky_u_castek_se_na_telefonu_nelamou(web, adresa):
+    """Ondřej 24. 12. 2026: „cena přípravy podle / smluv“ se lámalo do dvou řádků."""
+    d, _ = _otevri(web + adresa, okno="390,844", lom=1)
+    assert int(d["merenych"]) > 5 and int(d["sirka"]) <= 500
+    assert d["lom"] == ""

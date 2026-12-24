@@ -151,7 +151,7 @@ h1:focus{outline:none}
 .por-s tbody tr{border-top:1px solid var(--line)}.por-s tbody th{text-align:left;white-space:normal}.por-s thead th{color:var(--mid)}.por-s td+td,.por-s th+th{padding-left:14px}.por-s tbody td:nth-child(2){font-weight:700}
 .por-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}.por-4 .por-k{border-top:6px solid var(--modra)}
 .por-4 span,.por-4 small{display:block;font-size:14px;line-height:1.4;color:var(--mid)}.por-4 b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
-@media(max-width:1000px){.por-4{grid-template-columns:1fr 1fr}}@media(max-width:420px){.por-4{gap:10px}.por-4 .por-k{padding:14px 12px}.por-4 b{font-size:20px}}
+@media(max-width:1000px){.por-4{grid-template-columns:1fr 1fr}}@media(max-width:480px){.por-4{gap:10px}.por-4 .por-k{padding:14px 12px}.por-4 b{font-size:18px}}
 .otz{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--plocha);color:var(--ink);font-size:15px}
 @media(max-width:760px){.por-2,.por-s{grid-template-columns:minmax(0,1fr)}.por-inv,.por-k,.por-s li{padding:18px 16px}.por-r{grid-template-columns:96px minmax(0,1fr) 84px;font-size:14px;gap:4px 8px}.por-k .sl li{grid-template-columns:minmax(0,1fr) auto}}
 .uk button:focus-visible{outline:3px solid var(--blue-light)}
@@ -185,6 +185,7 @@ h1,h2,h3,.cislo b,.souhrn b,.uk .vel,.inv .vel,.kpi b,.ms h3{font-family:var(--f
 .kpi small{display:block;font-size:13px;color:var(--mute)}
 .karta,.inv,.uk,.ms{border-radius:var(--rounded-lg)}
 __GISCSS__
+__OSACSS__
 /* zprávy (#244) */
 /* kompaktní značka „AI“ místo opakované věty u položky; vysvětlení je v patičce (připomínka 25. 11.) */
 .ai-znacka{display:inline-block;font-size:10px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 5px;cursor:help;vertical-align:baseline}
@@ -296,7 +297,7 @@ h1:focus{outline:none}
 /* přepínač seznam / mapa */
 .chips{display:flex;flex-wrap:wrap;margin:12px 0 6px}
 .chips button{min-width:96px;padding:0 14px;min-height:44px;font:600 15px var(--font);color:var(--ink);background:var(--white);border:1px solid var(--mid);cursor:pointer}
-.chips button:first-child{border-radius:4px 0 0 4px}.chips button:last-child{border-radius:0 4px 4px 0;border-left:0}
+.chips button:first-child{border-radius:4px 0 0 4px}.chips button+button{border-left:0}.chips button:last-child{border-radius:0 4px 4px 0}
 .chips button.on{background:var(--tma);border-color:var(--tma);color:#fff}
 .pocet{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--mid);margin:8px 0}
 .prazdne{padding:16px 0}
@@ -347,10 +348,13 @@ h1:focus{outline:none}
 .zpr b.t,.psez b{font-size:18px;font-weight:700}
 .rozh p.lidi{background:var(--ok-tint);border-radius:8px;padding:10px 12px;margin:8px 0;font-weight:500}
 .zpr .cena{font-size:18px;font-weight:700;margin-top:6px}
+/* popisek za částkou se nikdy neláme uprostřed: vejde se vedle, nebo přejde celý pod částku (Ondřej 24. 12. 2026) */
+.zpr .cena,.psez .c,.gis-card .gis-cena{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.zpr .cena>*,.psez .c small,.gis-cena span,.ob .n small,.hl2 .pill,.hl2 .obl,.pol .nova,.vp{white-space:nowrap}.zpr .cena small{font-size:14px;font-weight:400}
 .psez>li>a{display:flex;flex-direction:column;gap:12px;height:calc(100% + 32px);margin:-16px -18px;padding:16px 18px;border-radius:0 11px 11px 0}
 .psez>li>a:hover{background:var(--ok-tint)}
 .psez .c,.psez .c small{text-align:left}.psez .c{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:20px;font-weight:700;white-space:normal}
-.psez .c small{display:inline;margin-left:8px;font-size:14px}
+.psez .c small{font-size:14px;margin:0}
 /* karta projektu, peníze a místo: bez rámečků a stínů, oddíly dělí linka */
 .karta,.inv,.uk,.ms,.dodatky-zm{background:none;border:0;border-radius:0;box-shadow:none;padding:0}
 .uk,.ms,.dodatky-zm{border-top:1px solid var(--line);padding-top:20px;margin:28px 0}
@@ -500,7 +504,7 @@ function zmenaVeta(p,e){
     v=m?`${kdo_} schválil${a} dodatek č. ${m[1]}`:e.kratce==="výběr dodavatele"?`${kdo_} vybral${a} dodavatele`:`${kdo_} rozhodl${a}: ${e.kratce}`;odkaz=`Otevřít usnesení ${e.usneseni_cislo||""} v zápisu${stranaPdf(e.url)?", str. "+stranaPdf(e.url):""}`;}
   else if(e.typ==="dokonceni"){v="byla akce dokončena";odkaz="Otevřít doklad";}
   else v=e.kratce;
-  return {text:`${dat(e.datum)} ${v}.`,cena,odkaz,url:e.url,kratce:`${dat(e.datum)} · ${v.charAt(0).toUpperCase()+v.slice(1)}`};
+  return {text:`${dat(e.datum)} ${v}${v.endsWith(".")?"":"."}`,cena,odkaz,url:e.url,kratce:`${dat(e.datum)} · ${v.charAt(0).toUpperCase()+v.slice(1)}`};
 }
 // stav s mírou jistoty, i v seznamu (#196)
 // Termín dokončení vs. uzavření smlouvy v E-ZAK (připomínka Ondřeje 16. 12. 2026). Ukončení plnění se v E-ZAK zapisuje až po
@@ -740,8 +744,8 @@ function rozepis(t){if(!t)return t;let r=String(t)
   return r.charAt(0).toUpperCase()+r.slice(1);}
 const SPRM_URL="https://www.mesto-trebon.cz/cz/mestsky-urad-trebon/strategicky-plan.html";
 function hlavni(p){const cc=p.souhrn.celkova_cena_s_dph;
- if(cc?.castka!=null)return ["cena podle smluv s DPH",kc(cc.castka)];
- const st=p.casti.find(c=>c.role==="stavba");if(st&&(st.cena_po_dodatcich_s_dph??st.puvodni?.s_dph)!=null)return ["cena stavby podle smlouvy s DPH",kc(st.cena_po_dodatcich_s_dph??st.puvodni?.s_dph)];
+ if(cc?.castka!=null)return ["podle smluv",kc(cc.castka)+" s DPH"];
+ const st=p.casti.find(c=>c.role==="stavba");if(st&&(st.cena_po_dodatcich_s_dph??st.puvodni?.s_dph)!=null)return ["stavba podle smlouvy",kc(st.cena_po_dodatcich_s_dph??st.puvodni?.s_dph)+" s DPH"];
  const r=p.souhrn.rozpocet.celkem??(p.souhrn.schvaleny||[]).at(-1)?.celkem;return r!=null?["rozpočet města (plán)",kc(r)]:["bez ceny",""];}
 function investice(I){
   if(!I)return "";
@@ -766,7 +770,7 @@ const STUPEN_KRATCE=["Záměr","Studie","Projekt","Projekt k povolení","Provád
 const zPol=()=>Z.filter(x=>x.typ==="polozka"&&x.faze!=="realizovano");
 const zVse=()=>Z.filter(x=>x.typ==="polozka");   // i realizované – mají kartu, odkazují na ně nápady (#350)
 function souhrnPripravy(){const u=U.find(x=>x.id==="zasobnik-priprava");if(!u)return "";
-  return `<div class="souhrn">${u.hodnota.map(r=>`<div><span>${esc(r.nazev)} · ${pl(r.polozek,"projekt","projekty","projektů")}</span><small>cena přípravy podle smluv</small><b>${r.s_dph!=null?kc(r.s_dph):kc(r.bez_dph)+" bez DPH"}</b><small>${r.s_dph!=null?"s DPH":"bez DPH – smlouvy společnosti uvádějí cenu bez DPH"}${r.s_dph!=null&&r.bez_dph!=null?` · další ${kc(r.bez_dph)} bez DPH`:""}${r.dodatky_s_dph!=null?` · dodatky ${plus(r.dodatky_s_dph)}`:""}</small>${r.zaplaceno_s_dph!=null?`<small>z toho podle E-ZAK už zaplaceno ${kc(r.zaplaceno_s_dph)}</small>`:""}</div>`).join("")}</div>
+  return `<div class="souhrn">${u.hodnota.map(r=>`<div><span>${esc(r.nazev)} · ${pl(r.polozek,"projekt","projekty","projektů")}</span><small>cena přípravy</small><b>${r.s_dph!=null?kc(r.s_dph):kc(r.bez_dph)+" bez DPH"}</b><small>${r.s_dph!=null?"s DPH":"smlouvy uvádějí cenu bez DPH"}${r.s_dph!=null&&r.bez_dph!=null?` · další ${kc(r.bez_dph)} bez DPH`:""}${r.dodatky_s_dph!=null?` · dodatky ${plus(r.dodatky_s_dph)}`:""}</small>${r.zaplaceno_s_dph!=null?`<small>z toho podle E-ZAK už zaplaceno ${kc(r.zaplaceno_s_dph)}</small>`:""}</div>`).join("")}</div>
   <p class="pozn" style="max-width:62ch;margin-top:-12px">Kolik stojí příprava projektů, které se zatím nestaví: smluvní ceny studií, projektových dokumentací a průzkumů (registr smluv, E-ZAK). Zakázka a smlouva na tutéž práci se počítají jednou. ${esc(u.srovnatelnost||"")}</p>`;}
 // karta projektu v zásobníku (#348): stejná páteř procesu jako u nápadů, doklady a ceny přípravy
 const KROKY_PROCESU=[["Záměr","nápad nebo opatření plánu"],["Příprava projektu","v zásobníku"],["Akční plán","peníze v rozpočtu"],["Realizace","soutěž, stavba"],["Dokončeno","v užívání"]];
@@ -828,11 +832,11 @@ function sprmText(p){const odkaz=`<a href="${SPRM_URL}" target="_blank" rel="noo
 const PJ_STAVY=[["","Vše"],["realizace","V realizaci"],["pripravuje","Připravuje se"],["hotovo","Hotovo"]];
 const PJ_PORADI={realizace:0,pripravuje:1,hotovo:2};
 const PJ_KROK=30;
-const PF={stav:"",po:false,mapa:false,hledat:"",n:PJ_KROK,adresa:""};
+const PF={stav:"",po:false,mapa:false,osa:false,hledat:"",n:PJ_KROK,adresa:""};
 let pjZpet="/projekty",scrollPrehled=0;   // kam vede „← Projekty“ na kartě
 const PO_TERMINU_VETA="Stavby, u nichž od termínu dokončení ze smlouvy uplynulo víc než 5 měsíců a E-ZAK stále neuvádí ukončení plnění. Kratší odstup je běžný: ukončení se zapisuje až po zaplacení konečné faktury a zákon na zápis dává další 3 měsíce. Skutečný postup prací ani den předání v datech nemáme. Akce může být hotová a jen chybí zápis.";
 // doklad o dokončení: doložené dokončení, jinak ukončení plnění stavební smlouvy v E-ZAK (#207)
-const dokladHotovo=p=>p.dokonceni?.datum?{datum:String(p.dokonceni.datum),co:"Dokončeno"}:p.ukonceni_plneni?{datum:p.ukonceni_plneni.datum,co:"Plnění stavební smlouvy ukončeno"}:null;
+const dokladHotovo=p=>p.dokonceni?.datum?{datum:String(p.dokonceni.datum),co:"Dokončeno"}:p.ukonceni_plneni?{datum:p.ukonceni_plneni.datum,co:"Plnění smlouvy ukončeno"}:null;
 const stavbyUkoncene=x=>(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění");
 const posledniMilnik=r=>(r.milniky||[]).filter(m=>m.datum).sort((a,b)=>b.datum.localeCompare(a.datum))[0];
 let _PJ=null;
@@ -862,15 +866,15 @@ function pjFiltr(po=PF.po){const q=koreny(PF.hledat);
 function pjRadek(e){
   const p=e.p;let zmena="",sv=[],kolik="",co="",datum="",stitek="";
   if(e.typ==="investice"){
-    [co,kolik]=hlavni(p);const pu=posledniUdalost(p);zmena=pu?esc(zmenaVeta(p,pu).kratce):"";datum=posledni(p);
+    [co,kolik]=hlavni(p);const pu=posledniUdalost(p);zmena=pu?esc(zmenaVeta(p,pu).kratce.replace("Byl uzavřen dodatek","Dodatek")):"";datum=posledni(p);
     const d=p.faze==="dokonceno"?dokladHotovo(p):null,t=p.termin_dokonceni;
-    sv=[esc(stavText(p)),d?`${d.co} ${dat(d.datum)}`:p.faze==="probiha"&&t?.datum?`dokončení podle smlouvy ${dat(t.datum)}`:p.faze==="probiha"&&t?.druh==="lhuta"?`${esc(t.citace)}`:""];
+    sv=[...(stavTerminu(p)==="uzavira"?["Termín uplynul","ukončení zatím není zapsané"]:[esc(stavText(p))]),d?`${d.co} ${dat(d.datum)}`:p.faze==="probiha"&&t?.datum?`dokončení podle smlouvy ${dat(t.datum)}`:p.faze==="probiha"&&t?.druh==="lhuta"?`${esc(t.citace)}`:""];
     if(e.po)stitek=`<small class="pt-stitek">Po termínu o ${pl(dniOd(t.datum),"den","dny","dní")} · termín ${dat(t.datum)}</small>`;
   }else if(e.typ==="zasobnik"){
-    const sm=p.cena_pripravy?.smlouvy||{};co="cena přípravy podle smluv";
+    const sm=p.cena_pripravy?.smlouvy||{};co="cena přípravy";
     kolik=[sm.s_dph!=null?kc(sm.s_dph)+" s DPH":"",sm.bez_dph!=null?kc(sm.bez_dph)+" bez DPH":""].filter(Boolean).join(" + ")||"bez smlouvy";
     if(e.stav==="hotovo"){const u=stavbyUkoncene(p).map(z=>z.datum).filter(Boolean).sort().at(-1);
-      sv=["Hotovo","plnění stavební smlouvy ukončeno"+(u?" "+dat(u):""),"naše propojení"];}
+      sv=["Hotovo","plnění smlouvy ukončeno"+(u?" "+dat(u):""),"naše propojení"];}
     else sv=p.faze==="stavba"?["Už se soutěží stavba"]:["V zásobníku","zadáno: "+STUPEN_KRATCE[e.stupen]];
     const nos=p.nositele.filter(n=>n.ico!=="00247618").map(n=>esc(n.nazev)).join(", ");if(nos)sv.push("nositel "+nos);
     if(p.napady?.length)stitek=`<small><span class="zn-napad">souvisí s nápadem obyvatel</span></small>`;
@@ -893,12 +897,13 @@ function pjSeznam(r){
     +(r.length>PF.n?`<p class="vic"><button type="button" class="tl" data-pvic>Zobrazit další (${Math.min(PJ_KROK,r.length-PF.n)} z ${r.length-PF.n})</button></p>`:"");}
 // filtry jsou jen v adrese: stará i nová adresa nastaví přesně svůj výběr, nic se nepřenáší z jiné stránky
 function pjAdresa(){const q=new URLSearchParams();
-  if(PF.stav)q.set("stav",PF.stav);if(PF.po)q.set("po-terminu","1");if(PF.mapa)q.set("mapa","1");if(PF.hledat)q.set("q",PF.hledat);
-  const k=new URLSearchParams(location.search).get("kreslit");if(k!==null)q.set("kreslit",k);
+  if(PF.stav)q.set("stav",PF.stav);if(PF.po)q.set("po-terminu","1");if(PF.mapa)q.set("mapa","1");if(PF.osa)q.set("osa",OSA.vse?"vse":"1");if(PF.hledat)q.set("q",PF.hledat);
+  const k=new URLSearchParams(location.search).get("kreslit");if(k!==null&&PF.mapa)q.set("kreslit",k);
   const s=q.toString();return "/projekty"+(FO.okruh?"/"+FO.okruh:"")+(s?"?"+s:"");}
 function projekty(el){
   const q=new URLSearchParams(location.search);
-  Object.assign(PF,{stav:PJ_PORADI[q.get("stav")]!=null?q.get("stav"):"",po:q.has("po-terminu"),mapa:q.has("mapa")||q.has("kreslit"),hledat:q.get("q")||""});
+  Object.assign(PF,{stav:PJ_PORADI[q.get("stav")]!=null?q.get("stav"):"",po:q.has("po-terminu"),mapa:q.has("mapa")||q.has("kreslit"),osa:q.has("osa")&&!q.has("mapa")&&!q.has("kreslit"),hledat:q.get("q")||""});
+  OSA.vse=q.get("osa")==="vse";
   const adresa=pjAdresa();history.replaceState(null,"",adresa+location.hash);
   if(PF.adresa!==adresa){PF.adresa=adresa;PF.n=PJ_KROK;}
   const predchozi=document.body.dataset.str;
@@ -912,7 +917,7 @@ function projekty(el){
    <p class="pozn" data-povysvetleni>${PO_TERMINU_VETA}</p>
    </div>
   </div>
-  <div class="chips" role="group" aria-label="Zobrazení">${knoflik("pzobr","","Seznam",!PF.mapa)}${knoflik("pzobr","mapa","Mapa",PF.mapa)}</div>
+  <div class="chips" role="group" aria-label="Zobrazení">${knoflik("pzobr","","Seznam",!PF.mapa&&!PF.osa)}${knoflik("pzobr","mapa","Mapa",PF.mapa)}${knoflik("pzobr","osa","Časová osa",PF.osa)}</div>
   <p class="pocet" aria-live="polite" data-pocet></p>
   <p class="pozn" data-hotovo>Datum u hotových je většinou den, kdy E-ZAK uvádí ukončení stavební smlouvy, jinak doložené dokončení. Den kolaudace ani předání stavby z dat neznáme.</p>
   <div id="vysledky"></div>
@@ -923,15 +928,15 @@ function projekty(el){
     const r=pjFiltr(),po=pjFiltr(true).length;
     el.querySelector("[data-ppocet]").textContent=po;
     el.querySelector("[data-povysvetleni]").hidden=!po;
-    el.querySelector("[data-hotovo]").hidden=PF.stav!=="hotovo";
+    el.querySelector("[data-hotovo]").hidden=PF.stav!=="hotovo"||PF.osa;
     el.querySelector("[data-pocet]").innerHTML=pjPocet(r);
     nastavVyber(el,"pstav",PF.stav);nastavVyber(el,"pokruh",FO.okruh);
     el.querySelector(".filtry-tl").textContent=filtryText([PF.stav,FO.okruh,PF.po].filter(Boolean).length);
-    el.querySelectorAll("[data-pzobr]").forEach(b=>{const on=b.dataset.pzobr===(PF.mapa?"mapa":"");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+    el.querySelectorAll("[data-pzobr]").forEach(b=>{const on=b.dataset.pzobr===(PF.mapa?"mapa":PF.osa?"osa":"");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
     if(PF.mapa){
       if(!gis){gis=openGis(box);closeGis=gis.zavri;}
       gis.ukaz(r,Boolean(PF.stav||PF.po||PF.hledat||FO.okruh));
-    }else{closeGis?.();closeGis=gis=null;box.innerHTML=pjSeznam(r);}
+    }else{closeGis?.();closeGis=gis=null;if(PF.osa)osaUkaz(box,r);else box.innerHTML=pjSeznam(r);}
   };
   const zmena=()=>{PF.n=PJ_KROK;PF.adresa=pjAdresa();history.replaceState(null,"",PF.adresa);obnov();};
   el.querySelector("#pq").oninput=e=>{PF.hledat=e.target.value;zmena();};
@@ -940,7 +945,10 @@ function projekty(el){
   el.querySelector("#pokruh").onchange=e=>{FO.okruh=e.target.value;zmena();};
   filtryOvl(el);
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-    if(d.pzobr!==undefined)PF.mapa=d.pzobr==="mapa";
+    if(d.pzobr!==undefined){PF.mapa=d.pzobr==="mapa";PF.osa=d.pzobr==="osa";}
+    else if(d.osaObdobi!==undefined){OSA.vse=Boolean(d.osaObdobi);zmena();box.querySelector(`[data-osa-obdobi="${d.osaObdobi}"]`).focus({preventScroll:true});return;}
+    else if(d.osaCele!==undefined){OSA.cele.add(d.osaCele);const n=OSA_SKUPINY.findIndex(s=>s[0]===d.osaCele);zmena();
+      box.querySelectorAll(".osa-s")[[...OSA_SKUPINY.slice(0,n)].filter(s=>pjFiltr().some(e=>e.stav===s[0])).length].querySelectorAll(".osa-r>*")[OSA_KROK]?.focus({preventScroll:true});return;}
     else if(d.pvic!==undefined){const pred=PF.n;PF.n+=PJ_KROK;box.innerHTML=pjSeznam(pjFiltr());
       box.querySelectorAll(".psez>li")[pred]?.focus({preventScroll:true});return;}   // fokus na první nově zobrazenou položku
     else if(d.pzrusit!==undefined){Object.assign(PF,{stav:"",po:false,hledat:""});FO.okruh="";
@@ -988,7 +996,7 @@ const dvaPruhy=(x,f)=>{const m=Math.max(x.hodnota,x.median),r=(kdo,n,t)=>`<div c
 function sluzbyKarty(s,f){return `<ul class="por-s">${s.hodnota.map(r=>{
    const radek=(n,x,g=f)=>x?`<tr><th scope="row">${n}</th><td>${g(x.hodnota)}</td><td>${g(x.median)}</td></tr>`:"";
    return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">Bez investic</p>${dvaPruhy(r,f)}
-   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Podobné obce</th></tr></thead><tbody>${radek("Bez investic a oprav",r.bez_oprav)}${radek("Celkem s investicemi",r.celkem)}${radek("Bez investic na obyvatele",r.na_obyvatele,naOb)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
+   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Podobné obce</th></tr></thead><tbody>${radek("Bez oprav",r.bez_oprav)}${radek("S investicemi",r.celkem)}${radek("Na obyvatele",r.na_obyvatele,naOb)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
 // vlastní příjmy bez dotací: proč má Třeboň víc možností než stejně velká města (Ondřej 24. 12. 2026)
 function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return "";const l=p.najem_lazni;
   return `<h2 class="por-h">Kolik má město vlastních příjmů</h2><p class="pozn">Kč na obyvatele v roce ${p.obdobi.do.slice(0,4)}, bez dotací. Podobné obce jsou prostřední hodnota ${p.obci} obcí s podobným počtem obyvatel.</p>
@@ -998,8 +1006,8 @@ function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return ""
 function majetekMesta(){const m=MAJ[MAJ.length-1];if(!m)return "";
   const dluhy=MAJ.filter(x=>x.dluh>0);
   const dl=(k,nazev,pozn)=>m[k]==null?"":`<div class="por-k"><span>${nazev}</span><b>${kc(m[k])}</b><small>${pozn}</small></div>`;
-  return `<section id="pen-majetek"><h2>Co město vlastní a kolik dluží</h2><p class="pozn">Stav k ${dat(m.k_datu)}. Město bez svých společností a organizací, ty mají vlastní účetnictví.</p>
-  <div class="por-4">${dl("dluh","Dluh",dluhy.length?`naposledy na konci roku ${dluhy[dluhy.length-1].rok}: ${kc(dluhy[dluhy.length-1].dluh)}`:"úvěry, půjčky a dluhopisy")}${dl("ucty","Peníze na účtech","včetně fondů")}${dl("stavby","Budovy, silnice a sítě","účetní hodnota po odpisech")}${dl("pozemky","Pozemky","účetní hodnota, ne tržní cena")}</div>
+  return `<section id="pen-majetek"><h2>Co město vlastní a kolik dluží</h2><p class="pozn">Stav k ${dat(m.k_datu)}. Město bez svých společností a organizací, ty mají vlastní účetnictví. Hodnoty majetku jsou účetní, ne tržní.</p>
+  <div class="por-4">${dl("dluh","Dluh",dluhy.length?`${dluhy[dluhy.length-1].rok}: ${kc(dluhy[dluhy.length-1].dluh)}`:"úvěry, půjčky a dluhopisy")}${dl("ucty","Peníze na účtech","včetně fondů")}${dl("stavby","Budovy, silnice, sítě","po odpisech")}${dl("pozemky","Pozemky","účetní hodnota")}</div>
   <div class="por-2"><div class="por-k"><h3>Peníze na účtech na konci roku</h3>${sloupce(m,MAJ.filter(x=>x.ucty!=null).map(x=>({nazev:String(x.rok),hodnota:x.ucty})),kc)}</div>
    <div class="por-k"><h3>Hodnota budov, silnic a sítí</h3>${sloupce(m,MAJ.filter(x=>x.stavby!=null).map(x=>({nazev:String(x.rok),hodnota:x.stavby})),kc)}</div></div>
   <p class="pozn">Do dluhu počítáme úvěry, půjčky, dluhopisy a směnky, ne běžné faktury a přijaté zálohy. DPH: ve výkazech neuvedeno. Zdroj: ${MAJ.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">rozvaha ${x.rok}</a>`).join(", ")} (Monitor státní pokladny).</p></section>`;}
@@ -1136,11 +1144,12 @@ function menu(h){document.querySelectorAll("#menu a").forEach(a=>{const on=a.get
 const TITUL="Otevřená radnice · Třeboňáci";
 // staré adresy se přesměrují; Usnesení a Místa a služby → Rozhodnutí (#433), seznamy projektů a mapa → Projekty (#434)
 const ALIAS={harmonogram:"projekty","casova-osa":"projekty",stavby:"projekty",investice:"projekty",zasobnik:"projekty",pripravovane:"projekty",dokoncene:"projekty",mapa:"projekty",usneseni:"deje",mista:"deje",rozpocet:"penize",cisla:"penize"};
-const ALIAS_FILTR={zasobnik:["stav","pripravuje"],pripravovane:["stav","pripravuje"],dokoncene:["stav","hotovo"],mapa:["mapa","1"]};
+const ALIAS_FILTR={zasobnik:["stav","pripravuje"],pripravovane:["stav","pripravuje"],dokoncene:["stav","hotovo"],mapa:["mapa","1"],harmonogram:["osa","1"],"casova-osa":["osa","1"]};
 document.addEventListener("click",e=>{const a=e.target.closest("[data-paticka]");if(a){e.preventDefault();const f=document.getElementById("paticka");const c=document.body.dataset.str==="jak"?document.querySelector("#karty h1"):f;c.scrollIntoView({behavior:"smooth"});c.focus({preventScroll:true});}});
 function zobraz(el,html,h,nazev){el.onclick=null;el.innerHTML=html;document.body.dataset.str=h;document.title=nazev+" – "+TITUL;menu(["detail","pripravovane","dodavatel"].includes(h)?"projekty":h);
   const t=el.querySelector("h1");if(t)t.focus({preventScroll:true});}
 __GISJS__
+__OSAJS__
 // filtry (#437, tlačítka místo rozbalovacích polí 24. 12. 2026): na počítači všechny vidět, na mobilu pod jedním tlačítkem s počtem zapnutých
 let filtryOtevrene=false;
 const vyber=(id,popis,pol,akt)=>`<fieldset class="volby" id="${id}"><legend>${popis}</legend>${pol.map(([v,n])=>`<label${OKN[v]?` class="o-${v}"`:""}><input type="radio" name="${id}" value="${v}"${akt===v?" checked":""}><span>${esc(n)}</span></label>`).join("")}</fieldset>`;
@@ -1152,11 +1161,11 @@ function filtryOvl(el){const t=el.querySelector(".filtry-tl");
   t.addEventListener("click",()=>{filtryOtevrene=t.getAttribute("aria-expanded")!=="true";t.setAttribute("aria-expanded",filtryOtevrene);});}
 // zprávy (smlouvy, zakázky, dodatky) v seznamu Rozhodnutí: druh, datum, titulek, věta, částka, zdroj; slučování dělá web/zpravy.py
 const DRUH_NAZEV={usneseni:"Usnesení",zmena:"Změna pro občany",vyberove_rizeni:"Výběrové řízení",smlouva:"Smlouva",dodatek:"Dodatek",rozpoctove_opatreni:"Rozpočtové opatření"};
-const CASTKA_NAZEV={smluvni:"cena podle smlouvy",dodatek:"dodatek",rozpoctove_opatreni:"změna rozpočtu"};
+const CASTKA_NAZEV={smluvni:"podle smlouvy",dodatek:"dodatek",rozpoctove_opatreni:"změna rozpočtu"};
 const zprDruhy=z=>z.druhy||[z.druh];
-const ZDROJ_2P={"Zadávací profil (E-ZAK)":"zadávacího profilu (E-ZAK)","Registr smluv":"registru smluv"};
+const ZDROJ_2P={"Zadávací profil (E-ZAK)":"profilu E-ZAK","Registr smluv":"registru smluv"};
 function zprCastka(c,zdroj){if(!c)return"";const dph=c.s_dph===true?"s DPH":c.s_dph===false?"bez DPH":"DPH neuvedeno";
-  return `<span class="cena">${kcp(c.hodnota)} · ${dph}${CASTKA_NAZEV[c.druh]?` (${CASTKA_NAZEV[c.druh]})`:""}${zdroj?` <small>podle ${esc(ZDROJ_2P[zdroj]||zdroj)}</small>`:""}</span>`;}
+  return `<span class="cena"><span>${kcp(c.hodnota)}${c.s_dph==null?"":` ${dph}`}</span>${[c.s_dph==null?dph:"",zdroj?`podle ${esc(ZDROJ_2P[zdroj]||zdroj)}`:CASTKA_NAZEV[c.druh]].filter(Boolean).map(x=>`<small>${x}</small>`).join("")}</span>`;}
 // rozporné částky ze dvou zdrojů se neslučují ani nesčítají: ukážou se obě s uvedením zdroje (review #257)
 function zprCastky(z){if(z.castky)return `<div class="ceny-rozpor">${z.castky.map(c=>zprCastka(c,c.zdroj)).join("")}<small>Zdroje se liší, částky se nesčítají.</small></div>`;
   return zprCastka(z.castka);}

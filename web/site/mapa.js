@@ -92,7 +92,7 @@ function gisCard(entry) {
         preparation.bez_dph == null ? "" : kc(preparation.bez_dph) + " bez DPH",
       ].filter(Boolean).join(" + ");
     }
-    priceLabel = "smlouvy na přípravu";
+    priceLabel = "cena přípravy";
     href = "/priprava-" + p.id;
     linkLabel = "Příprava a doklady";
   } else {
@@ -104,7 +104,7 @@ function gisCard(entry) {
   return '<button type="button" class="gis-zavrit" data-gis-akce="zavrit" aria-label="Zavřít kartu">×</button>' +
     '<p class="gis-stitky"><span class="gis-stav">' + esc((type === "investice" && stavText(p)) || gisSymbol(entry).label) + '</span><span class="obl">' + esc(OKN[entry.okruh].nazev) + '</span></p>' +
     '<h2>' + esc(rozepis(p.nazev)) + '</h2>' +
-    (amount ? '<p class="gis-cena"><b>' + esc(amount) + '</b> ' + esc(priceLabel) + '</p>' : '') +
+    (amount ? '<p class="gis-cena"><b>' + esc(amount) + '</b> <span>' + esc(priceLabel) + '</span></p>' : '') +
     '<p class="pozn">' + (!geometry ? "Polohu zatím nemáme doloženou." :
       (approx ? "Přibližná poloha" : "Doložená poloha") + (sources ? " · " + esc(sources) : "") +
       (places.some(place => place.druh === "ulice") ? ". Čára může zahrnovat i úsek ulice mimo stavbu." : ".")) +
