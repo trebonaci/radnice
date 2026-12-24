@@ -619,5 +619,208 @@
       "zaplaceno_s_dph": 3528285.0
     },
     "polozek": 30
+  },
+  {
+    "id": "investice-obce",
+    "nazev": "Investice města 2021 až 2025",
+    "skupina": {
+      "od": 5000,
+      "do": 9999,
+      "obci": 143
+    },
+    "obyvatel": 8270,
+    "zdroj": [
+      {
+        "nazev": "Monitor státní pokladny, výkazy FIN 2-12 M",
+        "url": "https://monitor.statnipokladna.gov.cz/"
+      },
+      {
+        "nazev": "Český statistický úřad, počty obyvatel",
+        "url": "https://csu.gov.cz/"
+      }
+    ],
+    "zkontrolovano": null,
+    "jednotka": "Kč na obyvatele",
+    "druh": "skutecnost",
+    "s_dph": null,
+    "hodnota": 128147,
+    "median": 53869,
+    "poradi": 2,
+    "obci": 143,
+    "vyrazna": true,
+    "celkem": 1059772345,
+    "obdobi": {
+      "od": "2021-01-01",
+      "do": "2025-12-31"
+    },
+    "roky": [
+      {
+        "rok": 2021,
+        "hodnota": 208424116
+      },
+      {
+        "rok": 2022,
+        "hodnota": 230067842
+      },
+      {
+        "rok": 2023,
+        "hodnota": 144686238
+      },
+      {
+        "rok": 2024,
+        "hodnota": 181264234
+      },
+      {
+        "rok": 2025,
+        "hodnota": 295329915
+      }
+    ],
+    "oblasti": [
+      {
+        "klic": "doprava",
+        "nazev": "Silnice, chodníky a doprava",
+        "okruh": "doprava_prostor",
+        "hodnota": 290593408
+      },
+      {
+        "klic": "sport",
+        "nazev": "Sport a volný čas",
+        "okruh": "sport_kultura",
+        "hodnota": 225278012
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 29508250
+      },
+      {
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 21287319
+      },
+      {
+        "klic": "odpady",
+        "nazev": "Odpady",
+        "okruh": "rozvoj_sprava",
+        "hodnota": 604970
+      },
+      {
+        "klic": "ostatni",
+        "nazev": "Všechno ostatní",
+        "okruh": null,
+        "hodnota": 492500386
+      }
+    ],
+    "otazka": "Kolik z toho zaplatily dotace a kolik bude stát provoz nových staveb?",
+    "definice": "Skutečné kapitálové výdaje města za roky 2021 až 2025, vydělené počtem obyvatel k 1. 1. 2025.",
+    "vypocet": "pipeline/srovnani_obci.py:sestav",
+    "srovnatelnost": "Investice městských společností tu nejsou. Vysoká částka sama neříká, jestli byly peníze vynaložené dobře."
+  },
+  {
+    "id": "sluzby-obce",
+    "nazev": "Provoz služeb v roce 2025",
+    "skupina": {
+      "od": 5000,
+      "do": 9999,
+      "obci": 143
+    },
+    "obyvatel": 8270,
+    "zdroj": [
+      {
+        "nazev": "Monitor státní pokladny, výkazy FIN 2-12 M",
+        "url": "https://monitor.statnipokladna.gov.cz/"
+      },
+      {
+        "nazev": "Český statistický úřad, počty obyvatel",
+        "url": "https://csu.gov.cz/"
+      }
+    ],
+    "zkontrolovano": null,
+    "jednotka": "Kč na obyvatele",
+    "druh": "skutecnost",
+    "s_dph": null,
+    "hodnota": [
+      {
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 3429,
+        "median": 2935,
+        "poradi": 47,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": 28358548,
+        "otazka": null
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 2647,
+        "median": 2207,
+        "poradi": 47,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": 21888917,
+        "otazka": null
+      },
+      {
+        "klic": "odpady",
+        "nazev": "Odpady",
+        "okruh": "rozvoj_sprava",
+        "hodnota": 2636,
+        "median": 1854,
+        "poradi": 14,
+        "obci": 143,
+        "vyrazna": true,
+        "celkem": 21796212,
+        "otazka": "Co provoz odpadů prodražuje a kolik z něj pokryjí poplatky a prodej vytříděných surovin?"
+      },
+      {
+        "klic": "sport",
+        "nazev": "Sport a volný čas",
+        "okruh": "sport_kultura",
+        "hodnota": 1537,
+        "median": 1230,
+        "poradi": 56,
+        "obci": 142,
+        "vyrazna": false,
+        "celkem": 12708661,
+        "otazka": null
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Silnice, chodníky a doprava",
+        "okruh": "doprava_prostor",
+        "hodnota": 1272,
+        "median": 1272,
+        "poradi": 72,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": 10518655,
+        "otazka": null
+      },
+      {
+        "klic": "socialni",
+        "nazev": "Sociální služby",
+        "okruh": "bydleni_pece",
+        "hodnota": 414,
+        "median": 997,
+        "poradi": 108,
+        "obci": 142,
+        "vyrazna": true,
+        "celkem": 3423357,
+        "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?"
+      }
+    ],
+    "obdobi": {
+      "od": "2025-01-01",
+      "do": "2025-12-31"
+    },
+    "definice": "Skutečné běžné výdaje města v roce 2025, vydělené počtem obyvatel k 1. 1. 2025. Příjmy, například poplatky za odpad, odečtené nejsou.",
+    "vypocet": "pipeline/srovnani_obci.py:sestav",
+    "srovnatelnost": "Obce si služby zajišťují různě, někde je platí městská firma nebo jiná organizace mimo rozpočet. Vyšší výdaj neznamená lepší službu a nižší neznamená úsporu."
   }
 ]

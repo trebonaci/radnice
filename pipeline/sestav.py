@@ -36,6 +36,7 @@ from pipeline import duvody_dodatku as modul_duvody
 from pipeline import komentare_dodatku as modul_komentare
 from pipeline import ukoncene_smlouvy as modul_ukoncene_smlouvy
 from pipeline import ukonceni as modul_ukonceni
+from pipeline import srovnani_obci as modul_srovnani_obci
 from pipeline import ukazatele as modul_ukazatele
 from pipeline import mapa as modul_mapa
 from pipeline import mista as modul_mista
@@ -539,6 +540,7 @@ def sestav(koren: Path | None = None) -> tuple[dict[str, list], list[str]]:
     chyby += modul_okruhy.oznac_investice(okruhy_cfg, vystup["investice"], vystup["projekty"])
     # datový přehled (#177): ukazatele počítá kód z hotových výstupů
     vystup["ukazatele"] = modul_ukazatele.sestav(vystup, modul_zasobnik.nacti_subjekty(koren))
+    vystup["ukazatele"] += modul_srovnani_obci.sestav(modul_srovnani_obci.nacti(koren))   # podobně velké obce
     # kontrola osobních údajů v celém výstupu (kromě doslovných citací, ty kontroluje sestavení)
     # (zastupitelé jen z období daného jednání)
     obdobi_jednani = {j["id"]: j["obdobi"] for j in jednani}
