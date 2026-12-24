@@ -786,7 +786,11 @@
           "vyrazna": false
         },
         "poznamka": null,
-        "otazka": null
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 30322,
+          "obci": 58
+        }
       },
       {
         "klic": "skolstvi",
@@ -811,8 +815,12 @@
           "obci": 143,
           "vyrazna": false
         },
-        "poznamka": "Víc než podobné obce dává Třeboň jen díky opravám. Bez nich dává méně.",
-        "otazka": null
+        "poznamka": "Víc než stejně velké obce dává Třeboň jen díky opravám. Bez nich dává méně.",
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 3112,
+          "obci": 58
+        }
       },
       {
         "klic": "kultura",
@@ -837,8 +845,12 @@
           "obci": 143,
           "vyrazna": true
         },
-        "poznamka": "Víc než podobné obce dává Třeboň jen díky opravám. Bez nich dává méně.",
-        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?"
+        "poznamka": "Víc než stejně velké obce dává Třeboň jen díky opravám. Bez nich dává méně.",
+        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
+        "podobne_prijmy": {
+          "median": 2054,
+          "obci": 58
+        }
       },
       {
         "klic": "odpady",
@@ -864,7 +876,11 @@
           "vyrazna": true
         },
         "poznamka": null,
-        "otazka": "Co cenu provozu nejvíc ovlivňuje a kolik z ní pokryjí poplatky a prodej vytříděných surovin?"
+        "otazka": "Co cenu provozu nejvíc ovlivňuje a kolik z ní pokryjí poplatky a prodej vytříděných surovin?",
+        "podobne_prijmy": {
+          "median": 1767,
+          "obci": 58
+        }
       },
       {
         "klic": "sport",
@@ -890,7 +906,11 @@
           "vyrazna": true
         },
         "poznamka": null,
-        "otazka": "Co z toho stojí provoz sportovišť a kolik jde sportovním klubům?"
+        "otazka": "Co z toho stojí provoz sportovišť a kolik jde sportovním klubům?",
+        "podobne_prijmy": {
+          "median": 2033,
+          "obci": 58
+        }
       },
       {
         "klic": "socialni",
@@ -916,7 +936,11 @@
           "vyrazna": true
         },
         "poznamka": null,
-        "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?"
+        "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
+        "podobne_prijmy": {
+          "median": 2050,
+          "obci": 58
+        }
       },
       {
         "klic": "doprava",
@@ -936,7 +960,11 @@
         },
         "bez_oprav": null,
         "poznamka": null,
-        "otazka": null
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 1594,
+          "obci": 58
+        }
       }
     ],
     "obdobi": {
@@ -998,6 +1026,23 @@
       "url": "https://www.mesto-trebon.cz/uploads/_mestsky-urad/financni/rozpocet/Rozpo%C4%8Det%202026/Rozpo%C4%8Det%20m%C4%9Bsta%20T%C5%99ebon%C4%9B%20na%20rok%202026.pdf#page=7",
       "strana": 7,
       "citace": "Pronájem - nebytové prostory Slatinné lázně Třeboň                                                    89 750,00          89 750,00    82 654 759,00        93 000 000,00"
+    },
+    "najem_lazni_skutecnost": {
+      "rok": 2025,
+      "hodnota": 122926028,
+      "pevna": 90160823,
+      "pohybliva": 32765205,
+      "druh": "skutecnost",
+      "s_dph": null,
+      "url": "https://www.mesto-trebon.cz/uploads/_mestsky-urad/financni/prehledy-hospodareni-mesta/2025/Z%C3%A1v%C4%9Bre%C4%8Dn%C3%BD%20%C3%BA%C4%8Det%20m%C4%9Bsta%20T%C5%99ebon%C4%9B%20za%20rok%202025%20(A).pdf#page=38",
+      "strany": [
+        38,
+        40
+      ],
+      "citace": [
+        "Pronájem - nebytové prostory Slatinné lázně Třeboň                                       89 750,00      89 750,00    90 160 823,00     100,46",
+        "Nájem Slatinné lázně Třeboň - pohyblivá složka                                                    24 000,00      24 000,00        32 765 205,00    136,52"
+      ]
     },
     "vypocet": "pipeline/srovnani_obci.py:_podle_prijmu",
     "definice": "Skutečné daňové, nedaňové a kapitálové příjmy města v roce 2025 bez dotací a převodů mezi vlastními účty. DPH: ve výkazech neuvedeno.",
@@ -1271,5 +1316,522 @@
     "vypocet": "pipeline/srovnani_obci.py:_podle_prijmu",
     "definice": "Skutečné výdaje v roce 2025 ze 100 Kč vlastních příjmů, tedy daňových, nedaňových a kapitálových bez dotací. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
     "srovnatelnost": "Obce s podobnými příjmy jsou většinou větší a starají se o víc lidí. Nižší podíl v Třeboni proto sám neznamená, že na službu dává málo."
+  },
+  {
+    "id": "sluzby-bezne-prijmy",
+    "nazev": "Výdaje na služby ze 100 Kč běžných příjmů v roce 2025",
+    "skupina": {
+      "od": 5000,
+      "do": 9999,
+      "obci": 143
+    },
+    "obyvatel": 8270,
+    "zdroj": [
+      {
+        "nazev": "výkaz FIN 2-12 M za rok 2025 (Monitor státní pokladny)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2025_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "počty obyvatel, sada OBY02A (Český statistický úřad)",
+        "url": "https://data.csu.gov.cz/opendata/sady/OBY02A/distribuce/csv"
+      }
+    ],
+    "zkontrolovano": null,
+    "overeni": "navrh",
+    "jistota": "naše propojení",
+    "jednotka": "Kč ze 100 Kč běžných příjmů",
+    "druh": "skutecnost",
+    "s_dph": null,
+    "obdobi": {
+      "od": "2025-01-01",
+      "do": "2025-12-31"
+    },
+    "hodnota": [
+      {
+        "klic": "celkove_bezne",
+        "nazev": "Celé město",
+        "okruh": null,
+        "hodnota": 76.6,
+        "median": 77.9,
+        "poradi": 79,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 151.2,
+          "median": 116.2,
+          "poradi": 12,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "bez_oprav": {
+          "hodnota": 67.3,
+          "median": 70.7,
+          "poradi": 103,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 81.5,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 7.2,
+        "median": 8.2,
+        "poradi": 101,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 7.6,
+          "median": 13.0,
+          "poradi": 127,
+          "obci": 143,
+          "vyrazna": true
+        },
+        "bez_oprav": {
+          "hodnota": 5.4,
+          "median": 7.8,
+          "poradi": 135,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 8.4,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 5.5,
+        "median": 5.8,
+        "poradi": 88,
+        "obci": 143,
+        "vyrazna": true,
+        "celkem": {
+          "hodnota": 6.6,
+          "median": 6.8,
+          "poradi": 81,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "bez_oprav": {
+          "hodnota": 2.6,
+          "median": 5.5,
+          "poradi": 128,
+          "obci": 143,
+          "vyrazna": true
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
+        "podobne_prijmy": {
+          "median": 5.8,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "odpady",
+        "nazev": "Odpady",
+        "okruh": "rozvoj_sprava",
+        "hodnota": 5.5,
+        "median": 4.9,
+        "poradi": 59,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 5.7,
+          "median": 5.1,
+          "poradi": 58,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "bez_oprav": {
+          "hodnota": 5.5,
+          "median": 4.9,
+          "poradi": 58,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 4.9,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "sport",
+        "nazev": "Sport a volný čas",
+        "okruh": "sport_kultura",
+        "hodnota": 3.2,
+        "median": 3.3,
+        "poradi": 75,
+        "obci": 142,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 39.3,
+          "median": 6.1,
+          "poradi": 2,
+          "obci": 142,
+          "vyrazna": true
+        },
+        "bez_oprav": {
+          "hodnota": 3.1,
+          "median": 2.9,
+          "poradi": 67,
+          "obci": 142,
+          "vyrazna": false
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 5.4,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "socialni",
+        "nazev": "Sociální služby",
+        "okruh": "bydleni_pece",
+        "hodnota": 0.9,
+        "median": 2.9,
+        "poradi": 123,
+        "obci": 142,
+        "vyrazna": true,
+        "celkem": {
+          "hodnota": 0.9,
+          "median": 3.2,
+          "poradi": 126,
+          "obci": 142,
+          "vyrazna": true
+        },
+        "bez_oprav": {
+          "hodnota": 0.9,
+          "median": 2.9,
+          "poradi": 123,
+          "obci": 142,
+          "vyrazna": true
+        },
+        "poznamka": null,
+        "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
+        "podobne_prijmy": {
+          "median": 5.5,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Silnice, chodníky a doprava",
+        "okruh": "doprava_prostor",
+        "hodnota": 2.7,
+        "median": 3.4,
+        "poradi": 97,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 25.6,
+          "median": 10.1,
+          "poradi": 12,
+          "obci": 143,
+          "vyrazna": true
+        },
+        "bez_oprav": null,
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 4.7,
+          "obci": 58
+        }
+      }
+    ],
+    "prijmy": {
+      "nazev": "Běžné příjmy",
+      "castka": 518412813,
+      "zaklad": 395486785,
+      "slozeni": "daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace"
+    },
+    "odecteno": {
+      "rok": 2025,
+      "hodnota": 122926028,
+      "pevna": 90160823,
+      "pohybliva": 32765205,
+      "druh": "skutecnost",
+      "s_dph": null,
+      "url": "https://www.mesto-trebon.cz/uploads/_mestsky-urad/financni/prehledy-hospodareni-mesta/2025/Z%C3%A1v%C4%9Bre%C4%8Dn%C3%BD%20%C3%BA%C4%8Det%20m%C4%9Bsta%20T%C5%99ebon%C4%9B%20za%20rok%202025%20(A).pdf#page=38",
+      "strany": [
+        38,
+        40
+      ],
+      "citace": [
+        "Pronájem - nebytové prostory Slatinné lázně Třeboň                                       89 750,00      89 750,00    90 160 823,00     100,46",
+        "Nájem Slatinné lázně Třeboň - pohyblivá složka                                                    24 000,00      24 000,00        32 765 205,00    136,52"
+      ],
+      "s_najmem": 58.4
+    },
+    "investice": null,
+    "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
+    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč běžných příjmů. Běžné příjmy: daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace; převody mezi vlastními účty odečtené. U Třeboně je odečtený i nájem Slatinných lázní. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
+    "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."
+  },
+  {
+    "id": "sluzby-celkove-prijmy",
+    "nazev": "Výdaje na služby ze 100 Kč celkových příjmů v roce 2025",
+    "skupina": {
+      "od": 5000,
+      "do": 9999,
+      "obci": 143
+    },
+    "obyvatel": 8270,
+    "zdroj": [
+      {
+        "nazev": "výkaz FIN 2-12 M za rok 2025 (Monitor státní pokladny)",
+        "url": "https://monitor.statnipokladna.gov.cz/data/extrakty/csv/FinM/2025_12_Data_CSUIS_FINM.zip"
+      },
+      {
+        "nazev": "počty obyvatel, sada OBY02A (Český statistický úřad)",
+        "url": "https://data.csu.gov.cz/opendata/sady/OBY02A/distribuce/csv"
+      }
+    ],
+    "zkontrolovano": null,
+    "overeni": "navrh",
+    "jistota": "naše propojení",
+    "jednotka": "Kč ze 100 Kč celkových příjmů",
+    "druh": "skutecnost",
+    "s_dph": null,
+    "obdobi": {
+      "od": "2025-01-01",
+      "do": "2025-12-31"
+    },
+    "hodnota": [
+      {
+        "klic": "celkove_bezne",
+        "nazev": "Celé město",
+        "okruh": null,
+        "hodnota": 57.1,
+        "median": 70.5,
+        "poradi": 120,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 112.8,
+          "median": 104.2,
+          "poradi": 37,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "bez_oprav": {
+          "hodnota": 50.2,
+          "median": 63.9,
+          "poradi": 129,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 75.2,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 5.3,
+        "median": 7.5,
+        "poradi": 126,
+        "obci": 143,
+        "vyrazna": true,
+        "celkem": {
+          "hodnota": 5.7,
+          "median": 11.8,
+          "poradi": 137,
+          "obci": 143,
+          "vyrazna": true
+        },
+        "bez_oprav": {
+          "hodnota": 4.0,
+          "median": 7.2,
+          "poradi": 141,
+          "obci": 143,
+          "vyrazna": true
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na provoz škol a kolik na jednorázové opravy?",
+        "podobne_prijmy": {
+          "median": 7.5,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 4.1,
+        "median": 5.2,
+        "poradi": 107,
+        "obci": 143,
+        "vyrazna": true,
+        "celkem": {
+          "hodnota": 4.9,
+          "median": 6.1,
+          "poradi": 98,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "bez_oprav": {
+          "hodnota": 1.9,
+          "median": 5.0,
+          "poradi": 133,
+          "obci": 143,
+          "vyrazna": true
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
+        "podobne_prijmy": {
+          "median": 5.4,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "odpady",
+        "nazev": "Odpady",
+        "okruh": "rozvoj_sprava",
+        "hodnota": 4.1,
+        "median": 4.4,
+        "poradi": 83,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 4.2,
+          "median": 4.5,
+          "poradi": 85,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "bez_oprav": {
+          "hodnota": 4.1,
+          "median": 4.4,
+          "poradi": 83,
+          "obci": 143,
+          "vyrazna": false
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 4.4,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "sport",
+        "nazev": "Sport a volný čas",
+        "okruh": "sport_kultura",
+        "hodnota": 2.4,
+        "median": 3.0,
+        "poradi": 89,
+        "obci": 142,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 29.3,
+          "median": 5.4,
+          "poradi": 3,
+          "obci": 142,
+          "vyrazna": true
+        },
+        "bez_oprav": {
+          "hodnota": 2.3,
+          "median": 2.5,
+          "poradi": 81,
+          "obci": 142,
+          "vyrazna": false
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 4.9,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "socialni",
+        "nazev": "Sociální služby",
+        "okruh": "bydleni_pece",
+        "hodnota": 0.6,
+        "median": 2.5,
+        "poradi": 127,
+        "obci": 142,
+        "vyrazna": true,
+        "celkem": {
+          "hodnota": 0.6,
+          "median": 3.0,
+          "poradi": 129,
+          "obci": 142,
+          "vyrazna": true
+        },
+        "bez_oprav": {
+          "hodnota": 0.6,
+          "median": 2.5,
+          "poradi": 127,
+          "obci": 142,
+          "vyrazna": true
+        },
+        "poznamka": null,
+        "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
+        "podobne_prijmy": {
+          "median": 4.9,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Silnice, chodníky a doprava",
+        "okruh": "doprava_prostor",
+        "hodnota": 2.0,
+        "median": 2.9,
+        "poradi": 105,
+        "obci": 143,
+        "vyrazna": false,
+        "celkem": {
+          "hodnota": 19.1,
+          "median": 9.2,
+          "poradi": 20,
+          "obci": 143,
+          "vyrazna": true
+        },
+        "bez_oprav": null,
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 4.1,
+          "obci": 58
+        }
+      }
+    ],
+    "prijmy": {
+      "nazev": "Celkové příjmy",
+      "castka": 530160439,
+      "zaklad": 530160439,
+      "slozeni": "běžné příjmy, prodej majetku a investiční dotace"
+    },
+    "odecteno": null,
+    "investice": {
+      "hodnota": 45,
+      "median": 31,
+      "poradi": 9,
+      "obci": 143,
+      "vyrazna": true
+    },
+    "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
+    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč celkových příjmů. Celkové příjmy: běžné příjmy, prodej majetku a investiční dotace; převody mezi vlastními účty odečtené. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
+    "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."
   }
 ]

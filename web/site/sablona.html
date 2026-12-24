@@ -137,9 +137,9 @@ h1:focus{outline:none}
 .por-inv,.por-k,.por-s li{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:20px 22px}
 .por-inv{background:var(--tma);border-color:var(--tma);color:#fff;margin:18px 0}
 .por-inv p{margin:14px 0 0;max-width:70ch}.por-inv .por-hl{margin:0 0 14px;font-size:17px}.por-hl b{display:block;font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.por-r{display:grid;grid-template-columns:104px minmax(0,1fr) 88px;gap:4px 12px;align-items:center;margin-top:8px;font-size:15px}
+.por-r{display:grid;grid-template-columns:118px minmax(0,1fr) 88px;gap:4px 12px;align-items:center;margin-top:8px;font-size:15px}
 .por-r i{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--ok)}.por-r b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.por-r span{white-space:nowrap}
-.por-r.jine i{background:#8fa3aa}.por-r.jine b{font-weight:500}
+.por-r.jine i{background:#8fa3aa}.por-r.druhe i{background:#fff;border:1.5px solid #6f858d;box-sizing:border-box}.por-r.jine b{font-weight:500}
 .por-inv .por-r i{background:var(--zel);height:22px}.por-inv .por-r.jine i{background:#8fa3aa}
 .por-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}.por-k h3,.por-s h3{font-size:18px;margin:0 0 10px}
 .por-k>p{margin:14px 0 0}.por-k .por-r i{background:var(--modra)}.por-k .por-r.jine i{background:#8fa3aa}
@@ -153,7 +153,7 @@ h1:focus{outline:none}
 .por-4 span,.por-4 small{display:block;font-size:14px;line-height:1.4;color:var(--mid)}.por-4 b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.por-4{grid-template-columns:1fr 1fr}}@media(max-width:480px){.por-4{gap:10px}.por-4 .por-k{padding:14px 12px}.por-4 b{font-size:18px}}
 .otz{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:var(--plocha);color:var(--ink);font-size:15px}
-@media(max-width:760px){.por-2,.por-s{grid-template-columns:minmax(0,1fr)}.por-inv,.por-k,.por-s li{padding:18px 16px}.por-r{grid-template-columns:96px minmax(0,1fr) 84px;font-size:14px;gap:4px 8px}.por-k .sl li{grid-template-columns:minmax(0,1fr) auto}}
+@media(max-width:760px){.por-2,.por-s{grid-template-columns:minmax(0,1fr)}.por-inv,.por-k,.por-s li{padding:18px 16px}.por-r{grid-template-columns:108px minmax(0,1fr) 78px;font-size:14px;gap:4px 8px}#pen-prep{display:flex}#pen-prep button{flex:1 1 auto;min-width:0;padding:0 8px;font-size:14px;white-space:nowrap}.por-k .sl li{grid-template-columns:minmax(0,1fr) auto}}
 .uk button:focus-visible{outline:3px solid var(--blue-light)}
 .akce{display:inline-block;font-weight:600;text-decoration:none;background:var(--navy);color:#fff!important;border-radius:var(--r-pill);padding:9px 16px;margin:4px 0 12px}
 .akce:hover{background:var(--primary)}
@@ -972,36 +972,37 @@ const UKV={
 // srovnání s podobně velkými obcemi (Ondřej 24. 12. 2026); čísla, pořadí i výběr otázek počítá pipeline/srovnani_obci.py
 const naOb=n=>cis(n)+" Kč";
 const otazkaPen=q=>q?`<p class="otz"><b>Na co se ptát:</b> ${esc(q)}</p>`:"";
-function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.id==="sluzby-obce"),p=U.find(x=>x.id==="sluzby-prijmy");if(!i||!s)return "";
+function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.id==="sluzby-obce"),p=U.find(x=>x.id==="sluzby-prijmy"),prep=["sluzby-bezne-prijmy","sluzby-celkove-prijmy"].map(id=>U.find(x=>x.id===id)).filter(Boolean);if(!i||!s)return "";
   const kdo=`${i.skupina.obci} obcí s ${cis(i.skupina.od)} až ${cis(i.skupina.do)} obyvateli`;
+  const skup=`Stejně velké jsou prostřední hodnota ${kdo}.${p?` Podobné příjmy má ${p.skupina.obci} obcí, jejichž vlastní příjmy se od Třeboně liší nejvýš o ${p.skupina.pasmo} %. Většinou jsou větší a starají se o víc lidí.`:""}`;
   const max=Math.max(i.hodnota,i.median),pct=(n,m)=>Math.max(1,100*n/m).toFixed(1);
   const od=i.obdobi.od.slice(0,4),do_=i.obdobi.do.slice(0,4);
   return `<section id="pen-obce"><h2>Kolik Třeboň investuje proti podobným obcím</h2>
   <div class="por-inv"><p class="por-hl"><b>${naOb(i.hodnota)}</b> na obyvatele za roky ${od} až ${do_}</p>
    <div class="por-r"><span>Třeboň</span><i style="width:${pct(i.hodnota,max)}%"></i><b>${naOb(i.hodnota)}</b></div>
-   <div class="por-r jine"><span>Podobné obce</span><i style="width:${pct(i.median,max)}%"></i><b>${naOb(i.median)}</b></div>
+   <div class="por-r jine"><span>Stejně velké</span><i style="width:${pct(i.median,max)}%"></i><b>${naOb(i.median)}</b></div>
    <p>Celkem ${kc(i.celkem)}. Je to ${i.poradi}. nejvyšší částka na obyvatele z ${kdo}.</p>${otazkaPen(i.otazka)}</div>
   <div class="por-2"><div class="por-k"><h3>Investice podle let</h3>${sloupce(i,i.roky.map(r=>({nazev:String(r.rok),hodnota:r.hodnota})),kc)}</div>
    <div class="por-k"><h3>Na co peníze šly</h3>${sloupce(i,i.oblasti,kc)}<p class="pozn">„Všechno ostatní“ jsou investice mimo těchto ${i.oblasti.length-1} oblastí. Podrobnější rozpad tu nemáme.</p></div></div>
   ${zdrojUk(i)}
   ${vlastniPrijmy()}
-  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Rok ${do_}. Srovnáváme výdaje bez investic, protože jedna velká stavba by obraz služby zkreslila.</p>
-  ${p?`<div class="chips" id="pen-prep" role="group" aria-label="S kým Třeboň srovnat">${knoflik("srovnat","","Podobný počet obyvatel",true)}${knoflik("srovnat","prijmy","Podobné příjmy",false)}</div>`:""}
-  <div data-srov=""><p>Kč na obyvatele. Podobné obce jsou prostřední hodnota ${kdo}.</p>${sluzbyKarty(s,naOb)}${zdrojUk(s)}</div>
-  ${p?`<div data-srov="prijmy" hidden><p>Kolik jde na službu ze 100 Kč vlastních příjmů bez dotací. Podobné obce jsou prostřední hodnota ${p.skupina.obci} obcí, jejichž příjmy se od Třeboně liší nejvýš o ${p.skupina.pasmo} %. Mají ${cis(p.skupina.od)} až ${cis(p.skupina.do)} obyvatel, většinou jsou tedy větší a starají se o víc lidí. Víc než 100 Kč u celého města znamená, že část zaplatily dotace a úspory.</p>
-   ${sluzbyKarty(p,zeSta)}<p>Investice za roky ${od} až ${do_}: Třeboň dala ${p.investice.hodnota} Kč ze 100 Kč vlastních příjmů, podobné obce ${p.investice.median} Kč.</p>${zdrojUk(p)}</div>`:""}</section>`;}
+  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Rok ${do_}. Srovnáváme výdaje bez investic, protože jedna velká stavba by obraz služby zkreslila. ${skup}</p>
+  ${prep.length?`<div class="chips" id="pen-prep" role="group" aria-label="K čemu výdaje vztáhnout">${knoflik("srovnat","","Na obyvatele",true)}${prep.map(x=>knoflik("srovnat",x.id,x.prijmy.nazev,false)).join("")}</div>`:""}
+  <div data-srov=""><p>Kolik jde na službu v přepočtu na jednoho obyvatele.</p>${sluzbyKarty(s,naOb)}${zdrojUk(s)}</div>
+  ${prep.map(x=>`<div data-srov="${esc(x.id)}" hidden><p>Kolik jde na službu z každých 100 Kč, které město přijme. ${esc(x.prijmy.nazev)} jsou ${esc(x.prijmy.slozeni)}. ${x.odecteno?`U Třeboně jsme odečetli <a href="${esc(x.odecteno.url)}" target="_blank" rel="noopener">nájem Slatinných lázní</a> ${kc(x.odecteno.hodnota)}, protože tak velký příjem z pronájmu jiná stejně velká obec nemá. Zbývá ${kc(x.prijmy.zaklad)}. S nájmem by na provoz celého města šlo ${zeSta(x.odecteno.s_najmem)} ze 100 Kč.`:`Třeboň jich v roce ${do_} měla ${kc(x.prijmy.castka)}, včetně nájmu Slatinných lázní.`}</p>
+   ${sluzbyKarty(x,zeSta)}${x.investice?`<p>Investice za roky ${od} až ${do_}: Třeboň dala ${zeSta(x.investice.hodnota)} ze 100 Kč, stejně velké obce ${zeSta(x.investice.median)}.</p>`:""}${zdrojUk(x)}</div>`).join("")}</section>`;}
 const zeSta=n=>n.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" Kč";
-const dvaPruhy=(x,f)=>{const m=Math.max(x.hodnota,x.median),r=(kdo,n,t)=>`<div class="por-r${t}"><span>${kdo}</span><i style="width:${Math.max(1,100*n/m).toFixed(1)}%"></i><b>${f(n)}</b></div>`;
-  return r("Třeboň",x.hodnota,"")+r("Podobné obce",x.median," jine");};
+const dvaPruhy=(x,f)=>{const q=x.podobne_prijmy,m=Math.max(x.hodnota,x.median,q?q.median:0),r=(kdo,n,t)=>`<div class="por-r${t}"><span>${kdo}</span><i style="width:${Math.max(1,100*n/m).toFixed(1)}%"></i><b>${f(n)}</b></div>`;
+  return r("Třeboň",x.hodnota,"")+r("Stejně velké",x.median," jine")+(q?r("Podobné příjmy",q.median," jine druhe"):"");};
 function sluzbyKarty(s,f){return `<ul class="por-s">${s.hodnota.map(r=>{
-   const radek=(n,x,g=f)=>x?`<tr><th scope="row">${n}</th><td>${g(x.hodnota)}</td><td>${g(x.median)}</td></tr>`:"";
+   const radek=(n,x)=>x?`<tr><th scope="row">${n}</th><td>${f(x.hodnota)}</td><td>${f(x.median)}</td></tr>`:"";
    return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">Bez investic</p>${dvaPruhy(r,f)}
-   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Podobné obce</th></tr></thead><tbody>${radek("Bez oprav",r.bez_oprav)}${radek("S investicemi",r.celkem)}${radek("Na obyvatele",r.na_obyvatele,naOb)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
+   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Stejně velké</th></tr></thead><tbody>${radek("Bez oprav",r.bez_oprav)}${radek("S investicemi",r.celkem)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
 // vlastní příjmy bez dotací: proč má Třeboň víc možností než stejně velká města (Ondřej 24. 12. 2026)
-function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return "";const l=p.najem_lazni;
-  return `<h2 class="por-h">Kolik má město vlastních příjmů</h2><p class="pozn">Kč na obyvatele v roce ${p.obdobi.do.slice(0,4)}, bez dotací. Podobné obce jsou prostřední hodnota ${p.obci} obcí s podobným počtem obyvatel.</p>
+function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return "";const l=p.najem_lazni_skutecnost;
+  return `<h2 class="por-h">Kolik má město vlastních příjmů</h2><p class="pozn">Kč na obyvatele v roce ${p.obdobi.do.slice(0,4)}, bez dotací. Stejně velké jsou prostřední hodnota ${p.obci} obcí s podobným počtem obyvatel.</p>
   <div class="por-2"><div class="por-k"><h3>Vlastní příjmy celkem</h3>${dvaPruhy(p,naOb)}<p>Celkem ${kc(p.celkem)}. ${p.poradi===1?"Nejvíc na obyvatele":`${p.poradi}. nejvyšší částka na obyvatele`} ze všech ${p.obci} obcí.</p></div>
-   <div class="por-k"><h3>Z toho pronájem majetku</h3>${dvaPruhy(p.pronajem,naOb)}<p>Celkem ${kc(p.pronajem.celkem)}, ${p.pronajem.podil} % vlastních příjmů.${l?` Jen za prostory Slatinných lázní Třeboň počítá <a href="${esc(l.url)}" target="_blank" rel="noopener">rozpočet na rok ${l.rok}</a> s nájmem ${kc(l.hodnota)}`:""}${l?".":""}</p></div></div>
+   <div class="por-k"><h3>Z toho pronájem majetku</h3>${dvaPruhy(p.pronajem,naOb)}<p>Celkem ${kc(p.pronajem.celkem)}, ${p.pronajem.podil} % vlastních příjmů.${l?` Z toho ${kc(l.hodnota)} zaplatily <a href="${esc(l.url)}" target="_blank" rel="noopener">Slatinné lázně</a>. ${kc(l.pohybliva)} z této částky jde do fondu na investice do lázní.`:""}</p></div></div>
   ${zdrojUk(p)}`;}
 function majetekMesta(){const m=MAJ[MAJ.length-1];if(!m)return "";
   const dluhy=MAJ.filter(x=>x.dluh>0);

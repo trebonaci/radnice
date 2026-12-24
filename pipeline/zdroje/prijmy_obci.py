@@ -4,7 +4,8 @@ Jednou ročně (po uzávěrce roku) se stáhnou prosincové výkazy `FinM/RRRR_1
 `raw/vydaje_obci/manifest.json`, pole `vykazy`). V každém ZIPu je tabulka `FINM201_RRRR012.csv`: příjmy mají typ
 řádku 2 (tabulka 000100), výdaje 3. U každé obce se sečtou skutečné příjmy (částka „od počátku roku“) zvlášť pro třídy
 1 daňové, 2 nedaňové, 3 kapitálové, 4 přijaté transfery, dál příjmy z pronájmu majetku (podseskupení 213)
-a převody mezi vlastními fondy (podseskupení 413, ty jsou součástí třídy 4). Součty se dělají v haléřích celými čísly,
+a převody mezi vlastními fondy (podseskupení 413, ty jsou součástí třídy 4). Transfery se dělí na neinvestiční
+(41xx bez 413, `transfery_bezne`) a investiční (42xx, `transfery_kapitalove`); jiná položka třídy 4 je chyba. Součty se dělají v haléřích celými čísly,
 v souboru jsou celé koruny (zaokrouhleno od nuly).
 
 Obec = účetní jednotka s druhem `04` v číselníku účetních jednotek (`CIS_UCJED.CSV`; 03 jsou kraje, 05 dobrovolné
@@ -50,7 +51,8 @@ NAZVY_SLOUPCU = {
 POVINNE = set(NAZVY_SLOUPCU.values())
 TABULKA_PRIJMY = "000100"
 TRIDY = {"1": "dane", "2": "nedane", "3": "kapitalove", "4": "transfery"}
-POLE = ["dane", "nedane", "kapitalove", "transfery", "pronajem", "prevody_fondy"]
+POLE = ["dane", "nedane", "kapitalove", "transfery", "pronajem", "prevody_fondy", "transfery_bezne",
+        "transfery_kapitalove"]
 PREDPONY_NAZVU = ("Statutární město ", "Hlavní město ", "Městys ", "Město ", "Obec ")
 
 
@@ -105,7 +107,8 @@ def url_vykazu(koren: Path) -> dict[int, str]:
 
 
 def secti_rok(zip_obsah: bytes, rok: int) -> dict[str, dict[str, int]]:
-    """IČO → součty v haléřích {dane, nedane, kapitalove, transfery, pronajem, prevody_fondy} za všechny jednotky
+    """IČO → součty v haléřích {dane, nedane, kapitalove, transfery, pronajem, prevody_fondy,
+    transfery_bezne, transfery_kapitalove} za všechny jednotky
     s příjmy; které z nich jsou obce, určuje až číselník."""
     try:
         z = zipfile.ZipFile(io.BytesIO(zip_obsah))
@@ -150,8 +153,18 @@ def secti_rok(zip_obsah: bytes, rok: int) -> dict[str, dict[str, int]]:
                 s["pronajem"] += h
             elif polozka.startswith("413"):
                 s["prevody_fondy"] += h
+            elif polozka.startswith("41"):
+                s["transfery_bezne"] += h
+            elif polozka.startswith("42"):
+                s["transfery_kapitalove"] += h
+            elif polozka[0] == "4":
+                raise ChybaPrijmu(f"výkaz {rok}: položka třídy 4 {polozka!r} mimo podseskupení 41 a 42")
     if zaverecny is None or zaverecny != pocet:
         raise ChybaPrijmu(f"výkaz {rok}: soubor je neúplný (řádků {pocet}, závěrečný řádek {zaverecny})")
+    for ico, s in soucty.items():
+        if s["transfery"] != s["transfery_bezne"] + s["transfery_kapitalove"] + s["prevody_fondy"]:
+            raise ChybaPrijmu(f"výkaz {rok}: IČO {ico}: transfery {s['transfery']} haléřů nejsou součtem "
+                              f"běžných, kapitálových a převodů mezi fondy")
     if len(soucty) < MIN_JEDNOTEK:
         raise ChybaPrijmu(f"výkaz {rok}: jen {len(soucty)} jednotek s příjmy (čekáme ≥ {MIN_JEDNOTEK})")
     return soucty
@@ -274,7 +287,9 @@ def stahni(koren: Path, roky=None, ziskej_zip=ziskej, ziskej_ciselnik=ziskej, dn
     cil.mkdir(parents=True, exist_ok=True)
     data = {"roky": roky, "prah_kc": PRAH_KC, "jednotka": "Kč (celé, zaokrouhleno z haléřů)",
             "pole": {"dane": "třída 1", "nedane": "třída 2", "kapitalove": "třída 3", "transfery": "třída 4",
-                     "pronajem": "podseskupení 213 (ve třídě 2)", "prevody_fondy": "podseskupení 413 (ve třídě 4)"},
+                     "pronajem": "podseskupení 213 (ve třídě 2)", "prevody_fondy": "podseskupení 413 (ve třídě 4)",
+                     "transfery_bezne": "neinvestiční přijaté transfery: položky 41xx bez podseskupení 413",
+                     "transfery_kapitalove": "investiční přijaté transfery: položky 42xx"},
             "obci": len(vytah), "obce": vytah}
     radky = ",\n".join("  " + json.dumps(o, ensure_ascii=False, separators=(",", ":")) for o in vytah)
     hlavicka = json.dumps({k: v for k, v in data.items() if k != "obce"}, ensure_ascii=False, indent=1)[:-2]
