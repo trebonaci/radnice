@@ -142,9 +142,9 @@ def _k_prijmum(d: dict, p: dict, velke: list[dict], podobne: list[dict], t: dict
         vysledek.append({
             "id": f"sluzby-{klic}-prijmy", "nazev": f"Výdaje na služby ze 100 Kč {druhy} příjmů v roce {rok}", **spolecne,
             "zdroj": _zdroj(d["roky"][-1:]), "obdobi": obdobi, "jednotka": f"Kč ze 100 Kč {druhy} příjmů",
-            "hodnota": _poradi_sluzeb(sluzby), "prijmy": {"nazev": nazev, "castka": prijem(p[ICO]) - odecteno, "slozeni": slozeni},
+            "hodnota": _poradi_sluzeb(sluzby), "prijmy": {"nazev": nazev, "castka": prijem(p[ICO]), "zaklad": prijem(p[ICO]) - odecteno, "slozeni": slozeni},
             "odecteno": {**skutecny, "s_najmem": round(t["provoz"][CELKEM] * 100 / prijem(p[ICO]), 1)} if odecteno else None,
-            "investice": _srovnani(inv(t), [inv(o) for o in velke]), "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
+            "investice": _srovnani(inv(t), [inv(o) for o in velke]) if not odecteno else None, "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
             "definice": f"Skutečné výdaje v roce {rok} ze 100 Kč {druhy} příjmů. {nazev}: {slozeni}; převody mezi vlastními účty odečtené.{' U Třeboně je odečtený i nájem Slatinných lázní.' if odecteno else ''} Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
             "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."})
     return vysledek
