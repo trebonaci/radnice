@@ -17,7 +17,8 @@ PROHLIZEC = next((shutil.which(p) for p in ("chromium", "chromium-browser", "goo
 pytestmark = pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
 
 # před webem: zapamatuje si parametry testu (web je z adresy odstraní)
-PRED = "<script>window.T=new URLSearchParams(location.search)</script>"
+PRED = ("<script>window.T=new URLSearchParams(location.search);"
+        "if(T.get('bez'))Object.defineProperty(window,'L',{get(){},set(){}})</script>")
 # po webu: klik=<selektor>[|<selektor>] klepne, vse=1 zobrazí celý seznam; výsledek se zapíše na <body>
 PO = """<script>{
   for(const s of (T.get("klik")||"").split("|").filter(Boolean)) document.querySelector(s).click();
@@ -30,7 +31,12 @@ PO = """<script>{
   d.url=location.pathname+location.search; d.stav=vybrano("pstav"); d.okruh=vybrano("pokruh"); d.zobr=stisk("pzobr");
   d.seznam=ids(".psez>li"); d.mapa=ids(".gis-list [data-gis-project]");
   d.fokus=[...document.querySelectorAll(".psez>li")].indexOf(document.activeElement);
-  // gis=1: klepne na každý samostatný bod i skupinu a ověří, že střed žádné značky nic nezakrývá
+  // bez=1: mapa se nenačte, projekt ze seznamu přesto ukáže kartu s odkazem
+  if(T.get("bez")) setTimeout(()=>{document.querySelector(".gis-row").click();
+    const k=document.querySelector(".gis-card");d.karta=k.offsetHeight>0&&k.querySelector(".gis-detail")?"ano":"ne";},1500);
+  if(T.get("kotva")) d.kotvy=JSON.stringify([{type:"MultiPoint",coordinates:[[14.7,49],[14.8,49.1]]},
+    {type:"GeometryCollection",geometries:[{type:"Point",coordinates:[14.7,49]},{type:"LineString",coordinates:[[14.7,49],[14.8,49]]}]}].map(gisKotva));
+  // gis=1: klepne na každý samostatný bod a ověří, že střed žádné značky nic nezakrývá
   if(T.get("gis")) setTimeout(()=>{
     const znacky=()=>[...document.querySelectorAll(".gis-marker")],plocha=document.querySelector(".gis-plocha");plocha.scrollIntoView();
     const zakryte=()=>{const c=plocha.getBoundingClientRect();return znacky().filter(e=>{const r=e.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
@@ -244,3 +250,16 @@ def test_na_kazdou_znacku_v_mape_jde_klepnout_i_pri_vyberu_jine(web):
     d, _ = _otevri(web + "/projekty?mapa=1", gis=1)
     assert int(d["klepnuti"]) >= 5 and int(d["skupin"]) >= 1
     assert d["nesedi"] == "0" and d["kryte"] == "0"
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_karta_projektu_funguje_i_kdyz_se_mapa_nenacte(web):
+    d, dom = _otevri(web + "/projekty?mapa=1", bez=1)
+    assert "Mapu se nepodařilo načíst" in dom and d["karta"] == "ano"
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_poloha_s_vice_body_ma_misto_pro_znacku(web):
+    d, _ = _otevri(web + "/projekty?mapa=1", kotva=1)
+    kotvy = json.loads(d["kotvy"])
+    assert kotvy[0] == [49, 14.7] and kotvy[1] == pytest.approx([49, 14.75])
