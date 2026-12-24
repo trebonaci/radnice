@@ -34,6 +34,11 @@ PO = """<script>{
   // bez=1: mapa se nenačte, projekt ze seznamu přesto ukáže kartu s odkazem
   if(T.get("bez")) setTimeout(()=>{document.querySelector(".gis-row").click();
     const k=document.querySelector(".gis-card");d.karta=k.offsetHeight>0&&k.querySelector(".gis-detail")?"ano":"ne";},1500);
+  // lom=1: popisky u částek a štítky, jejichž text zabírá víc řádků (na šířce telefonu)
+  if(T.get("lom")){while(document.querySelector("[data-pvic],[data-rvic]"))document.querySelector("[data-pvic],[data-rvic]").click();
+    const m=document.querySelectorAll(".psez .c small,.zpr .cena>*,.psez .pill,.zpr .pill,.psez .obl,.por-s th,.por-4 small,.por-4 b");d.merenych=m.length;d.sirka=innerWidth;
+    d.lom=[...m].filter(e=>{const r=document.createRange();r.selectNodeContents(e);const q=[...r.getClientRects()].filter(x=>x.width>2);
+      return q.length>1&&q[q.length-1].top-q[0].top>8||q.some(x=>x.right>innerWidth);}).map(e=>e.textContent).join("|");}
   if(T.get("kotva")) d.kotvy=JSON.stringify([{type:"MultiPoint",coordinates:[[14.7,49],[14.8,49.1]]},
     {type:"GeometryCollection",geometries:[{type:"Point",coordinates:[14.7,49]},{type:"LineString",coordinates:[[14.7,49],[14.8,49]]}]}].map(gisKotva));
   // gis=1: klepne na každý samostatný bod a ověří, že střed žádné značky nic nezakrývá
@@ -76,10 +81,10 @@ def web(tmp_path_factory):
     srv.shutdown()
 
 
-def _otevri(url, **test):
+def _otevri(url, okno=None, **test):
     if test:
         url += ("&" if "?" in url else "?") + "&".join(f"{k}={quote(str(v))}" for k, v in test.items())
-    p = subprocess.run([PROHLIZEC, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=5000",
+    p = subprocess.run([PROHLIZEC, "--headless", "--no-sandbox", "--disable-gpu", "--virtual-time-budget=5000", *([f"--window-size={okno}"] if okno else []),
                         "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1",   # bez mapových dlaždic ze sítě
                         "--enable-logging=stderr", "--v=0", "--dump-dom", url],
                        capture_output=True, text=True, timeout=90)
@@ -269,3 +274,12 @@ def test_poloha_s_vice_body_ma_misto_pro_znacku(web):
     d, _ = _otevri(web + "/projekty?mapa=1", kotva=1)
     kotvy = json.loads(d["kotvy"])
     assert kotvy[0] == [49, 14.7] and kotvy[1] == pytest.approx([49, 14.75])
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+@pytest.mark.parametrize("adresa", ["/projekty", "/", "/penize"])
+def test_popisky_u_castek_se_na_telefonu_nelamou(web, adresa):
+    """Ondřej 24. 12. 2026: „cena přípravy podle / smluv“ se lámalo do dvou řádků."""
+    d, _ = _otevri(web + adresa, okno="390,844", lom=1)
+    assert int(d["merenych"]) > 5 and int(d["sirka"]) <= 500
+    assert d["lom"] == ""
