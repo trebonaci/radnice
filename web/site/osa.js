@@ -73,7 +73,7 @@ function osaZdroj(e) {
 }
 
 function osaPrehled(r) {      // obsah bubliny a popis pro čtečku
-  return r.useky.map(u => OSA_FAZE[u.faze] + ": " + dat(u.od) + (u.neznamy ? ", konec neznáme" : u.do ? " až " + dat(u.do) : ", trvá"))
+  return r.useky.map(u => OSA_FAZE[u.faze] + (u.zacatek_pred_daty ? ": první doklad " : ": ") + dat(u.od) + (u.neznamy ? ", konec neznáme" : u.do ? " až " + dat(u.do) : ", trvá"))
     .concat(r.plan ? ["Termín podle smlouvy: " + dat(r.plan)] : []);
 }
 
@@ -125,7 +125,7 @@ function osaHtml(items) {
   if (!radky.length) return '<div class="osa">' + skupiny + '</div>';
   const volba = (v, t) => '<button type="button" data-osa-obdobi="' + v + '" class="' + (OSA.vse === Boolean(v) ? "on" : "") + '" aria-pressed="' + (OSA.vse === Boolean(v)) + '">' + t + '</button>';
   return '<div class="osa" style="--mrizka:' + mrizka + '"><div class="osa-ovl"><div class="chips" role="group" aria-label="Období">' + volba("","Od roku " + (+DNES.slice(0,4)-1)) + volba("1","Celé období") + '</div>' +
-    '<ul class="osa-legenda" aria-label="Legenda"><li><i class="osa-u u-priprava"></i>Příprava</li><li><i class="osa-u u-soutez"></i>Výběr dodavatele</li><li><i class="osa-u u-stavba"></i>Stavba</li>' +
+    '<ul class="osa-legenda" aria-label="Legenda"><li><i class="osa-u u-priprava"></i>Příprava</li><li><i class="osa-u u-soutez"></i>Výběr dodavatele</li><li><i class="osa-u u-stavba"></i>Stavba</li><li><i class="osa-u u-prubeh"></i>Jiný průběh</li>' +
     '<li><i class="osa-t"></i>Termín podle smlouvy</li><li><i class="osa-h"></i>Hotovo</li><li><i class="osa-d"></i>Doklad o přípravě</li></ul></div>' +
     hlava + skupiny + '<p class="pozn osa-vys">Barva značí oblast. Fáze určují data dokladů: příprava začíná prvním, který máme, stavba podpisem smlouvy. Skutečné práce mohly začít jindy. Hotovo je většinou den, kdy E-ZAK uvádí ukončení stavební smlouvy. Rozmazaný konec znamená, že termín s datem neznáme.</p>' +
     '<div class="osa-tip" role="presentation" hidden></div></div>';

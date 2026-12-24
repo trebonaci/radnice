@@ -27,7 +27,8 @@ body:has(nav#menu.skryte) .osa-hlava{top:0}
 .osa-r .osa-u+.osa-u{border-left-width:1.5px}
 .u-priprava{background:var(--ok-tint)}
 .u-soutez{background:repeating-linear-gradient(135deg,var(--ok) 0 2px,#fff 2px 5px)}
-.u-stavba,.u-prubeh{background:var(--ok)}
+.u-stavba{background:var(--ok)}
+.u-prubeh{background:linear-gradient(var(--ok),var(--ok)) 0 50%/100% 4px no-repeat var(--ok-tint)}
 .osa-u.zleva{border-left:0;border-radius:0 4px 4px 0}
 .osa-u.otevreny{border-right:0;border-radius:4px 0 0 4px;-webkit-mask:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
 .osa-u.zleva.otevreny{border-radius:0}
