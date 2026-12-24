@@ -81,11 +81,16 @@ def test_obce_s_podobnymi_prijmy_se_srovnavaji_podilem():
     """Ondřej 24. 12. 2026: srovnání i podle vlastních příjmů bez dotací, přepočet na obyvatele u větších měst zkresluje."""
     def prijem(ico, dane, nedane=0):
         return {"ico": ico, "nazev": ico, "dane": [dane] * 5, "nedane": [nedane] * 5, "kapitalove": [0] * 5,
-                "transfery": [10 ** 9] * 5, "pronajem": [nedane] * 5}
+                "transfery": [10 ** 9] * 5, "pronajem": [nedane] * 5, "transfery_bezne": [dane] * 5, "transfery_kapitalove": [400] * 5}
     velka = {**_obec("velka", [100] * 5, 60), "obyvatel": 20000}
     d = {**_data(_obec("00247618", [100] * 5, 50), _obec("chuda", [100] * 5, 50), velka), "do_obyvatel": 9999}
     prijmy = {"roky": d["roky"], "obce": [prijem("00247618", 600, 400), prijem("chuda", 500), prijem("velka", 1200)]}
-    p, s = srovnani_obci.sestav(d, prijmy)[2:]
+    p, s, bezne, celkove = srovnani_obci.sestav(d, prijmy)[2:]
+    # Třeboň: běžné 600+400+600, celkové navíc 400 investičních dotací; skupina jsou stejně velké obce, velká město jen vedle
+    assert (bezne["prijmy"]["castka"], celkove["prijmy"]["castka"]) == (1600, 2000)
+    b, c = (next(x for x in u["hodnota"] if x["klic"] == "odpady") for u in (bezne, celkove))
+    assert (b["hodnota"], b["median"], b["obci"], b["podobne_prijmy"]) == (3.1, 4.1, 2, {"median": 2.8, "obci": 2})
+    assert (c["hodnota"], c["median"]) == (2.5, 3.0)
     assert (p["celkem"], p["obci"], p["poradi"], p["pronajem"]["podil"]) == (1000, 2, 1, 40)      # dotace se nepočítají
     assert s["skupina"]["obci"] == 2 and s["skupina"]["do"] == 20000                                # chudá obec sem nepatří
     odpady = next(x for x in s["hodnota"] if x["klic"] == "odpady")
@@ -102,3 +107,12 @@ def test_skutecne_prijmy_a_najem_lazni():
     n = srovnani_obci.najem_lazni(KOREN)
     text = (KOREN / "raw" / "rozpocet" / str(n["rok"]) / "rozpocet" / f"strana-{n['strana']}.txt").read_text(encoding="utf-8")
     assert n["citace"] in text and n["citace"].endswith(f"{n['hodnota']:,}".replace(",", " ") + ",00")
+
+
+def test_celkove_prijmy_trebone_sedi_se_zaverecnym_uctem():
+    """530 160 439,80 Kč je celkový příjem po konsolidaci ze závěrečného účtu 2025."""
+    u = {x["id"]: x for x in json.loads((KOREN / "data" / "ukazatele.json").read_text(encoding="utf-8"))}
+    assert abs(u["sluzby-celkove-prijmy"]["prijmy"]["castka"] - 530160439.80) < 5
+    assert u["sluzby-bezne-prijmy"]["prijmy"]["castka"] == 518412813
+    for i in ("sluzby-obce", "sluzby-bezne-prijmy", "sluzby-celkove-prijmy"):
+        assert all(x["obci"] <= 143 and x["podobne_prijmy"]["obci"] <= 58 for x in u[i]["hodnota"])
