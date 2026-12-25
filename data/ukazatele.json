@@ -221,31 +221,31 @@
       {
         "klic": "00247618",
         "nazev": "Město Třeboň",
-        "hodnota": 1175,
+        "hodnota": 1186,
         "podle_let": {
           "2024": 363,
           "2025": 423,
-          "2026": 389
+          "2026": 400
         }
       },
       {
         "klic": "25179896",
         "nazev": "Slatinné lázně Třeboň s.r.o.",
-        "hodnota": 532,
+        "hodnota": 536,
         "podle_let": {
           "2024": 179,
           "2025": 200,
-          "2026": 153
+          "2026": 157
         }
       },
       {
         "klic": "60816872",
         "nazev": "Základní škola Třeboň, Na Sadech 375",
-        "hodnota": 109,
+        "hodnota": 110,
         "podle_let": {
           "2024": 28,
           "2025": 47,
-          "2026": 34
+          "2026": 35
         }
       },
       {
@@ -261,11 +261,11 @@
       {
         "klic": "62502735",
         "nazev": "Technické služby Třeboň, s.r.o.",
-        "hodnota": 73,
+        "hodnota": 76,
         "podle_let": {
           "2024": 26,
           "2025": 22,
-          "2026": 25
+          "2026": 28
         }
       },
       {
@@ -281,31 +281,31 @@
       {
         "klic": "60818174",
         "nazev": "Základní škola Třeboň, Sokolská 296",
-        "hodnota": 28,
+        "hodnota": 31,
         "podle_let": {
           "2024": 7,
           "2025": 14,
-          "2026": 7
+          "2026": 10
         }
       },
       {
         "klic": "70989907",
         "nazev": "3. mateřská škola Třeboň, Jeronýmova 183",
-        "hodnota": 22,
+        "hodnota": 24,
         "podle_let": {
           "2024": 9,
           "2025": 9,
-          "2026": 4
+          "2026": 6
         }
       },
       {
         "klic": "63263777",
         "nazev": "Mateřská škola Sluníčko, Třeboň",
-        "hodnota": 16,
+        "hodnota": 17,
         "podle_let": {
           "2024": 6,
           "2025": 6,
-          "2026": 4
+          "2026": 5
         }
       },
       {
@@ -331,7 +331,7 @@
     "jednotka": "smluv",
     "obdobi": {
       "od": "2024-03-01",
-      "do": "2026-12-09"
+      "do": "2026-12-18"
     },
     "definice": "Smlouvy zveřejněné v registru smluv, kde je sledovaná organizace smluvní stranou. Verze téže smlouvy se počítají jednou.",
     "vypocet": "pipeline/ukazatele.py:smlouvy",
@@ -343,7 +343,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Registr zpracováváme od března 2024. Do registru se nemusí zveřejňovat smlouvy do 50 000 Kč bez DPH.",
-    "celkem": 1978
+    "celkem": 1997
   },
   {
     "id": "zakazky-organizace",
