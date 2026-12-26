@@ -264,7 +264,7 @@ def test_souhrnne_hodnoty_nejsou_na_dvou_strankach(web):
 def test_zadny_projekt_ve_dvou_seznamech_a_zadne_usneseni_na_dvou_strankach(web):
     """Stránky z menu se berou ze šablony, takže test projde i nově přidanou stránku."""
     menu = re.search(r'<nav id="menu".*?</nav>', build.SABLONA.read_text(encoding="utf-8"), re.S).group(0)
-    stranky = re.findall(r'href="([^"]+)"', menu)
+    stranky = re.findall(r'href="(/[^"]*)"', menu)   # odkaz na hlavní web není stránka Radnice
     assert "/" in stranky and "/projekty" in stranky
     projekty, usneseni = [], []
     for adresa in stranky:

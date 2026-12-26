@@ -261,6 +261,7 @@ nav#menu.skryte{transform:translateY(-100%)}
 nav#menu:focus-within{transform:none}
 nav#menu a{display:inline-flex;align-items:center;min-height:46px;color:var(--ink);font-weight:500;text-decoration:none;border-bottom:2px solid transparent}
 nav#menu a:hover,nav#menu a.on{border-bottom-color:var(--ink)}nav#menu a.on{font-weight:700}
+nav#menu .hlavni-web{margin-left:auto}nav#menu .hlavni-web::before{content:"←";margin-right:.4em}
 /* úvod stránky */
 header.band{padding:28px 24px 0;background:var(--white)}
 header.band h1,h1.st{font:600 clamp(32px,4.4vw,48px)/1.12 var(--font);letter-spacing:-.025em;margin:0 0 10px;color:var(--ink)}
@@ -408,7 +409,7 @@ body[data-str=jak] .pata #paticka{display:none}
 @media(max-width:760px){
   .band{padding:18px 16px 44px}header.band{padding:18px 16px 0}main.band{padding-top:10px}
   .lista .hl{padding:8px 16px}.lista .bd{flex:1 0 100%;padding-left:56px}
-  nav#menu{padding:0 16px}
+  nav#menu{padding:0 16px;gap:0 clamp(10px,4vw,22px)}
   header.band h1,h1.st{margin-bottom:6px}
   header.band .lead{font-size:16px}
   .filtry-tl{display:inline-flex;margin-top:10px}
@@ -417,10 +418,11 @@ body[data-str=jak] .pata #paticka{display:none}
   .volby,.filtry .pozn{flex:0 0 auto}.volby legend{float:none;width:auto;padding:4px 0 6px}
   .pata{padding:36px 16px 28px}.pata .sl-pat{grid-template-columns:1fr}
 }
+@media(max-width:380px){nav#menu a{font-size:15px}nav#menu .hlavni-web::before{content:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header class="lista"><div class="hl"><a class="zn-name" href="https://trebonaci.cz"><img src="/obr/logo-trebonaci.jpg" alt=""><span><span><b>Třeboňáci</b> <span class="od">· Otevřená radnice</span></span><small class="podpora">s podporou Starostů</small></span></a><span class="bd">__STITEK__</span></div></header>
-<nav id="menu" aria-label="Sekce"><a href="/">Rozhodnutí</a><a href="/projekty">Projekty</a><a href="/penize">Peníze</a></nav>
+<nav id="menu" aria-label="Sekce"><a href="/">Rozhodnutí</a><a href="/projekty">Projekty</a><a href="/penize">Peníze</a><a class="hlavni-web" href="https://trebonaci.cz/" aria-label="Hlavní web Třeboňáků">Hlavní web</a></nav>
 <header class="band"><div class="wrap">
 <div class="hero"><div>
 <h1>Rozhodnutí</h1><p class="lead">Co rozhodla rada a zastupitelstvo Třeboně, jaké smlouvy a zakázky přibyly a jak se mění rozpočet. Nejnovější nahoře.</p></div>
