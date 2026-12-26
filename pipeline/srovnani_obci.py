@@ -64,9 +64,9 @@ def _sluzba(klic: str, nazev: str, okruh: str | None, obce: list[dict], t: dict,
     vysledek = {"klic": klic, "nazev": nazev, "okruh": okruh, **provoz,
                 "slozky": {"opravy": None if klic == "doprava" else slozka(t["opravy"][klic]), "investice": slozka(t["investice"][klic][-1])}}
     # jednorázové opravy umí výsledek obrátit; čtenář to má vědět, i když hlavní číslo je bez nich
-    s_opravami, stred = t["provoz"][klic] / zaklad(t), median(o["provoz"][klic] / zaklad(o) for o in maji)
-    obrat = (provoz["hodnota"] < provoz["median"]) and s_opravami > stred
-    return {**vysledek, "poznamka": "S opravami dává Třeboň víc než stejně velké obce." if obrat else None,
+    smer = lambda castka: (lambda moje, stred: (moje > stred) - (moje < stred))(castka(t) / zaklad(t), median(castka(o) / zaklad(o) for o in maji))
+    bez, s_opravami = smer(lambda o: _provoz(o, klic)), smer(lambda o: o["provoz"][klic])
+    return {**vysledek, "poznamka": f"S opravami dává Třeboň {'víc' if s_opravami > 0 else 'míň'} než stejně velké obce." if bez * s_opravami < 0 else None,
             "otazka": OTAZKY.get(klic) if provoz["vyrazna"] else None}
 
 
