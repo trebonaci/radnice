@@ -23,6 +23,7 @@ body[data-str=projekty] #karty:has(.gis-layout){max-width:1180px}
 .gis-znak{display:block;position:relative;box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--ok);border:2px solid #fff;box-shadow:0 0 0 1px rgba(14,42,53,.45)}
 .gis-znak.s-priprava{background:#fff;border:6px solid var(--ok);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(14,42,53,.35)}
 .gis-znak.s-hotovo::after{content:"";position:absolute;left:50%;top:44%;width:27%;height:54%;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.gis-znak.s-zaplaceno::after{content:"";position:absolute;left:50%;top:50%;width:38%;height:38%;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
 .gis-marker,.gis-vybrany{background:none;border:0}
 .gis-marker{display:grid;place-items:center;border-radius:50%}
 .gis-marker .gis-znak{width:28px;height:28px;box-shadow:0 0 0 1px rgba(14,42,53,.45),0 2px 5px rgba(14,42,53,.35)}
