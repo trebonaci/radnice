@@ -536,3 +536,17 @@ def test_vracene_obraty_se_v_sablone_neobjevi():
         text = "\n".join(r for r in radky if not r.lstrip().startswith("//")).lower()   # komentáře v kódu návštěvník nevidí
         for obrat in ("pro lidi", "této zásady"):
             assert obrat not in text, (soubor, obrat)
+
+
+def test_odkazy_zpet_na_trebonaci_cz():
+    """#474: patička, karty, strategický plán a Peníze vedou na hlavní web; výpadek webu kartu nerozbije."""
+    import json as _json
+    html = build.sestav()
+    for cesta in ("plan-mesta/", "projekty/", "podnety/", "rozpocty-obci/"):
+        assert f'href="https://trebonaci.cz/{cesta}"' in html
+    assert "${mistoProjektu(p.id)}" in html and '${mistoProjektu("priprava-"+x.id)}' in html
+    assert 'fetch("https://trebonaci.cz/data/propojeni.json")' in html and ".catch(()=>{})" in html
+    osy = {x["osa"] for n in ("projekty", "zasobnik")
+           for p in _json.loads((build.KOREN / "data" / f"{n}.json").read_text(encoding="utf-8")) for x in p.get("sprm") or []}
+    mapa = html.split("const OSA_WEB={", 1)[1].split("}", 1)[0]
+    assert osy and all(f'"{o}":' in mapa for o in osy)
