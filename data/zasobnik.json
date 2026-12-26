@@ -332,7 +332,7 @@
         "stav_nazev": "Nahlášeno městu",
         "podpora": 5,
         "diskuse": 0,
-        "url": "https://trebonaci.cz/nase-priority/#napad-686",
+        "url": "https://trebonaci.cz/podnety/#napad-686",
         "jistota": "nase_propojeni"
       }
     ],
@@ -1436,7 +1436,7 @@
         "stav_nazev": "Bez stavu",
         "podpora": 4,
         "diskuse": 1,
-        "url": "https://trebonaci.cz/nase-priority/#napad-790",
+        "url": "https://trebonaci.cz/podnety/#napad-790",
         "jistota": "nase_propojeni"
       }
     ],
@@ -2560,7 +2560,7 @@
         "stav_nazev": "Bez stavu",
         "podpora": 0,
         "diskuse": 0,
-        "url": "https://trebonaci.cz/nase-priority/#napad-1007",
+        "url": "https://trebonaci.cz/podnety/#napad-1007",
         "jistota": "nase_propojeni"
       }
     ],
@@ -3995,6 +3995,28 @@
     "doklady": [
       {
         "typ": "smlouva",
+        "id": "rs-20450211",
+        "text": "Smlouva o dílo na zpracování projektové dokumentace - odkanalizování lokality Holičky",
+        "datum": "2022-05-23",
+        "ico": "00247618",
+        "url": "https://smlouvy.gov.cz/smlouva/20450211",
+        "cena": {
+          "s_dph": 429550.0,
+          "bez_dph": 355000.0,
+          "citace": [
+            "\"hodnotaVcetneDph\": \"429550\"",
+            "\"hodnotaBezDph\": \"355000\""
+          ]
+        },
+        "zaplaceno": null,
+        "dodatek": false,
+        "zapocteno": true,
+        "nezapocteno": null,
+        "stupen": "projekt",
+        "jistota": "nase_propojeni"
+      },
+      {
+        "typ": "smlouva",
         "id": "rs-33452264",
         "text": "Smlouva o dílo na zpracování projektové dokumentace - odkanalizování lokality Holičky - dodatek č. 1",
         "datum": "2025-05-28",
@@ -4019,9 +4041,9 @@
     "cena_pripravy": {
       "druh": "smluvni",
       "smlouvy": {
-        "s_dph": null,
+        "s_dph": 429550.0,
         "bez_dph": null,
-        "pocet": 0
+        "pocet": 1
       },
       "dodatky": {
         "s_dph": 11495.0,
@@ -4037,7 +4059,7 @@
       "bez_ceny": 0,
       "jistota": "nase_propojeni"
     },
-    "prvni_doklad": "2025-05-28",
+    "prvni_doklad": "2022-05-23",
     "odhad": null,
     "zdroj": null,
     "stavby": [

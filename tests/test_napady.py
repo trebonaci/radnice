@@ -42,7 +42,7 @@ def test_vazba_polozky_na_napad():
     assert zasobnik.zkontroluj([p], {}, zverejnene) == []
     v = zasobnik.napady_polozky(p, zverejnene)
     assert v == [{"id": 5, "nazev": "Chodník k nádraží", "stav": "v_zasobniku", "stav_nazev": "V zásobníku",
-                  "podpora": 7, "diskuse": 1, "url": "https://trebonaci.cz/nase-priority/#napad-5",
+                  "podpora": 7, "diskuse": 1, "url": "https://trebonaci.cz/podnety/#napad-5",
                   "jistota": "nase_propojeni"}]
     assert any("mezi zveřejněnými" in c for c in zasobnik.zkontroluj([p | {"napady": [6]}], {}, zverejnene))
     assert any("nejsou stažené" in c for c in zasobnik.zkontroluj([p], {}, None))
@@ -111,7 +111,7 @@ def test_napad_u_automaticke_karty(tmp_path):
     assert napady_automatickych(tmp_path, karty, napady_z) == []   # bez souboru nic
     cesta.write_text("auto-vz-1: [5]\n", encoding="utf-8")
     assert napady_automatickych(tmp_path, karty, napady_z) == []
-    assert karty[0]["napady"][0]["url"] == "https://trebonaci.cz/nase-priority/#napad-5"
+    assert karty[0]["napady"][0]["url"] == "https://trebonaci.cz/podnety/#napad-5"
     cesta.write_text("auto-vz-1: [6]\nrucni: [5]\n", encoding="utf-8")
     assert len(napady_automatickych(tmp_path, karty, napady_z)) == 1   # neznámý nápad; ruční karta se přeskočí
     assert "napady" not in karty[1]
