@@ -766,89 +766,19 @@
         "klic": "celkove_bezne",
         "nazev": "Celé město",
         "okruh": null,
-        "hodnota": 36618,
-        "median": 27761,
-        "poradi": 11,
+        "hodnota": 32170,
+        "median": 25805,
+        "poradi": 19,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 72329,
-          "median": 42700,
-          "poradi": 2,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 32170,
-          "median": 25805,
-          "poradi": 19,
-          "obci": 143,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 4448,
+          "investice": 35711
         },
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
-          "median": 30322,
-          "obci": 58
-        }
-      },
-      {
-        "klic": "skolstvi",
-        "nazev": "Školy a školky",
-        "okruh": "skoly",
-        "hodnota": 3429,
-        "median": 2935,
-        "poradi": 47,
-        "obci": 143,
-        "vyrazna": false,
-        "celkem": {
-          "hodnota": 3641,
-          "median": 4409,
-          "poradi": 100,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 2559,
-          "median": 2802,
-          "poradi": 95,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "poznamka": "Víc než stejně velké obce dává Třeboň jen díky opravám. Bez nich dává méně.",
-        "otazka": null,
-        "podobne_prijmy": {
-          "median": 3112,
-          "obci": 58
-        }
-      },
-      {
-        "klic": "kultura",
-        "nazev": "Kultura a památky",
-        "okruh": "sport_kultura",
-        "hodnota": 2647,
-        "median": 2207,
-        "poradi": 47,
-        "obci": 143,
-        "vyrazna": true,
-        "celkem": {
-          "hodnota": 3137,
-          "median": 2476,
-          "poradi": 48,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 1232,
-          "median": 2058,
-          "poradi": 113,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "poznamka": "Víc než stejně velké obce dává Třeboň jen díky opravám. Bez nich dává méně.",
-        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
-        "podobne_prijmy": {
-          "median": 2054,
+          "median": 27667,
           "obci": 58
         }
       },
@@ -856,29 +786,39 @@
         "klic": "odpady",
         "nazev": "Odpady",
         "okruh": "rozvoj_sprava",
-        "hodnota": 2636,
+        "hodnota": 2634,
         "median": 1854,
-        "poradi": 14,
+        "poradi": 13,
         "obci": 143,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 2707,
-          "median": 1942,
-          "poradi": 19,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 2634,
-          "median": 1854,
-          "poradi": 13,
-          "obci": 143,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 2,
+          "investice": 71
         },
         "poznamka": null,
         "otazka": "Co cenu provozu nejvíc ovlivňuje a kolik z ní pokryjí poplatky a prodej vytříděných surovin?",
         "podobne_prijmy": {
-          "median": 1767,
+          "median": 1765,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 2559,
+        "median": 2802,
+        "poradi": 95,
+        "obci": 143,
+        "vyrazna": false,
+        "slozky": {
+          "opravy": 870,
+          "investice": 212
+        },
+        "poznamka": "S opravami dává Třeboň víc než stejně velké obce.",
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 2808,
           "obci": 58
         }
       },
@@ -886,29 +826,39 @@
         "klic": "sport",
         "nazev": "Sport a volný čas",
         "okruh": "sport_kultura",
-        "hodnota": 1537,
-        "median": 1230,
-        "poradi": 56,
+        "hodnota": 1481,
+        "median": 1075,
+        "poradi": 51,
         "obci": 142,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 18783,
-          "median": 2205,
-          "poradi": 1,
-          "obci": 142,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 1481,
-          "median": 1075,
-          "poradi": 51,
-          "obci": 142,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 56,
+          "investice": 17246
         },
         "poznamka": null,
         "otazka": "Co z toho stojí provoz sportovišť a kolik jde sportovním klubům?",
         "podobne_prijmy": {
-          "median": 2033,
+          "median": 1823,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 1232,
+        "median": 2058,
+        "poradi": 113,
+        "obci": 143,
+        "vyrazna": true,
+        "slozky": {
+          "opravy": 1415,
+          "investice": 490
+        },
+        "poznamka": "S opravami dává Třeboň víc než stejně velké obce.",
+        "otazka": "Kolik z toho jde na kulturní program a kolik na provoz budov?",
+        "podobne_prijmy": {
+          "median": 1991,
           "obci": 58
         }
       },
@@ -917,28 +867,18 @@
         "nazev": "Sociální služby",
         "okruh": "bydleni_pece",
         "hodnota": 414,
-        "median": 997,
-        "poradi": 108,
+        "median": 983,
+        "poradi": 107,
         "obci": 142,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 414,
-          "median": 1209,
-          "poradi": 113,
-          "obci": 142,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 414,
-          "median": 983,
-          "poradi": 107,
-          "obci": 142,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 0,
+          "investice": 0
         },
         "poznamka": null,
         "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
         "podobne_prijmy": {
-          "median": 2050,
+          "median": 2007,
           "obci": 58
         }
       },
@@ -951,14 +891,10 @@
         "poradi": 72,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 12262,
-          "median": 3589,
-          "poradi": 6,
-          "obci": 143,
-          "vyrazna": true
+        "slozky": {
+          "opravy": null,
+          "investice": 10990
         },
-        "bez_oprav": null,
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
@@ -971,7 +907,7 @@
       "od": "2025-01-01",
       "do": "2025-12-31"
     },
-    "definice": "Skutečné výdaje města v roce 2025, vydělené počtem obyvatel k 1. 1. 2025. Bez investic znamená běžné výdaje, opravy jsou položka 5171 Opravy a udržování. Prostřední hodnota podobných obcí se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. Příjmy, například poplatky za odpad, odečtené nejsou. DPH: ve výkazech neuvedeno.",
+    "definice": "Skutečné výdaje města v roce 2025, vydělené počtem obyvatel k 1. 1. 2025. Provoz jsou běžné výdaje bez položky 5171 Opravy a udržování, u silnic včetně ní. Prostřední hodnota se počítá pro každou službu zvlášť. Příjmy, například poplatky za odpad, odečtené nejsou. DPH: ve výkazech neuvedeno.",
     "vypocet": "pipeline/srovnani_obci.py:sestav",
     "srovnatelnost": "Obce si služby zajišťují různě, někde je platí městská firma nebo jiná organizace mimo rozpočet. Vyšší výdaj neznamená lepší službu a nižší neznamená úsporu."
   },
@@ -1084,97 +1020,21 @@
         "klic": "celkove_bezne",
         "nazev": "Celé město",
         "okruh": null,
-        "hodnota": 62.0,
-        "median": 92.3,
+        "hodnota": 54.4,
+        "median": 83.9,
         "poradi": 58,
         "obci": 58,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 122.4,
-          "median": 130.4,
-          "poradi": 41,
-          "obci": 58,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 54.4,
-          "median": 83.9,
-          "poradi": 58,
-          "obci": 58,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 7.5,
+          "investice": 60.4
         },
         "poznamka": null,
         "otazka": null,
         "na_obyvatele": {
-          "hodnota": 36618,
-          "median": 30322,
-          "poradi": 9,
-          "obci": 58,
-          "vyrazna": false
-        }
-      },
-      {
-        "klic": "skolstvi",
-        "nazev": "Školy a školky",
-        "okruh": "skoly",
-        "hodnota": 5.8,
-        "median": 9.4,
-        "poradi": 56,
-        "obci": 58,
-        "vyrazna": true,
-        "celkem": {
-          "hodnota": 6.2,
-          "median": 14.2,
-          "poradi": 58,
-          "obci": 58,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 4.3,
-          "median": 8.9,
-          "poradi": 58,
-          "obci": 58,
-          "vyrazna": true
-        },
-        "poznamka": null,
-        "otazka": "Kolik z toho jde na provoz škol a kolik na jednorázové opravy?",
-        "na_obyvatele": {
-          "hodnota": 3429,
-          "median": 3112,
-          "poradi": 18,
-          "obci": 58,
-          "vyrazna": false
-        }
-      },
-      {
-        "klic": "kultura",
-        "nazev": "Kultura a památky",
-        "okruh": "sport_kultura",
-        "hodnota": 4.5,
-        "median": 6.5,
-        "poradi": 48,
-        "obci": 58,
-        "vyrazna": true,
-        "celkem": {
-          "hodnota": 5.3,
-          "median": 7.7,
-          "poradi": 49,
-          "obci": 58,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 2.1,
-          "median": 6.2,
-          "poradi": 56,
-          "obci": 58,
-          "vyrazna": true
-        },
-        "poznamka": null,
-        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
-        "na_obyvatele": {
-          "hodnota": 2647,
-          "median": 2054,
-          "poradi": 15,
+          "hodnota": 32170,
+          "median": 27667,
+          "poradi": 11,
           "obci": 58,
           "vyrazna": false
         }
@@ -1188,61 +1048,87 @@
         "poradi": 38,
         "obci": 58,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 4.6,
-          "median": 5.6,
-          "poradi": 41,
-          "obci": 58,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 4.5,
-          "median": 5.5,
-          "poradi": 38,
-          "obci": 58,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 0.0,
+          "investice": 0.1
         },
         "poznamka": null,
         "otazka": null,
         "na_obyvatele": {
-          "hodnota": 2636,
-          "median": 1767,
+          "hodnota": 2634,
+          "median": 1765,
           "poradi": 4,
           "obci": 58,
           "vyrazna": true
         }
       },
       {
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 4.3,
+        "median": 8.9,
+        "poradi": 58,
+        "obci": 58,
+        "vyrazna": true,
+        "slozky": {
+          "opravy": 1.5,
+          "investice": 0.4
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na energie a provoz budov a kolik na vybavení?",
+        "na_obyvatele": {
+          "hodnota": 2559,
+          "median": 2808,
+          "poradi": 41,
+          "obci": 58,
+          "vyrazna": false
+        }
+      },
+      {
         "klic": "sport",
         "nazev": "Sport a volný čas",
         "okruh": "sport_kultura",
-        "hodnota": 2.6,
-        "median": 6.2,
-        "poradi": 52,
+        "hodnota": 2.5,
+        "median": 5.5,
+        "poradi": 50,
         "obci": 58,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 31.8,
-          "median": 9.7,
-          "poradi": 4,
-          "obci": 58,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 2.5,
-          "median": 5.5,
-          "poradi": 50,
-          "obci": 58,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 0.1,
+          "investice": 29.2
         },
         "poznamka": null,
         "otazka": "Co z toho stojí provoz sportovišť a kolik jde sportovním klubům?",
         "na_obyvatele": {
-          "hodnota": 1537,
-          "median": 2033,
+          "hodnota": 1481,
+          "median": 1823,
           "poradi": 40,
           "obci": 58,
           "vyrazna": false
+        }
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 2.1,
+        "median": 6.2,
+        "poradi": 56,
+        "obci": 58,
+        "vyrazna": true,
+        "slozky": {
+          "opravy": 2.4,
+          "investice": 0.8
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na kulturní program a kolik na provoz budov?",
+        "na_obyvatele": {
+          "hodnota": 1232,
+          "median": 1991,
+          "poradi": 51,
+          "obci": 58,
+          "vyrazna": true
         }
       },
       {
@@ -1254,25 +1140,15 @@
         "poradi": 57,
         "obci": 58,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 0.7,
-          "median": 7.7,
-          "poradi": 58,
-          "obci": 58,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 0.7,
-          "median": 6.2,
-          "poradi": 57,
-          "obci": 58,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 0.0,
+          "investice": 0.0
         },
         "poznamka": null,
         "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
         "na_obyvatele": {
           "hodnota": 414,
-          "median": 2050,
+          "median": 2007,
           "poradi": 55,
           "obci": 58,
           "vyrazna": true
@@ -1287,14 +1163,10 @@
         "poradi": 47,
         "obci": 58,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 20.8,
-          "median": 11.9,
-          "poradi": 3,
-          "obci": 58,
-          "vyrazna": true
+        "slozky": {
+          "opravy": null,
+          "investice": 18.6
         },
-        "bez_oprav": null,
         "poznamka": null,
         "otazka": "Kolik ulic potřebuje opravu a kolik jich město ročně zvládne?",
         "na_obyvatele": {
@@ -1314,7 +1186,7 @@
       "vyrazna": true
     },
     "vypocet": "pipeline/srovnani_obci.py:_podle_prijmu",
-    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč vlastních příjmů, tedy daňových, nedaňových a kapitálových bez dotací. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
+    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč vlastních příjmů, tedy daňových, nedaňových a kapitálových bez dotací. Provoz jsou běžné výdaje bez oprav, u silnic s opravami. Prostřední hodnota se počítá pro každou službu zvlášť. DPH: ve výkazech neuvedeno.",
     "srovnatelnost": "Obce s podobnými příjmy jsou většinou větší a starají se o víc lidí. Nižší podíl v Třeboni proto sám neznamená, že na službu dává málo."
   },
   {
@@ -1351,89 +1223,19 @@
         "klic": "celkove_bezne",
         "nazev": "Celé město",
         "okruh": null,
-        "hodnota": 76.6,
-        "median": 77.9,
-        "poradi": 79,
+        "hodnota": 67.3,
+        "median": 70.7,
+        "poradi": 103,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 151.2,
-          "median": 116.2,
-          "poradi": 12,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 67.3,
-          "median": 70.7,
-          "poradi": 103,
-          "obci": 143,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 9.3,
+          "investice": 74.7
         },
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
-          "median": 81.5,
-          "obci": 58
-        }
-      },
-      {
-        "klic": "skolstvi",
-        "nazev": "Školy a školky",
-        "okruh": "skoly",
-        "hodnota": 7.2,
-        "median": 8.2,
-        "poradi": 101,
-        "obci": 143,
-        "vyrazna": false,
-        "celkem": {
-          "hodnota": 7.6,
-          "median": 13.0,
-          "poradi": 127,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 5.4,
-          "median": 7.8,
-          "poradi": 135,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "poznamka": null,
-        "otazka": null,
-        "podobne_prijmy": {
-          "median": 8.4,
-          "obci": 58
-        }
-      },
-      {
-        "klic": "kultura",
-        "nazev": "Kultura a památky",
-        "okruh": "sport_kultura",
-        "hodnota": 5.5,
-        "median": 5.8,
-        "poradi": 88,
-        "obci": 143,
-        "vyrazna": true,
-        "celkem": {
-          "hodnota": 6.6,
-          "median": 6.8,
-          "poradi": 81,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 2.6,
-          "median": 5.5,
-          "poradi": 128,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "poznamka": null,
-        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
-        "podobne_prijmy": {
-          "median": 5.8,
+          "median": 73.7,
           "obci": 58
         }
       },
@@ -1443,22 +1245,12 @@
         "okruh": "rozvoj_sprava",
         "hodnota": 5.5,
         "median": 4.9,
-        "poradi": 59,
+        "poradi": 58,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 5.7,
-          "median": 5.1,
-          "poradi": 58,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 5.5,
-          "median": 4.9,
-          "poradi": 58,
-          "obci": 143,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 0.0,
+          "investice": 0.1
         },
         "poznamka": null,
         "otazka": null,
@@ -1468,32 +1260,62 @@
         }
       },
       {
-        "klic": "sport",
-        "nazev": "Sport a volný čas",
-        "okruh": "sport_kultura",
-        "hodnota": 3.2,
-        "median": 3.3,
-        "poradi": 75,
-        "obci": 142,
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 5.4,
+        "median": 7.8,
+        "poradi": 135,
+        "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 39.3,
-          "median": 6.1,
-          "poradi": 2,
-          "obci": 142,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 3.1,
-          "median": 2.9,
-          "poradi": 67,
-          "obci": 142,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 1.8,
+          "investice": 0.4
         },
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
-          "median": 5.4,
+          "median": 7.9,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "sport",
+        "nazev": "Sport a volný čas",
+        "okruh": "sport_kultura",
+        "hodnota": 3.1,
+        "median": 2.9,
+        "poradi": 67,
+        "obci": 142,
+        "vyrazna": false,
+        "slozky": {
+          "opravy": 0.1,
+          "investice": 36.1
+        },
+        "poznamka": null,
+        "otazka": null,
+        "podobne_prijmy": {
+          "median": 4.8,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 2.6,
+        "median": 5.5,
+        "poradi": 128,
+        "obci": 143,
+        "vyrazna": true,
+        "slozky": {
+          "opravy": 3.0,
+          "investice": 1.0
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na kulturní program a kolik na provoz budov?",
+        "podobne_prijmy": {
+          "median": 5.5,
           "obci": 58
         }
       },
@@ -1506,19 +1328,9 @@
         "poradi": 123,
         "obci": 142,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 0.9,
-          "median": 3.2,
-          "poradi": 126,
-          "obci": 142,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 0.9,
-          "median": 2.9,
-          "poradi": 123,
-          "obci": 142,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 0.0,
+          "investice": 0.0
         },
         "poznamka": null,
         "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
@@ -1536,14 +1348,10 @@
         "poradi": 97,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 25.6,
-          "median": 10.1,
-          "poradi": 12,
-          "obci": 143,
-          "vyrazna": true
+        "slozky": {
+          "opravy": null,
+          "investice": 23.0
         },
-        "bez_oprav": null,
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
@@ -1574,11 +1382,11 @@
         "Pronájem - nebytové prostory Slatinné lázně Třeboň                                       89 750,00      89 750,00    90 160 823,00     100,46",
         "Nájem Slatinné lázně Třeboň - pohyblivá složka                                                    24 000,00      24 000,00        32 765 205,00    136,52"
       ],
-      "s_najmem": 58.4
+      "s_najmem": 51.3
     },
     "investice": null,
     "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
-    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč běžných příjmů. Běžné příjmy: daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace; převody mezi vlastními účty odečtené. U Třeboně je odečtený i nájem Slatinných lázní. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
+    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč běžných příjmů. Běžné příjmy: daně, nedaňové příjmy (třeba nájmy) a neinvestiční dotace; převody mezi vlastními účty odečtené. U Třeboně je odečtený i nájem Slatinných lázní. Provoz jsou běžné výdaje bez oprav, u silnic s opravami. Prostřední hodnota se počítá pro každou službu zvlášť. DPH: ve výkazech neuvedeno.",
     "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."
   },
   {
@@ -1615,89 +1423,19 @@
         "klic": "celkove_bezne",
         "nazev": "Celé město",
         "okruh": null,
-        "hodnota": 57.1,
-        "median": 70.5,
-        "poradi": 120,
+        "hodnota": 50.2,
+        "median": 63.9,
+        "poradi": 129,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 112.8,
-          "median": 104.2,
-          "poradi": 37,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 50.2,
-          "median": 63.9,
-          "poradi": 129,
-          "obci": 143,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 6.9,
+          "investice": 55.7
         },
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
-          "median": 75.2,
-          "obci": 58
-        }
-      },
-      {
-        "klic": "skolstvi",
-        "nazev": "Školy a školky",
-        "okruh": "skoly",
-        "hodnota": 5.3,
-        "median": 7.5,
-        "poradi": 126,
-        "obci": 143,
-        "vyrazna": true,
-        "celkem": {
-          "hodnota": 5.7,
-          "median": 11.8,
-          "poradi": 137,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 4.0,
-          "median": 7.2,
-          "poradi": 141,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "poznamka": null,
-        "otazka": "Kolik z toho jde na provoz škol a kolik na jednorázové opravy?",
-        "podobne_prijmy": {
-          "median": 7.5,
-          "obci": 58
-        }
-      },
-      {
-        "klic": "kultura",
-        "nazev": "Kultura a památky",
-        "okruh": "sport_kultura",
-        "hodnota": 4.1,
-        "median": 5.2,
-        "poradi": 107,
-        "obci": 143,
-        "vyrazna": true,
-        "celkem": {
-          "hodnota": 4.9,
-          "median": 6.1,
-          "poradi": 98,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 1.9,
-          "median": 5.0,
-          "poradi": 133,
-          "obci": 143,
-          "vyrazna": true
-        },
-        "poznamka": null,
-        "otazka": "Kolik z toho jde na opravy památek a kolik na kulturní program?",
-        "podobne_prijmy": {
-          "median": 5.4,
+          "median": 69.3,
           "obci": 58
         }
       },
@@ -1710,19 +1448,9 @@
         "poradi": 83,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 4.2,
-          "median": 4.5,
-          "poradi": 85,
-          "obci": 143,
-          "vyrazna": false
-        },
-        "bez_oprav": {
-          "hodnota": 4.1,
-          "median": 4.4,
-          "poradi": 83,
-          "obci": 143,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 0.0,
+          "investice": 0.1
         },
         "poznamka": null,
         "otazka": null,
@@ -1732,32 +1460,62 @@
         }
       },
       {
+        "klic": "skolstvi",
+        "nazev": "Školy a školky",
+        "okruh": "skoly",
+        "hodnota": 4.0,
+        "median": 7.2,
+        "poradi": 141,
+        "obci": 143,
+        "vyrazna": true,
+        "slozky": {
+          "opravy": 1.4,
+          "investice": 0.3
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na energie a provoz budov a kolik na vybavení?",
+        "podobne_prijmy": {
+          "median": 7.1,
+          "obci": 58
+        }
+      },
+      {
         "klic": "sport",
         "nazev": "Sport a volný čas",
         "okruh": "sport_kultura",
-        "hodnota": 2.4,
-        "median": 3.0,
-        "poradi": 89,
+        "hodnota": 2.3,
+        "median": 2.5,
+        "poradi": 81,
         "obci": 142,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 29.3,
-          "median": 5.4,
-          "poradi": 3,
-          "obci": 142,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 2.3,
-          "median": 2.5,
-          "poradi": 81,
-          "obci": 142,
-          "vyrazna": false
+        "slozky": {
+          "opravy": 0.1,
+          "investice": 26.9
         },
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
-          "median": 4.9,
+          "median": 4.5,
+          "obci": 58
+        }
+      },
+      {
+        "klic": "kultura",
+        "nazev": "Kultura a památky",
+        "okruh": "sport_kultura",
+        "hodnota": 1.9,
+        "median": 5.0,
+        "poradi": 133,
+        "obci": 143,
+        "vyrazna": true,
+        "slozky": {
+          "opravy": 2.2,
+          "investice": 0.8
+        },
+        "poznamka": null,
+        "otazka": "Kolik z toho jde na kulturní program a kolik na provoz budov?",
+        "podobne_prijmy": {
+          "median": 5.2,
           "obci": 58
         }
       },
@@ -1770,19 +1528,9 @@
         "poradi": 127,
         "obci": 142,
         "vyrazna": true,
-        "celkem": {
-          "hodnota": 0.6,
-          "median": 3.0,
-          "poradi": 129,
-          "obci": 142,
-          "vyrazna": true
-        },
-        "bez_oprav": {
-          "hodnota": 0.6,
-          "median": 2.5,
-          "poradi": 127,
-          "obci": 142,
-          "vyrazna": true
+        "slozky": {
+          "opravy": 0.0,
+          "investice": 0.0
         },
         "poznamka": null,
         "otazka": "Které služby v Třeboni platí město a které zajišťuje kraj, stát nebo neziskové organizace?",
@@ -1800,14 +1548,10 @@
         "poradi": 105,
         "obci": 143,
         "vyrazna": false,
-        "celkem": {
-          "hodnota": 19.1,
-          "median": 9.2,
-          "poradi": 20,
-          "obci": 143,
-          "vyrazna": true
+        "slozky": {
+          "opravy": null,
+          "investice": 17.1
         },
-        "bez_oprav": null,
         "poznamka": null,
         "otazka": null,
         "podobne_prijmy": {
@@ -1831,7 +1575,7 @@
       "vyrazna": true
     },
     "vypocet": "pipeline/srovnani_obci.py:_k_prijmum",
-    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč celkových příjmů. Celkové příjmy: běžné příjmy, prodej majetku a investiční dotace; převody mezi vlastními účty odečtené. Prostřední hodnota se počítá pro každý řádek zvlášť, proto se řádky nedají odečítat. DPH: ve výkazech neuvedeno.",
+    "definice": "Skutečné výdaje v roce 2025 ze 100 Kč celkových příjmů. Celkové příjmy: běžné příjmy, prodej majetku a investiční dotace; převody mezi vlastními účty odečtené. Provoz jsou běžné výdaje bez oprav, u silnic s opravami. Prostřední hodnota se počítá pro každou službu zvlášť. DPH: ve výkazech neuvedeno.",
     "srovnatelnost": "Nižší podíl neznamená nižší částku. Třeboň má vyšší příjmy, stejná částka z nich proto tvoří menší díl."
   }
 ]
