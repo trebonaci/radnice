@@ -74,6 +74,16 @@ def test_faze():
     assert pr.faze([dict(stavba, stav="ukončeno plnění")], []) == "dokonceno"
 
 
+def test_stavba_zaplacena_jen_kdyz_je_zaplacena_cela_cena():
+    """#476: smlouva bez zapsaného konce, ale celá zaplacená, není probíhající stavba."""
+    def c(cena, zaplaceno, role="stavba", **k):
+        return {"role": role, "cena_po_dodatcich_s_dph": cena, "ezak_zaplaceno": zaplaceno and {"s_dph": zaplaceno}, **k}
+    assert pr.stavba_zaplacena([c(100.0, 99.5), c(10.0, None, "projekt")])
+    for casti in ([c(100.0, 90.0)], [c(100.0, None)], [c(None, 5.0)], [c(100.0, 100.0), c(50.0, None)], [c(10.0, 10.0, "projekt")], [],
+                  [c(100.0, 100.0, neuplne_cena_po_dodatcich_s_dph=["chybí dodatek č. 1"])]):
+        assert not pr.stavba_zaplacena(casti)
+
+
 def test_ai_puvod_a_mena_zustavaji():
     d = data(usneseni=[usn("rm-u9", "Dodatek ke smlouvě – přístavba dvou tělocvičen")],
              smlouvy=[dict(smlouva("e", "Přístavba dvou tělocvičen – vybavení"),

@@ -526,8 +526,14 @@
       {
         "klic": "probiha",
         "nazev": "Stavba probíhá",
-        "hodnota": 5,
-        "z_toho_odhad": 5
+        "hodnota": 4,
+        "z_toho_odhad": 4
+      },
+      {
+        "klic": "zaplaceno",
+        "nazev": "Stavba zaplacená, dokončení není zapsané",
+        "hodnota": 1,
+        "z_toho_odhad": 1
       },
       {
         "klic": "dokonceno",

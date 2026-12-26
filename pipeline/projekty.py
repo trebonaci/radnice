@@ -307,12 +307,14 @@ def sestav_projekt(p: dict, data: dict) -> dict:
     casti = casti_akce(zakazky, smlouvy, dodatky_jen_termin(data["usneseni"]), udalosti)
     udalosti.sort(key=lambda e: (e["datum"] or "", e["typ"]))
     rozpocet = sorted(polozky.values(), key=lambda x: (not x["kapitalova"], x["nazev"]))
+    faze_ = "dokonceno" if dokonceni else faze(zakazky, smlouvy)
     return {
         "id": p["id"], "nazev": p["nazev"], "popis": p.get("popis"), "oblast": p.get("oblast"),
         "druh": p.get("druh"), "vlastnik_subjekt_id": p.get("vlastnik_subjekt_id"),
         "poznamka": p.get("poznamka"),
         "automaticka": bool(p.get("automaticka")),
-        "faze": "dokonceno" if dokonceni else faze(zakazky, smlouvy),
+        "faze": faze_,
+        "stavba_zaplacena": faze_ == "probiha" and stavba_zaplacena(casti),
         "faze_jistota": "dolozeno" if dokonceni else "nase_propojeni",
         "dokonceni": dokonceni,
         "doplaceno": doplaceno,
@@ -732,6 +734,18 @@ def faze(zakazky: list[dict], smlouvy: list[dict]) -> str:
     if stavby:
         return "soutezi_se"
     return "pripravuje_se"
+
+
+def stavba_zaplacena(casti: list[dict]) -> bool:
+    """Město podle E-ZAK zaplatilo celou cenu stavby po dodatcích (na korunu). O probíhající stavbě pak doklady nesvědčí,
+    o dokončení ale také ne: to platí až se zápisem ukončení plnění (#476)."""
+    stavby = [c for c in casti if c["role"] == "stavba"]
+    def _cela(c: dict) -> bool:
+        zaplaceno = c.get("ezak_zaplaceno") or {}
+        return any((zaplaceno.get(zaklad) or 0) >= c[cena] - 1 for zaklad, cena in
+                   (("s_dph", "cena_po_dodatcich_s_dph"), ("bez_dph", "cena_po_dodatcich"))
+                   if c.get(cena) and not c.get("neuplne_" + cena))
+    return bool(stavby) and all(_cela(c) for c in stavby)
 
 
 def nacti_sprm(koren: Path) -> tuple[dict, list[dict]]:

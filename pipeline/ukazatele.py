@@ -26,7 +26,8 @@ KATEGORIE = {
     "kultura": "Kultura", "dotace_dary": "Dotace a dary", "doprava": "Doprava", "lazne_spolecnosti": "Lázně a městské firmy",
     "ostatni": "Ostatní", "voda_odpady": "Voda a odpady", "personalni": "Personální věci",
 }
-FAZE = {"pripravuje_se": "Připravuje se", "soutezi_se": "Soutěží se", "probiha": "Stavba probíhá", "dokonceno": "Dokončeno"}
+FAZE = {"pripravuje_se": "Připravuje se", "soutezi_se": "Soutěží se", "probiha": "Stavba probíhá",
+        "zaplaceno": "Stavba zaplacená, dokončení není zapsané", "dokonceno": "Dokončeno"}
 OBLAST_DOTACI = {"tělovýchovy a sportu": "Sport a tělovýchova", "sociálních služeb a zdravotnictví": "Sociální služby a zdravotnictví",
                  "ostatních zájmových činností": "Ostatní zájmová činnost", "kultury": "Kultura"}
 ORGAN = {"rada": "Rada města", "zastupitelstvo": "Zastupitelstvo"}
@@ -160,8 +161,9 @@ def investice(investice: list[dict]) -> dict | None:
 
 
 def projekty(projekty: list[dict], zasobnik: list[dict]) -> dict:
-    pocty = Counter(p.get("faze") for p in projekty)
-    odhad = Counter(p.get("faze") for p in projekty if p.get("faze_jistota") != "dolozeno")
+    faze = lambda p: "zaplaceno" if p.get("stavba_zaplacena") else p.get("faze")
+    pocty = Counter(faze(p) for p in projekty)
+    odhad = Counter(faze(p) for p in projekty if p.get("faze_jistota") != "dolozeno")
     rada = [{"klic": k, "nazev": n, "hodnota": pocty[k], "z_toho_odhad": odhad[k]} for k, n in FAZE.items() if pocty[k]]
     v_zasobniku = sum(1 for z in zasobnik if z["typ"] == "polozka" and z.get("faze") in ("zasobnik", "stavba"))
     namety = sum(1 for z in zasobnik if z["typ"] == "namet")
