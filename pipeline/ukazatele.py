@@ -27,7 +27,7 @@ KATEGORIE = {
     "ostatni": "Ostatní", "voda_odpady": "Voda a odpady", "personalni": "Personální věci",
 }
 FAZE = {"pripravuje_se": "Připravuje se", "soutezi_se": "Soutěží se", "probiha": "Stavba probíhá",
-        "zaplaceno": "Stavba zaplacená, dokončení nezapsané", "dokonceno": "Dokončeno"}
+        "zaplaceno": "Stavba zaplacená, dokončení není zapsané", "dokonceno": "Dokončeno"}
 OBLAST_DOTACI = {"tělovýchovy a sportu": "Sport a tělovýchova", "sociálních služeb a zdravotnictví": "Sociální služby a zdravotnictví",
                  "ostatních zájmových činností": "Ostatní zájmová činnost", "kultury": "Kultura"}
 ORGAN = {"rada": "Rada města", "zastupitelstvo": "Zastupitelstvo"}

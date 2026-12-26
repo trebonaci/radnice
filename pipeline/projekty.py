@@ -737,12 +737,12 @@ def faze(zakazky: list[dict], smlouvy: list[dict]) -> str:
 
 
 def stavba_zaplacena(casti: list[dict]) -> bool:
-    """Město podle E-ZAK zaplatilo celou cenu stavby po dodatcích (tolerance 1 %). O probíhající stavbě pak doklady nesvědčí,
+    """Město podle E-ZAK zaplatilo celou cenu stavby po dodatcích (na korunu). O probíhající stavbě pak doklady nesvědčí,
     o dokončení ale také ne: to platí až se zápisem ukončení plnění (#476)."""
     stavby = [c for c in casti if c["role"] == "stavba"]
     def _cela(c: dict) -> bool:
         zaplaceno = c.get("ezak_zaplaceno") or {}
-        return any((zaplaceno.get(zaklad) or 0) >= 0.99 * c[cena] for zaklad, cena in
+        return any((zaplaceno.get(zaklad) or 0) >= c[cena] - 1 for zaklad, cena in
                    (("s_dph", "cena_po_dodatcich_s_dph"), ("bez_dph", "cena_po_dodatcich"))
                    if c.get(cena) and not c.get("neuplne_" + cena))
     return bool(stavby) and all(_cela(c) for c in stavby)

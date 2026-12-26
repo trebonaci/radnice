@@ -3,6 +3,7 @@
 const GIS_STATES = {
   priprava: { label: "Studie a příprava" },
   probiha: { label: "Probíhá" },
+  zaplaceno: { label: "Zaplaceno, konec nezapsán" },
   hotovo: { label: "Dokončeno" },
 };
 // výběr určuje seznam Projekty (#434) – mapa nemá vlastní filtry a ukazuje totéž
@@ -44,7 +45,7 @@ function gisEntries(items) {
     const places = (loc?.misto || []).filter(place => place.bod || place.linie?.length);
     return {
       id, p, type: typ, okruh, places, geometry: loc?.geometrie,
-      state: stav === "hotovo" ? "hotovo" : stav === "realizace" ? "probiha" : "priprava",
+      state: stav === "hotovo" || stav === "zaplaceno" ? stav : stav === "realizace" ? "probiha" : "priprava",
       approx: places.some(place => place.jistota !== "dolozeno"),
     };
   });

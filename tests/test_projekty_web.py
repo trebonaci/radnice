@@ -114,7 +114,7 @@ def test_kazdy_projekt_je_v_seznamu_prave_jednou(web):
     for namet in (x for x in build._json("zasobnik") if x["typ"] == "namet"):
         assert f'data-pid="zasobnik/{namet["id"]}"' not in dom
     # výchozí pořadí: v realizaci, připravuje se, hotovo
-    faze = {f"investice/{p['id']}": {"probiha": 0, "dokonceno": 2}.get(p["faze"], 1) for p in build._json("projekty")}
+    faze = {f"investice/{p['id']}": {"probiha": 1 if p["stavba_zaplacena"] else 0, "dokonceno": 3}.get(p["faze"], 2) for p in build._json("projekty")}
     poradi = [faze[i] for i in seznam if i in faze]
     assert poradi == sorted(poradi)
 
@@ -342,7 +342,9 @@ def test_studie_ani_zaplacena_stavba_netvrdi_vic(web):
     if studie:
         dom = _karty(_otevri(web + f"/priprava-{studie[0]}")[1])
         assert "V zásobníku · zadaná studie" in dom
-        assert re.search(r'class="ted"><b>Zadaná studie</b><span>tady je teď', dom) and "Příprava projektu začne" in dom
+        assert re.search(r'class="ted"><b>Zadaná studie</b><span>tady je teď', dom) and "Zadání projektu v dokladech zatím nemáme" in dom
     if zaplacene:
         dom = _karty(_otevri(web + f"/{zaplacene[0]}")[1])
         assert "Stavba zaplacená, dokončení město nezapsalo" in dom and "Staví se" not in dom and "Stavba probíhá" not in dom
+        assert f"investice/{zaplacene[0]}" not in _otevri(web + "/projekty?stav=realizace", vse=1)[0]["seznam"].split()
+        assert f"investice/{zaplacene[0]}" in _otevri(web + "/projekty?stav=zaplaceno", vse=1)[0]["seznam"].split()
