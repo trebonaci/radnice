@@ -783,7 +783,7 @@ let PROPOJENI=null;
 const mistoProjektu=id=>`<nav class="kp-napady kp-projekt" data-propojeni="${esc(id)}" aria-label="Projekt na webu Třeboňáků" hidden></nav>`;
 function doplnPropojeni(){document.querySelectorAll("[data-propojeni]").forEach(n=>{
   const v=(PROPOJENI&&PROPOJENI[n.dataset.propojeni]||[]).filter(x=>String(x.url).startsWith("https://trebonaci.cz/"));if(!v.length||!n.hidden)return;
-  n.innerHTML=`<b>Co k tomu navrhují Třeboňáci</b>${v.map(x=>`<a href="${esc(x.url)}"><span>${esc(x.nazev)}</span><em>Proč je to potřeba a co dál</em></a>`).join("")}`;n.hidden=false;});}
+  n.innerHTML=`<b>Co k tomu navrhují Třeboňáci</b>${v.map(x=>`<a href="${esc(x.url)}"><span>${esc(x.nazev)}</span><em>Proč je to potřeba a co dál</em></a>`).join("")}<small class="pozn">Naše propojení: projekt a tahle karta mají společný doklad.</small>`;n.hidden=false;});}
 fetch("https://trebonaci.cz/data/propojeni.json").then(r=>r.ok?r.json():null).then(d=>{PROPOJENI=d;doplnPropojeni();}).catch(()=>{});
 function kartaPripravy(x){
   const r=zPol().sort((a,b)=>(STUPEN[b.pripravenost.stupen]-STUPEN[a.pripravenost.stupen])||a.nazev.localeCompare(b.nazev,"cs"));
