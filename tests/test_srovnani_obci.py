@@ -56,25 +56,25 @@ def test_skutecna_data_trebone():
     assert all(o["hodnota"] >= 0 for o in i["oblasti"])
 
 
-def test_sluzba_odlisi_celkem_bez_investic_a_bez_oprav():
-    """Ondřej 24. 12. 2026: u služeb se srovnávají neinvestiční výdaje, celková částka je vedle."""
+def test_hlavni_cislo_sluzby_je_provoz_bez_oprav_a_investic():
+    """Ondřej 26. 12. 2026: všude jedno číslo, opravy a investice Třeboně jen slovy vedle."""
     def obec(ico, bezne, investice, opravy):
         o = _obec(ico, [100] * 5, None)
         o["provoz"]["kultura"], o["opravy"]["kultura"], o["investice"]["kultura"] = bezne, opravy, [None] * 4 + [investice]
         return o
     s = srovnani_obci.sestav(_data(obec("00247618", 1000, 5000, 600), obec("a", 900, None, 0), obec("b", 1000, 0, 0)))[1]
     k = next(x for x in s["hodnota"] if x["klic"] == "kultura")
-    assert (k["hodnota"], k["median"]) == (10, 10)
-    assert (k["celkem"]["hodnota"], k["celkem"]["median"]) == (60, 10)
-    assert (k["bez_oprav"]["hodnota"], k["bez_oprav"]["median"]) == (4, 9) and k["otazka"]
+    assert (k["hodnota"], k["median"], k["slozky"]) == (4, 9, {"opravy": 6, "investice": 50}) and k["otazka"]
+    assert k["poznamka"] is None                 # s opravami 10 proti 10, tedy ne víc
 
 
 def test_kultura_trebone_bez_oprav_je_pod_stredem():
     u = next(u for u in json.loads((KOREN / "data" / "ukazatele.json").read_text(encoding="utf-8")) if u["id"] == "sluzby-obce")
     k = {x["klic"]: x for x in u["hodnota"]}
-    assert (k["kultura"]["hodnota"], k["kultura"]["bez_oprav"]["hodnota"], k["kultura"]["bez_oprav"]["median"]) == (2647, 1232, 2058)
+    assert (k["kultura"]["hodnota"], k["kultura"]["median"], k["kultura"]["slozky"]["opravy"]) == (1232, 2058, 1415)
+    assert (k["sport"]["hodnota"], k["sport"]["median"], k["sport"]["slozky"]) == (1481, 1075, {"opravy": 56, "investice": 17246})
     assert k["kultura"]["poznamka"] and k["skolstvi"]["poznamka"] and not k["sport"]["poznamka"] and not k["socialni"]["poznamka"]
-    assert k["doprava"]["bez_oprav"] is None and k["celkove_bezne"]["celkem"]["hodnota"] == 72329
+    assert (k["doprava"]["hodnota"], k["doprava"]["slozky"]["opravy"]) == (1272, None)
 
 
 def test_obce_s_podobnymi_prijmy_se_srovnavaji_podilem():
@@ -116,7 +116,7 @@ def test_celkove_prijmy_trebone_sedi_se_zaverecnym_uctem():
     b = u["sluzby-bezne-prijmy"]
     assert b["odecteno"]["hodnota"] == 90160823 + 32765205 and b["prijmy"]["castka"] == 518412813 and b["prijmy"]["zaklad"] == 518412813 - 122926028
     mesto = next(x for x in b["hodnota"] if x["klic"] == "celkove_bezne")
-    assert (mesto["hodnota"], mesto["median"], b["odecteno"]["s_najmem"]) == (76.6, 77.9, 58.4)
+    assert (mesto["hodnota"], mesto["median"], b["odecteno"]["s_najmem"]) == (67.3, 70.7, 51.3)
     assert u["sluzby-celkove-prijmy"]["odecteno"] is None      # celkové příjmy zůstávají úplné
     for i in ("sluzby-obce", "sluzby-bezne-prijmy", "sluzby-celkove-prijmy"):
         assert all(x["obci"] <= 143 and x["podobne_prijmy"]["obci"] <= 58 for x in u[i]["hodnota"])

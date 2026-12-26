@@ -145,10 +145,8 @@ h1:focus{outline:none}
 .por-k>p{margin:14px 0 0}.por-k .por-r i{background:var(--modra)}.por-k .por-r.jine i{background:#8fa3aa}
 .por-k .sl li{grid-template-columns:minmax(0,150px) minmax(0,1fr) 112px}
 .por-s{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}.por-s li{border-left:6px solid var(--ok)}.por-s .cele{grid-column:1/-1;--ok:var(--tma)}
-.por-s .por-p{margin:12px 0 0;font-weight:600}.por-s tbody th{padding-right:8px}
-.por-u{margin:0;font-weight:600;font-size:14px;color:var(--mid)}
-.por-s table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums}.por-s th,.por-s td{padding:6px 0;text-align:right;font-weight:500;white-space:nowrap}
-.por-s tbody tr{border-top:1px solid var(--line)}.por-s tbody th{text-align:left;white-space:normal}.por-s thead th{color:var(--mid)}.por-s td+td,.por-s th+th{padding-left:14px}.por-s tbody td:nth-child(2){font-weight:700}
+.por-r i{width:var(--w)}.por-r.druhe,.por-pod{display:none}.s-podobnymi .por-r.druhe{display:grid}.s-podobnymi .por-pod{display:block}.s-podobnymi .por-r i{width:var(--wp,var(--w))}#pen-podobne{border-radius:4px;min-height:44px}
+.por-n:empty{display:none}.por-n{margin:14px 0 0;font-size:15px}.por-u{margin:0;font-weight:600;font-size:14px;color:var(--mid)}
 .por-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}.por-4 .por-k{border-top:6px solid var(--modra)}
 .por-4 span,.por-4 small{display:block;font-size:14px;line-height:1.4;color:var(--mid)}.por-4 b{display:block;font-size:25px;line-height:1.25;letter-spacing:-.02em;margin:4px 0;font-variant-numeric:tabular-nums}
 @media(max-width:1000px){.por-4{grid-template-columns:1fr 1fr}}@media(max-width:480px){.por-4{gap:10px}.por-4 .por-k{padding:14px 12px}.por-4 b{font-size:18px}}
@@ -988,7 +986,7 @@ const naOb=n=>cis(n)+" Kč";
 const otazkaPen=q=>q?`<p class="otz"><b>Na co se ptát:</b> ${esc(q)}</p>`:"";
 function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.id==="sluzby-obce"),p=U.find(x=>x.id==="sluzby-prijmy"),prep=["sluzby-bezne-prijmy","sluzby-celkove-prijmy"].map(id=>U.find(x=>x.id===id)).filter(Boolean);if(!i||!s)return "";
   const kdo=`${i.skupina.obci} obcí s ${cis(i.skupina.od)} až ${cis(i.skupina.do)} obyvateli`;
-  const skup=`Stejně velké jsou prostřední hodnota ${kdo}.${p?` Podobné příjmy má ${p.skupina.obci} obcí, jejichž vlastní příjmy se od Třeboně liší nejvýš o ${p.skupina.pasmo} %. Většinou jsou větší a starají se o víc lidí.`:""}`;
+  const podobne=p?`<div class="chips"><button type="button" id="pen-podobne" aria-pressed="false">Přidat obce s podobnými příjmy</button></div><p class="pozn por-pod">„Podobné příjmy“ je prostřední hodnota ${p.skupina.obci} obcí, které mají vlastní příjmy nejvýš o ${p.skupina.pasmo} % vyšší nebo nižší než Třeboň. Většinou jsou větší a starají se o víc lidí.</p>`:"";
   const max=Math.max(i.hodnota,i.median),pct=(n,m)=>Math.max(1,100*n/m).toFixed(1);
   const od=i.obdobi.od.slice(0,4),do_=i.obdobi.do.slice(0,4);
   return `<section id="pen-obce"><h2>Kolik Třeboň investuje proti podobným obcím</h2>
@@ -1001,18 +999,19 @@ function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.
   ${zdrojUk(i)}
   <p class="obce-odkaz"><a href="https://trebonaci.cz/rozpocty-obci/">Stejné srovnání pro kteroukoli obec a vývoj od roku 2010</a></p>
   ${vlastniPrijmy()}
-  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Rok ${do_}. Srovnáváme výdaje bez investic, protože jedna velká stavba by obraz služby zkreslila. ${skup}</p>
+  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Srovnáváme provoz v roce ${do_}, tedy běžné výdaje bez oprav. Opravy a investice bývají jednorázové, proto je píšeme zvlášť. Jen u silnic opravy počítáme, protože jsou hlavní částí péče o ně. „Stejně velké“ je prostřední hodnota ${kdo}.</p>
   ${prep.length?`<div class="chips" id="pen-prep" role="group" aria-label="K čemu výdaje vztáhnout">${knoflik("srovnat","","Na obyvatele",true)}${prep.map(x=>knoflik("srovnat",x.id,x.prijmy.nazev,false)).join("")}</div>`:""}
+  ${podobne}
   <div data-srov=""><p>Kolik jde na službu v přepočtu na jednoho obyvatele.</p>${sluzbyKarty(s,naOb)}${zdrojUk(s)}</div>
   ${prep.map(x=>`<div data-srov="${esc(x.id)}" hidden><p>Kolik jde na službu z každých 100 Kč, které město přijme. ${esc(x.prijmy.nazev)} jsou ${esc(x.prijmy.slozeni)}. ${x.odecteno?`U Třeboně jsme odečetli <a href="${esc(x.odecteno.url)}" target="_blank" rel="noopener">nájem Slatinných lázní</a> ${kc(x.odecteno.hodnota)}, protože tak velký příjem z pronájmu jiná stejně velká obec nemá. Zbývá ${kc(x.prijmy.zaklad)}. S nájmem by na provoz celého města šlo ${zeSta(x.odecteno.s_najmem)} ze 100 Kč.`:`Třeboň jich v roce ${do_} měla ${kc(x.prijmy.castka)}, včetně nájmu Slatinných lázní.`}</p>
    ${sluzbyKarty(x,zeSta)}${x.investice?`<p>Investice za roky ${od} až ${do_}: Třeboň dala ${zeSta(x.investice.hodnota)} ze 100 Kč, stejně velké obce ${zeSta(x.investice.median)}.</p>`:""}${zdrojUk(x)}</div>`).join("")}</section>`;}
 const zeSta=n=>n.toLocaleString("cs-CZ",{minimumFractionDigits:1,maximumFractionDigits:1})+" Kč";
-const dvaPruhy=(x,f)=>{const q=x.podobne_prijmy,m=Math.max(x.hodnota,x.median,q?q.median:0),r=(kdo,n,t)=>`<div class="por-r${t}"><span>${kdo}</span><i style="width:${Math.max(1,100*n/m).toFixed(1)}%"></i><b>${f(n)}</b></div>`;
+const dvaPruhy=(x,f)=>{const q=x.podobne_prijmy,m=Math.max(x.hodnota,x.median),w=Math.max(m,q?q.median:0),pr=(n,z)=>Math.max(1,100*n/z).toFixed(1)+"%",r=(kdo,n,t)=>`<div class="por-r${t}"><span>${kdo}</span><i style="--w:${pr(n,m)};--wp:${pr(n,w)}"></i><b>${f(n)}</b></div>`;
   return r("Třeboň",x.hodnota,"")+r("Stejně velké",x.median," jine")+(q?r("Podobné příjmy",q.median," jine druhe"):"");};
-function sluzbyKarty(s,f){return `<ul class="por-s">${s.hodnota.map(r=>{
-   const radek=(n,x)=>x?`<tr><th scope="row">${n}</th><td>${f(x.hodnota)}</td><td>${f(x.median)}</td></tr>`:"";
-   return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">Bez investic</p>${dvaPruhy(r,f)}
-   <table><thead><tr><td></td><th scope="col">Třeboň</th><th scope="col">Stejně velké</th></tr></thead><tbody>${radek("Bez oprav",r.bez_oprav)}${radek("S investicemi",r.celkem)}</tbody></table>${r.poznamka?`<p class="por-p">${esc(r.poznamka)}</p>`:""}${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
+function sluzbyKarty(s,f){const veta=t=>t?`Navíc ${t}.`:"";   // co se zaokrouhlí na nulu, nepíšeme
+  return `<ul class="por-s">${s.hodnota.map(r=>{const o=r.slozky.opravy,i=r.slozky.investice;
+   return `<li class="${r.okruh?`o-${esc(r.okruh)}`:"cele"}"><h3>${esc(r.nazev)}</h3><p class="por-u">${o==null?"Provoz a opravy":"Provoz"}</p>${dvaPruhy(r,f)}
+   <p class="por-n">${veta([o?`opravy ${f(o)}`:"",i?`investice ${f(i)}`:""].filter(Boolean).join(" a "))}${r.poznamka?` ${esc(r.poznamka)}`:""}</p>${otazkaPen(r.otazka)}</li>`;}).join("")}</ul>`;}
 // vlastní příjmy bez dotací: proč má Třeboň víc možností než stejně velká města (Ondřej 24. 12. 2026)
 function vlastniPrijmy(){const p=U.find(x=>x.id==="prijmy-obce");if(!p)return "";const l=p.najem_lazni_skutecnost;
   return `<h2 class="por-h">Kolik má město vlastních příjmů</h2><p class="pozn">Kč na obyvatele v roce ${p.obdobi.do.slice(0,4)}, bez dotací. Stejně velké jsou prostřední hodnota ${p.obci} obcí s podobným počtem obyvatel.</p>
@@ -1244,6 +1243,7 @@ function renderObsah(){
   const el=document.getElementById("karty");
   if(str==="dodavatel"&&ok){const s=document.body.dataset.str;const d=DODget()[ok];zobraz(el,strankaDodavatele(ok),"dodavatel",d?d.jmeno:"Dodavatel");posun2(s,"dodavatel");return;}
   if(h==="penize"){const s=document.body.dataset.str;zobraz(el,penize(),h,"Peníze");posun2(s,h);
+    const pod=el.querySelector("#pen-podobne");if(pod)pod.onclick=()=>{const z=document.getElementById("pen-obce").classList.toggle("s-podobnymi");pod.setAttribute("aria-pressed",z);pod.classList.toggle("on",z);};
     const pr=el.querySelector("#pen-prep");if(pr)pr.onclick=e=>{const b=e.target.closest("button");if(!b)return;
       pr.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});
       el.querySelectorAll("[data-srov]").forEach(x=>{x.hidden=x.dataset.srov!==b.dataset.srovnat;});};
