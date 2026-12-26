@@ -64,7 +64,7 @@ def kpi_investic(projekty: list) -> dict:
     """Cena probíhajících akcí pro stránku Peníze: součet známých cen podle smluv s DPH. Nic se neodhaduje."""
     cena, s_cenou, neuplnych, akci = 0.0, 0, 0, 0
     for p in projekty:
-        if p.get("faze") != "probiha":
+        if p.get("faze") != "probiha" or p.get("stavba_zaplacena"):   # celá zaplacená stavba už nejspíš neběží (#476)
             continue
         akci += 1
         c = (p.get("souhrn") or {}).get("celkova_cena_s_dph") or {}

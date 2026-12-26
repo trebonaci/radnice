@@ -333,3 +333,16 @@ def test_popisky_u_castek_se_na_telefonu_nelamou(web, adresa):
     d, _ = _otevri(web + adresa, okno="390,844", lom=1)
     assert int(d["merenych"]) > 5 and int(d["sirka"]) <= 500
     assert d["lom"] == ""
+
+
+def test_studie_ani_zaplacena_stavba_netvrdi_vic(web):
+    """Ondřej 26. 12. 2026: zadaná studie není příprava projektu; zaplacená stavba bez zapsaného konce není „v realizaci“ (#476)."""
+    studie = [x["id"] for x in build._json("zasobnik") if x["typ"] == "polozka" and x["faze"] == "zasobnik" and x["pripravenost"]["stupen"] == "studie"]
+    zaplacene = [p["id"] for p in build._json("projekty") if p["stavba_zaplacena"]]
+    if studie:
+        dom = _karty(_otevri(web + f"/priprava-{studie[0]}")[1])
+        assert "V zásobníku · zadaná studie" in dom
+        assert re.search(r'class="ted"><b>Zadaná studie</b><span>tady je teď', dom) and "Příprava projektu začne" in dom
+    if zaplacene:
+        dom = _karty(_otevri(web + f"/{zaplacene[0]}")[1])
+        assert "Stavba zaplacená, dokončení město nezapsalo" in dom and "Staví se" not in dom and "Stavba probíhá" not in dom

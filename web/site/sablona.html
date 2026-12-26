@@ -167,7 +167,8 @@ h1:focus{outline:none}
 .faze-pruh li.hot::after{border-color:var(--accent-lime);background:var(--accent-lime)}
 .faze-pruh li.ted::after{border-color:var(--category-stavba)}
 .faze-pruh b{display:block;font:700 14px var(--font-h)}.faze-pruh span{font-size:13px;color:var(--mute)}
-@media(max-width:700px){.faze-pruh{grid-template-columns:1fr 1fr;gap:10px 0}}
+.faze-pruh.sest{grid-template-columns:repeat(6,1fr)}
+@media(max-width:700px){.faze-pruh,.faze-pruh.sest{grid-template-columns:1fr 1fr;gap:10px 0}}
 .ceny-rozpor{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:2px 0}
 .ceny-rozpor small{flex:1 0 100%;font-size:12px;color:var(--mute)}
 .cena small{font-weight:500;color:var(--mute)}
@@ -516,13 +517,14 @@ const LHUTA_UZAVRENI=155;   // dny od smluvního termínu: ~35 fakturace + 30 sp
 const UZAVRENI_VETA="Ukončení plnění se v E-ZAK zapisuje až po zaplacení konečné faktury (splatnost bývá 30 dnů) a zákon na zápis dává městu další 3 měsíce. Den předání stavby není veřejný.";
 const dniOd=d=>Math.round((new Date(DNES)-new Date(d))/864e5);
 // "pred" = termín ještě nenastal, "uzavira" = termín uplynul, ale je běžné, že uzavření v E-ZAK ještě není, "po" = ani po lhůtě uzavření není
-function stavTerminu(p){const t=p.termin_dokonceni;if(p.faze!=="probiha"||t?.druh!=="datum"||!t.datum)return null;
+function stavTerminu(p){const t=p.termin_dokonceni;if(p.faze!=="probiha"||p.stavba_zaplacena||t?.druh!=="datum"||!t.datum)return null;
   if(t.datum>=DNES)return "pred";return dniOd(t.datum)<=LHUTA_UZAVRENI?"uzavira":"po";}
-function fazeNazev(p){return stavTerminu(p)==="uzavira"?"Termín uplynul, ukončení zatím není zapsané":(FAZE[p.faze]||[""])[0];}
+function fazeNazev(p){return p.stavba_zaplacena?"Stavba zaplacená, dokončení město nezapsalo":stavTerminu(p)==="uzavira"?"Termín uplynul, ukončení zatím není zapsané":(FAZE[p.faze]||[""])[0];}
 function stavText(p){const f=fazeNazev(p);return p.faze_jistota==="nase_propojeni"?`${f} · podle dokladů`:f;}
 function stavDoklad(p){
   const st=p.udalosti.filter(e=>e.datum&&(e.typ==="smlouva"&&p.casti.some(c=>c.role==="stavba"&&c.puvodni?.zdroj_id===e.zdroj_id))).sort((a,b)=>a.datum.localeCompare(b.datum))[0];
   const t=p.termin_dokonceni;const tt=t?(t.datum?`Dokončení podle smlouvy${t.podle&&t.podle!=="smlouva"?" ("+t.podle+")":""}: <a href="${esc(t.url)}" target="_blank" rel="noopener"><b>${dat(t.datum)}</b></a>.`:`Termín podle smlouvy: „${esc(t.citace)}“ (<a href="${esc(t.url)}" target="_blank" rel="noopener">${t.strana?"strana "+t.strana:"text naskenované smlouvy na Hlídači státu"}</a>).`):"Termín dokončení podle smlouvy zatím nemáme.";
+  if(p.stavba_zaplacena)return `Podle E-ZAK město zaplatilo celou cenu stavby po dodatcích. Ukončení plnění tam zapsané není, proto nevíme, jestli je stavba dokončená. ${tt}`;
   if(p.faze==="probiha"){const s=stavTerminu(p);
     const dal=s==="uzavira"?` Termín uplynul. Že E-ZAK zatím neuvádí ukončení plnění, je v této době běžné: ${UZAVRENI_VETA}`
       :s==="po"?` Od termínu uplynulo víc než 5 měsíců a ukončení plnění v E-ZAK zatím není. Důvod z veřejných dat nepoznáme. ${UZAVRENI_VETA}`:" Skutečný postup prací v datech není.";
@@ -614,10 +616,10 @@ function pruhFazi(p){
   const hotovo=p.dokonceni?.datum||p.ukonceni_plneni?.datum;
   const kroky=[["Projekt",projekt?.datum,!!projekt],["Výběrové řízení",soutez?.datum,!!soutez],["Smlouva o dílo",sod,!!sod],
     // „Staví se“ = datum stavební smlouvy, ne poslední doklad jakéhokoli druhu (#258)
-    ["Staví se",p.faze==="probiha"||hotovo?sod:null,p.faze==="probiha"||p.faze==="dokonceno"],["Hotovo",hotovo,p.faze==="dokonceno"]];
+    p.stavba_zaplacena?["Zaplaceno",null,false]:["Staví se",p.faze==="probiha"||hotovo?sod:null,p.faze==="probiha"||p.faze==="dokonceno"],["Hotovo",hotovo,p.faze==="dokonceno"]];
   const ted=p.faze==="dokonceno"?5:p.faze==="probiha"?3:kroky.findIndex(k=>!k[2]);
   return `<ol class="faze-pruh" aria-label="Fáze akce">`+kroky.map(([n,d,ok],i)=>
-    `<li class="${ok&&i<ted?"hot":i===ted?"ted":""}"><b>${n}</b><span>${d?dat(String(d)):(ok?"datum nemáme":"zatím ne")}</span></li>`).join("")+`</ol>`;}
+    `<li class="${ok&&i<ted?"hot":i===ted?"ted":""}"><b>${n}</b><span>${d?dat(String(d)):p.stavba_zaplacena&&i>=3?(i===3?"celá cena podle E-ZAK":"nezapsáno"):(ok?"datum nemáme":"zatím ne")}</span></li>`).join("")+`</ol>`;}
 
 // shrnutí nahoře v detailu stavby (audit, fáze 4): co, kolik, kdy hotovo, kdo + jak akci vede rozpočet
 function shrnutiAkce(p,dod,sch,upr){
@@ -774,6 +776,9 @@ function souhrnPripravy(){const u=U.find(x=>x.id==="zasobnik-priprava");if(!u)re
   return `<div class="souhrn">${u.hodnota.map(r=>`<div><span>${esc(r.nazev)} · ${pl(r.polozek,"projekt","projekty","projektů")}</span><small>cena přípravy</small><b>${r.s_dph!=null?kc(r.s_dph):kc(r.bez_dph)+" bez DPH"}</b><small>${r.s_dph!=null?"s DPH":"smlouvy uvádějí cenu bez DPH"}${r.s_dph!=null&&r.bez_dph!=null?` · další ${kc(r.bez_dph)} bez DPH`:""}${r.dodatky_s_dph!=null?` · dodatky ${plus(r.dodatky_s_dph)}`:""}</small>${r.zaplaceno_s_dph!=null?`<small>z toho podle E-ZAK už zaplaceno ${kc(r.zaplaceno_s_dph)}</small>`:""}</div>`).join("")}</div>
   <p class="pozn" style="max-width:62ch;margin-top:-12px">Kolik stojí příprava projektů, které se zatím nestaví: smluvní ceny studií, projektových dokumentací a průzkumů (registr smluv, E-ZAK). Zakázka a smlouva na tutéž práci se počítají jednou. ${esc(u.srovnatelnost||"")}</p>`;}
 // karta projektu v zásobníku (#348): stejná páteř procesu jako u nápadů, doklady a ceny přípravy
+// zadaná studie teprve prověřuje, jestli a jak věc jde udělat; příprava projektu to není (Ondřej 26. 12. 2026)
+const jenStudie=x=>x.faze==="zasobnik"&&x.pripravenost?.stupen==="studie";
+const KROK_STUDIE=["Zadaná studie","prověření záměru"];
 const KROKY_PROCESU=[["Záměr","nápad nebo opatření plánu"],["Příprava projektu","v zásobníku"],["Akční plán","peníze v rozpočtu"],["Realizace","soutěž, stavba"],["Dokončeno","v užívání"]];
 function blokNapadu(napady){   // cesta zpět na nápad v mapě Třeboňáků, hned pod nadpisem karty (#350); stejné okno, ať funguje i tlačítko Zpět
   return napady?.length?`<nav class="kp-napady" aria-label="Nápady obyvatel k projektu"><b>${napady.length===1?"Nápad obyvatel k tomuto projektu":"Nápady obyvatel k tomuto projektu"}</b>${napady.map(n=>`<a href="${esc(n.url)}"><span>${esc(n.nazev)}</span><small>${pl(n.podpora,"člověk podpořil","lidé podpořili","lidí podpořilo")} · ${pl(n.diskuse,"příspěvek","příspěvky","příspěvků")} v diskusi</small><em>Zobrazit na mapě nápadů</em></a>`).join("")}<small class="pozn">Naše propojení: nápad a projekt k sobě přiřazujeme my, není to doložené ve zdroji.</small></nav>`:"";}
@@ -803,7 +808,7 @@ function kartaPripravy(x){
   const radekDok=d=>`<li><span class="kdy">${dat(d.datum)} · ${druhDok(d)}${d.zapocteno===false&&d.nezapocteno?` <span class="nz">(${esc(d.nezapocteno)})</span>`:""}</span><span>${d.url?`<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(rozepis(d.text))}</a>`:esc(rozepis(d.text))}</span><span>${d.cena?`<b>${d.dodatek?plus(d.cena.s_dph??d.cena.bez_dph):kcs(d.cena.s_dph,d.cena.bez_dph)}</b>${d.cena.s_dph!=null?" s DPH":""}`:"cena neuvedena"}${d.zaplaceno?.s_dph!=null?` · zaplaceno ${kcp(d.zaplaceno.s_dph)}`:""}</span></li>`;
   return `<div class="zpet"><a href="${esc(pjZpet)}">← Projekty</a><span>${pred?`<a href="/priprava-${esc(pred.id)}" title="${esc(pred.nazev)}">‹ předchozí</a>`:""}${dal?`<a href="/priprava-${esc(dal.id)}" title="${esc(dal.nazev)}">další ›</a>`:""}</span></div>
   <article class="karta kv2 kp o-${esc(x.okruh||"")}" id="karta-${esc(x.id)}">
-  <div class="k-stitky"><span class="pill rozhodnuti">${hotovo?"Dokončeno · plnění stavební smlouvy ukončeno":"V zásobníku · čeká na peníze v rozpočtu"}</span><span class="pill p-okruh">${esc(OKN[x.okruh]?.nazev||OBLAST[x.oblast]||"")}</span></div>
+  <div class="k-stitky"><span class="pill rozhodnuti">${hotovo?"Dokončeno · plnění stavební smlouvy ukončeno":"V zásobníku · "+(jenStudie(x)?"zadaná studie":"čeká na peníze v rozpočtu")}</span><span class="pill p-okruh">${esc(OKN[x.okruh]?.nazev||OBLAST[x.oblast]||"")}</span></div>
   <h1 class="st" tabindex="-1">${esc(rozepis(x.nazev))}</h1>
   ${blokNapadu(x.napady)}
   ${mistoProjektu("priprava-"+x.id)}
@@ -815,8 +820,8 @@ function kartaPripravy(x){
    <div class="cislo"><span>Odhad ceny stavby</span><b>${x.odhad?kcp(x.odhad.hodnota):"–"}</b><small>${x.odhad?"odhad ze zdroje":"zatím neodhadnuta"}</small></div>
   </div>
   <h2 class="oddil">V jaké je fázi</h2>
-  <ol class="faze-pruh" aria-label="Cesta projektu">${KROKY_PROCESU.map(([n,p],k)=>`<li class="${k<krok?"hot":k===krok?"ted":""}"><b>${n}</b><span>${k===krok?"tady je teď":p}</span></li>`).join("")}</ol>
-  <p class="kp-dal">${hotovo?`<b>Hotovo:</b> po projektové přípravě město zadalo stavbu a v E-ZAK je plnění ukončené: ${(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění").map(z=>`${z.url?`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(rozepis(z.nazev))}</a>`:esc(rozepis(z.nazev))} (${dat(z.datum)}, ${esc(z.stav)})`).join("; ")}.`:`<b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až město začne vybírat dodavatele stavby, dostane projekt vlastní kartu stavby.`}</p>
+  <ol class="faze-pruh${jenStudie(x)?" sest":""}" aria-label="Cesta projektu">${(jenStudie(x)?[KROKY_PROCESU[0],KROK_STUDIE,...KROKY_PROCESU.slice(1)]:KROKY_PROCESU).map(([n,p],k)=>`<li class="${k<krok?"hot":k===krok?"ted":""}"><b>${n}</b><span>${k===krok?"tady je teď":p}</span></li>`).join("")}</ol>
+  <p class="kp-dal">${hotovo?`<b>Hotovo:</b> po projektové přípravě město zadalo stavbu a v E-ZAK je plnění ukončené: ${(x.stavby||[]).filter(z=>z.stav==="ukončeno plnění").map(z=>`${z.url?`<a href="${esc(z.url)}" target="_blank" rel="noopener">${esc(rozepis(z.nazev))}</a>`:esc(rozepis(z.nazev))} (${dat(z.datum)}, ${esc(z.stav)})`).join("; ")}.`:jenStudie(x)?`<b>Co dál:</b> studie teprve prověřuje, jestli a jak se dá záměr uskutečnit. Příprava projektu začne, až ji město zadá.`:`<b>Co dál:</b> do akčního plánu se projekt dostane, až bude mít peníze v rozpočtu nebo rozpočtovém výhledu. Až město začne vybírat dodavatele stavby, dostane projekt vlastní kartu stavby.`}</p>
   <h2 class="oddil">Jak daleko je projektová příprava</h2>
   <p class="pozn" style="margin-top:0">Stupeň říká, co bylo <b>zadáno</b> smlouvou nebo zakázkou, ne že je hotovo.</p>
   <ol class="faze-pruh" aria-label="Stupeň projektové přípravy">${STUPEN_KRATCE.map((n,k)=>`<li class="${k<s?"hot":k===s?"ted":""}"><b>${n}</b><span>${k===s&&stupenDat(k)?"zadáno "+dat(stupenDat(k)):k<=s?"&nbsp;":obecnyProjekt?"nevíme":"zatím ne"}</span></li>`).join("")}</ol>
@@ -841,7 +846,7 @@ function sprmText(p){const odkaz=`<a href="${SPRM_URL}" target="_blank" rel="noo
   if(!p.sprm?.length)return `Ke které aktivitě projekt patří v dokumentu ${odkaz}, zatím nevíme.`;
   return `Podle dokumentu ${odkaz}:<br>`+p.sprm.map(x=>`${OSA_WEB[x.osa]?`<a href="https://trebonaci.cz/plan-mesta/#oblast-${OSA_WEB[x.osa]}">${esc(x.osa)}</a>`:esc(x.osa)} › ${esc((x.opatreni||"").replace(/^\d+\.\s*/,""))} › ${esc(x.aktivita)}${x.potvrzeno?"":" <span style='color:var(--mute);font-style:italic;font-weight:400'>(naše navržené propojení)</span>"}`).join("<br>");
 }
-const PJ_STAVY=[["","Vše"],["realizace","V realizaci"],["pripravuje","Připravuje se"],["hotovo","Hotovo"]];
+const PJ_STAVY=[["","Vše"],["realizace","V realizaci"],["pripravuje","Studie a příprava"],["hotovo","Hotovo"]];
 const PJ_PORADI={realizace:0,pripravuje:1,hotovo:2};
 const PJ_KROK=30;
 const PF={stav:"",po:false,mapa:false,osa:false,hledat:"",n:PJ_KROK,adresa:""};
@@ -880,14 +885,14 @@ function pjRadek(e){
   if(e.typ==="investice"){
     [co,kolik]=hlavni(p);const pu=posledniUdalost(p);zmena=pu?esc(zmenaVeta(p,pu).kratce.replace("Byl uzavřen dodatek","Dodatek")):"";datum=posledni(p);
     const d=p.faze==="dokonceno"?dokladHotovo(p):null,t=p.termin_dokonceni;
-    sv=[...(stavTerminu(p)==="uzavira"?["Termín uplynul","ukončení zatím není zapsané"]:[esc(stavText(p))]),d?`${d.co} ${dat(d.datum)}`:p.faze==="probiha"&&t?.datum?`dokončení podle smlouvy ${dat(t.datum)}`:p.faze==="probiha"&&t?.druh==="lhuta"?`${esc(t.citace)}`:""];
+    sv=[...(p.stavba_zaplacena?["Stavba zaplacená","dokončení město nezapsalo"]:stavTerminu(p)==="uzavira"?["Termín uplynul","ukončení zatím není zapsané"]:[esc(stavText(p))]),d?`${d.co} ${dat(d.datum)}`:p.faze==="probiha"&&t?.datum?`dokončení podle smlouvy ${dat(t.datum)}`:p.faze==="probiha"&&t?.druh==="lhuta"&&!p.stavba_zaplacena?`${esc(t.citace)}`:""];
     if(e.po)stitek=`<small class="pt-stitek">Po termínu o ${pl(dniOd(t.datum),"den","dny","dní")} · termín ${dat(t.datum)}</small>`;
   }else if(e.typ==="zasobnik"){
     const sm=p.cena_pripravy?.smlouvy||{};co="cena přípravy";
     kolik=[sm.s_dph!=null?kc(sm.s_dph)+" s DPH":"",sm.bez_dph!=null?kc(sm.bez_dph)+" bez DPH":""].filter(Boolean).join(" + ")||"bez smlouvy";
     if(e.stav==="hotovo"){const u=stavbyUkoncene(p).map(z=>z.datum).filter(Boolean).sort().at(-1);
       sv=["Hotovo","plnění smlouvy ukončeno"+(u?" "+dat(u):""),"naše propojení"];}
-    else sv=p.faze==="stavba"?["Už se soutěží stavba"]:["V zásobníku","zadáno: "+STUPEN_KRATCE[e.stupen]];
+    else sv=p.faze==="stavba"?["Už se soutěží stavba"]:jenStudie(p)?["Zadaná studie","v zásobníku"]:["V zásobníku","zadáno: "+STUPEN_KRATCE[e.stupen]];
     const nos=p.nositele.filter(n=>n.ico!=="00247618").map(n=>esc(n.nazev)).join(", ");if(nos)sv.push("nositel "+nos);
     if(p.napady?.length)stitek=`<small><span class="zn-napad">souvisí s nápadem obyvatel</span></small>`;
   }else{
@@ -1105,8 +1110,8 @@ function mistoStranka(m){
   const zm=new Set([...(m.zmeny||[]),...ZM.filter(z=>z.misto_id===m.id).map(z=>z.id)]);
   const usn=new Set(ZM.filter(z=>zm.has(z.id)).map(z=>z.usneseni_id));
   const r=R.filter(x=>x.typ==="u"&&usn.has(x.id));
-  const proj=[...m.investice.map(i=>`<a href="/${esc(i.id)}"><b>${(FAZE[i.faze]||["Investice"])[0]}</b> · ${esc(i.nazev)}</a>`),
-    ...m.zasobnik.map(i=>`<a href="/priprava-${esc(i.id)}"><b>Projektuje se</b> · ${esc(i.nazev)}</a>`)];
+  const proj=[...m.investice.map(i=>`<a href="/${esc(i.id)}"><b>${esc(P.some(p=>p.id===i.id)?fazeNazev(P.find(p=>p.id===i.id)):(FAZE[i.faze]||["Investice"])[0])}</b> · ${esc(i.nazev)}</a>`),
+    ...m.zasobnik.map(i=>`<a href="/priprava-${esc(i.id)}"><b>${zVse().some(z=>z.id===i.id&&jenStudie(z))?"Zadaná studie":"Projektuje se"}</b> · ${esc(i.nazev)}</a>`)];
   return `<div class="zpet"><a href="/">← Rozhodnutí</a></div>
   <article class="ms misto o-${esc(m.okruh)}"><span class="eyebrow">${esc(OKN[m.okruh]?.nazev||"Místo")}</span><h1 class="st" tabindex="-1">${esc(rozepis(m.nazev))}</h1>${m.popis?`<p class="po">${esc(m.popis)}</p>`:""}
    <h2>Vybraná usnesení</h2>${r.length?`<ul class="zpr rozh">${r.map(x=>rozUsneseni(x,true)).join("")}</ul>`:'<p class="pozn">K tomuto místu jsme zatím žádné nevybrali.</p>'}

@@ -1,7 +1,7 @@
 // Mapa používá stejné karty a doklady jako seznam projektů.
 // barva = oblast (stejná jako karty a filtr), stav = vzhled značky, aby šel poznat i bez barvy
 const GIS_STATES = {
-  priprava: { label: "Připravuje se" },
+  priprava: { label: "Studie a příprava" },
   probiha: { label: "Probíhá" },
   hotovo: { label: "Dokončeno" },
 };

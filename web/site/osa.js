@@ -2,7 +2,7 @@
 // Barva = oblast jako na kartách a v mapě, výplň = fáze: příprava světlá, výběr dodavatele šrafovaný, stavba plná.
 // Úseky a termíny počítá pipeline/harmonogram.py z datovaných dokladů, tady se jen kreslí do zvoleného období.
 const OSA_FAZE = { priprava: "Příprava", soutez: "Výběr dodavatele", stavba: "Stavba", prubeh: "Průběh" };
-const OSA_SKUPINY = [["realizace","Probíhá"],["pripravuje","Připravuje se"],["hotovo","Hotovo"]];
+const OSA_SKUPINY = [["realizace","Probíhá"],["pripravuje","Studie a příprava"],["hotovo","Hotovo"]];
 const OSA_KROK = 10;
 const OSA = { vse: false, cele: new Set() };
 const osaDen = d => Date.parse(d + "T00:00:00Z") / 864e5;
@@ -31,6 +31,7 @@ function osaRadek(e) {
   // data fází jsou data dokladů: podpis smlouvy na stavbu nedokládá, kdy se začalo stavět
   const popis = hotovo ? (posledni.faze === "stavba" ? "Smlouva " + dat(posledni.od) + ", hotovo" : "Hotovo") + (konec ? " " + dat(konec) : ", datum neznáme") :
     e.stav === "pripravuje" ? "V přípravě nejméně " + osaDelka(od,DNES) :
+    e.p.stavba_zaplacena ? "Smlouva " + dat(posledni.od) + ", stavba zaplacená, dokončení nezapsané" :
     posledni.faze !== "stavba" ? "Běží nejméně od " + dat(od) :
     plan?.datum && plan.datum < DNES ? "Termín " + dat(plan.datum) + " uplynul, ukončení nezapsané" :
     "Smlouva " + dat(posledni.od) + (plan?.datum ? ", termín " + dat(plan.datum) : plan ? ", termín určen lhůtou" : ", termín neznáme");
