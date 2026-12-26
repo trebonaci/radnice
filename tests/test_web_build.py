@@ -177,7 +177,7 @@ def test_kpi_investic_jen_z_dat():
     def p(faze, castka, neuplne=()):
         return {"faze": faze, "souhrn": {"celkova_cena_s_dph": {"castka": castka, "neuplne": list(neuplne)}}}
     projekty = [p("probiha", 1000000.5), p("probiha", 2000000.25, ["dodatek"]), p("probiha", None),
-                p("dokonceno", 9999999.0), p("soutezi_se", 5.0), p("pripravuje_se", None)]
+                dict(p("probiha", 7.0), stavba_zaplacena=True), p("dokonceno", 9999999.0), p("soutezi_se", 5.0), p("pripravuje_se", None)]
     # sečtou se jen probíhající akce, dokončené a chystané ne
     assert build.kpi_investic(projekty)["cena_probihajicich"] == {
         "castka": 3000000.75, "akci": 3, "akci_s_cenou": 2, "neuplnych": 1, "druh": "smluvni", "s_dph": True}

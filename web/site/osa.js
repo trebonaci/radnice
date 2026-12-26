@@ -2,7 +2,7 @@
 // Barva = oblast jako na kartách a v mapě, výplň = fáze: příprava světlá, výběr dodavatele šrafovaný, stavba plná.
 // Úseky a termíny počítá pipeline/harmonogram.py z datovaných dokladů, tady se jen kreslí do zvoleného období.
 const OSA_FAZE = { priprava: "Příprava", soutez: "Výběr dodavatele", stavba: "Stavba", prubeh: "Průběh" };
-const OSA_SKUPINY = [["realizace","Probíhá"],["pripravuje","Připravuje se"],["hotovo","Hotovo"]];
+const OSA_SKUPINY = [["realizace","Probíhá"],["zaplaceno","Zaplaceno, konec nezapsán"],["pripravuje","Studie a příprava"],["hotovo","Hotovo"]];
 const OSA_KROK = 10;
 const OSA = { vse: false, cele: new Set() };
 const osaDen = d => Date.parse(d + "T00:00:00Z") / 864e5;
@@ -26,11 +26,15 @@ function osaRadek(e) {
   const hotovo = e.stav === "hotovo", puvodni = h.useky[h.useky.length-1], od = h.useky[0].od;
   // konec hotové akce jen z doloženého dokončení nebo ukončení plnění, nikdy z data posledního dokladu
   const konec = !hotovo ? null : (e.typ === "investice" && dokladHotovo(e.p)?.datum) || (puvodni.konec_jistota !== "posledni_doklad" && puvodni.do) || null;
-  const useky = hotovo ? h.useky.map(u => u.otevreno ? { ...u,do: konec && konec > u.od ? konec : u.od,otevreno: false,neznamy: !konec } : { ...u,neznamy: !konec && u === puvodni }) : h.useky;
+  const useky = hotovo ? h.useky.map(u => u.otevreno ? { ...u,do: konec && konec > u.od ? konec : u.od,otevreno: false,neznamy: !konec } : { ...u,neznamy: !konec && u === puvodni }) :
+    // zaplacená stavba bez zapsaného konce: pruh končí posledním dokladem, ne dneškem
+    e.stav === "zaplaceno" ? h.useky.map(u => u.otevreno ? { ...u,do: [u.od,e.p.posledni_udalost?.datum || ""].sort()[1],otevreno: false,neznamy: true } : u) : h.useky;
   const posledni = useky[useky.length-1], plan = posledni.otevreno ? posledni.planovany_konec : null;
   // data fází jsou data dokladů: podpis smlouvy na stavbu nedokládá, kdy se začalo stavět
   const popis = hotovo ? (posledni.faze === "stavba" ? "Smlouva " + dat(posledni.od) + ", hotovo" : "Hotovo") + (konec ? " " + dat(konec) : ", datum neznáme") :
+    e.typ === "zasobnik" && jenStudie(e.p) ? "Studie zadaná " + dat(od) :
     e.stav === "pripravuje" ? "V přípravě nejméně " + osaDelka(od,DNES) :
+    e.stav === "zaplaceno" ? "Smlouva " + dat(posledni.od) + ", stavba zaplacená, " + nezapsano(e.p) :
     posledni.faze !== "stavba" ? "Běží nejméně od " + dat(od) :
     plan?.datum && plan.datum < DNES ? "Termín " + dat(plan.datum) + " uplynul, ukončení nezapsané" :
     "Smlouva " + dat(posledni.od) + (plan?.datum ? ", termín " + dat(plan.datum) : plan ? ", termín určen lhůtou" : ", termín neznáme");
@@ -101,6 +105,7 @@ function osaHtml(items) {
   const drive = radky.filter(r => r.konec && r.konec < od);
   const poradi = {
     realizace: (p,q) => (p.plan || "9999").localeCompare(q.plan || "9999") || p.od.localeCompare(q.od),
+    zaplaceno: (p,q) => p.od.localeCompare(q.od),
     pripravuje: (p,q) => p.od.localeCompare(q.od),
     hotovo: (p,q) => (q.konec || "").localeCompare(p.konec || ""),
   };

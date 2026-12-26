@@ -9,6 +9,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -445,6 +446,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "pripravuje_se",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
@@ -733,6 +735,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -1092,6 +1095,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -1470,6 +1474,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "pripravuje_se",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
@@ -1631,6 +1636,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -2146,6 +2152,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -2491,6 +2498,7 @@
     "poznamka": "Lázně stavbu provádějí na majetku města (technické zhodnocení). Město ho od lázní odkupuje podle samostatného rozhodnutí rady (zde usnesení RM 470/2026-110); s financováním akce to nespojujeme.",
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -3712,6 +3720,7 @@
     "poznamka": "Lázně stavbu provádějí na majetku města (technické zhodnocení). Město ho od lázní odkupuje podle samostatného rozhodnutí rady; s financováním akce to nespojujeme.",
     "automaticka": false,
     "faze": "probiha",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
@@ -4887,6 +4896,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "probiha",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
@@ -5420,6 +5430,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -6419,6 +6430,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -8087,6 +8099,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -8514,6 +8527,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -8606,9 +8620,9 @@
             "zdroj_id": "rs-32677168",
             "url": "https://smlouvy.gov.cz/smlouva/32677168",
             "komentar": {
-              "text": "Dodatek mění předmět díla: doplňuje vícepráce a méněpráce nutné pro řádné provedení stavby, které vznikly nepředvídaně během realizace.",
-              "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla.",
-              "url": "https://smlouvy.gov.cz/smlouva/soubor/39820060/Dodatek%20%C4%8D.%203%20ke%20SOD.pdf#page=1",
+              "text": "Na sportovní hale se mění rozsah prací. Strojovna vzduchotechniky se kvůli vysoké spodní vodě přesouvá z podzemí na střechu spojovacího krčku.",
+              "citace": "Přemístění strojovny VZT z 1.PP na střechu spoj.krčku z důvodu vysoké hladiny spodní vody, nevhodné pro montáž VZT",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/39820064/Zm%C4%9Bnov%C3%A9%20listy%20%C4%8D.7a-7e%2C%208a%2C%208b%2C%209.pdf#page=1",
               "komentar_ai": true,
               "jistota": "dolozeno"
             }
@@ -8650,9 +8664,9 @@
             "zdroj_id": "rs-34511277",
             "url": "https://smlouvy.gov.cz/smlouva/34511277",
             "komentar": {
-              "text": "Dodatek upravuje stavbu haly: odpočet a přípočet nebezpečného odpadu z terasy, elektromechanické zámky, přístavba stravovacího objektu a odpočet nerealizovaných položek.",
-              "citace": "Při realizaci bouracích prací byl odhalen nebezpečný obklad",
-              "url": "https://smlouvy.gov.cz/smlouva/soubor/41937173/ZL%2017-29.pdf#page=1",
+              "text": "U sportovní haly přibývá občerstvení na terase a zámky na dálkové otevírání, řeší se nečekaný nebezpečný odpad a některé položky odpadají.",
+              "citace": "Doplnění elektromechanických zámků do dveří za účelem vzdáleného otevírání",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/41937173/ZL%2017-29.pdf#page=6",
               "komentar_ai": true,
               "jistota": "dolozeno"
             }
@@ -10384,6 +10398,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -12465,6 +12480,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -13113,6 +13129,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -13957,6 +13974,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "probiha",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
@@ -14339,6 +14357,7 @@
     "poznamka": null,
     "automaticka": false,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -14772,6 +14791,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "probiha",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
@@ -15019,6 +15039,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -15245,6 +15266,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -15290,8 +15312,8 @@
             "zdroj_id": "rs-39843365",
             "url": "https://smlouvy.gov.cz/smlouva/39843365",
             "komentar": {
-              "text": "U hřiště v Branné se mění rozsah prací: přibývá například delší vodovodní přípojka, ubývá třeba rozebrání stávajícího oplocení.",
-              "citace": "Dělší trasa vodovodní přípojky",
+              "text": "Mění se rozsah prací na hřišti v Branné: přibyla třeba delší trasa vodovodní přípojky, ubylo rozebrání starého plotu.",
+              "citace": "Vícepráce Jednot. cena Č Zkrácený popis M.j. Množství Celkem (Kč) 172 623,80 1 Dělší trasa vodovodní přípojky",
               "url": "https://smlouvy.gov.cz/smlouva/soubor/48020577/Polo%C5%BEkov%C3%BD%20rozpo%C4%8Det%20pro%20Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201.pdf#page=1",
               "komentar_ai": true,
               "jistota": "dolozeno"
@@ -15594,6 +15616,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -16289,6 +16312,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -16611,6 +16635,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -16963,6 +16988,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -17014,6 +17040,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Kvůli nepředvídaným vícepracím, například na odhalené kanalizaci a veřejném osvětlení, se termín dokončení prodlužuje o 7 kalendářních dnů.",
+              "citace": "změna (prodloužení) termínu dokončení díla o 7 kalendářních dnů tedy do 30.10.2026",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/47867377/Dodatek%20%C4%8D.1_anonymizovan%C3%BD.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           },
           {
@@ -17025,7 +17058,14 @@
             "bez_castky": false,
             "datum": "2026-11-23",
             "zdroj_id": "rs-40461341",
-            "url": "https://smlouvy.gov.cz/smlouva/40461341"
+            "url": "https://smlouvy.gov.cz/smlouva/40461341",
+            "komentar": {
+              "text": "Mění se cena stavebních úprav ulice Souběžné kvůli vícepracím a méněpracím schváleným ve změnových listech č. 3 a 4.",
+              "citace": "Vícepráce a méněpráce dle Změnových listů č. 3 a 4",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/48724469/Dodatek%20%C4%8D.2_anonymizovan%C3%BD.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -17795,6 +17835,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -18223,6 +18264,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -19007,6 +19049,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -19271,6 +19314,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "probiha",
+    "stavba_zaplacena": true,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": false,
@@ -19781,6 +19825,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -19824,7 +19869,14 @@
             "bez_castky": false,
             "datum": "2025-09-09",
             "zdroj_id": "rs-34862621",
-            "url": "https://smlouvy.gov.cz/smlouva/34862621"
+            "url": "https://smlouvy.gov.cz/smlouva/34862621",
+            "komentar": {
+              "text": "Dodatek se týká změn prací při opravě fasády staré budovy ZŠ Na Sadech na západní straně, patří k nim i dozdívka pod oknem.",
+              "citace": "Přizdívky z desek Ytong tl. 100 mm",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/42346773/ZL%20%C4%8D.1.pdf#page=3",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -20188,6 +20240,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -20528,6 +20581,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -20848,6 +20902,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -21284,6 +21339,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -21335,6 +21391,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Při opravě fasády přibyla výměna konzol pod hlavní římsou za nově vyrobené a termín dokončení se posunul na 29.08.2025.",
+              "citace": "Změnový list č. 1, který řeší demontáž konzol pod hlavní římsou, výrobu a montáž nových konzol.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/40751472/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           },
           {
@@ -21372,7 +21435,14 @@
             "bez_castky": false,
             "datum": "2025-09-22",
             "zdroj_id": "rs-34915761",
-            "url": "https://smlouvy.gov.cz/smlouva/34915761"
+            "url": "https://smlouvy.gov.cz/smlouva/34915761",
+            "komentar": {
+              "text": "U opravy fasády se upřesňuje rozsah skutečně opravených omítek a příplatky za lešení a sítě a řeší se i zábrany proti jiřičkám.",
+              "citace": "narovnání výměr skutečně provedených oprav omítek, příplatků za použití lešení a ochranných sítí, dodávku a montáž zábran proti jiřičkám",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/42407245/Dodatek%20%C4%8D.%203%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -22120,6 +22190,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -22163,7 +22234,14 @@
             "bez_castky": false,
             "datum": "2024-12-06",
             "zdroj_id": "rs-31324028",
-            "url": "https://smlouvy.gov.cz/smlouva/31324028"
+            "url": "https://smlouvy.gov.cz/smlouva/31324028",
+            "komentar": {
+              "text": "Kvůli nepředvídaným vícepracím a méněpracím při stavebních úpravách pro technologii Jordánovy kašny se mění rozsah díla i cena.",
+              "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/38264672/Dodatek%20%C4%8D.%201%20-%20anonymizovan%C3%A1.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -22182,6 +22260,13 @@
               "jistota": "dolozeno",
               "duvod_ai": false,
               "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Úpravy pro technologii Jordánovy kašny se rozšiřují o nepředvídané práce, proto se mění i termín dokončení, do 30.05.2025.",
+              "citace": "V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/40120232/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20technologick%C3%A1%20%C5%A1achta.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
             }
           }
         ],
@@ -22738,6 +22823,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -23002,6 +23088,7 @@
     "poznamka": null,
     "automaticka": true,
     "faze": "dokonceno",
+    "stavba_zaplacena": false,
     "faze_jistota": "nase_propojeni",
     "dokonceni": null,
     "doplaceno": true,
@@ -23045,7 +23132,14 @@
             "bez_castky": false,
             "datum": "2024-10-16",
             "zdroj_id": "rs-30583216",
-            "url": "https://smlouvy.gov.cz/smlouva/30583216"
+            "url": "https://smlouvy.gov.cz/smlouva/30583216",
+            "komentar": {
+              "text": "Dodatek k opravě hráze rybníka Veský (3. etapa) mění cenu díla kvůli vícepracím a méněpracím, tedy pracím navíc a neprovedeným.",
+              "citace": "dohodly na změně ceny díla specifikované v čl. 6. odst. 6.1. – Cena za dílo, a to dle specifikace uvedené ve Změnovém listu č. 1",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/37404884/Dodatek%20%C4%8D.%201%20ke%20SOD%20na%20opravu%203.%20et.%20hr%C3%A1ze%20rybn%C3%ADka%20Vesk%C3%BD_anonymizovan%C3%BD.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],

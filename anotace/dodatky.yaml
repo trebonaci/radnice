@@ -40,15 +40,15 @@ rs-31935344:
   model: sonnet
   datum: '2026-12-14'
 rs-32677168:
-  komentar: 'Dodatek mění předmět díla: doplňuje vícepráce a méněpráce nutné pro řádné provedení stavby, které vznikly nepředvídaně během realizace.'
-  citace: V průběhu realizace díla vznikly nepředvídané vícepráce a méněpráce nutné pro řádné provedení díla.
-  url: https://smlouvy.gov.cz/smlouva/soubor/39820060/Dodatek%20%C4%8D.%203%20ke%20SOD.pdf#page=1
-  otisk: 3986b5d48c4821f3
+  komentar: Na sportovní hale se mění rozsah prací. Strojovna vzduchotechniky se kvůli vysoké spodní vodě přesouvá z podzemí na střechu spojovacího krčku.
+  citace: Přemístění strojovny VZT z 1.PP na střechu spoj.krčku z důvodu vysoké hladiny spodní vody, nevhodné pro montáž VZT
+  url: https://smlouvy.gov.cz/smlouva/soubor/39820064/Zm%C4%9Bnov%C3%A9%20listy%20%C4%8D.7a-7e%2C%208a%2C%208b%2C%209.pdf#page=1
+  otisk: 1f3c6e02da9ff06a
   verze: 2
   komentar_ai: true
   poskytovatel: claude_cli
   model: sonnet
-  datum: '2026-12-14'
+  datum: '2026-12-26'
 rs-32937788:
   komentar: Úpravy pro technologii Jordánovy kašny se rozšiřují o nepředvídané práce, proto se mění i termín dokončení, do 30.05.2025.
   citace: V průběhu realizace díla vznikly nepředvídané vícepráce nutné pro řádné provedení díla.
@@ -107,6 +107,16 @@ rs-33452264:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-22'
+rs-33481692:
+  komentar: Při opravě fasády přibyla výměna konzol pod hlavní římsou za nově vyrobené a termín dokončení se posunul na 29.08.2025.
+  citace: Změnový list č. 1, který řeší demontáž konzol pod hlavní římsou, výrobu a montáž nových konzol.
+  url: https://smlouvy.gov.cz/smlouva/soubor/40751472/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2
+  otisk: dde0bc7fc209daaf
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-26'
 rs-33958253:
   komentar: ''
   otisk: 75cd1eb659adbcef
@@ -116,15 +126,15 @@ rs-33958253:
   model: sonnet
   datum: '2026-12-22'
 rs-34511277:
-  komentar: 'Dodatek upravuje stavbu haly: odpočet a přípočet nebezpečného odpadu z terasy, elektromechanické zámky, přístavba stravovacího objektu a odpočet nerealizovaných položek.'
-  citace: Při realizaci bouracích prací byl odhalen nebezpečný obklad
-  url: https://smlouvy.gov.cz/smlouva/soubor/41937173/ZL%2017-29.pdf#page=1
-  otisk: a0c9def1b03d4928
+  komentar: U sportovní haly přibývá občerstvení na terase a zámky na dálkové otevírání, řeší se nečekaný nebezpečný odpad a některé položky odpadají.
+  citace: Doplnění elektromechanických zámků do dveří za účelem vzdáleného otevírání
+  url: https://smlouvy.gov.cz/smlouva/soubor/41937173/ZL%2017-29.pdf#page=6
+  otisk: 8b150b38e990915d
   verze: 2
   komentar_ai: true
   poskytovatel: claude_cli
   model: sonnet
-  datum: '2026-12-14'
+  datum: '2026-12-26'
 rs-34546249:
   komentar: Oprava fasády se rozšiřuje o výměnu jednoho pole balustrády a lištu u žlabu, neprovedené klempířské prvky se odečítají; termín je 30.09.2025.
   citace: Změnový list č. 2, který řeší výměnu 1 pole balustrády
@@ -145,6 +155,16 @@ rs-34664981:
   poskytovatel: claude_cli
   model: sonnet
   datum: '2026-12-14'
+rs-34862621:
+  komentar: Dodatek se týká změn prací při opravě fasády staré budovy ZŠ Na Sadech na západní straně, patří k nim i dozdívka pod oknem.
+  citace: Přizdívky z desek Ytong tl. 100 mm
+  url: https://smlouvy.gov.cz/smlouva/soubor/42346773/ZL%20%C4%8D.1.pdf#page=3
+  otisk: d6fbe6cec42a2c98
+  verze: 2
+  komentar_ai: true
+  poskytovatel: claude_cli
+  model: sonnet
+  datum: '2026-12-26'
 rs-34915761:
   komentar: U opravy fasády se upřesňuje rozsah skutečně opravených omítek a příplatky za lešení a sítě a řeší se i zábrany proti jiřičkám.
   citace: narovnání výměr skutečně provedených oprav omítek, příplatků za použití lešení a ochranných sítí, dodávku a montáž zábran proti jiřičkám
@@ -678,15 +698,15 @@ rs-39748681:
   model: sonnet
   datum: '2026-12-22'
 rs-39843365:
-  komentar: 'U hřiště v Branné se mění rozsah prací: přibývá například delší vodovodní přípojka, ubývá třeba rozebrání stávajícího oplocení.'
-  citace: Dělší trasa vodovodní přípojky
+  komentar: 'Mění se rozsah prací na hřišti v Branné: přibyla třeba delší trasa vodovodní přípojky, ubylo rozebrání starého plotu.'
+  citace: Vícepráce Jednot. cena Č Zkrácený popis M.j. Množství Celkem (Kč) 172 623,80 1 Dělší trasa vodovodní přípojky
   url: https://smlouvy.gov.cz/smlouva/soubor/48020577/Polo%C5%BEkov%C3%BD%20rozpo%C4%8Det%20pro%20Zm%C4%9Bnov%C3%BD%20list%20%C4%8D.%201.pdf#page=1
-  otisk: ccd922e2cbada689
+  otisk: 4666ecac90ee91ff
   verze: 2
   komentar_ai: true
   poskytovatel: claude_cli
   model: sonnet
-  datum: '2026-12-22'
+  datum: '2026-12-26'
 rs-39894521:
   komentar: Dodatek rozšiřuje práce na úpravě ulice Sídliště o dodatečné práce a dodávky a zároveň odpočítává práce, které se neprovádějí.
   citace: Změnový list č. 13, který řeší dopočet dodatečně objednaných prací a odpočet neprováděných prací.
