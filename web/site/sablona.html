@@ -986,7 +986,7 @@ const naOb=n=>cis(n)+" Kč";
 const otazkaPen=q=>q?`<p class="otz"><b>Na co se ptát:</b> ${esc(q)}</p>`:"";
 function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.id==="sluzby-obce"),p=U.find(x=>x.id==="sluzby-prijmy"),prep=["sluzby-bezne-prijmy","sluzby-celkove-prijmy"].map(id=>U.find(x=>x.id===id)).filter(Boolean);if(!i||!s)return "";
   const kdo=`${i.skupina.obci} obcí s ${cis(i.skupina.od)} až ${cis(i.skupina.do)} obyvateli`;
-  const podobne=p?`<div class="chips"><button type="button" id="pen-podobne" aria-pressed="false">Přidat obce s podobnými příjmy</button></div><p class="pozn por-pod">Prostřední hodnota ${p.skupina.obci} obcí, jejichž vlastní příjmy se od Třeboně liší nejvýš o ${p.skupina.pasmo} %. Většinou jsou větší a starají se o víc lidí.</p>`:"";
+  const podobne=p?`<div class="chips"><button type="button" id="pen-podobne" aria-pressed="false">Přidat obce s podobnými příjmy</button></div><p class="pozn por-pod">„Podobné příjmy“ je prostřední hodnota ${p.skupina.obci} obcí, které mají vlastní příjmy nejvýš o ${p.skupina.pasmo} % vyšší nebo nižší než Třeboň. Většinou jsou větší a starají se o víc lidí.</p>`:"";
   const max=Math.max(i.hodnota,i.median),pct=(n,m)=>Math.max(1,100*n/m).toFixed(1);
   const od=i.obdobi.od.slice(0,4),do_=i.obdobi.do.slice(0,4);
   return `<section id="pen-obce"><h2>Kolik Třeboň investuje proti podobným obcím</h2>
@@ -999,7 +999,7 @@ function podobneObce(){const i=U.find(x=>x.id==="investice-obce"),s=U.find(x=>x.
   ${zdrojUk(i)}
   <p class="obce-odkaz"><a href="https://trebonaci.cz/rozpocty-obci/">Stejné srovnání pro kteroukoli obec a vývoj od roku 2010</a></p>
   ${vlastniPrijmy()}
-  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Srovnáváme provoz v roce ${do_}, tedy běžné výdaje bez oprav a investic, které bývají jednorázové. U silnic opravy počítáme, protože jsou podstatou péče o ně. „Stejně velké“ je prostřední hodnota ${kdo}.</p>
+  <h2 class="por-h">Kolik město dává na služby</h2><p class="pozn">Srovnáváme provoz v roce ${do_}, tedy běžné výdaje bez oprav. Opravy a investice bývají jednorázové, proto je píšeme zvlášť. Jen u silnic opravy počítáme, protože jsou hlavní částí péče o ně. „Stejně velké“ je prostřední hodnota ${kdo}.</p>
   ${prep.length?`<div class="chips" id="pen-prep" role="group" aria-label="K čemu výdaje vztáhnout">${knoflik("srovnat","","Na obyvatele",true)}${prep.map(x=>knoflik("srovnat",x.id,x.prijmy.nazev,false)).join("")}</div>`:""}
   ${podobne}
   <div data-srov=""><p>Kolik jde na službu v přepočtu na jednoho obyvatele.</p>${sluzbyKarty(s,naOb)}${zdrojUk(s)}</div>
