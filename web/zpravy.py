@@ -92,6 +92,14 @@ def _poradi_usneseni(u: dict) -> int:
     return int(m.group(1)) if m else 0
 
 
+def _odkaz_pro_lidi(zm: dict) -> dict:
+    """Praktický odkaz z anotace (`odkaz` ve změně) jen s adresou https:// a popiskem; jinak nic."""
+    o = zm.get("odkaz")
+    if isinstance(o, dict) and str(o.get("url") or "").startswith("https://") and str(o.get("text") or "").strip():
+        return {"odkaz": {"url": o["url"], "text": o["text"]}}
+    return {}
+
+
 def rozhodnuti_pro_web(usneseni_web: list[dict], zpravy_web: list[dict], zmeny: list[dict]) -> list[dict]:
     """Položky seznamu Rozhodnutí od nejnovější: usnesení (`typ` "u") a ostatní zprávy (`typ` "z").
 
@@ -127,7 +135,7 @@ def rozhodnuti_pro_web(usneseni_web: list[dict], zpravy_web: list[dict], zmeny: 
             "jistota": zp.get("jistota") or "doloženo",
             "proc": bool(PROCEDURALNI.search(u.get("tema") or "")),
             "pro_lidi": {"text": zm["text"], "plati_od": zm.get("plati_od"), "ai": bool(zm.get("pro_obcany_ai")),
-                         "misto_id": zm.get("misto_id")} if zm else None,
+                         "misto_id": zm.get("misto_id"), **_odkaz_pro_lidi(zm)} if zm else None,
         })
     ostatni = [{"typ": "z", **z} for z in zpravy_web if z["druh"] not in DRUHY_Z_USNESENI]
     # stabilní řazení jen podle data: uvnitř dne usnesení podle jednání a čísla, zprávy podle id

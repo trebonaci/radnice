@@ -116,6 +116,28 @@ def _oblast(dom):
     return v.group(1) if v else ""
 
 
+def test_prakticky_odkaz_z_anotace_dojde_do_rozhodnuti():
+    """#486: odkaz z anotace (ceník vodného 2027) se neztrácí; bez odkazu nebo s adresou mimo https nic."""
+    r = {x["id"]: x for x in _seznam() if x["typ"] == "u"}
+    odkaz = r["rm-2026-j3-u62"]["pro_lidi"]["odkaz"]
+    assert odkaz["url"] == "https://www.mv-trebon.cz/c-13-vodne-a-stocne.html" and "2027" in odkaz["text"]
+    us = [{"id": "a-u1", "datum": "2026-12-02", "organ": "rada", "cislo": "1"},
+          {"id": "a-u2", "datum": "2026-12-02", "organ": "rada", "cislo": "2"}]
+    zm = [{"id": "zmena-a-u1", "usneseni_id": "a-u1", "text": "T", "odkaz": {"url": "http://x.cz", "text": "X"}},
+          {"id": "zmena-a-u2", "usneseni_id": "a-u2", "text": "T"}]
+    assert all("odkaz" not in x["pro_lidi"] for x in rozhodnuti_pro_web(us, [], zm))
+
+
+@pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
+def test_karta_ukazuje_odkaz_na_cenik_i_v_obcanskem_filtru(web):
+    """#486: v DOM karty usnesení RM 62/2026-3 je vedle odkazu na zápis klikací odkaz na ceník 2027."""
+    dom = _otevri(web + "/rm-2026-j3-u62")
+    karta = re.search(r'<li id="rm-2026-j3-u62".*?</li>', dom, re.S).group(0)
+    assert re.search(r'<a href="https://www\.mv-trebon\.cz/c-13-vodne-a-stocne\.html"[^>]*rel="noopener"[^>]*>'
+                     r'Ceník vodného a stočného pro rok 2027', karta)
+    assert "Z-3-26-12-03-A.pdf" in karta
+
+
 @pytest.mark.skipif(not PROHLIZEC, reason="Chromium není k dispozici")
 def test_stare_adresy_vedou_na_rozhodnuti(web):
     usn = build._json("usneseni")
