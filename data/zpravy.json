@@ -1116,7 +1116,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/40679930"
       }
     ],
-    "jistota": "naše propojení"
+    "jistota": "naše propojení",
+    "komentar": {
+      "text": "Mění se rozsah prací na propustku: nevhodnou zeminu nahradí vhodná, upřesňuje se provedené množství betonů a odečítají se neprováděné položky.",
+      "citace": "Změnový list č. 1, který řeší uložení nevhodné zeminy k zásypům na skládce a návoz vhodné zeminy do násypů do místa stavby.",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48971378/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-961-ukonceni-2026-12-08",
@@ -2196,7 +2203,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/40514758"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Dodatek nově stanovuje cenu za dodávku veřejného osvětlení pro období od 01.12.2026 do 30.11.2027.",
+      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027 je stanovena dohodou mezi smluvními stranami",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48785954/Dodatek%2025%20VO%20RS.pdf#page=1",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40513214",
@@ -2217,7 +2231,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/40513214"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Mění se cena za čištění města a údržbu komunikací na období od 01.12.2026 do 30.11.2027.",
+      "citace": "Cena za realizaci sjednaného plnění pro období od 01.12.2026 do 30.11.2027",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/48784146/Dodatek%2030%20komun%20RS.pdf#page=2",
+      "komentar_ai": true,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-40811710",
@@ -17316,7 +17337,14 @@
       }
     ],
     "jistota": "naše propojení",
-    "jmeno_podnikatele": "Ing. František Stráský"
+    "jmeno_podnikatele": "Ing. František Stráský",
+    "komentar": {
+      "text": "Změna ceny díla.",
+      "citace": "750/7940/24 ze dne 26.01.2024, dochází dále ke změně ceny díla",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/39445552/Dodatek%20%C4%8D.%201%20%20ke%20smlouv%C4%9B%20o%20d%C3%ADlo%20-%20PD%20Valy.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-32327428",
@@ -31719,6 +31747,153 @@
       {
         "nazev": "Registr smluv: Smlouva č. 1190400055 o poskytnutí podpory ze Státního fondu životního prostředí České republiky",
         "url": "https://smlouvy.gov.cz/smlouva/18237835"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-18077799",
+    "druh": "smlouva",
+    "datum": "2021-10-18",
+    "okruh": "sport_kultura",
+    "titulek": "SOD Hřiště pro beach sporty",
+    "shrnuti": "Smlouva z 18. 10. 2021 s dodavatelem Imperial Bau s.r.o.",
+    "castka": {
+      "hodnota": 6271393.48,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: SOD Hřiště pro beach sporty",
+        "url": "https://smlouvy.gov.cz/smlouva/18077799"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-18173059",
+    "druh": "smlouva",
+    "datum": "2021-10-15",
+    "okruh": "rozvoj_sprava",
+    "titulek": "SOD Rozšíření saunového provozu a wellness služeb LA - přípojky IS",
+    "shrnuti": "Smlouva z 15. 10. 2021 s dodavatelem Metrostav a.s.",
+    "castka": {
+      "hodnota": 2464530.13,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: SOD Rozšíření saunového provozu a wellness služeb LA - přípojky IS",
+        "url": "https://smlouvy.gov.cz/smlouva/18173059"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-18048707",
+    "druh": "smlouva",
+    "datum": "2021-10-14",
+    "okruh": "spolecnosti",
+    "titulek": "Dodávka svozového komunálního vozidla",
+    "shrnuti": "Smlouva z 14. 10. 2021 s dodavatelem HANES s.r.o.",
+    "castka": {
+      "hodnota": 6304100.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodávka svozového komunálního vozidla",
+        "url": "https://smlouvy.gov.cz/smlouva/18048707"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-18035115",
+    "druh": "smlouva",
+    "datum": "2021-10-13",
+    "okruh": "sport_kultura",
+    "titulek": "SOD PD Revitalizace ploch pro sport a rekreaci v ulici U Světa",
+    "shrnuti": "Smlouva z 13. 10. 2021 s dodavatelem JPS J. Hradec s.r.o.",
+    "castka": {
+      "hodnota": 603790.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: SOD PD Revitalizace ploch pro sport a rekreaci v ulici U Světa",
+        "url": "https://smlouvy.gov.cz/smlouva/18035115"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-18034355",
+    "druh": "dodatek",
+    "datum": "2021-10-13",
+    "okruh": "doprava_prostor",
+    "titulek": "Dodatek č. 1 SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa) - Dodavatelská dokumentace a dodatečná penetrační zkouška",
+    "shrnuti": "Dodatek ke smlouvě z 13. 10. 2021 s dodavatelem Metrostav DIZ s.r.o.",
+    "castka": {
+      "hodnota": 640513.5,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 1 SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa) - Dodavatelská dokumentace a dodatečná penetrační zkouška",
+        "url": "https://smlouvy.gov.cz/smlouva/18034355"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17987435",
+    "druh": "smlouva",
+    "datum": "2021-10-08",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Lékařské služby",
+    "shrnuti": "Smlouva z 8. 10. 2021 s dodavatelem Slatinné lázně Třeboň s.r.o.",
+    "castka": {
+      "hodnota": 1145445.6,
+      "druh": "smluvni",
+      "s_dph": false
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Lékařské služby",
+        "url": "https://smlouvy.gov.cz/smlouva/17987435"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-18000839",
+    "druh": "dodatek",
+    "datum": "2021-09-09",
+    "okruh": "spolecnosti",
+    "titulek": "Dodatek č. 4 ke SOD Realizace akce Rozšíření wellness centra lázní Aurora.",
+    "shrnuti": "Dodatek ke smlouvě z 9. 9. 2021 s dodavatelem Metrostav a.s.",
+    "castka": {
+      "hodnota": 1328132.59,
+      "druh": "dodatek",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Dodatek č. 4 ke SOD Realizace akce Rozšíření wellness centra lázní Aurora.",
+        "url": "https://smlouvy.gov.cz/smlouva/18000839"
       }
     ],
     "jistota": "doloženo"
