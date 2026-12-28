@@ -3308,8 +3308,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_povoleni",
+      "nazev": "projekt pro povolení stavby zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-37068121",
@@ -3327,7 +3327,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Fakturovano budde podle dokonéenych fazi pInéni PD DSP a DVZ.",
+        "url": "https://www.hlidacstatu.cz/Detail/37068121",
+        "strana": null
+      }
     },
     "doklady": [
       {
@@ -3348,7 +3353,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_povoleni",
         "jistota": "nase_propojeni"
       }
     ],
@@ -3397,39 +3402,32 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
-        "typ": "zakazka",
-        "id": "ezak-VZ-699",
-        "text": "Stavební úpravy MK v ul. Na Chmelnici a části ul. Vrchlického v Třeboni (PD)",
-        "datum": "2024-01-04",
+        "typ": "smlouva",
+        "id": "rs-24311793",
+        "text": "Stavební úpravy MK v ul. Na Chmelnici a části ul. Vrchlického v Třeboni (zpracování PD)",
+        "datum": "2023-05-03",
         "ico": "00247618",
-        "url": "https://zakazky.mesto-trebon.cz/contract_display_699.html",
+        "url": "https://smlouvy.gov.cz/smlouva/24311793",
         "cena": {
           "s_dph": 843370.0,
           "bez_dph": 697000.0,
           "citace": [
-            "<smluvni_cena_s_DPH>843370.00</smluvni_cena_s_DPH>",
-            "<smluvni_cena_bez_DPH>697000.00</smluvni_cena_bez_DPH>"
+            "\"hodnotaVcetneDph\": \"843370\"",
+            "\"hodnotaBezDph\": \"697000\""
           ]
         },
-        "zaplaceno": {
-          "s_dph": 827277.0,
-          "bez_dph": 683700.0,
-          "citace": [
-            "<cena_za_rok_s_dph>809490.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_s_dph>17787.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_bez_dph>669000.00</cena_za_rok_bez_dph>",
-            "<cena_za_rok_bez_dph>14700.00</cena_za_rok_bez_dph>"
-          ]
-        },
-        "dodatek": false,
-        "data_smluv": [
-          "2023-05-03"
-        ]
+        "zaplaceno": null,
+        "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/30102429/SOD%20PD%20Na%20Chmelnici%20a%20Vrchlick%C3%A9ho%20-%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -3451,7 +3449,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       },
       {
@@ -3556,39 +3554,32 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
-        "typ": "zakazka",
-        "id": "ezak-VZ-696",
-        "text": "Stavební úpravy MK v ulici U sv. Petra a Pavla v Třeboni - 2. etapa (PD)",
-        "datum": "2024-01-04",
+        "typ": "smlouva",
+        "id": "rs-23371485",
+        "text": "PD Stavební úpravy MK v ulici U sv. Petra a Pavla v Třeboni - 2. etapa",
+        "datum": "2023-02-08",
         "ico": "00247618",
-        "url": "https://zakazky.mesto-trebon.cz/contract_display_696.html",
+        "url": "https://smlouvy.gov.cz/smlouva/23371485",
         "cena": {
           "s_dph": 986150.0,
           "bez_dph": 815000.0,
           "citace": [
-            "<smluvni_cena_s_DPH>986150.00</smluvni_cena_s_DPH>",
-            "<smluvni_cena_bez_DPH>815000.00</smluvni_cena_bez_DPH>"
+            "\"hodnotaVcetneDph\": \"986150\"",
+            "\"hodnotaBezDph\": \"815000\""
           ]
         },
-        "zaplaceno": {
-          "s_dph": 945494.0,
-          "bez_dph": 781400.0,
-          "citace": [
-            "<cena_za_rok_s_dph>93775.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_s_dph>851719.00</cena_za_rok_s_dph>",
-            "<cena_za_rok_bez_dph>77500.00</cena_za_rok_bez_dph>",
-            "<cena_za_rok_bez_dph>703900.00</cena_za_rok_bez_dph>"
-          ]
-        },
-        "dodatek": false,
-        "data_smluv": [
-          "2023-02-08"
-        ]
+        "zaplaceno": null,
+        "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni DZS/DPS.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/29001265/SOD%20U%20Petra%20a%20Pavla%202.%20etapa%20-%20RS.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -3632,7 +3623,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       },
       {
@@ -3654,7 +3645,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       },
       {
@@ -4106,8 +4097,8 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
         "id": "rs-29773180",
@@ -4126,7 +4117,12 @@
         "zaplaceno": null,
         "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Zpracování PD ve stupni pro zadání a provedení stavby (dále „DZS/DPS“).",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/36470436/Smlouva%20o%20d%C3%ADlo%20-%20registr%20smluv.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -4182,7 +4178,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       }
     ],

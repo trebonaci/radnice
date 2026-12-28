@@ -8202,7 +8202,14 @@
             "bez_castky": false,
             "datum": "2026-12-08",
             "zdroj_id": "rs-40679930",
-            "url": "https://smlouvy.gov.cz/smlouva/40679930"
+            "url": "https://smlouvy.gov.cz/smlouva/40679930",
+            "komentar": {
+              "text": "Mění se rozsah prací na propustku: nevhodnou zeminu nahradí vhodná, upřesňuje se provedené množství betonů a odečítají se neprováděné položky.",
+              "citace": "Změnový list č. 1, který řeší uložení nevhodné zeminy k zásypům na skládce a návoz vhodné zeminy do násypů do místa stavby.",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/48971378/Dodatek%20%C4%8D.%201%20-%20registr%20smluv.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
@@ -8929,7 +8936,14 @@
             "bez_castky": false,
             "datum": "2025-04-25",
             "zdroj_id": "rs-33043180",
-            "url": "https://smlouvy.gov.cz/smlouva/33043180"
+            "url": "https://smlouvy.gov.cz/smlouva/33043180",
+            "komentar": {
+              "text": "Prodlužuje se technický dozor na stavbě sportovní haly do 31.08.2025, protože se protáhly stavební práce; kvůli tomu roste i odměna.",
+              "citace": "prodloužení termínu plnění do 31.08.2025, z důvodu prodloužení termínu provádění stavebních prací",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/40241732/P%C5%99%C3%ADkazn%C3%AD%20smlouva%20TDS%20-%20dodatek%20%C4%8D.%201.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -8976,7 +8990,14 @@
             "bez_castky": false,
             "datum": "2025-05-02",
             "zdroj_id": "rs-33125648",
-            "url": "https://smlouvy.gov.cz/smlouva/33125648"
+            "url": "https://smlouvy.gov.cz/smlouva/33125648",
+            "komentar": {
+              "text": "Koordinátor bezpečnosti práce bude na stavebních úpravách sportovní haly působit déle, do 15.08.2025, protože se prodloužily stavební práce.",
+              "citace": "prodloužení termínu plnění do 15.08.2025, z důvodu prodloužení termínu provádění stavebních prací",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/40338184/P%C5%99%C3%ADkazn%C3%AD%20smlouva%20KBOZP%20-%20dodatek%20%C4%8D.%201.pdf#page=1",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           },
           {
             "cislo": 2,
@@ -13285,7 +13306,22 @@
             "bez_castky": false,
             "datum": "2025-03-03",
             "zdroj_id": "rs-32352348",
-            "url": "https://smlouvy.gov.cz/smlouva/32352348"
+            "url": "https://smlouvy.gov.cz/smlouva/32352348",
+            "duvod": {
+              "text": "změna ceny díla",
+              "citace": "750/7940/24 ze dne 26.01.2024, dochází dále ke změně ceny díla",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/39445552/Dodatek%20%C4%8D.%201%20%20ke%20smlouv%C4%9B%20o%20d%C3%ADlo%20-%20PD%20Valy.pdf#page=2",
+              "jistota": "dolozeno",
+              "duvod_ai": false,
+              "zdroj": "dodatek"
+            },
+            "komentar": {
+              "text": "Dodatek k projektu úprav ulice Valy zvyšuje cenu a uvádí termíny: dokumentace k povolení do 31.01.2025, prováděcí do 14.03.2025.",
+              "citace": "DÚSP do 31.01.2025 DZS/DPS do 14.03.2025",
+              "url": "https://smlouvy.gov.cz/smlouva/soubor/39445552/Dodatek%20%C4%8D.%201%20%20ke%20smlouv%C4%9B%20o%20d%C3%ADlo%20-%20PD%20Valy.pdf#page=2",
+              "komentar_ai": true,
+              "jistota": "dolozeno"
+            }
           }
         ],
         "chybi_dodatky": [],
