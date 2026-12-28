@@ -39,7 +39,7 @@ def test_rozhodnuti_ma_sest_okruhu_a_tri_polozky_menu():
     assert okruhy and okruhy.group(1).count('"popis"') == 6
     menu = re.search(r'<nav id="menu"[^>]*>(.*?)</nav>', html).group(1)
     assert re.findall(r'href="([^"]*)"', menu) == ["/", "/projekty", "/penize", "https://trebonaci.cz/"]   # #437, zpět na hlavní web #474
-    assert re.findall(r">([^<]+)</a>", menu) == ["Rozhodnutí", "Projekty", "Peníze", "Hlavní web"]
+    assert re.findall(r">([^<]+)</a>", menu) == ["Rozhodnutí", "Co se staví", "Peníze", "Hlavní web"]
     # Peníze (#435) jsou i v patičce; /rozpocet a /cisla na ně vedou
     pata = re.search(r"<footer.*?</footer>", html, re.S).group(0)
     assert 'href="/penize"' in pata
