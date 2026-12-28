@@ -31945,7 +31945,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/18000839"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Vícepráce (a změna termínu dokončení).",
+      "citace": "5: Přehled změnových listů, plusové vícepráce V Třeboni dne V Českých Budějovicích dne",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/22402167/Dodatek%20%C4%8D.%204%20ke%20SOD%20-%20anonymizovan%C3%BD.pdf#page=6",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-ezak-VZ-458-vyber-2021-08-17",
@@ -31964,6 +31971,48 @@
       {
         "nazev": "Zadávací profil (E-ZAK): Zhotovení PD, inženýrská činnost a výkon AD pro - vybudování jídelny v prostoru atria Lázeňského domu Aurora",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_458.html"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17451559",
+    "druh": "smlouva",
+    "datum": "2021-08-11",
+    "okruh": "doprava_prostor",
+    "titulek": "Smlouva o smlouvě budoucí darovací spojená se smlouvou budoucí o zřízení VB - služebnosti - kanalizace, vodovod Břilice",
+    "shrnuti": "Smlouva z 11. 8. 2021 s dodavatelem fyzická osoba.",
+    "castka": {
+      "hodnota": 500000.0,
+      "druh": "smluvni",
+      "s_dph": false
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Smlouva o smlouvě budoucí darovací spojená se smlouvou budoucí o zřízení VB - služebnosti - kanalizace, vodovod Břilice",
+        "url": "https://smlouvy.gov.cz/smlouva/17451559"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17419863",
+    "druh": "smlouva",
+    "datum": "2021-08-02",
+    "okruh": "spolecnosti",
+    "titulek": "Rozšíření wellness centra lázní Aurora – Vyhrazená změna závazku",
+    "shrnuti": "Smlouva z 2. 8. 2021 s dodavatelem Metrostav a.s.",
+    "castka": {
+      "hodnota": 2499347.95,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Rozšíření wellness centra lázní Aurora – Vyhrazená změna závazku",
+        "url": "https://smlouvy.gov.cz/smlouva/17419863"
       }
     ],
     "jistota": "doloženo"
