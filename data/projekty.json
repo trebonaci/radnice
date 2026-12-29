@@ -5277,6 +5277,25 @@
     ],
     "usneseni": [
       {
+        "id": "zm-2026-j30-u66",
+        "cislo": "ZM 66/2026-30",
+        "datum": "2026-06-22",
+        "tema": "Stavební úpravy místních komunikací v ulicích Heřmánkova a Daskabát",
+        "tema_ai": true,
+        "shrnuti": "Zastupitelstvo schválilo, že se stavba komunikací v ulicích Heřmánkova a Daskabát bude realizovat v roce 2027.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-zm-2026-06-22",
+          "strany": [
+            7
+          ],
+          "text": "realizaci stavební akce „Stavební úpravy MK v ul. Heřmánkova a Daskabát v Třeboni“ v roce 2027."
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "nase_propojeni"
+      },
+      {
         "id": "rm-2026-j112-u506",
         "cislo": "RM 506/2026-112",
         "datum": "2026-10-07",
@@ -5325,6 +5344,19 @@
         "zdroj_id": "rs-32016396",
         "jistota": "nase_propojeni",
         "url": "https://smlouvy.gov.cz/smlouva/32016396"
+      },
+      {
+        "datum": "2026-06-22",
+        "typ": "usneseni",
+        "text": "Stavební úpravy místních komunikací v ulicích Heřmánkova a Daskabát",
+        "kategorie": "zastupitelstvo",
+        "kratce": "Stavební úpravy místních komunikací v ulicích Heřmánkova a Daskabát",
+        "text_ai": true,
+        "overeni": "overeno_kodem",
+        "usneseni_cislo": "ZM 66/2026-30",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id14782/Z-30-26-06-22A.pdf#page=7",
+        "zdroj_id": "zm-2026-j30-u66",
+        "jistota": "nase_propojeni"
       },
       {
         "datum": "2026-08-12",
@@ -6437,11 +6469,52 @@
     "rozpocet": [
       {
         "org": "6230000000",
+        "nazev": "Přístavba dvou tělocvičen sportovní haly Třeboň – dotace – KIF – JčK - INV",
+        "polozka": "6121",
+        "kapitalova": true,
+        "jistota": "dolozeno",
+        "zmeny": [
+          {
+            "datum": "2026-06-22",
+            "cislo_ro": 28,
+            "organ": "zastupitelstvo",
+            "zmena": 10000000.0,
+            "rozpocet": {
+              "schvaleny": 0.0,
+              "pred_ro": 0.0,
+              "po_ro": 10000000.0,
+              "fond": null,
+              "citace": "28.       725    6230000000        750    3412       6121             0               0    + 10 000 000     10 000 000"
+            },
+            "usneseni_id": "zm-2026-j30-u67",
+            "ro_id": "zm-2026-j30-u67-p2"
+          }
+        ],
+        "schvaleny": 0.0,
+        "po_poslednim_ro": 10000000.0
+      },
+      {
+        "org": "6230000000",
         "nazev": "Přístavba tělocvičen",
         "polozka": "6121",
         "kapitalova": true,
         "jistota": "dolozeno",
         "zmeny": [
+          {
+            "datum": "2026-06-22",
+            "cislo_ro": 28,
+            "organ": "zastupitelstvo",
+            "zmena": -10000000.0,
+            "rozpocet": {
+              "schvaleny": 70000000.0,
+              "pred_ro": 70000000.0,
+              "po_ro": 60000000.0,
+              "fond": null,
+              "citace": "0     6230000000        750    3412       6121     70 000 000     70 000 000    - 10 000 000     60 000 000"
+            },
+            "usneseni_id": "zm-2026-j30-u67",
+            "ro_id": "zm-2026-j30-u67-p3"
+          },
           {
             "datum": "2026-10-21",
             "cislo_ro": 57,
@@ -6932,12 +7005,12 @@
     ],
     "souhrn": {
       "rozpocet": {
-        "celkem": 56779143.49,
-        "investicni": 56192143.49,
+        "celkem": 66779143.49,
+        "investicni": 66192143.49,
         "neinvesticni": 587000.0,
         "druh": "rozpocet_upraveny",
         "s_dph": null,
-        "polozek": 2,
+        "polozek": 3,
         "jistota": "nase_propojeni"
       },
       "smluvni_bez_dph": {
@@ -7670,6 +7743,25 @@
     ],
     "usneseni": [
       {
+        "id": "zm-2026-j30-u67",
+        "cislo": "ZM 67/2026-30",
+        "datum": "2026-06-22",
+        "tema": "Krajská dotace 10 milionů na přístavbu dvou tělocvičen u sportovní haly",
+        "tema_ai": true,
+        "shrnuti": "Zastupitelstvo schválilo smlouvu o dotaci 10 000 000 Kč z Krajského investičního fondu Jihočeského kraje na přístavbu dvou tělocvičen sportovní haly. Rozpočtovým opatřením č. 28 se dotace zapsala do rozpočtu a stejná částka se přesunula z rozpočtu stavby do rezervy.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-zm-2026-06-22",
+          "strany": [
+            7
+          ],
+          "text": "poskytnutí peněžních prostředků ve výši 10.000.000,00 Kč na realizaci akce „Rozšíření sportovní infrastruktury - Přístavba dvou tělocvičen sportovní haly Třeboň“"
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "dolozeno"
+      },
+      {
         "id": "rm-2026-j111-u490",
         "cislo": "RM 490/2026-111",
         "datum": "2026-09-23",
@@ -7894,6 +7986,32 @@
         "zdroj_id": "rs-38228669",
         "jistota": "nase_propojeni",
         "url": "https://smlouvy.gov.cz/smlouva/38228669"
+      },
+      {
+        "datum": "2026-06-22",
+        "typ": "rozpocet",
+        "text": "Rozpočtové opatření č. 28",
+        "kategorie": "rozpočet",
+        "kratce": "navýšení (opatření č. 28)",
+        "zmena": 10000000.0,
+        "polozka": "Přístavba dvou tělocvičen sportovní haly Třeboň – dotace – KIF – JčK - INV",
+        "zdroj_id": "zm-2026-j30-u67-p2",
+        "jistota": "dolozeno",
+        "usneseni_cislo": "ZM 67/2026-30",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id14782/Z-30-26-06-22A.pdf#page=7"
+      },
+      {
+        "datum": "2026-06-22",
+        "typ": "rozpocet",
+        "text": "Rozpočtové opatření č. 28",
+        "kategorie": "rozpočet",
+        "kratce": "snížení (opatření č. 28)",
+        "zmena": -10000000.0,
+        "polozka": "Přístavba tělocvičen",
+        "zdroj_id": "zm-2026-j30-u67-p3",
+        "jistota": "dolozeno",
+        "usneseni_cislo": "ZM 67/2026-30",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id14782/Z-30-26-06-22A.pdf#page=7"
       },
       {
         "datum": "2026-08-28",
@@ -10086,7 +10204,27 @@
         "jistota": "nase_propojeni"
       }
     ],
-    "usneseni": [],
+    "usneseni": [
+      {
+        "id": "zm-2026-j30-u68",
+        "cislo": "ZM 68/2026-30",
+        "datum": "2026-06-22",
+        "tema": "Dotace z ministerstva životního prostředí na revitalizaci sportovní haly",
+        "tema_ai": true,
+        "shrnuti": "Zastupitelstvo schválilo rozhodnutí o dotaci z Operačního programu Životní prostředí a přijetí investiční dotace 17 553 635,05 Kč na stavební úpravy a revitalizaci sportovní haly.",
+        "shrnuti_ai": true,
+        "citace": {
+          "dokument_id": "zapis-zm-2026-06-22",
+          "strany": [
+            8
+          ],
+          "text": "přijetí podpory formou investiční dotace z Ministerstva životního prostředí"
+        },
+        "overeni": "overeno_kodem",
+        "vysledek_hlasovani": "prijato",
+        "jistota": "nase_propojeni"
+      }
+    ],
     "posledni_dodatek": {
       "bozp": 2,
       "stavba": 10,
@@ -10384,18 +10522,33 @@
         "zdroj_id": "rs-35901953",
         "jistota": "nase_propojeni",
         "url": "https://smlouvy.gov.cz/smlouva/35901953"
+      },
+      {
+        "datum": "2026-06-22",
+        "typ": "usneseni",
+        "text": "Dotace z ministerstva životního prostředí na revitalizaci sportovní haly",
+        "kategorie": "zastupitelstvo",
+        "kratce": "Dotace z ministerstva životního prostředí na revitalizaci sportovní haly",
+        "text_ai": true,
+        "overeni": "overeno_kodem",
+        "usneseni_cislo": "ZM 68/2026-30",
+        "url": "https://www.mesto-trebon.cz/uploads/news/id14782/Z-30-26-06-22A.pdf#page=8",
+        "zdroj_id": "zm-2026-j30-u68",
+        "jistota": "nase_propojeni"
       }
     ],
     "posledni_udalost": {
-      "datum": "2025-12-04",
-      "typ": "smlouva",
-      "kategorie": "smlouva",
-      "kratce": "projekt pro stavební řízení a prováděcí",
-      "text": "PD sportovní hala Třeboň - specializované činnosti projektanta pro vypracování PD ve stupních DSP, DZS a DPS.",
-      "role": "projekt",
-      "zdroj_id": "rs-35901953",
-      "jistota": "nase_propojeni",
-      "url": "https://smlouvy.gov.cz/smlouva/35901953"
+      "datum": "2026-06-22",
+      "typ": "usneseni",
+      "text": "Dotace z ministerstva životního prostředí na revitalizaci sportovní haly",
+      "kategorie": "zastupitelstvo",
+      "kratce": "Dotace z ministerstva životního prostředí na revitalizaci sportovní haly",
+      "text_ai": true,
+      "overeni": "overeno_kodem",
+      "usneseni_cislo": "ZM 68/2026-30",
+      "url": "https://www.mesto-trebon.cz/uploads/news/id14782/Z-30-26-06-22A.pdf#page=8",
+      "zdroj_id": "zm-2026-j30-u68",
+      "jistota": "nase_propojeni"
     },
     "sprm": [],
     "termin_dokonceni": null,

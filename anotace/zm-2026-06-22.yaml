@@ -1,0 +1,212 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Historické jednání (staré volební období): anotována jen usnesení relevantní k investicím a rozpočtu investic.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+jednani:
+  organ: zastupitelstvo
+  cislo: 30
+  druh: radne
+  datum: "2026-06-22"
+  obdobi: "2022-2026"
+  pritomno: 25
+  clenu: 25
+  citace: "Podle prezenční listiny byla v úvodu přítomna nadpoloviční většina volených členů 25."
+  dokument_id: zapis-zm-2026-06-22
+
+body:
+  24:
+    anonymizace:
+      - "Dana Ranglová"
+
+usneseni:
+  zm-2026-j30-u51:
+    tema: Program jednání, návrhová komise a ověřovatelé zápisu
+    kategorie: [samosprava]
+    shrnuti: Zastupitelstvo schválilo program 30. jednání, návrhovou komisi a ověřovatele zápisu.
+    citace: "a) program jednání."
+
+  zm-2026-j30-u58:
+    tema: Závěrečný účet svazku obcí Vodovod Hamr za rok 2025
+    kategorie: [rozpocet, voda_odpady]
+    shrnuti: Zastupitelstvo vzalo na vědomí závěrečný účet svazku obcí Vodovod Hamr za rok 2025. Nic neschvalovalo ani neměnilo.
+    citace: "Závěrečný účet dobrovolného svazku obcí Vodovod Hamr za rok 2025."
+
+  zm-2026-j30-u59:
+    tema: Záměr prodeje pozemku p. č. 3292 v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje pozemku o výměře 264 m2 za 1 000 Kč/m2. Schválilo protinávrh člena zastupitelstva; původní návrh s cenou 950 Kč/m2 se nehlasoval.
+    citace: "zveřejnění záměru prodeje pozemku p. č. 3292 o výměře 264 m2 v k. ú. Třeboň, za cenu 1.000,00 Kč/m2."
+    castky:
+      - hodnota: 1000.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 1.000,00 Kč/m2."
+        poznamka: Cena za metr čtvereční ve zveřejněném záměru; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "3292"
+        citace: "pozemku p. č. 3292 o výměře 264 m2 v k. ú. Třeboň"
+    poznamka: Jde o záměr prodeje (zveřejnění na úřední desce), ne o schválený prodej.
+
+  zm-2026-j30-u60:
+    tema: Záměr prodeje dvou malých pozemků v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo zveřejnění záměru prodeje dvou pozemků o výměře 4 m2 a 13 m2 za 500 Kč/m2.
+    citace: "zveřejnění záměru prodeje pozemků p. č. 1915/585 o výměře 4 m2, p. č. 1915/535 o výměře 13 m2"
+    castky:
+      - hodnota: 500.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 500,00 Kč/m2."
+        poznamka: Cena za metr čtvereční ve zveřejněném záměru; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "1915/585"
+        citace: "p. č. 1915/585 o výměře 4 m2"
+      - ku: Třeboň
+        cislo: "1915/535"
+        citace: "p. č. 1915/535 o výměře 13 m2"
+    poznamka: Jde o záměr prodeje, ne o schválený prodej.
+
+  zm-2026-j30-u61:
+    tema: Prodej pozemku p. č. 2531/2 v Třeboni
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo prodej pozemku o výměře 1 m2 dvěma fyzickým osobám do podílového spoluvlastnictví za 3 000 Kč/m2 plus DPH.
+    citace: "prodej pozemku p. č. 2531/2 o výměře 1 m2 k. ú. Třeboň, do podílového spoluvlastnictví"
+    castky:
+      - hodnota: 3000.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: false
+        citace: "za cenu 3.000,00 Kč/m2 + DPH dle platných právních předpisů"
+        poznamka: Cena prodeje; DPH se k ceně přičítá.
+    parcely:
+      - ku: Třeboň
+        cislo: "2531/2"
+        citace: "pozemku p. č. 2531/2 o výměře 1 m2 k. ú. Třeboň"
+
+  zm-2026-j30-u62:
+    tema: Prodej části pozemku p. č. 3185 v Břilicích
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo prodej části pozemku o výměře 13 m2 fyzické osobě za 1 000 Kč/m2 plus DPH.
+    citace: "prodej části pozemku p. č. 3185 (dle geometrického plánu č. 1363-56/2024 p. č. 3185/2) o výměře 13 m2"
+    castky:
+      - hodnota: 1000.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: false
+        citace: "za cenu 1.000,00 Kč/m2 + DPH dle platných právních předpisů"
+        poznamka: Cena prodeje; DPH se k ceně přičítá.
+    parcely:
+      - ku: Břilice
+        cislo: "3185"
+        citace: "části pozemku p. č. 3185"
+
+  zm-2026-j30-u63:
+    tema: Směna pozemků v Třeboni za část pozemku v Břilicích
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo směnu městské části pozemku p. č. 513/7 v Břilicích (88 m2) za pozemek p. č. 4400 (15 m2) a polovinu pozemku p. č. 3994 (14 m2) v Třeboni, bez doplatku. Náklady na geometrický plán a zápis do katastru hradí město.
+    citace: "směna pozemků v poměru 1 : 4 bez doplatku"
+    parcely:
+      - ku: Třeboň
+        cislo: "4400"
+        citace: "pozemku p. č. 4400 o výměře 15 m2"
+      - ku: Třeboň
+        cislo: "3994"
+        citace: "pozemku p. č. 3994 o celkové výměře 14 m2"
+      - ku: Břilice
+        cislo: "513/7"
+        citace: "části pozemku p. č. 513/7 o výměře 88 m2"
+
+  zm-2026-j30-u64:
+    tema: Nákup části pozemku ve Staré Hlíně se zřízením služebnosti
+    kategorie: [majetek_prevod]
+    shrnuti: Zastupitelstvo schválilo nákup části pozemku o výměře 83 m2 ve Staré Hlíně od fyzické osoby za 500 Kč/m2. Součástí smlouvy je bezplatná služebnost pro vedení vodovodní a kanalizační přípojky.
+    citace: "za cenu 500,00 Kč/m2, dále je předmětem Smlouvy bezúplatné zřízení služebnosti"
+    castky:
+      - hodnota: 500.00
+        jednotka: Kč/m2
+        druh: jine
+        s_dph: null
+        citace: "za cenu 500,00 Kč/m2"
+        poznamka: Kupní cena za metr čtvereční, kterou město platí; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Stará Hlína
+        cislo: "271/2"
+        citace: "část pozemku p. č. 271/2 o výměře 83 m2"
+
+  zm-2026-j30-u65:
+    tema: Rozdělení státní dotace na obnovu Svinenské brány
+    kategorie: [dotace_dary, investice, kultura]
+    shrnuti: Zastupitelstvo schválilo rozdělení dotace z programu regenerace městských památkových rezervací na rok 2026. Dotace 200 000 Kč jde na výměnu oken Svinenské brány.
+    citace: "rozdělení dotace z Programu regenerace městských památkových rezervací a městských památkových zón"
+    castky:
+      - hodnota: 200000.00
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        citace: "Celkem 200.000,00"
+        poznamka: Dotace na výměnu oken Svinenské brány; zda je s DPH, zdroj neuvádí.
+      - hodnota: 910785.00
+        jednotka: Kč
+        druh: jine
+        s_dph: null
+        citace: "910.785,00"
+        poznamka: Uznatelné náklady obnovy podle tabulky v usnesení; zda jsou s DPH, zdroj neuvádí.
+
+  zm-2026-j30-u66:
+    tema: Stavební úpravy místních komunikací v ulicích Heřmánkova a Daskabát
+    kategorie: [investice, doprava]
+    shrnuti: Zastupitelstvo schválilo, že se stavba komunikací v ulicích Heřmánkova a Daskabát bude realizovat v roce 2027.
+    citace: "realizaci stavební akce „Stavební úpravy MK v ul. Heřmánkova a Daskabát v Třeboni“ v roce 2027."
+
+  zm-2026-j30-u67:
+    tema: Krajská dotace 10 milionů na přístavbu dvou tělocvičen u sportovní haly
+    kategorie: [investice, sport, dotace_dary, rozpocet]
+    shrnuti: Zastupitelstvo schválilo smlouvu o dotaci 10 000 000 Kč z Krajského investičního fondu Jihočeského kraje na přístavbu dvou tělocvičen sportovní haly. Rozpočtovým opatřením č. 28 se dotace zapsala do rozpočtu a stejná částka se přesunula z rozpočtu stavby do rezervy.
+    citace: "poskytnutí peněžních prostředků ve výši 10.000.000,00 Kč na realizaci akce „Rozšíření sportovní infrastruktury - Přístavba dvou tělocvičen sportovní haly Třeboň“"
+    castky:
+      - hodnota: 10000000.00
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        citace: "ve výši 10.000.000,00 Kč na realizaci akce"
+        poznamka: Investiční dotace Jihočeského kraje; zda je s DPH, zdroj neuvádí.
+
+  zm-2026-j30-u68:
+    tema: Dotace z ministerstva životního prostředí na revitalizaci sportovní haly
+    kategorie: [investice, sport, dotace_dary]
+    shrnuti: Zastupitelstvo schválilo rozhodnutí o dotaci z Operačního programu Životní prostředí a přijetí investiční dotace 17 553 635,05 Kč na stavební úpravy a revitalizaci sportovní haly.
+    citace: "přijetí podpory formou investiční dotace z Ministerstva životního prostředí"
+    castky:
+      - hodnota: 17553635.05
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        citace: "ve výši 17.553.635,05 Kč"
+        poznamka: Investiční dotace z Ministerstva životního prostředí; zda je s DPH, zdroj neuvádí.
+
+  zm-2026-j30-u69:
+    tema: Investiční příspěvek 2 miliony tenisovému oddílu TJ Jiskra Třeboň
+    kategorie: [sport, dotace_dary, investice]
+    shrnuti: Zastupitelstvo schválilo tenisovému oddílu TJ Jiskra Třeboň investiční příspěvek 2 000 000 Kč na dofinancování modernizace sportovního areálu. Polovina se vyplatí po podpisu smlouvy, druhá polovina po předání opravené příjezdové cesty ke sportovní hale.
+    citace: "ve výši 2.000.000,00 Kč na dofinancování akce \"Modernizace sportovního areálu - II. etapa\""
+    castky:
+      - hodnota: 2000000.00
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        citace: "ve výši 2.000.000,00 Kč na dofinancování akce"
+        poznamka: Investiční příspěvek města; zda je s DPH, zdroj neuvádí.
+    parcely:
+      - ku: Třeboň
+        cislo: "1085/4"
+        citace: "pozemku p. č. 1085/4 v k.ú. Třeboň"
+
+  zm-2026-j30-u71:
+    tema: Rozpočtové opatření č. 29 – daň z příjmu města za rok 2025
+    kategorie: [rozpocet]
+    shrnuti: Zastupitelstvo schválilo rozpočtové opatření č. 29, kterým se o 7 428 560 Kč zvýšily příjmy z daně z příjmů právnických osob za obec i výdaje na její úhradu.
+    citace: "navýšení příjmové položky 1122 „Daň z příjmů právnických osob za obce“, § 0, ORJ 800, ORG 0, UZ 0 o částku 7.428.560,00 Kč"
+    poznamka: Nejde o investiční výdaj; zařazeno pro úplnost rozpočtových opatření tohoto jednání.
