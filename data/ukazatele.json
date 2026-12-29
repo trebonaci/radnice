@@ -11,7 +11,7 @@
       {
         "klic": "zastupitelstvo",
         "nazev": "Zastupitelstvo",
-        "hodnota": 6
+        "hodnota": 7
       }
     ],
     "jednotka": "jednání",
@@ -41,7 +41,7 @@
       {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
-        "hodnota": 76
+        "hodnota": 77
       },
       {
         "klic": "majetek_najem",
@@ -51,17 +51,17 @@
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 56
+        "hodnota": 61
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 54
+        "hodnota": 60
       },
       {
         "klic": "rozpocet",
         "nazev": "Rozpočet",
-        "hodnota": 42
+        "hodnota": 45
       },
       {
         "klic": "lazne_spolecnosti",
@@ -76,7 +76,12 @@
       {
         "klic": "kultura",
         "nazev": "Kultura",
-        "hodnota": 27
+        "hodnota": 28
+      },
+      {
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
+        "hodnota": 25
       },
       {
         "klic": "verejne_zakazky",
@@ -84,19 +89,14 @@
         "hodnota": 24
       },
       {
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
+        "hodnota": 23
+      },
+      {
         "klic": "prispevkove_organizace",
         "nazev": "Městské organizace",
         "hodnota": 22
-      },
-      {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
-        "hodnota": 22
-      },
-      {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 21
       },
       {
         "klic": "skolstvi",
@@ -106,17 +106,17 @@
       {
         "klic": "sport",
         "nazev": "Sport",
-        "hodnota": 16
+        "hodnota": 19
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Doprava",
+        "hodnota": 14
       },
       {
         "klic": "socialni",
         "nazev": "Sociální služby",
         "hodnota": 14
-      },
-      {
-        "klic": "doprava",
-        "nazev": "Doprava",
-        "hodnota": 13
       },
       {
         "klic": "ostatni",
@@ -153,7 +153,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 345,
+    "celkem": 359,
     "neprijato": 4,
     "kategorie_ai": true
   },
@@ -164,7 +164,7 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 44
+        "hodnota": 46
       },
       {
         "klic": "bydleni_pece",
@@ -179,7 +179,7 @@
       {
         "klic": "sport_kultura",
         "nazev": "Sport, kultura a spolky",
-        "hodnota": 47
+        "hodnota": 51
       },
       {
         "klic": "spolecnosti",
@@ -189,7 +189,7 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 180
+        "hodnota": 188
       }
     ],
     "jednotka": "usnesení",
@@ -211,7 +211,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 345,
+    "celkem": 359,
     "kategorie_ai": true
   },
   {
