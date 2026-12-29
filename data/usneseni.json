@@ -22631,6 +22631,147 @@
     "okruh": "skoly"
   },
   {
+    "id": "rm-2026-j5-u127",
+    "cislo": "RM 127/2026-5",
+    "jednani_id": "rm-2026-12-18",
+    "bod": 2,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      }
+    ],
+    "text": "I. schvaluje\nprogram 5. jednání rady města a schválení zveřejnění zápisů.",
+    "text_anonymizovan": false,
+    "tema": "Program jednání a zveřejňování zápisů",
+    "tema_ai": true,
+    "kategorie": [
+      "samosprava"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila program svého 5. jednání a zveřejňování zápisů.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-18",
+      "strany": [
+        1
+      ],
+      "text": "program 5. jednání rady města a schválení zveřejnění zápisů."
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie samosprava"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2026-j5-u128",
+    "cislo": "RM 128/2026-5",
+    "jednani_id": "rm-2026-12-18",
+    "bod": 3,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\npřijetí účelové neinvestiční dotace od Ministerstva vnitra – generálního ředitelství HZS ČR prostřednictvím\nJihočeského kraje ve výši 19.769,00 Kč na výdaje jednotek sborů dobrovolných hasičů obcí na rok 2026\nII. schvaluje\nprovedení rozpočtového opatření č. 70, které spočívá v přijetí účelové neinvestiční dotace do příjmové části\nrozpočtu a současné její použití ve výdajové části rozpočtu takto:\n-navýšení příjmové položky 4116 Dotace-JK KÚ-MV-NIV-činnost jednotek SDH, § 0, ORJ 0770, ORG 0, NZUZ\n14004 o částku 19.769,00 Kč,\n-navýšení výdajové položky 5132 Ochranné pomůcky - činnost jednotek SDH - dotace-JK KÚ-MV-NIV, § 5512,\nORJ 0770, ORG 9770000000, NZUZ 14004 o částku 19.769,00 Kč.\nRozpočet\nRozpočet\nod\nSchválený       po       Rozpočtové\nČís.   RM     NZÚZ          ORG          ORJ    Paragraf   Položka                                          počátku\nrozpočet    schválení    opatření\nroku po\nRO\nRO\nRozpočtové příjmy ( Kč):\n70.          14004           0          0770      0        4116             0            0     + 19 769     19 769\nRozpočtové výdaje (Kč):\n70.          14004     9770000000       0770    5512       5132             0            0     + 19 769     19 769\nIII. ukládá\nútvaru tajemníka a odboru finančnímu a majetkovému provést a evidovat RO v IS GINIS.",
+    "text_anonymizovan": false,
+    "tema": "Rozpočtové opatření č. 70 – dotace na jednotky dobrovolných hasičů",
+    "tema_ai": true,
+    "kategorie": [
+      "rozpocet",
+      "dotace_dary"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila, že město přijme od státu přes Jihočeský kraj dotaci 19 769 Kč na výdaje jednotek dobrovolných hasičů na rok 2026. Stejná částka se v rozpočtu použije na ochranné pomůcky hasičů.",
+    "shrnuti_ai": true,
+    "stitky": [],
+    "citace": {
+      "dokument_id": "zapis-rm-2026-12-18",
+      "strany": [
+        1,
+        2
+      ],
+      "text": "přijetí účelové neinvestiční dotace od Ministerstva vnitra – generálního ředitelství HZS ČR prostřednictvím"
+    },
+    "castky": [
+      {
+        "hodnota": 19769,
+        "jednotka": "Kč",
+        "druh": "dotace_priznana",
+        "s_dph": null,
+        "obdobi": "2026",
+        "citace": "ve výši 19.769,00 Kč na výdaje jednotek sborů dobrovolných hasičů obcí na rok 2026",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 19769,
+        "jednotka": "Kč",
+        "druh": "rozpoctove_opatreni",
+        "s_dph": null,
+        "citace": "ORJ 0770, ORG 9770000000, NZUZ 14004 o částku 19.769,00 Kč.",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie rozpocet",
+        "kategorie dotace_dary"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
     "id": "zm-2026-j27-u21",
     "cislo": "ZM 21/2026-27",
     "jednani_id": "zm-2026-03-09",

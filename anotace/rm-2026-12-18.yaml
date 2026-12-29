@@ -1,0 +1,39 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# 5. (mimořádné) jednání RM volebního období 2026–2030, zdroj: issue #495.
+jednani:
+  organ: rada
+  druh: mimoradne
+  cislo: 5
+  datum: "2026-12-18"
+  obdobi: "2026-2030"
+  pritomno: 6
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 6 členů rady města."
+  dokument_id: zapis-rm-2026-12-18
+
+usneseni:
+  rm-2026-j5-u127:
+    tema: Program jednání a zveřejňování zápisů
+    kategorie: [samosprava]
+    shrnuti: Rada schválila program svého 5. jednání a zveřejňování zápisů.
+    citace: "program 5. jednání rady města a schválení zveřejnění zápisů."
+
+  rm-2026-j5-u128:
+    tema: Rozpočtové opatření č. 70 – dotace na jednotky dobrovolných hasičů
+    kategorie: [rozpocet, dotace_dary]
+    shrnuti: Rada schválila, že město přijme od státu přes Jihočeský kraj dotaci 19 769 Kč na výdaje jednotek dobrovolných hasičů na rok 2026. Stejná částka se v rozpočtu použije na ochranné pomůcky hasičů.
+    citace: "přijetí účelové neinvestiční dotace od Ministerstva vnitra – generálního ředitelství HZS ČR prostřednictvím"
+    castky:
+      - hodnota: 19769
+        jednotka: Kč
+        druh: dotace_priznana
+        s_dph: null
+        obdobi: "2026"
+        citace: "ve výši 19.769,00 Kč na výdaje jednotek sborů dobrovolných hasičů obcí na rok 2026"
+      - hodnota: 19769
+        jednotka: Kč
+        druh: rozpoctove_opatreni
+        s_dph: null
+        citace: "ORJ 0770, ORG 9770000000, NZUZ 14004 o částku 19.769,00 Kč."
