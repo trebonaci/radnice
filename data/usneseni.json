@@ -1,5 +1,182 @@
 [
   {
+    "id": "rm-2022-j108-u533",
+    "cislo": "RM 533/2022-108",
+    "jednani_id": "rm-2022-09-09",
+    "bod": 3,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\nuzavření Dodatku č. 4 ke smlouvě o dílo uzavřené dne 25.04.2022 s dodavatelem Imperial Bau s.r.o.,\nLublaňská 653/51, Vinohrady, 120 00 Praha 2, IČ 06078338, na veřejnou zakázku „Aktivní turistická zóna u\nSvěta - 2. etapa - Aktivity park“. Dodatkem se mění rozsah předmětu díla a cena díla se zvyšuje o částku\n150.387,00 Kč bez DPH na částku 23.009.836,00 Kč bez DPH. Ostatní ustanovení smlouvy o dílo se nemění.\nZápis ze 108. mimořádného jednání RM ze dne 09.09.2022\nII. ukládá\nodboru rozvoje a investic předložit Dodatek č. 4 starostovi města k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Dodatek č. 4 ke smlouvě o dílo na Aktivity park u Světa",
+    "tema_ai": true,
+    "kategorie": [
+      "investice",
+      "verejne_zakazky"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada schválila čtvrtý dodatek ke smlouvě o dílo na stavbu Aktivity parku u Světa. Dodatek mění rozsah prací a zvyšuje cenu o 150 387 Kč bez DPH na 23 009 836 Kč bez DPH.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "kat-investice",
+        "duvod": "Usnesení je zařazeno do kategorie Stavby, rekonstrukce, opravy, projektová dokumentace.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-09-09",
+          "strany": [
+            1,
+            2
+          ],
+          "text": "Dodatkem se mění rozsah předmětu díla a cena díla se zvyšuje o částku"
+        },
+        "stitek_ai": true,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-09-09",
+      "strany": [
+        1,
+        2
+      ],
+      "text": "Dodatkem se mění rozsah předmětu díla a cena díla se zvyšuje o částku"
+    },
+    "castky": [
+      {
+        "hodnota": 150387,
+        "jednotka": "Kč",
+        "druh": "dodatek",
+        "s_dph": false,
+        "citace": "150.387,00 Kč bez DPH",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 23009836,
+        "jednotka": "Kč",
+        "druh": "smluvni",
+        "s_dph": false,
+        "citace": "23.009.836,00 Kč bez DPH",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Zápis neuvádí, v čem přesně se rozsah díla mění.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "rozvoj_sprava": [
+        "kategorie investice",
+        "kategorie verejne_zakazky"
+      ]
+    },
+    "okruh": "rozvoj_sprava"
+  },
+  {
+    "id": "rm-2022-j108-u534",
+    "cislo": "RM 534/2022-108",
+    "jednani_id": "rm-2022-09-09",
+    "bod": 4,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "revokuje",
+        "sloveso": "revokuje"
+      },
+      {
+        "cast": "II",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. revokuje\nusnesení RM č. 591/2021-85 ze dne 02.11.2021 které znělo:\n„RM Třeboně schvaluje plán oprav nad rámec běžné údržby na rybnících ve vlastnictví města Třeboně na rok\n2022“, a to tak, že mění návrh změny plánu čerpání finančních prostředků nad rámec běžné údržby na\nrybnících ve vlastnictví města Třeboň na rok 2022,\nII. ukládá\nodboru rozvoje a investic zajistit plnění usnesení.",
+    "text_anonymizovan": false,
+    "tema": "Změna plánu oprav rybníků města na rok 2022",
+    "tema_ai": true,
+    "kategorie": [
+      "investice"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada zrušila své dřívější usnesení o plánu oprav rybníků města na rok 2022 a změnila plán čerpání peněz na tyto opravy. Zápis neuvádí, jak se plán změnil.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "kat-investice",
+        "duvod": "Usnesení je zařazeno do kategorie Stavby, rekonstrukce, opravy, projektová dokumentace.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-09-09",
+          "strany": [
+            2
+          ],
+          "text": "mění návrh změny plánu čerpání finančních prostředků nad rámec běžné údržby na"
+        },
+        "stitek_ai": true,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-09-09",
+      "strany": [
+        2
+      ],
+      "text": "mění návrh změny plánu čerpání finančních prostředků nad rámec běžné údržby na"
+    },
+    "castky": [],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": "Zápis nezmiňuje částky ani konkrétní rybníky.",
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "název (voda)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie investice"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
     "id": "rm-2022-j109-u536",
     "cislo": "RM 536/2022-109",
     "jednani_id": "rm-2022-09-20",
