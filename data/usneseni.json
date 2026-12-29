@@ -1248,6 +1248,114 @@
     "okruh": "doprava_prostor"
   },
   {
+    "id": "rm-2022-j110-u556",
+    "cislo": "RM 556/2022-110",
+    "jednani_id": "rm-2022-09-26",
+    "bod": 3,
+    "vysledek_hlasovani": "prijato",
+    "vysledek_zapis": "SCHVÁLENO",
+    "ukony": [
+      {
+        "cast": "I",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "II",
+        "ukon": "schvaluje",
+        "sloveso": "schvaluje"
+      },
+      {
+        "cast": "III",
+        "ukon": "uklada",
+        "sloveso": "ukládá"
+      }
+    ],
+    "text": "I. schvaluje\na vybírá, na doporučení komise pro otevírání nabídek a pro posouzení a hodnocení nabídek v rámci\nzadávacího řízení na veřejnou zakázku na stavební práce „ODKANALIZOVÁNÍ LOKALITY SÍDLIŠTĚ\nGIGANT, TŘEBOŇ“, k uzavření smlouvy účastníka zadávacího řízení SWIETELSKY stavební s.r.o., sídlem\nPražská tř. 495/58, 370 04 České Budějovice 3, korespondenční adresou Branišovská 1713/35, 370 05\nČeské Budějovice, IČ: 480 35 599, jehož nabídka byla vyhodnocena jako ekonomicky nejvýhodnější podle\nnejnižší nabídkové ceny ve výši 8 395 975,00 Kč bez DPH, tj. 10 159 129,75 Kč vč. DPH.\nZápis ze 110. jednání RM ze dne 26.09.2022\nII. schvaluje\nuzavření smlouvy o dílo s účastníkem zadávacího řízení SWIETELSKY stavební s.r.o., sídlem Pražská tř.\n495/58, 370 04 České Budějovice 3, korespondenční adresou Branišovská 1713/35, 370 05 České\nBudějovice, IČ: 480 35 599, který předložil ekonomicky nejvýhodnější nabídku s nejnižší nabídkovou cenou\nna veřejnou zakázku „ODKANALIZOVÁNÍ LOKALITY SÍDLIŠTĚ GIGANT, TŘEBOŇ“.\nIII. ukládá\nodboru rozvoje a investic zajistit plnění usnesení v souladu se zákonem č. 134/2016 Sb., o zadávání veřejných\nzakázek a předložit smlouvu o dílo s vybraným dodavatelem starostovi k podpisu.",
+    "text_anonymizovan": false,
+    "tema": "Odkanalizování sídliště Gigant – výběr dodavatele",
+    "tema_ai": true,
+    "kategorie": [
+      "investice",
+      "voda_odpady",
+      "verejne_zakazky"
+    ],
+    "kategorie_ai": true,
+    "shrnuti": "Rada vybrala firmu SWIETELSKY stavební s.r.o. jako dodavatele stavby kanalizace na sídlišti Gigant za 8 395 975 Kč bez DPH (10 159 129,75 Kč s DPH) a schválila smlouvu o dílo. Měla nejnižší cenu.",
+    "shrnuti_ai": true,
+    "stitky": [
+      {
+        "stitek": "investice",
+        "skupina": "tvrda",
+        "zdroj": "txt-investice",
+        "duvod": "Text usnesení zmiňuje stavbu, rekonstrukci nebo projektovou dokumentaci.",
+        "citace": {
+          "dokument_id": "zapis-rm-2022-09-26",
+          "strany": [
+            1,
+            2
+          ],
+          "text": "stavební"
+        },
+        "stitek_ai": false,
+        "faze": null
+      }
+    ],
+    "citace": {
+      "dokument_id": "zapis-rm-2022-09-26",
+      "strany": [
+        1,
+        2
+      ],
+      "text": "na veřejnou zakázku na stavební práce „ODKANALIZOVÁNÍ LOKALITY SÍDLIŠTĚ GIGANT, TŘEBOŇ“"
+    },
+    "castky": [
+      {
+        "hodnota": 8395975,
+        "jednotka": "Kč",
+        "druh": "vysoutezena",
+        "s_dph": false,
+        "citace": "8 395 975,00 Kč bez DPH",
+        "mena": "CZK"
+      },
+      {
+        "hodnota": 10159129.75,
+        "jednotka": "Kč",
+        "druh": "vysoutezena",
+        "s_dph": true,
+        "citace": "10 159 129,75 Kč vč. DPH",
+        "mena": "CZK"
+      }
+    ],
+    "parcely": [],
+    "pro_obcany": null,
+    "pro_obcany_ai": null,
+    "poznamka": null,
+    "otazky": [],
+    "overeni": "overeno_kodem",
+    "schvaleni": {
+      "stav": "konecne",
+      "rada_usneseni_id": null,
+      "zm_usneseni_id": null,
+      "jistota": null
+    },
+    "okruhy": [
+      "doprava_prostor",
+      "rozvoj_sprava"
+    ],
+    "okruhy_podle": {
+      "doprava_prostor": [
+        "kategorie voda_odpady",
+        "název (voda)"
+      ],
+      "rozvoj_sprava": [
+        "kategorie investice",
+        "kategorie verejne_zakazky"
+      ]
+    },
+    "okruh": "doprava_prostor"
+  },
+  {
     "id": "rm-2022-j111-u559",
     "cislo": "RM 559/2022-111",
     "jednani_id": "rm-2022-10-04",
