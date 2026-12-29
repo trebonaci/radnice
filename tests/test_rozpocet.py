@@ -171,6 +171,13 @@ def test_presun_musi_byt_vyrovnany_a_citace_doslova():
     assert any("nesedí" in c for c in chyby) and any("doslova" in c for c in chyby)
 
 
+def test_zvyseni_vydajove_polozky():
+    """ZM 67/2026-30 (RO č. 28): „zvýšení výdajové položky“ je totéž co navýšení."""
+    zaznamy, _ = r.polozky_ro(usn("""I. schvaluje rozpočtové opatření č. 28, které spočívá v:
+- zvýšení výdajové položky 6901 „Rezervy kapitálových výdajů“, § 6409, ORJ 800, ORG 6093000000, UZ 0 o částku 10.000.000,00 Kč,"""))
+    assert [(z["polozka"], z["smer"]) for z in zaznamy] == [("6901", "navyseni")]
+
+
 def test_usneseni_bez_ro():
     assert r.polozky_ro(usn("I. schvaluje\nprogram jednání.")) == ([], [])
 
