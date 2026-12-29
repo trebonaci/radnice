@@ -9,6 +9,7 @@
 - `zdroje`   : z výpisu `Název=ok|chyba` (každý krok zdroje v `beh.yml` ho zapíše) založí pro nedostupný
                zdroj právě jedno issue „Zdroj nedostupný: …“ (`potrebuje-cloveka`, dedup klíčem v těle)
                a po obnově ho sám zavře; aby výpadek zdroje nezapadl jen jako warning v logu Actions;
+               stejně ohlásí zápisy, které web města nabízí, ale běh je přeskočil (`upozorneni` v `data/beh.json`);
 - `shrnuti`  : vytiskne markdown se shrnutím běhu (do popisu PR).
 
 Text z webu (názvy dokumentů, chybové hlášky) se do issue vkládá jen jako data v bloku kódu,
@@ -22,8 +23,11 @@ import json
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
+
+from pipeline.zdroje.zapisy_mesta import NEDOSTUPNY_VYPIS, PRESKOCENO
 
 KOREN = Path(__file__).resolve().parent.parent
 TYPY_ZAPISU = ("zapis_rada", "zapis_zm")
@@ -32,6 +36,7 @@ STITEK_NOVY = "agent:claude"
 STITEK_CLOVEK = "potrebuje-cloveka"
 NADPIS_SELHANI = "Běh selhal"
 PREDPONA_ZDROJ = "Zdroj nedostupný: "
+PRESKOCENE = "Přeskočené zápisy města"
 MAX_CHYB = 20
 MAX_DELKA = 300
 
@@ -171,8 +176,30 @@ def telo_zdroje(nazev: str, odkaz_na_beh: str) -> str:
     )
 
 
+def preskocene_zapisy(koren: Path = KOREN, dnes: str | None = None) -> list[str] | None:
+    """URL zápisů, které dnešní běh přeskočil. None = nevíme (starý záznam běhu, některý výpis nešel přečíst)."""
+    beh = _json(koren / "data" / "beh.json", {})
+    upozorneni = beh.get("upozorneni") or []
+    dnes = dnes or datetime.now(timezone.utc).date().isoformat()
+    web_ok = any(z.get("nazev") == "zapisy_mesta" and z.get("stav") == "ok" for z in beh.get("zdroje") or [])
+    if not web_ok or not (beh.get("zacatek") or "").startswith(dnes) or any(u.startswith(NEDOSTUPNY_VYPIS) for u in upozorneni):
+        return None
+    return [u[len(PRESKOCENO):] for u in upozorneni if u.startswith(PRESKOCENO)]
+
+
+def telo_preskocenych(odkazy: list[str], odkaz_na_beh: str) -> str:
+    seznam = "\n".join(_kratce(u) for u in odkazy[:MAX_CHYB])
+    return (
+        f"<!-- radnice-klic: {klic_zdroje(PRESKOCENE)} -->\n"
+        f"Web města nabízí zápisy, ze kterých běh nepoznal datum jednání, a proto je nestáhl "
+        f"({odkaz_na_beh or 'odkaz neuveden'}):\n\n```\n{seznam}\n```\n\n"
+        f"**Úkol:** doplnit tvar názvu do `RE_DATUM_SOUBOR` v `pipeline/zdroje/zapisy_mesta.py` a přidat ho do testu. "
+        f"Až běh žádný zápis nepřeskočí, issue sám zavře."
+    )
+
+
 def oznam_zdroje(stav: dict[str, str], odkaz_na_beh: str = "",
-                 spust: Callable[[list[str]], str] = gh) -> dict[str, str]:
+                 spust: Callable[[list[str]], str] = gh, tela: dict[str, str] | None = None) -> dict[str, str]:
     """Nedostupný zdroj → právě jedno otevřené issue (dedup klíčem v těle); po obnově se zavře.
 
     Málo hlučné: dokud je issue otevřené a zdroj stále padá, nic se nekomentuje. Nové issue vznikne
@@ -192,12 +219,13 @@ def oznam_zdroje(stav: dict[str, str], odkaz_na_beh: str = "",
     for nazev, hodnota in sorted(stav.items()):
         issue = podle_klice.get(klic_zdroje(nazev))
         if hodnota == "chyba" and not issue:
-            spust(["issue", "create", "--title", PREDPONA_ZDROJ + nazev, "--label", STITEK_CLOVEK,
-                   "--body", telo_zdroje(nazev, odkaz_na_beh)])
+            vlastni = (tela or {}).get(nazev)
+            spust(["issue", "create", "--title", nazev if vlastni else PREDPONA_ZDROJ + nazev, "--label", STITEK_CLOVEK,
+                   "--body", vlastni or telo_zdroje(nazev, odkaz_na_beh)])
             vysledek[nazev] = "issue"
         elif hodnota == "ok" and issue:
             spust(["issue", "comment", str(issue["number"]),
-                   "--body", f"Zdroj `{nazev}` je opět dostupný, zavírám. ({odkaz_na_beh or 'běh'})"])
+                   "--body", f"`{nazev}`: poslední běh už je v pořádku, zavírám. ({odkaz_na_beh or 'běh'})"])
             spust(["issue", "close", str(issue["number"])])
             vysledek[nazev] = "zavreno"
     return vysledek
@@ -235,7 +263,11 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if prikaz == "zdroje":
         stav = nacti_stav_zdroju(Path(args[1])) if len(args) > 1 and args[1] else {}
-        for nazev, akce in oznam_zdroje(stav, args[2] if len(args) > 2 else "").items():
+        odkaz, preskocene, tela = args[2] if len(args) > 2 else "", preskocene_zapisy(), {}
+        if preskocene is not None:
+            stav[PRESKOCENE] = "chyba" if preskocene else "ok"
+            tela[PRESKOCENE] = telo_preskocenych(preskocene, odkaz)
+        for nazev, akce in oznam_zdroje(stav, odkaz, tela=tela).items():
             print(f"zdroj {nazev}: {akce}")
         return 0
     if prikaz == "shrnuti":
