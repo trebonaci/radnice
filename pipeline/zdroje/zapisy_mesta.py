@@ -41,7 +41,9 @@ USER_AGENT = "radnice-pipeline/1.0"
 MIN_ZNAKU = 200            # méně textu v celém PDF = pravděpodobně sken nebo prázdný dokument
 POKLES = 0.5               # nabídka zdroje pod touto částí dosavadního počtu = podezřelý pokles
 RE_DATUM_TEXT = re.compile(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})")
-RE_DATUM_SOUBOR = re.compile(r"-(\d{2})-(\d{2})-(\d{2})(?:-[A-Za-z])?\.pdf$")
+# Za datem bývá přípona s pomlčkou i bez ní: „-A“, „A“, „-MIMORADNE“ (Z-30-26-06-22A.pdf, Z-5-26-12-18-MIMORADNE.pdf).
+RE_DATUM_SOUBOR = re.compile(r"-(\d{2})-(\d{2})-(\d{2})(?:-?[A-Za-z]+)*\.pdf$", re.IGNORECASE)
+PRESKOCENO = "odkaz bez data jednání přeskočen: "   # čte i `pipeline.oznameni` (issue o přeskočených zápisech)
 
 
 class _Odkazy(HTMLParser):
@@ -93,7 +95,7 @@ def parsuj_stranku(html: str, url_stranky: str, typ: str, organ: str) -> tuple[l
         videno.add(url)
         datum = datum_zapisu(text, url)
         if datum is None:
-            upozorneni.append(f"odkaz bez data jednání přeskočen: {url}")
+            upozorneni.append(PRESKOCENO + url)
             continue
         dokumenty.append(Dokument(
             dokument_id=f"zapis-{organ}-{datum}", typ=typ, jednani_id=f"{organ}-{datum}",
