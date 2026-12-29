@@ -6,17 +6,17 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 14
+        "hodnota": 15
       },
       {
         "klic": "zastupitelstvo",
         "nazev": "Zastupitelstvo",
-        "hodnota": 7
+        "hodnota": 6
       }
     ],
     "jednotka": "jednání",
     "obdobi": {
-      "od": "2022-09-20",
+      "od": "2022-09-09",
       "do": "2026-12-18"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
@@ -41,7 +41,7 @@
       {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
-        "hodnota": 78
+        "hodnota": 77
       },
       {
         "klic": "majetek_najem",
@@ -51,17 +51,17 @@
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 61
+        "hodnota": 58
       },
       {
         "klic": "majetek_prevod",
         "nazev": "Prodej a nákup majetku",
-        "hodnota": 60
+        "hodnota": 54
       },
       {
         "klic": "rozpocet",
         "nazev": "Rozpočet",
-        "hodnota": 46
+        "hodnota": 43
       },
       {
         "klic": "lazne_spolecnosti",
@@ -76,26 +76,26 @@
       {
         "klic": "kultura",
         "nazev": "Kultura",
-        "hodnota": 28
-      },
-      {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 26
+        "hodnota": 27
       },
       {
         "klic": "verejne_zakazky",
         "nazev": "Zakázky",
-        "hodnota": 24
+        "hodnota": 25
       },
       {
-        "klic": "voda_odpady",
-        "nazev": "Voda a odpady",
-        "hodnota": 23
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
+        "hodnota": 22
       },
       {
         "klic": "prispevkove_organizace",
         "nazev": "Městské organizace",
+        "hodnota": 22
+      },
+      {
+        "klic": "voda_odpady",
+        "nazev": "Voda a odpady",
         "hodnota": 22
       },
       {
@@ -106,17 +106,17 @@
       {
         "klic": "sport",
         "nazev": "Sport",
-        "hodnota": 19
-      },
-      {
-        "klic": "doprava",
-        "nazev": "Doprava",
-        "hodnota": 14
+        "hodnota": 16
       },
       {
         "klic": "socialni",
         "nazev": "Sociální služby",
         "hodnota": 14
+      },
+      {
+        "klic": "doprava",
+        "nazev": "Doprava",
+        "hodnota": 13
       },
       {
         "klic": "ostatni",
@@ -136,7 +136,7 @@
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2022-09-20",
+      "od": "2022-09-09",
       "do": "2026-12-18"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
@@ -153,7 +153,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 361,
+    "celkem": 349,
     "neprijato": 4,
     "kategorie_ai": true
   },
@@ -164,7 +164,7 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 46
+        "hodnota": 45
       },
       {
         "klic": "bydleni_pece",
@@ -179,7 +179,7 @@
       {
         "klic": "sport_kultura",
         "nazev": "Sport, kultura a spolky",
-        "hodnota": 51
+        "hodnota": 47
       },
       {
         "klic": "spolecnosti",
@@ -189,12 +189,12 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 190
+        "hodnota": 183
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
-      "od": "2022-09-20",
+      "od": "2022-09-09",
       "do": "2026-12-18"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
@@ -211,7 +211,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 361,
+    "celkem": 349,
     "kategorie_ai": true
   },
   {
