@@ -173,19 +173,25 @@ def test_dedup_a_zavreni_incidentu_nezavisi_na_stitku():
 
 # --- zápisy, které web města nabízí, ale běh je přeskočil ----------------------------------------
 
-def _beh(koren, stav, upozorneni):
+def _beh(koren, stav, upozorneni, zacatek="2026-12-29T05:17:00+00:00"):
     (koren / "data").mkdir(exist_ok=True)
     (koren / "data" / "beh.json").write_text(json.dumps(
-        {"zdroje": [{"nazev": "zapisy_mesta", "stav": stav}], "upozorneni": upozorneni}), encoding="utf-8")
+        {"zacatek": zacatek, "zdroje": [{"nazev": "zapisy_mesta", "stav": stav}], "upozorneni": upozorneni}), encoding="utf-8")
 
 
 def test_preskocene_zapisy_z_behu(tmp_path):
-    _beh(tmp_path, "ok", ["jiné upozornění", oznameni.PRESKOCENO + "https://x/Z-5.pdf"])
-    assert oznameni.preskocene_zapisy(tmp_path) == ["https://x/Z-5.pdf"]
+    zjisti = lambda: oznameni.preskocene_zapisy(tmp_path, dnes="2026-12-29")
+    skok = oznameni.PRESKOCENO + "https://x/Z-5.pdf"
+    _beh(tmp_path, "ok", ["jiné upozornění", skok])
+    assert zjisti() == ["https://x/Z-5.pdf"]
     _beh(tmp_path, "ok", [])
-    assert oznameni.preskocene_zapisy(tmp_path) == []
-    _beh(tmp_path, "chyba", [])                       # web nešel přečíst: issue nezavírat
-    assert oznameni.preskocene_zapisy(tmp_path) is None
+    assert zjisti() == []
+    _beh(tmp_path, "chyba", [])                                        # web nešel přečíst: issue nezavírat
+    assert zjisti() is None
+    _beh(tmp_path, "ok", [oznameni.NEDOSTUPNY_VYPIS + "https://x"])    # chybí jeden výpis: nevíme všechno
+    assert zjisti() is None
+    _beh(tmp_path, "ok", [skok], zacatek="2026-12-28T05:17:00+00:00")  # záznam ze včerejška
+    assert zjisti() is None
 
 
 def test_prikaz_zdroje_ohlasi_preskocene_a_pak_zavre(tmp_path, monkeypatch):

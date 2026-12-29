@@ -41,8 +41,10 @@ USER_AGENT = "radnice-pipeline/1.0"
 MIN_ZNAKU = 200            # méně textu v celém PDF = pravděpodobně sken nebo prázdný dokument
 POKLES = 0.5               # nabídka zdroje pod touto částí dosavadního počtu = podezřelý pokles
 RE_DATUM_TEXT = re.compile(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})")
-# Za datem bývá přípona s pomlčkou i bez ní: „-A“, „A“, „-MIMORADNE“ (Z-30-26-06-22A.pdf, Z-5-26-12-18-MIMORADNE.pdf).
-RE_DATUM_SOUBOR = re.compile(r"-(\d{2})-(\d{2})-(\d{2})(?:-?[A-Za-z]+)*\.pdf$", re.IGNORECASE)
+# Za datem bývá přípona s pomlčkou i bez ní: jedno písmeno nebo „-MIMORADNE“ (Z-30-26-06-22A.pdf, Z-5-26-12-18-MIMORADNE.pdf).
+RE_DATUM_SOUBOR = re.compile(r"-(\d{2})-(\d{2})-(\d{2})(?:-?[A-Z])?(?:-MIMORADN[EA])?(?:-?[A-Z])?\.pdf$", re.IGNORECASE)
+# Jiné slovo (třeba „-priloha“) není zápis: zůstane mezi přeskočenými a ohlásí se.
+NEDOSTUPNY_VYPIS = "výpis zápisů nedostupný, přeskočeno: "
 PRESKOCENO = "odkaz bez data jednání přeskočen: "   # čte i `pipeline.oznameni` (issue o přeskočených zápisech)
 
 
@@ -142,7 +144,7 @@ class ZapisyMesta(Zdroj):
             except ChybaZdroje as e:
                 if not volitelny:
                     raise   # jádrový výpis: výpadek propadne dál (zachová poslední data)
-                upozorneni.append(f"výpis zápisů nedostupný, přeskočeno: {e}")   # neověřená URL staršího období
+                upozorneni.append(f"{NEDOSTUPNY_VYPIS}{e}")   # neověřená URL staršího období
                 continue
             d, u = parsuj_stranku(html, url, typ, organ)
             nabidka += [x for x in d if od is None or x.jednani_id.split("-", 1)[1] >= od]

@@ -108,6 +108,8 @@ def test_parsuje_vzorek_stranky():
     ("Z-5-26-12-18-MIMORADNE.pdf", "2026-12-18"),         # mimořádné jednání
     ("Z-5-26-12-18-MIMORADNE-A.pdf", "2026-12-18"),
     ("Priloha-2026.pdf", None),
+    ("Z-4-26-12-16-priloha.pdf", None),                   # příloha není zápis
+    ("Z-5-26-12-18-MIMORADNE-" + "ZASEDANI" * 200 + "-1.pdf", None),   # dlouhý název běh nezasekne
 ])
 def test_datum_z_nazvu_souboru(soubor, datum):
     assert datum_zapisu("", f"https://x/uploads/news/id1/{soubor}") == datum

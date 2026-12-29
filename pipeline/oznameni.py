@@ -23,10 +23,11 @@ import json
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable
 
-from pipeline.zdroje.zapisy_mesta import PRESKOCENO
+from pipeline.zdroje.zapisy_mesta import NEDOSTUPNY_VYPIS, PRESKOCENO
 
 KOREN = Path(__file__).resolve().parent.parent
 TYPY_ZAPISU = ("zapis_rada", "zapis_zm")
@@ -175,12 +176,15 @@ def telo_zdroje(nazev: str, odkaz_na_beh: str) -> str:
     )
 
 
-def preskocene_zapisy(koren: Path = KOREN) -> list[str] | None:
-    """URL zápisů, které běh přeskočil. None = web města se nepodařilo přečíst, nevíme nic."""
+def preskocene_zapisy(koren: Path = KOREN, dnes: str | None = None) -> list[str] | None:
+    """URL zápisů, které dnešní běh přeskočil. None = nevíme (starý záznam běhu, některý výpis nešel přečíst)."""
     beh = _json(koren / "data" / "beh.json", {})
-    if not any(z.get("nazev") == "zapisy_mesta" and z.get("stav") == "ok" for z in beh.get("zdroje") or []):
+    upozorneni = beh.get("upozorneni") or []
+    dnes = dnes or datetime.now(timezone.utc).date().isoformat()
+    web_ok = any(z.get("nazev") == "zapisy_mesta" and z.get("stav") == "ok" for z in beh.get("zdroje") or [])
+    if not web_ok or not (beh.get("zacatek") or "").startswith(dnes) or any(u.startswith(NEDOSTUPNY_VYPIS) for u in upozorneni):
         return None
-    return [u[len(PRESKOCENO):] for u in beh.get("upozorneni") or [] if u.startswith(PRESKOCENO)]
+    return [u[len(PRESKOCENO):] for u in upozorneni if u.startswith(PRESKOCENO)]
 
 
 def telo_preskocenych(odkazy: list[str], odkaz_na_beh: str) -> str:
