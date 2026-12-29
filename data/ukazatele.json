@@ -6,7 +6,7 @@
       {
         "klic": "rada",
         "nazev": "Rada města",
-        "hodnota": 12
+        "hodnota": 13
       },
       {
         "klic": "zastupitelstvo",
@@ -51,7 +51,7 @@
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 55
+        "hodnota": 56
       },
       {
         "klic": "majetek_prevod",
@@ -81,7 +81,7 @@
       {
         "klic": "verejne_zakazky",
         "nazev": "Zakázky",
-        "hodnota": 23
+        "hodnota": 24
       },
       {
         "klic": "prispevkove_organizace",
@@ -89,13 +89,13 @@
         "hodnota": 22
       },
       {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 21
-      },
-      {
         "klic": "voda_odpady",
         "nazev": "Voda a odpady",
+        "hodnota": 22
+      },
+      {
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
         "hodnota": 21
       },
       {
@@ -153,7 +153,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 344,
+    "celkem": 345,
     "neprijato": 4,
     "kategorie_ai": true
   },
@@ -164,7 +164,7 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 43
+        "hodnota": 44
       },
       {
         "klic": "bydleni_pece",
@@ -211,7 +211,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 344,
+    "celkem": 345,
     "kategorie_ai": true
   },
   {
