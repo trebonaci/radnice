@@ -22,7 +22,7 @@ N_TAB = r"\d{1,3}(?:[. ]\d{3})*(?:,\d{2})?"            # 2 600 000 / 59 245 143,
 
 RE_RO = re.compile(r"rozpočtov(?:ého|é) opatření č\.\s*(\d+)")
 RE_POLOZKA = re.compile(
-    r"-\s*(?P<smer>z|do|na|navýšení|snížení|ponížení)\s+(?:(?P<strana>příjmov|výdajov)(?:é|ou)\s+)?polož(?:ky|ku)\s+"
+    r"-\s*(?P<smer>z|do|na|navýšení|zvýšení|snížení|ponížení)\s+(?:(?P<strana>příjmov|výdajov)(?:é|ou)\s+)?polož(?:ky|ku)\s+"
     r"(?P<pol>\d{4}),?\s+(?:[„\"](?P<nazev>[^“\"]+)[“\"]|(?P<nazev2>[^„“§]+?)),\s*§\s*(?P<par>\d{1,4}),\s*"
     r"ORJ\s+(?P<orj>\d+),\s*ORG\s+(?P<org>[0-9xX]+),\s*\w*UZ\s*(?P<uz>\d*),?\s+"
     rf"(?:(?:v\s+částce|částku)\s+(?:ve\s+výši\s+)?(?:Kč\s+)?(?P<c1>{N_TEXT})(?:\s*Kč)?|o\s+částku\s+(?:Kč\s+(?P<c3>{N_TEXT})|(?P<c2>{N_TEXT})\s+Kč))")
@@ -31,7 +31,7 @@ RE_RADEK = re.compile(
     rf"^(?:\d+\.?\s+)?(?P<uz>\d+)\s+(?P<org>[0-9x]+)\s+(?P<orj>\d{{3,4}})\s+(?P<par>\d{{4}})\s+(?P<pol>\d{{4}})\s+"
     rf"(?P<sch>{N_TAB})\s{{2,}}(?P<pred>{N_TAB})\s+(?P<zn>[+-])\s*(?P<zmena>{N_TAB})\s+(?P<po>{N_TAB})$")
 
-SMER = {"z": "z", "do": "do", "na": "do", "navýšení": "navyseni", "snížení": "snizeni", "ponížení": "snizeni"}
+SMER = {"z": "z", "do": "do", "na": "do", "navýšení": "navyseni", "zvýšení": "navyseni","snížení": "snizeni", "ponížení": "snizeni"}
 ORGAN = {"rm": "rada", "zm": "zastupitelstvo"}
 
 
