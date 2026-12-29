@@ -17,7 +17,7 @@
     "jednotka": "jednání",
     "obdobi": {
       "od": "2022-09-20",
-      "do": "2026-12-18"
+      "do": "2026-12-16"
     },
     "definice": "Jednání rady a zastupitelstva, jejichž zápis je zveřejněný a zpracovaný.",
     "vypocet": "pipeline/ukazatele.py:jednani",
@@ -41,7 +41,7 @@
       {
         "klic": "samosprava",
         "nazev": "Samospráva a úřad",
-        "hodnota": 77
+        "hodnota": 76
       },
       {
         "klic": "majetek_najem",
@@ -51,7 +51,7 @@
       {
         "klic": "investice",
         "nazev": "Investice",
-        "hodnota": 55
+        "hodnota": 56
       },
       {
         "klic": "majetek_prevod",
@@ -61,7 +61,7 @@
       {
         "klic": "rozpocet",
         "nazev": "Rozpočet",
-        "hodnota": 43
+        "hodnota": 42
       },
       {
         "klic": "lazne_spolecnosti",
@@ -81,12 +81,7 @@
       {
         "klic": "verejne_zakazky",
         "nazev": "Zakázky",
-        "hodnota": 23
-      },
-      {
-        "klic": "dotace_dary",
-        "nazev": "Dotace a dary",
-        "hodnota": 22
+        "hodnota": 24
       },
       {
         "klic": "prispevkove_organizace",
@@ -96,6 +91,11 @@
       {
         "klic": "voda_odpady",
         "nazev": "Voda a odpady",
+        "hodnota": 22
+      },
+      {
+        "klic": "dotace_dary",
+        "nazev": "Dotace a dary",
         "hodnota": 21
       },
       {
@@ -137,7 +137,7 @@
     "jednotka": "usnesení",
     "obdobi": {
       "od": "2022-09-20",
-      "do": "2026-12-18"
+      "do": "2026-12-16"
     },
     "definice": "Počet usnesení, která se oblasti týkají. Jedno usnesení může patřit do více oblastí, proto se řada nesčítá.",
     "vypocet": "pipeline/ukazatele.py:usneseni_oblasti",
@@ -153,7 +153,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Oblasti přiřazuje AI s kontrolou, viz metodika.",
-    "celkem": 346,
+    "celkem": 345,
     "neprijato": 4,
     "kategorie_ai": true
   },
@@ -164,7 +164,7 @@
       {
         "klic": "doprava_prostor",
         "nazev": "Doprava a veřejný prostor",
-        "hodnota": 43
+        "hodnota": 44
       },
       {
         "klic": "bydleni_pece",
@@ -189,13 +189,13 @@
       {
         "klic": "rozvoj_sprava",
         "nazev": "Rozvoj a správa města",
-        "hodnota": 182
+        "hodnota": 180
       }
     ],
     "jednotka": "usnesení",
     "obdobi": {
       "od": "2022-09-20",
-      "do": "2026-12-18"
+      "do": "2026-12-16"
     },
     "definice": "Počet usnesení podle hlavního okruhu. Usnesení s věcným okruhem (místo, služba, stavba) se počítá tam, čistě správní (pozemky, rozpočtová opatření, orgány) v Rozvoji a správě města. Řada se sčítá.",
     "vypocet": "pipeline/ukazatele.py:usneseni_okruhy",
@@ -211,7 +211,7 @@
     ],
     "zkontrolovano": null,
     "srovnatelnost": "Okruh odvozuje kód z kategorií (AI), odkazů z karet a změn a z názvu.",
-    "celkem": 346,
+    "celkem": 345,
     "kategorie_ai": true
   },
   {
