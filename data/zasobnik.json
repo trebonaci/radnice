@@ -3976,27 +3976,32 @@
     ],
     "nositel_jistota": "nase_propojeni",
     "pripravenost": {
-      "stupen": "projekt",
-      "nazev": "projektová dokumentace zadána",
+      "stupen": "projekt_provadeci",
+      "nazev": "prováděcí projekt zadán",
       "doklad": {
         "typ": "smlouva",
-        "id": "rs-33452264",
-        "text": "Smlouva o dílo na zpracování projektové dokumentace - odkanalizování lokality Holičky - dodatek č. 1",
-        "datum": "2025-05-28",
+        "id": "rs-20450211",
+        "text": "Smlouva o dílo na zpracování projektové dokumentace - odkanalizování lokality Holičky",
+        "datum": "2022-05-23",
         "ico": "00247618",
-        "url": "https://smlouvy.gov.cz/smlouva/33452264",
+        "url": "https://smlouvy.gov.cz/smlouva/20450211",
         "cena": {
-          "s_dph": 11495.0,
-          "bez_dph": 9500.0,
+          "s_dph": 429550.0,
+          "bez_dph": 355000.0,
           "citace": [
-            "\"hodnotaVcetneDph\": \"11495\"",
-            "\"hodnotaBezDph\": \"9500\""
+            "\"hodnotaVcetneDph\": \"429550\"",
+            "\"hodnotaBezDph\": \"355000\""
           ]
         },
         "zaplaceno": null,
-        "dodatek": true
+        "dodatek": false
       },
-      "jistota": "dolozeno"
+      "jistota": "dolozeno",
+      "citace": {
+        "text": "Projektová dokumentace pro společné řízení pro umístění a povolení stavby v podobnosti dokumentace pro provedení stavby Projektová dokumentace bude zpracována nejméně v rozsahu základních výkonů dle zákona č.",
+        "url": "https://smlouvy.gov.cz/smlouva/soubor/25523835/Smlouva%20o%20d%C3%ADlo%20-%20Zpracov%C3%A1n%C3%AD%20projektov%C3%A9%20dokumentace%20-%20odkanalizov%C3%A1n%C3%AD%20lokality%20Holi%C4%8Dky%20-%20anonymizovan%C3%A1.pdf",
+        "strana": 2
+      }
     },
     "doklady": [
       {
@@ -4018,7 +4023,7 @@
         "dodatek": false,
         "zapocteno": true,
         "nezapocteno": null,
-        "stupen": "projekt",
+        "stupen": "projekt_provadeci",
         "jistota": "nase_propojeni"
       },
       {
