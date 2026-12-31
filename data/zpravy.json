@@ -22888,7 +22888,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/28548291"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Změna termínu dokončení.",
+      "citace": "1, dochází ke změně termínu dokončení díla z důvodu výsledků průzkumů uskutečněných v rámci provádění díla, které brá",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/35056139/Dodatek%20%C4%8D.%202%20ke%20SOD.pdf#page=1",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-28448027",
@@ -30413,7 +30420,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/21307511"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Vícepráce (a méněpráce).",
+      "citace": "ceny byly v rámci provádění stavby odsouhlasené méněpráce a vícepráce k dokončení díla na základě Změnových listů č",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/26576839/Dodatek%20%C4%8D.%201%20-%20RS.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-21269575",
@@ -30462,7 +30476,14 @@
         "url": "https://smlouvy.gov.cz/smlouva/21259435"
       }
     ],
-    "jistota": "doloženo"
+    "jistota": "doloženo",
+    "komentar": {
+      "text": "Vícepráce (a změna ceny díla, změna termínu dokončení).",
+      "citace": "25.04.2022 dochází dále ke změně termínu dokončení dílčí části díla z důvodu realizace víceprací ve finančním objemu převyšujícím 10 % z ceny díla",
+      "url": "https://smlouvy.gov.cz/smlouva/soubor/26519771/Dodatek%20%C4%8D.%202%20ke%20SOD%20-%20anonymizovan%C3%BD.pdf#page=2",
+      "komentar_ai": false,
+      "jistota": "dolozeno"
+    }
   },
   {
     "id": "zprava-rs-21219775",
@@ -32513,6 +32534,27 @@
     "jistota": "doloženo"
   },
   {
+    "id": "zprava-rs-17895367",
+    "druh": "smlouva",
+    "datum": "2021-09-29",
+    "okruh": "doprava_prostor",
+    "titulek": "Darovací smlouva - prodloužení kanalizace v Dukelské ul. v Třeboni",
+    "shrnuti": "Smlouva z 29. 9. 2021 s dodavatelem fyzická osoba.",
+    "castka": {
+      "hodnota": 800000.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Darovací smlouva - prodloužení kanalizace v Dukelské ul. v Třeboni",
+        "url": "https://smlouvy.gov.cz/smlouva/17895367"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
     "id": "zprava-rs-18000839",
     "druh": "dodatek",
     "datum": "2021-09-09",
@@ -32539,6 +32581,27 @@
       "komentar_ai": true,
       "jistota": "dolozeno"
     }
+  },
+  {
+    "id": "zprava-rs-17622707",
+    "druh": "smlouva",
+    "datum": "2021-08-31",
+    "okruh": "doprava_prostor",
+    "titulek": "Stavební úpravy části MK v ulici Sídliště Třeboň - vyhrazená změna závazku",
+    "shrnuti": "Smlouva z 31. 8. 2021 s dodavatelem Lesostavby Třeboň a.s.",
+    "castka": {
+      "hodnota": 746270.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Stavební úpravy části MK v ulici Sídliště Třeboň - vyhrazená změna závazku",
+        "url": "https://smlouvy.gov.cz/smlouva/17622707"
+      }
+    ],
+    "jistota": "doloženo"
   },
   {
     "id": "zprava-ezak-VZ-458-vyber-2021-08-17",
@@ -32604,6 +32667,48 @@
     "jistota": "doloženo"
   },
   {
+    "id": "zprava-rs-17244699",
+    "druh": "smlouva",
+    "datum": "2021-07-19",
+    "okruh": "doprava_prostor",
+    "titulek": "Zpracování PD Stavebních úprav MK v ul. Komenského a 1. etapy ul. Polní v Třeboni",
+    "shrnuti": "Smlouva z 19. 7. 2021 s dodavatelem INVENTE, s.r.o.",
+    "castka": {
+      "hodnota": 844580.0,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Zpracování PD Stavebních úprav MK v ul. Komenského a 1. etapy ul. Polní v Třeboni",
+        "url": "https://smlouvy.gov.cz/smlouva/17244699"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17234899",
+    "druh": "smlouva",
+    "datum": "2021-07-19",
+    "okruh": "sport_kultura",
+    "titulek": "Modernizace chlazené ledové plochy - Tyršův stadion Třeboň",
+    "shrnuti": "Smlouva z 19. 7. 2021 s dodavatelem H + H TECHNIKA, spol. s r.o.",
+    "castka": {
+      "hodnota": 7238329.26,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Modernizace chlazené ledové plochy - Tyršův stadion Třeboň",
+        "url": "https://smlouvy.gov.cz/smlouva/17234899"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
     "id": "zprava-ezak-VZ-458-vyhlaseni-2021-07-13",
     "druh": "vyberove_rizeni",
     "datum": "2021-07-13",
@@ -32616,6 +32721,27 @@
       {
         "nazev": "Zadávací profil (E-ZAK): Zhotovení PD, inženýrská činnost a výkon AD pro - vybudování jídelny v prostoru atria Lázeňského domu Aurora",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_458.html"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17122195",
+    "druh": "smlouva",
+    "datum": "2021-07-07",
+    "okruh": "doprava_prostor",
+    "titulek": "SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa)",
+    "shrnuti": "Smlouva z 7. 7. 2021 s dodavatelem Metrostav DIZ s.r.o.",
+    "castka": {
+      "hodnota": 91946763.44,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: SoD - Třeboň, Branná – ČOV a kanalizace (1. a 2. etapa)",
+        "url": "https://smlouvy.gov.cz/smlouva/17122195"
       }
     ],
     "jistota": "doloženo"
@@ -32637,6 +32763,48 @@
       {
         "nazev": "Zadávací profil (E-ZAK): Třeboň, Branná - ČOV a kanalizace (1. a 2. etapa)",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_433.html"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17169251",
+    "druh": "smlouva",
+    "datum": "2021-06-30",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Smlouva o vypořádání závazků provoz DP Třeboňska",
+    "shrnuti": "Smlouva z 30. 6. 2021 s dodavatelem Město Třeboň.",
+    "castka": {
+      "hodnota": 1445687.0,
+      "druh": "smluvni",
+      "s_dph": false
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Smlouva o vypořádání závazků provoz DP Třeboňska",
+        "url": "https://smlouvy.gov.cz/smlouva/17169251"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17101659",
+    "druh": "smlouva",
+    "datum": "2021-06-29",
+    "okruh": "rozvoj_sprava",
+    "titulek": "Krajský investiční fond 2021",
+    "shrnuti": "Smlouva z 29. 6. 2021 s dodavatelem Město Třeboň.",
+    "castka": {
+      "hodnota": 10000000.0,
+      "druh": "smluvni",
+      "s_dph": false
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Krajský investiční fond 2021",
+        "url": "https://smlouvy.gov.cz/smlouva/17101659"
       }
     ],
     "jistota": "doloženo"
@@ -32675,6 +32843,27 @@
       {
         "nazev": "Zadávací profil (E-ZAK): PD Stavební úpravy MK v ulici Vodárenská v Třeboni",
         "url": "https://zakazky.mesto-trebon.cz/contract_display_455.html"
+      }
+    ],
+    "jistota": "doloženo"
+  },
+  {
+    "id": "zprava-rs-17083859",
+    "druh": "smlouva",
+    "datum": "2021-06-21",
+    "okruh": "skoly",
+    "titulek": "Smlouva o dílo/Výměna střešní krytiny Mateřská škola břilice",
+    "shrnuti": "Smlouva z 21. 6. 2021 s dodavatelem AQUARES, spol. s r.o.",
+    "castka": {
+      "hodnota": 1027715.49,
+      "druh": "smluvni",
+      "s_dph": true
+    },
+    "projekt_id": null,
+    "zdroje": [
+      {
+        "nazev": "Registr smluv: Smlouva o dílo/Výměna střešní krytiny Mateřská škola břilice",
+        "url": "https://smlouvy.gov.cz/smlouva/17083859"
       }
     ],
     "jistota": "doloženo"
