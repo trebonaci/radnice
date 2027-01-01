@@ -1,6 +1,6 @@
 # Licence
 
-© 2026–2027 Ondřej Zbudil a Třeboňáci. Rozhodnuto 1. 1. 2027.
+© 2026–2027 Ondřej Zbudil. Třeboňáci nejsou právnická osoba, jako zdroj ale uvádějte je. Rozhodnuto 1. 1. 2027.
 
 Přednost před tabulkou mají výjimky a cizí díla níže.
 
