@@ -6,7 +6,7 @@ Přednost před tabulkou mají výjimky a cizí díla níže.
 
 | Co | Kde | Licence |
 |---|---|---|
-| Kód | `pipeline/`, `web/`, `tests/`, `.github/`, `.claude/` | [EUPL 1.2](LICENSE) |
+| Kód | `pipeline/`, `web/`, `tests/`, `.github/`, `.claude/`, mimo texty a ilustrace z druhého řádku | [EUPL 1.2](LICENSE) |
 | Zpracovaná data, shrnutí, texty a ilustrace | `data/`, `anotace/`, `config/`, `docs/`, dokumenty v kořeni, texty na webu a ilustrace od AI ve `web/site/obr/akce/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 
 Jak uvést zdroj u CC BY: „Otevřená radnice, Třeboňáci, radnice.trebonaci.cz, CC BY 4.0“ s odkazem. Když něco změníte, napište to. U každého údaje je i původní veřejný zdroj, uveďte prosím také ten.
