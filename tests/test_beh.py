@@ -102,6 +102,19 @@ def test_parsuje_vzorek_stranky():
     assert datum_zapisu("", "https://x/uploads/news/id1/Z-01-26-11-02.pdf") == "2026-11-02"
 
 
+@pytest.mark.parametrize("soubor, datum", [
+    ("Z-4-26-12-16-A.pdf", "2026-12-16"),
+    ("Z-30-26-06-22A.pdf", "2026-06-22"),                 # přípona bez pomlčky
+    ("Z-5-26-12-18-MIMORADNE.pdf", "2026-12-18"),         # mimořádné jednání
+    ("Z-5-26-12-18-MIMORADNE-A.pdf", "2026-12-18"),
+    ("Priloha-2026.pdf", None),
+    ("Z-4-26-12-16-priloha.pdf", None),                   # příloha není zápis
+    ("Z-5-26-12-18-MIMORADNE-" + "ZASEDANI" * 200 + "-1.pdf", None),   # dlouhý název běh nezasekne
+])
+def test_datum_z_nazvu_souboru(soubor, datum):
+    assert datum_zapisu("", f"https://x/uploads/news/id1/{soubor}") == datum
+
+
 def test_obdobi_2022_2026_od_2020(koren):
     """Historie: z období 2022–2026 se berou jednání od 2020 (#278), ne jen od 9/2026."""
     web = Web()

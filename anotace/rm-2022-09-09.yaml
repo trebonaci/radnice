@@ -1,0 +1,41 @@
+# Anotace usnesení navržené AI (model A: Claude), stav: navrh.
+# Struktura, čísla usnesení a hlasování NEJSOU zde – ty vytváří deterministicky pipeline/zapisy.py.
+# Každá citace musí doslova (po sjednocení mezer) existovat v textu usnesení.
+# 108. mimořádné jednání RM volebního období 2018–2022, zdroj: issue #493.
+# Historické jednání: anotována jsou jen usnesení relevantní k investicím (pipeline/relevance.py).
+jednani:
+  organ: rada
+  druh: mimoradne
+  cislo: 108
+  datum: "2022-09-09"
+  obdobi: "2018-2022"
+  pritomno: 5
+  clenu: 7
+  citace: "V úvodu jednání bylo přítomno 5 členů rady města."
+  dokument_id: zapis-rm-2022-09-09
+
+usneseni:
+  rm-2022-j108-u533:
+    tema: Dodatek č. 4 ke smlouvě o dílo na Aktivity park u Světa
+    kategorie: [investice, verejne_zakazky]
+    shrnuti: Rada schválila čtvrtý dodatek ke smlouvě o dílo na stavbu Aktivity parku u Světa. Dodatek mění rozsah prací a zvyšuje cenu o 150 387 Kč bez DPH na 23 009 836 Kč bez DPH.
+    citace: "Dodatkem se mění rozsah předmětu díla a cena díla se zvyšuje o částku"
+    castky:
+      - hodnota: 150387
+        jednotka: Kč
+        druh: dodatek
+        s_dph: false
+        citace: "150.387,00 Kč bez DPH"
+      - hodnota: 23009836
+        jednotka: Kč
+        druh: smluvni
+        s_dph: false
+        citace: "23.009.836,00 Kč bez DPH"
+    poznamka: Zápis neuvádí, v čem přesně se rozsah díla mění.
+
+  rm-2022-j108-u534:
+    tema: Návrh změny čerpání peněz na opravy rybníků v roce 2022
+    kategorie: [investice]
+    shrnuti: "Rada upravila své dřívější usnesení o opravách rybníků města na rok 2022: změnila návrh, jak upravit plán čerpání peněz na tyto opravy (bod se týká žádosti o změnu čerpání). Zápis neuvádí, co se v návrhu mění ani zda byla změna už provedena."
+    citace: "mění návrh změny plánu čerpání finančních prostředků nad rámec běžné údržby na"
+    poznamka: Zápis nezmiňuje částky ani konkrétní rybníky.

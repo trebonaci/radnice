@@ -169,3 +169,41 @@ def test_dedup_a_zavreni_incidentu_nezavisi_na_stitku():
     assert oznameni.oznam_zdroje({"E-ZAK": "chyba"}, "o", spust=f) == {}          # žádná duplicita
     assert len([a for a in f.volani if a[:2] == ["issue", "create"]]) == 1
     assert oznameni.oznam_zdroje({"E-ZAK": "ok"}, "o", spust=f) == {"E-ZAK": "zavreno"}  # i tak se zavře
+
+
+# --- zápisy, které web města nabízí, ale běh je přeskočil ----------------------------------------
+
+def _beh(koren, stav, upozorneni, zacatek="2026-12-29T05:17:00+00:00"):
+    (koren / "data").mkdir(exist_ok=True)
+    (koren / "data" / "beh.json").write_text(json.dumps(
+        {"zacatek": zacatek, "zdroje": [{"nazev": "zapisy_mesta", "stav": stav}], "upozorneni": upozorneni}), encoding="utf-8")
+
+
+def test_preskocene_zapisy_z_behu(tmp_path):
+    zjisti = lambda: oznameni.preskocene_zapisy(tmp_path, dnes="2026-12-29")
+    skok = oznameni.PRESKOCENO + "https://x/Z-5.pdf"
+    _beh(tmp_path, "ok", ["jiné upozornění", skok])
+    assert zjisti() == ["https://x/Z-5.pdf"]
+    _beh(tmp_path, "ok", [])
+    assert zjisti() == []
+    _beh(tmp_path, "chyba", [])                                        # web nešel přečíst: issue nezavírat
+    assert zjisti() is None
+    _beh(tmp_path, "ok", [oznameni.NEDOSTUPNY_VYPIS + "https://x"])    # chybí jeden výpis: nevíme všechno
+    assert zjisti() is None
+    _beh(tmp_path, "ok", [skok], zacatek="2026-12-28T05:17:00+00:00")  # záznam ze včerejška
+    assert zjisti() is None
+
+
+def test_prikaz_zdroje_ohlasi_preskocene_a_pak_zavre(tmp_path, monkeypatch):
+    f, puvodni = FakeGh(), oznameni.oznam_zdroje
+    monkeypatch.setattr(oznameni, "oznam_zdroje", lambda *a, **k: puvodni(*a, spust=f, **k))
+    nalez = {"odkazy": ["https://x/Z-5.pdf"]}
+    monkeypatch.setattr(oznameni, "preskocene_zapisy", lambda: nalez["odkazy"])
+    prikaz = ["zdroje", str(tmp_path / "stav.txt"), "odkaz"]
+    oznameni.main(prikaz)
+    oznameni.main(prikaz)                             # druhý běh nezakládá duplicitu
+    assert [i["title"] for i in f.issues] == [oznameni.PRESKOCENE]
+    assert "https://x/Z-5.pdf" in f.issues[0]["body"]
+    nalez["odkazy"] = []
+    oznameni.main(prikaz)
+    assert [a for a in f.volani if a[:2] == ["issue", "close"]]
